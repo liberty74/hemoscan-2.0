@@ -830,6 +830,24 @@ export interface AskAnswerOut {
 
 // --- HemoScan LIVE (research module, 2.0) ---
 
+export interface LiveVideoCheck {
+  code: string;
+  value: number;
+  warn: number;
+  fail: number;
+  direction: "below" | "above";
+  status: "ok" | "warn" | "fail";
+  message: string;
+}
+
+export interface LiveVideoQuality {
+  verdict: "good" | "usable" | "retake";
+  summary: string;
+  checks: LiveVideoCheck[];
+  policy_version: string;
+  policy_status: string;
+}
+
 export interface LiveAnalysisOut {
   schema_version: string;
   frames: number;
@@ -846,7 +864,13 @@ export interface LiveAnalysisOut {
     sharpness: number;
   };
   events: { count: number; per_minute: number; gate_index: number; frames: number[] };
-  quality: { max_stabilisation_shift_px: number; flow_signal_sharpness: number; reliable: boolean };
+  quality: {
+    max_stabilisation_shift_px: number;
+    flow_signal_sharpness: number;
+    reliable: boolean;
+    /** Plan §7.4: is the clip itself good enough to measure? */
+    video?: LiveVideoQuality;
+  };
   decoded: { frames: number; width_px: number; height_px: number; downscale_factor: number; fps_source: string };
   images: { kymograph_png_base64: string; overlay_png_base64: string };
   limitations: string[];

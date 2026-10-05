@@ -34,6 +34,8 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from .video_quality import assess as assess_video
+
 SCHEMA_VERSION = "hemoscan.live/1.0.0"
 
 LIMITATIONS = (
@@ -479,6 +481,7 @@ def analyze(
     # Bright gaps are brighter than blood: count on the brightness itself.
     events = count_gate_events(z, gate, velocity=mean_speed)
     duration_s = raw.shape[0] / fps
+    mean_frame = stable.mean(axis=0)
 
     report: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -510,10 +513,19 @@ def analyze(
             "flow_signal_sharpness": overall["sharpness"],
             "reliable": bool(overall["sharpness"] >= 5.0),
             **info,
+            "video": assess_video(
+                gray=gray,
+                mean_frame=mean_frame,
+                shifts=shifts,
+                centerline=path,
+                fps=fps,
+                flow_sharpness=overall["sharpness"],
+                speed_px_per_frame=mean_speed,
+            ),
         },
         "limitations": list(LIMITATIONS),
     }
-    return LiveResult(report=report, kymograph=raw, centerline=path, mean_frame=stable.mean(axis=0))
+    return LiveResult(report=report, kymograph=raw, centerline=path, mean_frame=mean_frame)
 
 
 def kymograph_png(result: LiveResult, *, max_rows: int = 480) -> bytes:

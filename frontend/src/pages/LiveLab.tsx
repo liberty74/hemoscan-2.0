@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Chip, Notice } from "../components/ui";
 import { api, ApiError, IS_MOCK_MODE } from "../lib/api";
+import type { LiveVideoQuality } from "../lib/types";
 import {
   CapillarySimulator,
   KymographTracker,
@@ -679,6 +680,35 @@ function Sparkline({ history }: { history: { measured: number; truth: number | n
   );
 }
 
+const VERDICT_LABEL = { good: "видео пригодно", usable: "с оговорками", retake: "переснять" } as const;
+
+/** Plan §7.4: what is wrong with the clip and what to change at the rig. */
+function VideoQuality({ video }: { video: LiveVideoQuality }) {
+  const problems = video.checks.filter((c) => c.status !== "ok");
+  return (
+    <div className="rounded border border-slate-elevated p-2.5 text-[12px]">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="label-caps">Качество видео</span>
+        <span className="font-mono text-bone">{VERDICT_LABEL[video.verdict]}</span>
+      </div>
+      <p className="mt-1 text-fog">{video.summary}</p>
+      {problems.length > 0 && (
+        <ul className="mt-2 space-y-1.5">
+          {problems.map((check) => (
+            <li key={check.code} className={check.status === "fail" ? "text-bone" : "text-fog"}>
+              {check.status === "fail" ? "Переснять · " : "Внимание · "}
+              {check.message}
+            </li>
+          ))}
+        </ul>
+      )}
+      {video.policy_status === "simulator_only" && (
+        <p className="mt-2 text-[10px] text-smoke">Пороги пока подобраны на синтетических видео.</p>
+      )}
+    </div>
+  );
+}
+
 function ServerResult({ result }: { result: Awaited<ReturnType<typeof api.liveAnalyze>> }) {
   return (
     <div className="space-y-3 rounded-md border border-slate-elevated bg-obsidian/60 p-3">
@@ -699,6 +729,7 @@ function ServerResult({ result }: { result: Awaited<ReturnType<typeof api.liveAn
           <div className="text-[10px] text-smoke">надёжно</div>
         </div>
       </div>
+      {result.quality.video && <VideoQuality video={result.quality.video} />}
       <div className="grid grid-cols-2 gap-2">
         <img src={`data:image/png;base64,${result.images.overlay_png_base64}`} alt="Линия капилляра" className="w-full rounded" />
         <img src={`data:image/png;base64,${result.images.kymograph_png_base64}`} alt="Кимограф" className="w-full rounded" />

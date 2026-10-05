@@ -1,0 +1,18 @@
+{
+  "policy_version": "live-video-quality-2026.10-sim",
+  "status": "simulator_only",
+  "note": "Пороги подобраны на синтетических видео (src/hemoscan/live/simulator.py). Резкость и контраст настоящего капилляроскопа будут другими: после первых 50 размеченных роликов пороги нужно перекалибровать, как профиль камеры Quality Gate.",
+  "checks": {
+    "frame_rate":         {"direction": "below", "warn": 60.0, "fail": 25.0},
+    "duration_s":         {"direction": "below", "warn": 2.0,  "fail": 1.0},
+    "mean_luma":          {"direction": "below", "warn": 50.0, "fail": 20.0},
+    "saturated_fraction": {"direction": "above", "warn": 0.02, "fail": 0.20},
+    "focus_ratio":        {"direction": "below", "warn": 0.25, "fail": 0.17},
+    "shake_step_px":      {"direction": "above", "warn": 3.0,  "fail": 8.0},
+    "drift_px":           {"direction": "above", "warn": 12.0, "fail": 18.0},
+    "vessel_contrast":    {"direction": "below", "warn": 0.12, "fail": 0.05},
+    "vessel_length_px":   {"direction": "below", "warn": 80.0, "fail": 30.0},
+    "flow_sharpness":     {"direction": "below", "warn": 8.0,  "fail": 5.0},
+    "speed_px_per_frame": {"direction": "above", "warn": 12.0, "fail": 18.0}
+  }
+}
