@@ -46,7 +46,7 @@ from hemoscan_backend.db.models import (  # noqa: E402
 )
 from hemoscan_backend.security import hash_password  # noqa: E402
 
-TEST_PASSWORD = "correct-horse-battery-staple"
+from _credentials import TEST_PASSWORD  # noqa: E402,F401  re-exported for fixtures
 
 
 class FakeStorage:

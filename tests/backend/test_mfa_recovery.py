@@ -20,7 +20,7 @@ if str(SRC_ROOT) not in sys.path:
 from hemoscan_backend.config import get_settings  # noqa: E402
 from hemoscan_backend.db.enums import UserRole  # noqa: E402
 
-from conftest import TEST_PASSWORD  # noqa: E402  the one the fixtures hash
+from _credentials import TEST_PASSWORD  # noqa: E402  the one the fixtures hash
 
 
 def _totp(secret: str) -> str:
