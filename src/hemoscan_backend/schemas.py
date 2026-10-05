@@ -252,6 +252,8 @@ class CaseDetail(CaseSummary):
     stain: str | None
     magnification: str | None
     source_image_sha256: str
+    #: CyberDeck acquisition passport, when the image came from a scan.
+    acquisition: dict | None = None
     cbc: CbcContext
     analyses: list[AnalysisOut]
     bundle_revisions: list[BundleRevisionOut]

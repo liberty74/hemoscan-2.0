@@ -37,6 +37,43 @@ def _multipart(fields: dict[str, str], file_field: str, filename: str, data: byt
     return bytes(out), f"multipart/form-data; boundary={boundary}"
 
 
+def build_passport(spool: Spool, scan_id: str, frame) -> dict | None:
+    """Acquisition passport for one spooled frame (server: services/acquisition.py).
+
+    Only numbers, identifiers and hashes — the server refuses anything else.
+    None when the scan has no calibration recorded (nothing reliable to say).
+    """
+
+    scan = spool.scan(scan_id)
+    meta = json.loads(scan["meta"] or "{}") if scan else {}
+    calib = meta.get("calibration")
+    if not scan or not calib:
+        return None
+    frames = spool.frames(scan_id)
+    frame_meta = json.loads(frame["meta"] or "{}")
+    smart = meta.get("smart_stop")
+    counts = [json.loads(f["meta"] or "{}").get("wbc_count") for f in frames]
+    return {
+        "schema_version": "hemoscan.acquisition/1",
+        "device_id": str(scan["device_id"]).upper(),
+        "captured_at": frame["captured_at"],
+        "frame_sha256": frame["sha256"],
+        "sharpness": float(frame["sharpness"]),
+        "focus_score": frame_meta.get("focus_score"),
+        "field": {"row": frame["row"], "col": frame["col"],
+                  "stage_xyz_steps": [frame["x"], frame["y"], frame["z"]]},
+        "calibration": {k: float(calib[k]) for k in ("um_per_px", "steps_per_um_x", "steps_per_um_y")},
+        "scan": {
+            "scan_id": scan_id,
+            "status": scan["status"],
+            "fields_captured": len(frames),
+            "fields_accepted": sum(1 for f in frames if f["accepted"]),
+            "wbc_counted": sum(c or 0 for c in counts) if smart else None,
+            "wbc_target": smart.get("wbc_target") if smart else None,
+        },
+    }
+
+
 class CaseUploader:
     def __init__(self, api_base: str, token: str, timeout: float = 60.0) -> None:
         self.api_base = api_base.rstrip("/")
@@ -62,6 +99,9 @@ class CaseUploader:
             fields["stain"] = stain
         if magnification:
             fields["magnification"] = magnification
+        passport = build_passport(spool, scan_id, best)
+        if passport:
+            fields["acquisition"] = json.dumps(passport, separators=(",", ":"))
         body, ctype = _multipart(fields, "image", f"{scan_id}.png", data, "image/png")
         req = urllib.request.Request(
             f"{self.api_base}/api/cases", data=body, method="POST",

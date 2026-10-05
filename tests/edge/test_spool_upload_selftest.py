@@ -99,3 +99,29 @@ def test_selftest_on_a_repeatable_stage_reports_no_drift():
     assert rep.completed == 5 and not rep.failures
     assert rep.max_shift_px <= 1.0
     assert "ПРОЙДЕНО" in rep.text()
+
+
+def test_upload_carries_the_acquisition_passport(tmp_path):
+    import hashlib
+
+    spool = Spool(tmp_path)
+    sid = spool.start_scan("deck-01", {"calibration": {"um_per_px": 0.25, "steps_per_um_x": 2.0,
+                                                       "steps_per_um_y": 2.0, "frame_px": [64, 48]}})
+    spool.add_frame(sid, 1, 2, (10, 20, 30), _frame(4), 55.0, True, meta={"focus_score": 61.5})
+    spool.finish_scan(sid)
+    sent = spool.read_frame(spool.frames(sid)[0])
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _Capture)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        CaseUploader(f"http://127.0.0.1:{server.server_port}", token="tok").upload_scan(
+            spool, sid, "LAB-2026-0002", "PT-8", "MIC-01")
+    finally:
+        server.shutdown()
+    body = _Capture.seen["body"]
+    start = body.index(b'name="acquisition"\r\n\r\n') + len(b'name="acquisition"\r\n\r\n')
+    passport = json.loads(body[start:body.index(b"\r\n", start)])
+    assert passport["frame_sha256"] == hashlib.sha256(sent).hexdigest()
+    assert passport["device_id"] == "DECK-01"
+    assert passport["field"] == {"row": 1, "col": 2, "stage_xyz_steps": [10, 20, 30]}
+    assert passport["focus_score"] == 61.5 and passport["scan"]["wbc_target"] is None

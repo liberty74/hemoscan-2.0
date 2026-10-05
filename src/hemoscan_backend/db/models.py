@@ -257,6 +257,10 @@ class Case(Base, TimestampMixin):
     cbc_wbc: Mapped[float | None] = mapped_column(Float, nullable=True)
     cbc_plt: Mapped[float | None] = mapped_column(Float, nullable=True)
 
+    #: How the image was taken (device, stage XYZ, focus, calibration, scan);
+    #: closed schema, validated against the image hash — services/acquisition.py.
+    acquisition: Mapped[dict | None] = mapped_column(JSONDocument, nullable=True)
+
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # --- Retention ---

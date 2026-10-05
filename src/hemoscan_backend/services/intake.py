@@ -28,7 +28,7 @@ from ..db.enums import ActorType, AnalysisState, AuditAction, CaseLifecycle
 from ..db.models import Analysis, Case, User
 from ..queue import QueueError, get_queue
 from ..storage import StorageError, case_object_key, get_storage
-from . import audit, identifiers, uploads
+from . import acquisition, audit, identifiers, uploads
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +57,8 @@ class SmearContext:
     mch: float | None = None
     wbc: float | None = None
     plt: float | None = None
+    #: Raw JSON from the CyberDeck; validated in `accept_smear` against the image hash.
+    acquisition_json: str | None = None
 
 
 def find_by_image_hash(
@@ -98,6 +100,7 @@ def accept_smear(
     validated = uploads.validate_image(
         image_bytes, declared_media_type=declared_media_type
     )
+    passport = acquisition.parse(context.acquisition_json, image_sha256=validated.sha256)
 
     # Every identifier is checked against the Case Bundle contract here, before
     # a GPU is committed. Deferring it to the worker means the upload succeeds,
@@ -150,6 +153,7 @@ def accept_smear(
             cbc_mch=context.mch,
             cbc_wbc=context.wbc,
             cbc_plt=context.plt,
+            acquisition=passport,
         )
         session.add(case)
         try:
@@ -209,6 +213,8 @@ def accept_smear(
             "image_sha256": validated.sha256,
             "width_px": validated.width_px,
             "height_px": validated.height_px,
+            "acquisition_device": passport["device_id"] if passport else None,
+            "scan_id": passport["scan"]["scan_id"] if passport else None,
         },
         ip_address=ip_address,
     )

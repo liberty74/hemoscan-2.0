@@ -37,6 +37,7 @@ from ...schemas import (
 )
 from ...security import Permission, can_read_every_case
 from ...services import audit, bundles, identifiers, intake, uploads
+from ...services.acquisition import AcquisitionError
 from ...storage import StorageError, case_object_key, get_storage
 from ..deps import client_ip, require
 
@@ -128,6 +129,9 @@ def create_case(
     mch: Annotated[float | None, Form()] = None,
     wbc: Annotated[float | None, Form()] = None,
     plt: Annotated[float | None, Form()] = None,
+    acquisition: Annotated[
+        str | None, Form(max_length=8192, description="CyberDeck acquisition passport (JSON).")
+    ] = None,
     session: Session = Depends(get_session),
     user: User = Depends(require(Permission.CASE_CREATE)),
 ) -> CaseCreatedOut:
@@ -150,10 +154,11 @@ def create_case(
                 mch=mch,
                 wbc=wbc,
                 plt=plt,
+                acquisition_json=acquisition,
             ),
             ip_address=client_ip(request),
         )
-    except (uploads.UploadRejected, identifiers.IdentifierError) as error:
+    except (uploads.UploadRejected, identifiers.IdentifierError, AcquisitionError) as error:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(error)
         ) from error
@@ -261,6 +266,7 @@ def get_case(
         stain=case.stain,
         magnification=case.magnification,
         source_image_sha256=case.source_image_sha256,
+        acquisition=case.acquisition,
         cbc=CbcContext(
             hb=case.cbc_hb,
             mcv=case.cbc_mcv,

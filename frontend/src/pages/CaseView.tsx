@@ -489,6 +489,40 @@ export function CaseView() {
               </dl>
             </Card>
 
+            {c.acquisition && (
+              <Card>
+                <SectionTitle hint="Как снято поле: прибор, положение столика, резкость, калибровка и скан вокруг него.">
+                  Паспорт съёмки
+                </SectionTitle>
+                <dl className="grid grid-cols-2 gap-3 text-[12px]">
+                  {[
+                    ["Кибердек", c.acquisition.device_id],
+                    ["Скан", c.acquisition.scan.scan_id],
+                    ["Поле", `r${c.acquisition.field.row} c${c.acquisition.field.col}`],
+                    ["Столик XYZ, шаги", c.acquisition.field.stage_xyz_steps.join(" / ")],
+                    ["Резкость", c.acquisition.sharpness.toFixed(1)],
+                    ["Масштаб", `${c.acquisition.calibration.um_per_px} мкм/пикс`],
+                    ["Полей принято", `${c.acquisition.scan.fields_accepted} из ${c.acquisition.scan.fields_captured}`],
+                    [
+                      "Лейкоцитов на кибердеке",
+                      c.acquisition.scan.wbc_target
+                        ? `${c.acquisition.scan.wbc_counted ?? 0} из ${c.acquisition.scan.wbc_target}`
+                        : "умная остановка выключена",
+                    ],
+                  ].map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="label-caps">{label}</dt>
+                      <dd className="mt-0.5 font-mono text-bone">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-[11px] text-smoke">
+                  SHA-256 кадра в паспорте совпал со снимком при загрузке. Подсчёт кибердека — ориентир для остановки
+                  скана, в отчёт идут подсчёты моделей.
+                </p>
+              </Card>
+            )}
+
             <Card>
               <SectionTitle>Целостность</SectionTitle>
               <dl className="space-y-2 text-[11px]">

@@ -187,11 +187,32 @@ export interface CaseDetail extends CaseSummary {
   stain: string | null;
   magnification: string | null;
   source_image_sha256: string;
+  /** CyberDeck acquisition passport (plan §2.2); absent for manual uploads. */
+  acquisition?: AcquisitionPassport | null;
   cbc: CbcContext;
   analyses: AnalysisOut[];
   bundle_revisions: BundleRevisionOut[];
   reviews: ReviewOut[];
   research_only_notice: string;
+}
+
+export interface AcquisitionPassport {
+  schema_version: string;
+  device_id: string;
+  captured_at: string | null;
+  frame_sha256: string;
+  sharpness: number;
+  focus_score: number | null;
+  field: { row: number; col: number; stage_xyz_steps: [number, number, number] };
+  calibration: { um_per_px: number; steps_per_um_x: number; steps_per_um_y: number };
+  scan: {
+    scan_id: string;
+    status: string;
+    fields_captured: number;
+    fields_accepted: number;
+    wbc_counted: number | null;
+    wbc_target: number | null;
+  };
 }
 
 export interface CaseListOut {
