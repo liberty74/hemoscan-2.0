@@ -29,7 +29,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-from tqdm import tqdm
+try:
+    from tqdm import tqdm
+except ImportError:  # progress bars only; CI runs the split logic without tqdm
+    def tqdm(iterable=None, **_kwargs):
+        return iterable
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

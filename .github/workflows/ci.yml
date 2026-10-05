@@ -40,6 +40,8 @@ jobs:
           tests/test_trust_layer.py
           tests/test_trust_bundle.py
           tests/test_model_cards.py
+          tests/test_calibrate_quality_gate.py
+          tests/test_prepare_leukemia_split.py
           tests/edge
 
   frontend:
