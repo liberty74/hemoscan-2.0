@@ -13,6 +13,7 @@ import { verifyTotp } from "./totp";
 import type {
   AlertListOut,
   AlertOut,
+  AlertTimelineOut,
   AuditListOut,
   CaseBundle,
   CaseDetail,
@@ -611,6 +612,14 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ note }),
     });
+  },
+
+  async getAlertTimeline(alertId: string): Promise<AlertTimelineOut> {
+    if (USE_MOCKS) {
+      await delay(140);
+      return mock.mockAlertTimeline(alertId);
+    }
+    return request(`/api/alerts/${alertId}/timeline`);
   },
 
   async listTasks(params: { status?: string; assigned_to_me?: boolean } = {}): Promise<TaskListOut> {

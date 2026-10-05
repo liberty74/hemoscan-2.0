@@ -381,6 +381,28 @@ export interface AlertListOut {
   open_critical: number;
 }
 
+export type AlertTimelineKind = "raised" | "notified" | "notify_failed" | "acknowledged" | "resolved";
+
+export interface AlertTimelineEvent {
+  at: string;
+  kind: AlertTimelineKind;
+  level: number | null;
+  channel: string | null;
+  recipient: string | null;
+  actor: string | null;
+  detail: string | null;
+}
+
+/** Who was told, when, and how long until a person looked (plan §8). */
+export interface AlertTimelineOut {
+  alert_id: string;
+  status: AlertStatus;
+  events: AlertTimelineEvent[];
+  minutes_to_first_notice: number | null;
+  minutes_to_acknowledge: number | null;
+  minutes_to_resolve: number | null;
+}
+
 export interface TaskOut {
   id: string;
   case_pk: string;

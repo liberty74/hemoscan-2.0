@@ -501,6 +501,39 @@ class Alert(Base):
     )
 
 
+class AlertNotification(Base):
+    """One attempt to reach a person about an alert (Panic Room, plan §8).
+
+    Append-only, like the audit log. Together with the alert's own
+    acknowledgement and resolution it answers "who was told, when, through
+    what, and how long until someone looked". A failed delivery is kept too:
+    a message that silently never arrived is what this table exists to expose.
+    """
+
+    __tablename__ = "alert_notifications"
+    __table_args__ = (
+        Index("ix_alert_notifications_alert_level", "alert_pk", "level"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    alert_pk: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("alerts.id", ondelete="CASCADE"), nullable=False
+    )
+    #: 0 = first notice to the shift, 1.. = escalation steps.
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    channel: Mapped[str] = mapped_column(String(16), nullable=False)
+    #: Masked for display (``tg:…4821``, ``a***@lab.kz``); the key below is
+    #: what identifies the recipient across sweeps.
+    recipient: Mapped[str] = mapped_column(String(128), nullable=False)
+    recipient_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    delivered: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    error: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
 class Task(Base):
     """Work assigned to a person for one case."""
 

@@ -20,7 +20,69 @@ import { api } from "../lib/api";
 import { caseImage } from "../lib/caseImages";
 import { useArtifactUrl } from "../lib/useArtifact";
 import { relative } from "../lib/format";
+import type { AlertTimelineEvent, AlertTimelineOut } from "../lib/types";
 import { useSession } from "../store/session";
+
+const CHANNEL: Record<string, string> = { telegram: "Telegram", email: "почта" };
+
+function clock(at: string): string {
+  return new Date(at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+}
+
+function minutes(value: number | null): string {
+  if (value === null) return "—";
+  return value < 1 ? "< 1 мин" : `${Math.round(value)} мин`;
+}
+
+function describe(event: AlertTimelineEvent): string {
+  const where = `${CHANNEL[event.channel ?? ""] ?? event.channel} ${event.recipient ?? ""}`.trim();
+  switch (event.kind) {
+    case "raised":
+      return `Тревога поднята · ${event.detail ?? ""}`;
+    case "notified":
+      return event.level ? `Эскалация ${event.level}: ${where}` : `Смене: ${where}`;
+    case "notify_failed":
+      return `Не доставлено: ${where}${event.detail ? ` — ${event.detail}` : ""}`;
+    case "acknowledged":
+      return `Подтверждено: ${event.actor ?? "сотрудник"}${event.detail ? ` · «${event.detail}»` : ""}`;
+    case "resolved":
+      return `Закрыто решением врача: ${event.actor ?? "врач"}`;
+  }
+}
+
+/** Plan §8: who was told, when, and how long until a person looked. */
+function AlertJournal({ timeline }: { timeline: AlertTimelineOut }) {
+  const notified = timeline.events.some((e) => e.kind === "notified" || e.kind === "notify_failed");
+  return (
+    <Card>
+      <SectionTitle hint="Кому и когда ушло уведомление, кто подтвердил.">Журнал тревоги</SectionTitle>
+      <ol className="space-y-2 text-[12px]">
+        {timeline.events.map((event, index) => (
+          <li key={index} className="flex gap-3">
+            <span className="w-11 shrink-0 font-mono text-[11px] tabular-nums text-smoke">{clock(event.at)}</span>
+            <span className={event.kind === "notify_failed" ? "text-bone" : "text-fog"}>{describe(event)}</span>
+          </li>
+        ))}
+      </ol>
+      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-elevated pt-3 text-[12px]">
+        <div>
+          <dt className="text-smoke">До первого сообщения</dt>
+          <dd className="font-mono text-bone">{minutes(timeline.minutes_to_first_notice)}</dd>
+        </div>
+        <div>
+          <dt className="text-smoke">До подтверждения</dt>
+          <dd className="font-mono text-bone">{minutes(timeline.minutes_to_acknowledge)}</dd>
+        </div>
+      </dl>
+      {!notified && (
+        <p className="mt-3 text-[11px] leading-relaxed text-smoke">
+          Уведомления в Telegram и на почту не отправлялись: на сервере они выключены
+          (HEMOSCAN_NOTIFY_ENABLED).
+        </p>
+      )}
+    </Card>
+  );
+}
 
 /**
  * Critical review mode.
@@ -66,9 +128,21 @@ export function PanicRoom() {
   );
   const smearImage = { ...resolvedImage, url: smearUrl };
 
+  // Who was told and who looked. Polled: the notifier and colleagues change
+  // it while this screen is open.
+  const timeline = useQuery({
+    queryKey: ["alert-timeline", firstCritical?.id],
+    queryFn: () => api.getAlertTimeline(firstCritical!.id),
+    enabled: Boolean(firstCritical?.id),
+    refetchInterval: 30_000,
+  });
+
   const acknowledge = useMutation({
     mutationFn: (alertId: string) => api.acknowledgeAlert(alertId, note),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["alerts"] }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["alerts"] });
+      void queryClient.invalidateQueries({ queryKey: ["alert-timeline"] });
+    },
   });
 
   if (alerts.isLoading || bundle.isLoading) {
@@ -297,6 +371,8 @@ export function PanicRoom() {
                 </p>
               </Card>
             )}
+
+            {timeline.data && <AlertJournal timeline={timeline.data} />}
 
             <Card>
               <SectionTitle>Другие критические</SectionTitle>

@@ -11,6 +11,8 @@
 
 import type {
   AlertOut,
+  AlertTimelineEvent,
+  AlertTimelineOut,
   AnalysisOut,
   AuditEntryOut,
   CaseBundle,
@@ -549,6 +551,45 @@ export const MOCK_ALERTS: AlertOut[] = [
     resolved_by_user_id: null, resolved_at: null, created_at: iso(353),
   },
 ];
+
+/**
+ * Demo journal: the shift was told at once on both channels, and an
+ * unacknowledged critical alert escalated every 15 minutes.
+ */
+export function mockAlertTimeline(alertId: string): AlertTimelineOut {
+  const alert = MOCK_ALERTS.find((a) => a.id === alertId) ?? MOCK_ALERTS[0];
+  const raised = new Date(alert.created_at).getTime();
+  const at = (minutes: number) => new Date(raised + minutes * 60_000).toISOString();
+  const ev = (e: Partial<AlertTimelineEvent> & Pick<AlertTimelineEvent, "at" | "kind">): AlertTimelineEvent => ({
+    level: null, channel: null, recipient: null, actor: null, detail: null, ...e,
+  });
+  const events: AlertTimelineEvent[] = [
+    ev({ at: alert.created_at, kind: "raised", detail: alert.code }),
+    ev({ at: at(0.3), kind: "notified", level: 0, channel: "telegram", recipient: "tg:…4821" }),
+    ev({ at: at(0.3), kind: "notified", level: 0, channel: "email", recipient: "s***@lab.kz" }),
+  ];
+  const ackMinutes = alert.acknowledged_at ? (new Date(alert.acknowledged_at).getTime() - raised) / 60_000 : null;
+  const openFor = (Date.now() - raised) / 60_000;
+  const limit = Math.min(ackMinutes ?? openFor, 45);
+  if (alert.severity === "critical") {
+    for (let level = 1; level * 15 <= limit && level <= 2; level++) {
+      events.push(ev({ at: at(level * 15), kind: "notified", level, channel: "telegram", recipient: "tg:…7302" }));
+    }
+  }
+  if (alert.acknowledged_at) {
+    events.push(ev({ at: alert.acknowledged_at, kind: "acknowledged", actor: MOCK_USER.full_name, detail: "Смотрю мазок." }));
+  }
+  if (alert.resolved_at) events.push(ev({ at: alert.resolved_at, kind: "resolved", actor: MOCK_USER.full_name }));
+  events.sort((a, b) => a.at.localeCompare(b.at));
+  return {
+    alert_id: alert.id,
+    status: alert.status,
+    events,
+    minutes_to_first_notice: 0.3,
+    minutes_to_acknowledge: ackMinutes === null ? null : Math.round(ackMinutes * 10) / 10,
+    minutes_to_resolve: null,
+  };
+}
 
 /* ------------------------------------------------------------------ tasks */
 

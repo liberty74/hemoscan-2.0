@@ -245,6 +245,63 @@ class Settings(BaseSettings):
     esp32_camera_capture_url: str = Field(default="")
     esp32_camera_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
 
+    # --- Panic Room notifications (plan §8) ---
+    #
+    # Off unless enabled on purpose: nothing leaves the server until a
+    # laboratory configures a channel. A message carries the case ID, the
+    # alert code and a link — never a patient pseudonym, a sample ID or an
+    # image, because a Telegram chat or a mailbox is outside HemoVault.
+    # Runs as its own process (`python -m hemoscan_backend.notifier`).
+    notify_enabled: bool = Field(default=False)
+    #: One notifier serves one laboratory. A shared deployment runs one per
+    #: tenant, so one lab's alerts can never land in another lab's chat.
+    notify_tenant_id: str = Field(default="")
+    #: Base address of the web app for the link in a message, e.g.
+    #: https://lab.example.kz — the Panic Room path is appended.
+    notify_app_url: str = Field(default="")
+    notify_telegram_bot_token: str = Field(default="")
+    #: Comma-separated chat IDs. The shift hears first; escalation goes to the
+    #: second list (or repeats to the shift when it is empty).
+    notify_telegram_chat_ids: str = Field(default="")
+    notify_telegram_escalation_chat_ids: str = Field(default="")
+    notify_smtp_host: str = Field(default="")
+    notify_smtp_port: int = Field(default=587, ge=1, le=65535)
+    notify_smtp_user: str = Field(default="")
+    notify_smtp_password: str = Field(default="")
+    notify_smtp_starttls: bool = Field(default=True)
+    notify_email_from: str = Field(default="")
+    notify_email_to: str = Field(default="")
+    notify_email_escalation_to: str = Field(default="")
+    #: A critical alert nobody has acknowledged escalates once per interval.
+    notify_escalate_after_minutes: int = Field(default=15, ge=1, le=1440)
+    notify_max_escalations: int = Field(default=2, ge=0, le=10)
+    #: Yellow alerts too (first notice only, never escalated).
+    notify_warnings: bool = Field(default=False)
+    #: Alerts older than this are left to the Panic Room screen: turning the
+    #: notifier on must not flood the chat with last month's backlog.
+    notify_max_age_hours: int = Field(default=24, ge=1, le=720)
+    notify_poll_seconds: float = Field(default=30.0, ge=1.0, le=3600.0)
+
+    @staticmethod
+    def _split_list(value: str) -> list[str]:
+        return [item.strip() for item in value.split(",") if item.strip()]
+
+    @property
+    def notify_telegram_shift(self) -> list[str]:
+        return self._split_list(self.notify_telegram_chat_ids)
+
+    @property
+    def notify_telegram_escalation(self) -> list[str]:
+        return self._split_list(self.notify_telegram_escalation_chat_ids)
+
+    @property
+    def notify_email_shift(self) -> list[str]:
+        return self._split_list(self.notify_email_to)
+
+    @property
+    def notify_email_escalation(self) -> list[str]:
+        return self._split_list(self.notify_email_escalation_to)
+
     @property
     def watch_folder_dir(self) -> Path | None:
         return Path(self.watch_folder_path) if self.watch_folder_path.strip() else None

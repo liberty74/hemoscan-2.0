@@ -334,6 +334,27 @@ class AcknowledgeAlertRequest(BaseModel):
     note: str | None = Field(default=None, max_length=2000)
 
 
+class AlertTimelineEvent(BaseModel):
+    at: datetime
+    kind: Literal["raised", "notified", "notify_failed", "acknowledged", "resolved"]
+    level: int | None = None
+    channel: str | None = None
+    recipient: str | None = None
+    actor: str | None = None
+    detail: str | None = None
+
+
+class AlertTimelineOut(BaseModel):
+    """Who was told, when, and how long until a person looked (plan §8)."""
+
+    alert_id: uuid.UUID
+    status: AlertStatus
+    events: list[AlertTimelineEvent]
+    minutes_to_first_notice: float | None
+    minutes_to_acknowledge: float | None
+    minutes_to_resolve: float | None
+
+
 # --- Tasks ---
 
 

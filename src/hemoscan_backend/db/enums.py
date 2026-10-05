@@ -225,6 +225,7 @@ class AuditAction(str, Enum):
     ALERT_RAISED = "alert_raised"
     ALERT_ACKNOWLEDGED = "alert_acknowledged"
     ALERT_RESOLVED = "alert_resolved"
+    ALERT_NOTIFIED = "alert_notified"
     TASK_CREATED = "task_created"
     TASK_ASSIGNED = "task_assigned"
     TASK_COMPLETED = "task_completed"

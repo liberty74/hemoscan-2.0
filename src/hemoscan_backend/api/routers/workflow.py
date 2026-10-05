@@ -22,11 +22,13 @@ from ...db.enums import (
     TaskPriority,
     TaskStatus,
 )
-from ...db.models import Alert, Case, Task, User
+from ...db.models import Alert, AlertNotification, AuditLogEntry, Case, Task, User
 from ...schemas import (
     AcknowledgeAlertRequest,
     AlertListOut,
     AlertOut,
+    AlertTimelineEvent,
+    AlertTimelineOut,
     AssignTaskRequest,
     TaskListOut,
     TaskOut,
@@ -101,6 +103,98 @@ def list_alerts(
         items=[AlertOut.model_validate(row) for row in rows],
         total=int(total),
         open_critical=int(open_critical),
+    )
+
+
+def _utc(moment: datetime) -> datetime:
+    # SQLite returns naive UTC timestamps; PostgreSQL returns aware ones.
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+@router.get(
+    "/alerts/{alert_id}/timeline",
+    response_model=AlertTimelineOut,
+    summary="Who was notified, who acknowledged, how long it took",
+)
+def alert_timeline(
+    alert_id: uuid.UUID,
+    session: Session = Depends(get_session),
+    user: User = Depends(require(Permission.ALERT_READ)),
+) -> AlertTimelineOut:
+    alert = session.get(Alert, alert_id)
+    scope = _scoped_case_ids(session, user)
+    if (
+        alert is None
+        or alert.organization_id != user.organization_id
+        or (scope is not None and alert.case_pk not in set(session.execute(scope).scalars()))
+    ):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Alert not found.")
+
+    raised = _utc(alert.created_at)
+    events = [AlertTimelineEvent(at=raised, kind="raised", detail=alert.code)]
+    notices = (
+        session.execute(
+            select(AlertNotification)
+            .where(AlertNotification.alert_pk == alert.id)
+            .order_by(AlertNotification.sent_at)
+        )
+        .scalars()
+        .all()
+    )
+    for notice in notices:
+        events.append(
+            AlertTimelineEvent(
+                at=_utc(notice.sent_at),
+                kind="notified" if notice.delivered else "notify_failed",
+                level=notice.level,
+                channel=notice.channel,
+                recipient=notice.recipient,
+                detail=notice.error,
+            )
+        )
+
+    def _name(user_id: uuid.UUID | None) -> str | None:
+        person = session.get(User, user_id) if user_id else None
+        return person.full_name if person else None
+
+    if alert.acknowledged_at:
+        note = session.execute(
+            select(AuditLogEntry.payload)
+            .where(
+                AuditLogEntry.entity_type == "alert",
+                AuditLogEntry.entity_id == str(alert.id),
+                AuditLogEntry.action == AuditAction.ALERT_ACKNOWLEDGED,
+            )
+            .order_by(AuditLogEntry.created_at.desc())
+            .limit(1)
+        ).scalar_one_or_none()
+        events.append(
+            AlertTimelineEvent(
+                at=_utc(alert.acknowledged_at),
+                kind="acknowledged",
+                actor=_name(alert.acknowledged_by_user_id),
+                detail=(note or {}).get("note") or None,
+            )
+        )
+    if alert.resolved_at:
+        events.append(
+            AlertTimelineEvent(
+                at=_utc(alert.resolved_at), kind="resolved", actor=_name(alert.resolved_by_user_id)
+            )
+        )
+    events.sort(key=lambda event: event.at)
+
+    def _minutes(moment: datetime | None) -> float | None:
+        return round((_utc(moment) - raised).total_seconds() / 60, 1) if moment else None
+
+    first_notice = next((_utc(n.sent_at) for n in notices if n.delivered), None)
+    return AlertTimelineOut(
+        alert_id=alert.id,
+        status=alert.status,
+        events=events,
+        minutes_to_first_notice=_minutes(first_notice),
+        minutes_to_acknowledge=_minutes(alert.acknowledged_at),
+        minutes_to_resolve=_minutes(alert.resolved_at),
     )
 
 
