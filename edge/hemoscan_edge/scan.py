@@ -115,6 +115,8 @@ class Scanner:
             self.robot.home()
             plan = plan_serpentine(cfg.origin, cfg.area_um, self.calib, cfg.overlap)[: cfg.max_fields]
             summary.planned = len(plan)
+            if on_field:            # first report: the plan is known, nothing captured yet
+                on_field(summary)
             first = plan[0]
             fr = autofocus(self.robot, self.camera, first.x, first.y, cfg.z_start, cfg.focus)
             if not fr.ok:  # widen once: the slide may sit higher or lower than expected

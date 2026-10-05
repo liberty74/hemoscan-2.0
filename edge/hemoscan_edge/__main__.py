@@ -61,6 +61,12 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("--area", type=float, nargs=2, default=[800.0, 600.0], help="ширина и высота, мкм")
     sc.add_argument("--origin", type=int, nargs=2, default=[2000, 2000])
     sc.add_argument("--z", type=int, default=3000, help="ожидаемый фокус, шаги")
+    sv = sub.add_parser("serve", help="локальный API для страницы «Сканер»")
+    sv.add_argument("--host", default="0.0.0.0")
+    sv.add_argument("--listen", type=int, default=8765, help="порт API")
+    sv.add_argument("--key", default=os.environ.get("HEMOSCAN_DECK_KEY", ""), help="ключ доступа (≥ 12 символов)")
+    sv.add_argument("--allow-origin", nargs="+", default=["http://localhost:5173", "http://localhost:5174"])
+    sv.add_argument("--device-id", default="DECK-01")
     up = sub.add_parser("upload")
     up.add_argument("--scan", required=True)
     up.add_argument("--api", required=True)
@@ -83,6 +89,20 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     robot, camera, calib = _hardware(args)
+    if args.cmd == "serve":
+        from .server import DeckService, serve
+
+        service = DeckService(robot, camera, Spool(args.spool), calib, args.device_id)
+        try:
+            httpd = serve(service, args.host, args.listen, args.key, args.allow_origin)
+        except ValueError as e:
+            sys.exit(f"Не запущено: {e}")
+        print(f"Кибердек слушает http://{args.host}:{args.listen} (разрешены: {', '.join(args.allow_origin)})")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        return 0
     try:
         if args.cmd == "state":
             s = robot.state()
@@ -102,7 +122,8 @@ def main(argv: list[str] | None = None) -> int:
             spool = Spool(args.spool)
             scanner = Scanner(robot, camera, spool, calib)
             cfg = ScanConfig(origin=tuple(args.origin), area_um=tuple(args.area), max_fields=args.fields, z_start=args.z)
-            s = scanner.run(cfg, on_field=lambda s: print(f"  поле {s.captured}/{s.planned}: принято {s.accepted}"))
+            s = scanner.run(cfg, on_field=lambda s: s.captured and print(
+                f"  поле {s.captured}/{s.planned}: принято {s.accepted}"))
             print(f"Скан {s.scan_id}: {s.status}, полей {s.captured}, принято {s.accepted}, "
                   f"отбраковано {s.rejected}, время {s.seconds} с" + (f", ошибка {s.error}" if s.error else ""))
             print(f"Кадры: {spool.root / s.scan_id}")
