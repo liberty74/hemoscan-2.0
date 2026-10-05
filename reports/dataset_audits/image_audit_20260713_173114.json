@@ -1,0 +1,26 @@
+{
+  "created_at_utc": "2026-07-13T12:31:11.362051+00:00",
+  "project_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI",
+  "datasets": {
+    "rbc_morphology": {
+      "path": "норм эретроциты чтобы на основе их находить геометрич аномалии",
+      "images_found": 364,
+      "images_readable": 364,
+      "images_unreadable": 0,
+      "extensions": {
+        ".jpeg": 364
+      },
+      "color_modes": {
+        "RGB": 364
+      },
+      "failures": [],
+      "failures_truncated": false,
+      "dimensions_px": {
+        "min_width": 640,
+        "max_width": 640,
+        "min_height": 480,
+        "max_height": 480
+      }
+    }
+  }
+}

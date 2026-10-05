@@ -1,0 +1,689 @@
+{
+ "schema": "hemoscan.model_cards.v1",
+ "registry_version": "2.0.0-research",
+ "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+ "models_total": 14,
+ "roles": [
+  {
+   "key": "detector",
+   "label": "Детектор клеток",
+   "question": "Находит на снимке эритроциты, лейкоциты и тромбоциты и рисует рамки.",
+   "not_this": "Не считает клетки клинически: это разметка поля, а не общий анализ крови.",
+   "members": [
+    {
+     "number": 0,
+     "model_id": "pt_0_yolo_bccd_detector",
+     "stack": "PyTorch",
+     "architecture": "YOLOv8n",
+     "framework": "pytorch_ultralytics",
+     "version": "1.0.0",
+     "classes": [
+      "RBC",
+      "WBC",
+      "Platelets"
+     ],
+     "dataset": "BCCD YOLO conversion",
+     "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "detector",
+      "split": "validation",
+      "precision": 0.8542,
+      "recall": 0.8657,
+      "map50": 0.9114,
+      "map50_95": 0.6337
+     },
+     "limitations": [
+      "BCCD-domain detector; external microscope and staining validation is pending."
+     ],
+     "audit": [
+      {
+       "id": "R01",
+       "text": "Независимого теста нет: метрики на валидационной части BCCD (364 снимка). Сборка реестра из исходников сейчас не воспроизводится."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 8,
+     "model_id": "keras_8_yolo_saved_model",
+     "stack": "Keras",
+     "architecture": "YOLOv8n (экспорт)",
+     "framework": "tensorflow_saved_model",
+     "version": "1.0.0",
+     "classes": [
+      "RBC",
+      "WBC",
+      "Platelets"
+     ],
+     "dataset": "Export of registered PyTorch BCCD detector",
+     "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+     "checkpoint_mb": 30.7,
+     "metrics": {
+      "kind": "smoke",
+      "split": "export smoke test only"
+     },
+     "limitations": [
+      "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
+     ],
+     "audit": [
+      {
+       "id": "—",
+       "text": "Экспорт детектора №0 в TensorFlow, а не независимая модель; проверен только smoke-тестом."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    }
+   ]
+  },
+  {
+   "key": "sickle",
+   "label": "Серповидные эритроциты",
+   "question": "Похожа ли форма эритроцита на серповидную.",
+   "not_this": "Не диагноз серповидноклеточной анемии.",
+   "members": [
+    {
+     "number": 1,
+     "model_id": "pt_1_sickle_mobilenetv3_small",
+     "stack": "PyTorch",
+     "architecture": "MobileNetV3-Small",
+     "framework": "pytorch_torchvision",
+     "version": "1.0.0",
+     "classes": [
+      "normal",
+      "sickle"
+     ],
+     "dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+     "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9992,
+      "balanced_accuracy": null,
+      "macro_f1": 0.9979,
+      "confusion_matrix": [
+       [
+        1158,
+        1
+       ],
+       [
+        0,
+        130
+       ]
+      ],
+      "n_test": 1289
+     },
+     "limitations": [
+      "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+     ],
+     "audit": [],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 9,
+     "model_id": "keras_9_sickle_mobilenetv3_large",
+     "stack": "Keras",
+     "architecture": "MobileNetV3-Large",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "normal",
+      "sickle"
+     ],
+     "dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+     "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+     "checkpoint_mb": 21.5,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9946,
+      "balanced_accuracy": 0.9902,
+      "macro_f1": 0.9852,
+      "confusion_matrix": [
+       [
+        1154,
+        5
+       ],
+       [
+        2,
+        128
+       ]
+      ],
+      "n_test": 1289
+     },
+     "limitations": [
+      "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+     ],
+     "audit": [],
+     "clinical_validation": "не установлена",
+     "calibration": {
+      "ece": 0.006,
+      "coverage": 0.9947,
+      "singleton_rate": 1.0,
+      "n": 1289
+     }
+    }
+   ]
+  },
+  {
+   "key": "oval",
+   "label": "Овальные эритроциты",
+   "question": "Похожа ли форма эритроцита на овальную.",
+   "not_this": "Не диагноз наследственного овалоцитоза.",
+   "members": [
+    {
+     "number": 2,
+     "model_id": "pt_2_oval_mobilenetv3_small",
+     "stack": "PyTorch",
+     "architecture": "MobileNetV3-Small",
+     "framework": "pytorch_torchvision",
+     "version": "1.0.0",
+     "classes": [
+      "normal",
+      "oval"
+     ],
+     "dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+     "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+       [
+        166,
+        0
+       ],
+       [
+        0,
+        166
+       ]
+      ],
+      "n_test": 332
+     },
+     "limitations": [
+      "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+     ],
+     "audit": [
+      {
+       "id": "D02",
+       "text": "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 10,
+     "model_id": "keras_10_oval_mobilenetv3_large",
+     "stack": "Keras",
+     "architecture": "MobileNetV3-Large",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "normal",
+      "oval"
+     ],
+     "dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+     "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+     "checkpoint_mb": 21.5,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+       [
+        166,
+        0
+       ],
+       [
+        0,
+        166
+       ]
+      ],
+      "n_test": 332
+     },
+     "limitations": [
+      "Twin Brain morphology member; domain separation may inflate internal metrics."
+     ],
+     "audit": [
+      {
+       "id": "D02",
+       "text": "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму."
+      }
+     ],
+     "clinical_validation": "не установлена",
+     "calibration": {
+      "ece": 0.0,
+      "coverage": 1.0,
+      "singleton_rate": 1.0,
+      "n": 332
+     }
+    }
+   ]
+  },
+  {
+   "key": "anemia",
+   "label": "Анемический паттерн",
+   "question": "Похож ли фрагмент мазка на изображения из класса «анемия».",
+   "not_this": "Не измеряет гемоглобин и не ставит диагноз анемии.",
+   "members": [
+    {
+     "number": 3,
+     "model_id": "pt_3_anemia_mobilenetv3_small",
+     "stack": "PyTorch",
+     "architecture": "MobileNetV3-Small",
+     "framework": "pytorch_torchvision",
+     "version": "1.0.0",
+     "classes": [
+      "Anemic",
+      "Healthy"
+     ],
+     "dataset": "AneRBC-II RGB Segmented",
+     "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.8467,
+      "balanced_accuracy": null,
+      "macro_f1": 0.8446,
+      "confusion_matrix": [
+       [
+        438,
+        162
+       ],
+       [
+        22,
+        578
+       ]
+      ],
+      "n_test": 1200
+     },
+     "limitations": [
+      "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+     ],
+     "audit": [
+      {
+       "id": "D03",
+       "text": "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 11,
+     "model_id": "keras_11_anemia_mobilenetv3_small",
+     "stack": "Keras",
+     "architecture": "MobileNetV3-Small",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "Anemic",
+      "Healthy"
+     ],
+     "dataset": "AneRBC-II RGB Segmented",
+     "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+     "checkpoint_mb": 6.7,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.6825,
+      "balanced_accuracy": 0.6825,
+      "macro_f1": 0.6778,
+      "confusion_matrix": [
+       [
+        337,
+        263
+       ],
+       [
+        118,
+        482
+       ]
+      ],
+      "n_test": 1200
+     },
+     "limitations": [
+      "Twin Brain image-pattern member; does not diagnose anaemia."
+     ],
+     "audit": [
+      {
+       "id": "D03",
+       "text": "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет."
+      }
+     ],
+     "clinical_validation": "не установлена",
+     "calibration": {
+      "ece": 0.1076,
+      "coverage": 0.9512,
+      "singleton_rate": 0.3617,
+      "n": 1200
+     }
+    }
+   ]
+  },
+  {
+   "key": "leukemia",
+   "label": "ALL-like сигнал",
+   "question": "Похож ли лейкоцит на бласт при остром лимфобластном лейкозе.",
+   "not_this": "Не подтверждает и не исключает лейкоз у пациента.",
+   "members": [
+    {
+     "number": 4,
+     "model_id": "pt_4_leukemia_mobilenetv3_small",
+     "stack": "PyTorch",
+     "architecture": "MobileNetV3-Small",
+     "framework": "pytorch_torchvision",
+     "version": "1.0.0",
+     "classes": [
+      "all",
+      "hem"
+     ],
+     "dataset": "C-NMC leukemia classification",
+     "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9007,
+      "balanced_accuracy": null,
+      "macro_f1": 0.8835,
+      "confusion_matrix": [
+       [
+        679,
+        39
+       ],
+       [
+        66,
+        273
+       ]
+      ],
+      "n_test": 1057
+     },
+     "limitations": [
+      "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+     ],
+     "audit": [
+      {
+       "id": "D01",
+       "text": "Вероятная утечка: в C-NMC изображения одних пациентов попали и в обучение, и в тест — метрики могут быть завышены."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 12,
+     "model_id": "keras_12_leukemia_densenet121",
+     "stack": "Keras",
+     "architecture": "DenseNet-121",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "all",
+      "hem"
+     ],
+     "dataset": "C-NMC leukemia classification",
+     "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+     "checkpoint_mb": 33.6,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.7417,
+      "balanced_accuracy": 0.7531,
+      "macro_f1": 0.7262,
+      "confusion_matrix": [
+       [
+        518,
+        200
+       ],
+       [
+        73,
+        266
+       ]
+      ],
+      "n_test": 1057
+     },
+     "limitations": [
+      "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+     ],
+     "audit": [
+      {
+       "id": "D01",
+       "text": "Вероятная утечка: в C-NMC изображения одних пациентов попали и в обучение, и в тест — метрики могут быть завышены."
+      }
+     ],
+     "clinical_validation": "не установлена",
+     "calibration": {
+      "ece": 0.0383,
+      "coverage": 0.9514,
+      "singleton_rate": 0.3819,
+      "n": 1057
+     }
+    }
+   ]
+  },
+  {
+   "key": "wbc_formula",
+   "label": "Лейкоцитарная формула",
+   "question": "К какому из пяти типов относится лейкоцит.",
+   "not_this": "Закрытый набор из 5 классов: бласты и атипичные клетки отдельным классом не распознаются.",
+   "members": [
+    {
+     "number": 5,
+     "model_id": "pt_5_wbc_formula_mobilenetv3_small",
+     "stack": "PyTorch",
+     "architecture": "MobileNetV3-Small",
+     "framework": "pytorch_torchvision",
+     "version": "1.0.0",
+     "classes": [
+      "Basophil",
+      "Eosinophil",
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil"
+     ],
+     "dataset": "Five-class WBC formula dataset",
+     "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+     "checkpoint_mb": 6.2,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9924,
+      "balanced_accuracy": 0.973,
+      "macro_f1": 0.9762,
+      "confusion_matrix": [
+       [
+        44,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        139,
+        0,
+        0,
+        1
+       ],
+       [
+        2,
+        0,
+        1148,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        16,
+        264,
+        6
+       ],
+       [
+        0,
+        1,
+        2,
+        2,
+        3266
+       ]
+      ],
+      "n_test": 4898
+     },
+     "limitations": [
+      "Closed-set crop classification; percentages are not a validated clinical CBC differential."
+     ],
+     "audit": [],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 13,
+     "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+     "stack": "Keras",
+     "architecture": "MobileNetV3-Large",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "Basophil",
+      "Eosinophil",
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil"
+     ],
+     "dataset": "Five-class WBC formula dataset",
+     "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+     "checkpoint_mb": 25.3,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9759,
+      "balanced_accuracy": 0.983,
+      "macro_f1": 0.9203,
+      "confusion_matrix": [
+       [
+        46,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        138,
+        0,
+        2,
+        0
+       ],
+       [
+        8,
+        0,
+        1126,
+        20,
+        1
+       ],
+       [
+        0,
+        0,
+        4,
+        280,
+        2
+       ],
+       [
+        20,
+        3,
+        14,
+        44,
+        3190
+       ]
+      ],
+      "n_test": 4898
+     },
+     "limitations": [
+      "Twin Brain closed-set member; not a clinical CBC differential."
+     ],
+     "audit": [],
+     "clinical_validation": "не установлена",
+     "calibration": {
+      "ece": 0.0072,
+      "coverage": 0.976,
+      "singleton_rate": 1.0,
+      "n": 4898
+     }
+    }
+   ]
+  },
+  {
+   "key": "platelets",
+   "label": "Тромбоциты: выбросы",
+   "question": "Насколько тромбоцит отличается от эталонных примеров.",
+   "not_this": "Не тест на тромбоцитопению, агрегацию или кровотечение.",
+   "members": [
+    {
+     "number": 6,
+     "model_id": "pt_6_platelet_autoencoder",
+     "stack": "PyTorch",
+     "architecture": "Автоэнкодер",
+     "framework": "pytorch_custom_autoencoder",
+     "version": "1.0.0",
+     "classes": [
+      "reference_outlier_score"
+     ],
+     "dataset": "BCCD platelet reference crops",
+     "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+     "checkpoint_mb": 0.9,
+     "metrics": {
+      "kind": "outlier",
+      "split": "reference-only validation/test",
+      "threshold": 0.003909,
+      "calibration_count": 38
+     },
+     "limitations": [
+      "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+     ],
+     "audit": [
+      {
+       "id": "—",
+       "text": "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 14,
+     "model_id": "keras_14_platelet_autoencoder",
+     "stack": "Keras",
+     "architecture": "Автоэнкодер",
+     "framework": "tensorflow_keras",
+     "version": "1.0.0",
+     "classes": [
+      "reference_outlier_score"
+     ],
+     "dataset": "BCCD platelet reference crops",
+     "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+     "checkpoint_mb": 2.0,
+     "metrics": {
+      "kind": "outlier",
+      "split": "reference-only validation/test",
+      "threshold": 0.00629,
+      "calibration_count": 38
+     },
+     "limitations": [
+      "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+     ],
+     "audit": [
+      {
+       "id": "—",
+       "text": "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет."
+      }
+     ],
+     "clinical_validation": "не установлена"
+    }
+   ]
+  }
+ ],
+ "note": "Метрики — внутренние тесты на публичных наборах данных. Клиническая валидация ни для одной модели не установлена."
+}

@@ -1,0 +1,15 @@
+{
+  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\wbc_formula",
+  "image_size": 128,
+  "epochs": 20,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "workers": 0,
+  "device": "cuda:0",
+  "seed": 42,
+  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\5 wbc_formula_mobilenetv3",
+  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\5 wbc_formula_mobilenetv3",
+  "overwrite": false
+}

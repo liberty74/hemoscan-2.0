@@ -1,0 +1,55 @@
+{
+  "created_at_utc": "2026-07-13T17:02:37.463764+00:00",
+  "status": {
+    "code": "REFERENCE_LIKE",
+    "text_ru": "детекции похожи на BCCD-reference; клиническая норма не подтверждена"
+  },
+  "input": {
+    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\5 Blood Cell Images BCCD\\test\\img\\BloodImage_00011.jpeg",
+    "sha256": "c9a111704fc84b4a5c9f4176f5408de6c054f2f276b77899108b2cc0ab6453c9",
+    "width_px": 640,
+    "height_px": 480
+  },
+  "models": {
+    "detector": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\bccd_yolov8n_baseline\\weights\\best.pt",
+    "detector_classes": {
+      "0": "RBC",
+      "1": "WBC",
+      "2": "Platelets"
+    },
+    "platelet_anomaly_model": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\platelets_nn\\best.pt",
+    "anomaly_architecture": "platelet_conv_autoencoder_v1"
+  },
+  "platelets": {
+    "count": 1,
+    "anomaly_candidate_count": 0,
+    "anomaly_candidate_percent": 0.0,
+    "anomaly_threshold": 0.0039094636682421,
+    "detections": [
+      {
+        "id": "platelet_0001",
+        "bbox_xyxy": [
+          84,
+          156,
+          121,
+          193
+        ],
+        "detector_confidence": 0.5237534046173096,
+        "reconstruction_mse": 0.001112070051021874,
+        "anomaly_candidate": false
+      }
+    ]
+  },
+  "density": {
+    "image_area_px2": 307200,
+    "platelets_per_megapixel": 3.2552083333333335,
+    "microns_per_pixel": null,
+    "image_area_mm2": null,
+    "platelets_per_mm2": null
+  },
+  "limitations": [
+    "BCCD has no normal-versus-aggregate platelet labels; anomaly candidates are reconstruction outliers only.",
+    "Image-space detection density is not interchangeable with a laboratory platelet count per microlitre.",
+    "No thrombocytopenia, thrombosis, or bleeding-risk diagnosis is produced."
+  ]
+}

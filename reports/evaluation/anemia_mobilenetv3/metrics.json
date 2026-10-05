@@ -1,0 +1,147 @@
+{
+  "created_at_utc": "2026-07-14T07:51:13.979086+00:00",
+  "architecture": "mobilenet_v3_small",
+  "device": "cuda:0",
+  "classes": [
+    "Anemic",
+    "Healthy"
+  ],
+  "class_to_idx": {
+    "Anemic": 0,
+    "Healthy": 1
+  },
+  "split_sizes": {
+    "train": 9600,
+    "val": 1200,
+    "test": 1200
+  },
+  "train_class_counts": {
+    "Anemic": 4800,
+    "Healthy": 4800
+  },
+  "best_epoch": 5,
+  "best_val_macro_f1": 0.8757332855671489,
+  "test": {
+    "accuracy": 0.8466666666666667,
+    "macro_f1": 0.844550830751901,
+    "confusion_matrix": [
+      [
+        438,
+        162
+      ],
+      [
+        22,
+        578
+      ]
+    ],
+    "per_class": {
+      "Anemic": {
+        "precision": 0.9521739130434783,
+        "recall": 0.73,
+        "f1": 0.8264150943396226,
+        "support": 600
+      },
+      "Healthy": {
+        "precision": 0.7810810810810811,
+        "recall": 0.9633333333333334,
+        "f1": 0.8626865671641792,
+        "support": 600
+      }
+    },
+    "loss": 0.32305924475193026
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.0002967221401100708,
+      "train_loss": 0.4927927648027738,
+      "train_accuracy": 0.76,
+      "train_macro_f1": 0.7599559815113666,
+      "val_loss": 0.4305030965805054,
+      "val_accuracy": 0.7983333333333333,
+      "val_macro_f1": 0.7964967161970115
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.0002870318186463901,
+      "train_loss": 0.39595647394657135,
+      "train_accuracy": 0.815625,
+      "train_macro_f1": 0.8155911837131592,
+      "val_loss": 0.39805134614308674,
+      "val_accuracy": 0.8475,
+      "val_macro_f1": 0.8471789697106769
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0002713525491562421,
+      "train_loss": 0.3567449101805687,
+      "train_accuracy": 0.8354166666666667,
+      "train_macro_f1": 0.8353600645430228,
+      "val_loss": 0.37370020101467766,
+      "val_accuracy": 0.8533333333333334,
+      "val_macro_f1": 0.8524278140031472
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.00025036959095382875,
+      "train_loss": 0.32404913554588954,
+      "train_accuracy": 0.8555208333333333,
+      "train_macro_f1": 0.8554896591787557,
+      "val_loss": 0.37216521422068277,
+      "val_accuracy": 0.8558333333333333,
+      "val_macro_f1": 0.8552057912103778
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.00022500000000000002,
+      "train_loss": 0.29869107231497766,
+      "train_accuracy": 0.8654166666666666,
+      "train_macro_f1": 0.8653919826877976,
+      "val_loss": 0.3500636628270149,
+      "val_accuracy": 0.8766666666666667,
+      "val_macro_f1": 0.8757332855671489
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.00019635254915624213,
+      "train_loss": 0.2797644153237343,
+      "train_accuracy": 0.873125,
+      "train_macro_f1": 0.8731045061574397,
+      "val_loss": 0.37965087811152143,
+      "val_accuracy": 0.8516666666666667,
+      "val_macro_f1": 0.8516332841556018
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00016567926949014806,
+      "train_loss": 0.2646827397371332,
+      "train_accuracy": 0.8801041666666667,
+      "train_macro_f1": 0.8800929136676465,
+      "val_loss": 0.3801455482840538,
+      "val_accuracy": 0.865,
+      "val_macro_f1": 0.8648783905514963
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.00013432073050985205,
+      "train_loss": 0.2377468534807364,
+      "train_accuracy": 0.895625,
+      "train_macro_f1": 0.8956092281129799,
+      "val_loss": 0.3909221008419991,
+      "val_accuracy": 0.8633333333333333,
+      "val_macro_f1": 0.8632953598221729
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.00010364745084375793,
+      "train_loss": 0.2233402565245827,
+      "train_accuracy": 0.8980208333333334,
+      "train_macro_f1": 0.8980116692125949,
+      "val_loss": 0.38529648969570796,
+      "val_accuracy": 0.8675,
+      "val_macro_f1": 0.867373913116011
+    }
+  ],
+  "sample_unit": "multi_cell_rgb_segmented_field_patch",
+  "clinical_note": "Research model for AneRBC-II multi-cell RGB patches. It is not validated for individual YOLO RBC crops or autonomous anaemia diagnosis."
+}

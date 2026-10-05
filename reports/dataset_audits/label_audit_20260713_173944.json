@@ -1,0 +1,1686 @@
+{
+  "created_at_utc": "2026-07-13T12:39:27.008334+00:00",
+  "project_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI",
+  "datasets": {
+    "bccd": {
+      "dataset_type": "bccd_detection",
+      "path": "5 Blood Cell Images BCCD",
+      "splits": {
+        "train": {
+          "images": 205,
+          "annotations": 205,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 2805,
+          "invalid_or_out_of_bounds_boxes": 1,
+          "class_counts": {
+            "Platelets": 209,
+            "RBC": 2382,
+            "WBC": 214
+          }
+        },
+        "val": {
+          "images": 87,
+          "annotations": 87,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 1138,
+          "invalid_or_out_of_bounds_boxes": 1,
+          "class_counts": {
+            "Platelets": 83,
+            "RBC": 968,
+            "WBC": 87
+          }
+        },
+        "test": {
+          "images": 72,
+          "annotations": 72,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 945,
+          "invalid_or_out_of_bounds_boxes": 0,
+          "class_counts": {
+            "Platelets": 69,
+            "RBC": 805,
+            "WBC": 71
+          }
+        }
+      },
+      "total_objects": 4888,
+      "class_counts": {
+        "Platelets": 361,
+        "RBC": 4155,
+        "WBC": 372
+      },
+      "class_id_to_title": {
+        "13302": [
+          "RBC"
+        ],
+        "13303": [
+          "WBC"
+        ],
+        "13304": [
+          "Platelets"
+        ]
+      },
+      "inconsistent_class_ids": {},
+      "issues": {
+        "count": 2,
+        "examples": [
+          {
+            "code": "zero_area_box",
+            "path": "5 Blood Cell Images BCCD\\train\\ann\\BloodImage_00343.jpeg.json",
+            "message": "Object #3 has zero area."
+          },
+          {
+            "code": "zero_area_box",
+            "path": "5 Blood Cell Images BCCD\\val\\ann\\BloodImage_00338.jpeg.json",
+            "message": "Object #12 has zero area."
+          }
+        ],
+        "examples_truncated": false
+      }
+    },
+    "rbc_morphology": {
+      "dataset_type": "bccd_detection",
+      "path": "норм эретроциты чтобы на основе их находить геометрич аномалии",
+      "splits": {
+        "train": {
+          "images": 205,
+          "annotations": 205,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 2805,
+          "invalid_or_out_of_bounds_boxes": 1,
+          "class_counts": {
+            "Platelets": 209,
+            "RBC": 2382,
+            "WBC": 214
+          }
+        },
+        "val": {
+          "images": 87,
+          "annotations": 87,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 1138,
+          "invalid_or_out_of_bounds_boxes": 1,
+          "class_counts": {
+            "Platelets": 83,
+            "RBC": 968,
+            "WBC": 87
+          }
+        },
+        "test": {
+          "images": 72,
+          "annotations": 72,
+          "missing_annotations": 0,
+          "orphan_annotations": 0,
+          "images_without_objects": 0,
+          "objects": 945,
+          "invalid_or_out_of_bounds_boxes": 0,
+          "class_counts": {
+            "Platelets": 69,
+            "RBC": 805,
+            "WBC": 71
+          }
+        }
+      },
+      "total_objects": 4888,
+      "class_counts": {
+        "Platelets": 361,
+        "RBC": 4155,
+        "WBC": 372
+      },
+      "class_id_to_title": {
+        "13302": [
+          "RBC"
+        ],
+        "13303": [
+          "WBC"
+        ],
+        "13304": [
+          "Platelets"
+        ]
+      },
+      "inconsistent_class_ids": {},
+      "issues": {
+        "count": 2,
+        "examples": [
+          {
+            "code": "zero_area_box",
+            "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\ann\\BloodImage_00343.jpeg.json",
+            "message": "Object #3 has zero area."
+          },
+          {
+            "code": "zero_area_box",
+            "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\val\\ann\\BloodImage_00338.jpeg.json",
+            "message": "Object #12 has zero area."
+          }
+        ],
+        "examples_truncated": false
+      }
+    },
+    "c_nmc_leukemia": {
+      "dataset_type": "c_nmc_cell_classification",
+      "path": "C-NMC Leukemia Dataset",
+      "folds": {
+        "fold_0": {
+          "total_images": 3527,
+          "class_counts": {
+            "all": 2397,
+            "hem": 1130
+          },
+          "class_percentages": {
+            "all": 67.96,
+            "hem": 32.04
+          },
+          "majority_to_minority_ratio": 2.121
+        },
+        "fold_1": {
+          "total_images": 3581,
+          "class_counts": {
+            "all": 2418,
+            "hem": 1163
+          },
+          "class_percentages": {
+            "all": 67.52,
+            "hem": 32.48
+          },
+          "majority_to_minority_ratio": 2.079
+        },
+        "fold_2": {
+          "total_images": 3553,
+          "class_counts": {
+            "all": 2457,
+            "hem": 1096
+          },
+          "class_percentages": {
+            "all": 69.15,
+            "hem": 30.85
+          },
+          "majority_to_minority_ratio": 2.242
+        }
+      },
+      "overall_balance": {
+        "total_images": 10661,
+        "class_counts": {
+          "all": 7272,
+          "hem": 3389
+        },
+        "class_percentages": {
+          "all": 68.21,
+          "hem": 31.79
+        },
+        "majority_to_minority_ratio": 2.146
+      },
+      "issues": {
+        "count": 0,
+        "examples": [],
+        "examples_truncated": false
+      }
+    },
+    "sickle_cell": {
+      "dataset_type": "sickle_cell_classification",
+      "path": "серповидная анемия",
+      "overall_balance": {
+        "total_images": 991,
+        "class_counts": {
+          "Negative": 147,
+          "Positive": 844
+        },
+        "class_percentages": {
+          "Negative": 14.83,
+          "Positive": 85.17
+        },
+        "majority_to_minority_ratio": 5.741
+      },
+      "subgroup_counts": {
+        "Negative": {
+          "Clear": 147
+        },
+        "Positive": {
+          "Labelled": 422,
+          "Unlabelled": 422
+        }
+      },
+      "issues": {
+        "count": 0,
+        "examples": [],
+        "examples_truncated": false
+      }
+    }
+  },
+  "exact_duplicate_audit": {
+    "method": "SHA-256 of file bytes",
+    "images_hashed": 12380,
+    "hash_errors": [],
+    "exact_duplicate_groups": 472,
+    "files_in_duplicate_groups": 944,
+    "cross_dataset_duplicate_groups": 364,
+    "within_dataset_cross_partition_groups": 94,
+    "within_single_partition_duplicate_groups": 14,
+    "group_context_counts": {
+      "bccd:test:- | rbc_morphology:test:-": 72,
+      "bccd:train:- | rbc_morphology:train:-": 205,
+      "bccd:val:- | rbc_morphology:val:-": 87,
+      "c_nmc_leukemia:fold_0:all | c_nmc_leukemia:fold_2:all": 71,
+      "c_nmc_leukemia:fold_0:hem | c_nmc_leukemia:fold_2:hem": 1,
+      "c_nmc_leukemia:fold_1:all | c_nmc_leukemia:fold_2:all": 21,
+      "c_nmc_leukemia:fold_1:hem": 5,
+      "c_nmc_leukemia:fold_1:hem | c_nmc_leukemia:fold_2:hem": 1,
+      "c_nmc_leukemia:fold_2:hem": 5,
+      "sickle_cell:unsplit:Negative": 2,
+      "sickle_cell:unsplit:Positive": 2
+    },
+    "examples": [
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_10_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_10_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_10_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_10_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_10_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_10_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_10_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_10_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_10_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_10_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_11_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_11_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_11_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_11_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_12_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_12_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_12_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_12_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_13_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_13_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_13_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_13_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_13_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_13_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_13_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_13_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_14_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_14_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_14_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_14_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_14_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_14_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_14_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_14_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_14_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_14_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_15_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_15_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_15_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_15_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_16_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_16_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_16_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_16_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_16_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_16_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_18_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_18_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_18_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_18_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_19_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_19_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_1_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_1_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_1_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_1_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_1_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_1_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_20_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_20_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_22_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_22_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_22_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_22_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_22_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_22_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_22_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_22_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_24_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_24_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_28_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_28_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_29_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_29_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_2_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_2_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_30_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_30_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_32_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_32_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_32_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_32_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_33_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_33_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_34_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_34_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_34_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_34_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_35_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_35_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_35_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_35_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_37_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_37_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_38_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_38_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_38_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_38_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_38_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_38_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_3_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_3_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_4_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_4_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_4_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_4_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_4_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_4_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_5_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_5_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_5_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_5_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_6_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_6_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_6_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_6_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_8_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_8_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_8_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_8_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_8_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_8_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_9_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_9_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_9_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_9_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_9_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_9_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_9_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_9_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\all\\UID_20_9_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_21_9_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_0\\fold_0\\hem\\UID_H6_16_1_hem.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_0",
+          "label": "hem"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\hem\\UID_H2_51_1_hem.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "hem"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_120_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_24_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_135_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_27_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_135_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_27_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_135_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_27_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_135_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_27_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_135_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_27_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_153_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_31_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_153_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_31_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_153_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_31_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_153_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_31_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_153_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_31_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_1_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_1_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_1_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_1_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_1_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_1_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_1_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_75_1_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_1_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_2_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_3_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_4_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_5_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\all\\UID_51_83_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "all"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\all\\UID_78_17_6_all.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "all"
+        }
+      ],
+      [
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_1\\fold_1\\hem\\UID_H10_23_1_hem.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_1",
+          "label": "hem"
+        },
+        {
+          "path": "C-NMC Leukemia Dataset\\fold_2\\fold_2\\hem\\UID_h3_23_1_hem.bmp",
+          "dataset": "c_nmc_leukemia",
+          "partition": "fold_2",
+          "label": "hem"
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00001.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00001.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00003.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00003.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00004.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00004.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00005.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00005.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00006.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00006.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ],
+      [
+        {
+          "path": "5 Blood Cell Images BCCD\\train\\img\\BloodImage_00008.jpeg",
+          "dataset": "bccd",
+          "partition": "train",
+          "label": null
+        },
+        {
+          "path": "норм эретроциты чтобы на основе их находить геометрич аномалии\\train\\img\\BloodImage_00008.jpeg",
+          "dataset": "rbc_morphology",
+          "partition": "train",
+          "label": null
+        }
+      ]
+    ],
+    "examples_truncated": true,
+    "note": "This detects only byte-identical files. It does not detect resized, re-encoded, or visually similar images."
+  }
+}

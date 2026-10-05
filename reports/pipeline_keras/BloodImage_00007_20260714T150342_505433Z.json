@@ -1,0 +1,1536 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "created_at_utc": "2026-07-14T15:03:42.505433+00:00",
+    "system": "HemoScan AI KerasSupervisorPipeline",
+    "research_only": true,
+    "input": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\bccd_yolo\\images\\test\\BloodImage_00007.jpeg",
+      "sha256": "9bbeb1779f6c06d624ad5303749513a2d7567d6a142aa67306964c4122edb309",
+      "width_px": 640,
+      "height_px": 480
+    },
+    "runtime": {
+      "tensorflow_version": "2.19.0",
+      "keras_version": "3.15.0",
+      "requested_device": "cpu",
+      "selected_device": "/CPU:0",
+      "physical_gpus": []
+    },
+    "models": {
+      "detector_8": {
+        "model_number": 8,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\8_yolo_detector\\saved_model",
+        "loader": "tf.saved_model.load",
+        "signature": "serving_default",
+        "input": {
+          "layout": "BHWC",
+          "shape": [
+            1,
+            640,
+            640,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ],
+          "resize": "aspect-preserving letterbox; fill=114"
+        },
+        "output": "raw [1,7,8400]: xywh + 3 class scores; no objectness",
+        "postprocessing": {
+          "one_class_per_anchor": "argmax",
+          "class_aware_nms": true,
+          "confidence_threshold": 0.25,
+          "iou_threshold": 0.45,
+          "max_detections": 300
+        },
+        "classes": [
+          "RBC",
+          "WBC",
+          "Platelets"
+        ],
+        "saved_model_pb_sha256": "4890afd0d8685342f648b5692b96e5607a51e0771eb714d84db362903840fca9"
+      },
+      "sickle_9": {
+        "model_number": 9,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\9_sickle_mobilenetv3_large\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+        "classes": [
+          "normal",
+          "sickle"
+        ],
+        "input": {
+          "shape": [
+            null,
+            128,
+            128,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            255.0
+          ],
+          "implementation": "mobilenet_v3_large include_preprocessing=True"
+        },
+        "output": {
+          "units": 2,
+          "semantics": "ordered class probabilities"
+        }
+      },
+      "oval_10": {
+        "model_number": 10,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\10_oval_mobilenetv3_large\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+        "classes": [
+          "normal",
+          "oval"
+        ],
+        "input": {
+          "shape": [
+            null,
+            128,
+            128,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            255.0
+          ],
+          "implementation": "mobilenet_v3_large include_preprocessing=True"
+        },
+        "output": {
+          "units": 2,
+          "semantics": "ordered class probabilities"
+        }
+      },
+      "anemia_11": {
+        "model_number": 11,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\11_anemia_keras\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+        "classes": [
+          "Anemic",
+          "Healthy"
+        ],
+        "input": {
+          "shape": [
+            null,
+            128,
+            128,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            255.0
+          ],
+          "implementation": "mobilenet_v3_small include_preprocessing=True"
+        },
+        "output": {
+          "units": 2,
+          "semantics": "ordered class probabilities"
+        }
+      },
+      "leukemia_12": {
+        "model_number": 12,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\12_leukemia_densenet121\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+        "classes": [
+          "all",
+          "hem"
+        ],
+        "input": {
+          "shape": [
+            null,
+            128,
+            128,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            255.0
+          ],
+          "implementation": "Rescaling(1/255)+ImageNet RGB mean/std"
+        },
+        "output": {
+          "units": 2,
+          "semantics": "ordered class probabilities"
+        }
+      },
+      "wbc_formula_13": {
+        "model_number": 13,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\13_wbc_formula_mobilenetv3_large\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+        "classes": [
+          "Basophil",
+          "Eosinophil",
+          "Lymphocyte",
+          "Monocyte",
+          "Neutrophil"
+        ],
+        "input": {
+          "shape": [
+            null,
+            128,
+            128,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            255.0
+          ],
+          "implementation": "mobilenet_v3_large include_preprocessing=True"
+        },
+        "output": {
+          "units": 5,
+          "semantics": "ordered class probabilities"
+        }
+      },
+      "platelet_autoencoder_14": {
+        "model_number": 14,
+        "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\14_platelet_autoencoder\\best.keras",
+        "loader": "tf.keras.models.load_model(compile=False)",
+        "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+        "input": {
+          "shape": [
+            null,
+            64,
+            64,
+            3
+          ],
+          "color_order": "RGB",
+          "dtype": "float32",
+          "range": [
+            0.0,
+            1.0
+          ]
+        },
+        "score": "mean squared reconstruction error over H,W,C",
+        "anomaly_threshold": 0.0062902491306886105,
+        "interpretation": "reference-distribution outlier score, not probability"
+      }
+    },
+    "thresholds": {
+      "detector_confidence": 0.25,
+      "detector_iou": 0.45,
+      "sickle_probability": 0.5,
+      "oval_probability": 0.5,
+      "anemia_probability": 0.5,
+      "leukemia_review_probability": 0.5,
+      "leukemia_red_probability": 0.5,
+      "leukemia_formula_gate_probability": 0.5,
+      "wbc_formula_min_confidence": 0.5,
+      "platelet_reconstruction_mse": 0.0062902491306886105
+    },
+    "preprocessing_contract": {
+      "policy": "strict checkpoint-native preprocessing",
+      "classifiers_9_to_13": "fixed 128x128 RGB float32 [0,255]; preprocessing embedded inside current trained models",
+      "detector_8": "640x640 RGB float32 [0,1] letterbox",
+      "platelet_autoencoder_14": "64x64 RGB float32 [0,1]",
+      "safety_note": "A generic 224x224/[0,1] classifier transform is deliberately not used because it contradicts the trained checkpoint metadata."
+    },
+    "artifacts": {
+      "report_json": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\pipeline_keras\\BloodImage_00007_20260714T150342_505433Z.json",
+      "summary_txt": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\pipeline_keras\\BloodImage_00007_20260714T150342_505433Z_summary.txt",
+      "annotated_image": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\pipeline_keras\\BloodImage_00007_20260714T150342_505433Z_annotated.jpg"
+    },
+    "limitations": [
+      "Research-only decision support; no output confirms or excludes disease.",
+      "Checkpoint probabilities are not clinically calibrated for arbitrary microscopes or stains.",
+      "Sickle/oval training domains differ from deployment YOLO crops and can contain domain shortcuts.",
+      "AneRBC patch model internal test macro-F1 is limited and deployment tiles have domain shift.",
+      "C-NMC ALL-like probability is not proof of a blast or leukemia.",
+      "WBC formula is closed-set and percentages from one image are not a clinical CBC differential.",
+      "Platelet MSE threshold was calibrated on only 38 reference validation crops and is not an aggregation probability.",
+      "Platelet density per megapixel is not platelet concentration per microlitre.",
+      "Green only means configured model thresholds were not exceeded; it never rules out disease."
+    ]
+  },
+  "cells_analysis": [
+    {
+      "cell_id": "CELL_0001",
+      "yolo": {
+        "type": "Platelets",
+        "class_id": 2,
+        "type_index": 1,
+        "confidence": 0.33424851298332214,
+        "bbox_xyxy": [
+          191,
+          1,
+          249,
+          53
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 86,
+        "height_px": 67
+      },
+      "expert_predictions": {
+        "platelet_autoencoder_14": {
+          "reconstruction_mse": 0.0020003090612590313,
+          "threshold": 0.0062902491306886105,
+          "higher_is_more_outlying": true,
+          "anomaly_candidate": false,
+          "interpretation": "outlier score, not anomaly probability"
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0002",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 1,
+        "confidence": 0.47515708208084106,
+        "bbox_xyxy": [
+          513,
+          19,
+          637,
+          156
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 138,
+        "height_px": 159
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 5.417120270694194e-14
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999910593032837,
+          "probabilities": {
+            "normal": 0.9999910593032837,
+            "oval": 8.960992090578657e-06
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0003",
+          "predicted_class": "Anemic",
+          "predicted_probability": 0.7005084156990051,
+          "probabilities": {
+            "Anemic": 0.7005084156990051,
+            "Healthy": 0.29949161410331726
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": true
+        }
+      },
+      "alerts": [
+        "ANEMIC_PATCH_SIGNAL"
+      ],
+      "final_status": "Yellow"
+    },
+    {
+      "cell_id": "CELL_0003",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 2,
+        "confidence": 0.3397134840488434,
+        "bbox_xyxy": [
+          150,
+          44,
+          300,
+          163
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 174,
+        "height_px": 143
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.232474344803336e-09
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999942779541016,
+          "probabilities": {
+            "normal": 0.9999942779541016,
+            "oval": 5.713387508876622e-06
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0002",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.7192538976669312,
+          "probabilities": {
+            "Anemic": 0.28074613213539124,
+            "Healthy": 0.7192538976669312
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0004",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 3,
+        "confidence": 0.4588412046432495,
+        "bbox_xyxy": [
+          63,
+          63,
+          192,
+          178
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 149,
+        "height_px": 135
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.34797379091421e-16
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999995231628418,
+          "probabilities": {
+            "normal": 0.9999995231628418,
+            "oval": 5.345433464754024e-07
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0001",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.7189598679542542,
+          "probabilities": {
+            "Anemic": 0.28104013204574585,
+            "Healthy": 0.7189598679542542
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0005",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 4,
+        "confidence": 0.3821693956851959,
+        "bbox_xyxy": [
+          359,
+          87,
+          474,
+          194
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 133,
+        "height_px": 125
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 6.340524948373965e-16
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999903440475464,
+          "probabilities": {
+            "normal": 0.9999903440475464,
+            "oval": 9.600450539437588e-06
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0005",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.6181950569152832,
+          "probabilities": {
+            "Anemic": 0.381804883480072,
+            "Healthy": 0.6181950569152832
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0006",
+      "yolo": {
+        "type": "WBC",
+        "class_id": 1,
+        "type_index": 1,
+        "confidence": 0.8893913626670837,
+        "bbox_xyxy": [
+          193,
+          90,
+          402,
+          284
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 243,
+        "height_px": 228
+      },
+      "expert_predictions": {
+        "leukemia_model_12": {
+          "predicted_class": "hem",
+          "predicted_probability": 0.7304871678352356,
+          "probabilities": {
+            "all": 0.269512802362442,
+            "hem": 0.7304871678352356
+          },
+          "positive_class": "all",
+          "review_threshold": 0.5,
+          "red_threshold": 0.5,
+          "review_candidate": false,
+          "red_candidate": false,
+          "eligible_for_wbc_formula": true
+        },
+        "wbc_formula_model_13": {
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.7283810377120972,
+          "probabilities": {
+            "Basophil": 0.13822242617607117,
+            "Eosinophil": 0.001644727773964405,
+            "Lymphocyte": 0.0034985067322850227,
+            "Monocyte": 0.7283810377120972,
+            "Neutrophil": 0.1282532960176468
+          },
+          "status": "classified",
+          "minimum_confidence": 0.5,
+          "accepted_class": "Monocyte"
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0007",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 5,
+        "confidence": 0.8650607466697693,
+        "bbox_xyxy": [
+          20,
+          125,
+          138,
+          232
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 136,
+        "height_px": 125
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.2097898637736249e-12
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999998807907104,
+          "probabilities": {
+            "normal": 0.9999998807907104,
+            "oval": 8.663563022537346e-08
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0004",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.9499675035476685,
+          "probabilities": {
+            "Anemic": 0.050032537430524826,
+            "Healthy": 0.9499675035476685
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0008",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 6,
+        "confidence": 0.5775216221809387,
+        "bbox_xyxy": [
+          496,
+          176,
+          615,
+          299
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 139,
+        "height_px": 143
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 3.545978942997939e-18
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999973773956299,
+          "probabilities": {
+            "normal": 0.9999973773956299,
+            "oval": 2.680718807823723e-06
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0006",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.6543393135070801,
+          "probabilities": {
+            "Anemic": 0.3456606864929199,
+            "Healthy": 0.6543393135070801
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0009",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 7,
+        "confidence": 0.8064393997192383,
+        "bbox_xyxy": [
+          163,
+          268,
+          275,
+          391
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 132,
+        "height_px": 143
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.3326551338886669e-17
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999997615814209,
+          "probabilities": {
+            "normal": 0.9999997615814209,
+            "oval": 2.144975752571554e-07
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0008",
+          "predicted_class": "Anemic",
+          "predicted_probability": 0.8617711663246155,
+          "probabilities": {
+            "Anemic": 0.8617711663246155,
+            "Healthy": 0.1382288932800293
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": true
+        }
+      },
+      "alerts": [
+        "ANEMIC_PATCH_SIGNAL"
+      ],
+      "final_status": "Yellow"
+    },
+    {
+      "cell_id": "CELL_0010",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 8,
+        "confidence": 0.8743138909339905,
+        "bbox_xyxy": [
+          15,
+          293,
+          137,
+          398
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 142,
+        "height_px": 125
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.4572354824562983e-15
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "oval": 5.12689481979578e-08
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0007",
+          "predicted_class": "Anemic",
+          "predicted_probability": 0.790857195854187,
+          "probabilities": {
+            "Anemic": 0.790857195854187,
+            "Healthy": 0.2091427892446518
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": true
+        }
+      },
+      "alerts": [
+        "ANEMIC_PATCH_SIGNAL"
+      ],
+      "final_status": "Yellow"
+    },
+    {
+      "cell_id": "CELL_0011",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 9,
+        "confidence": 0.8964884281158447,
+        "bbox_xyxy": [
+          492,
+          303,
+          602,
+          401
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 128,
+        "height_px": 116
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 2.2098128211469562e-15
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999586343765259,
+          "probabilities": {
+            "normal": 0.9999586343765259,
+            "oval": 4.135985000175424e-05
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0011",
+          "predicted_class": "Anemic",
+          "predicted_probability": 0.6937246322631836,
+          "probabilities": {
+            "Anemic": 0.6937246322631836,
+            "Healthy": 0.3062753677368164
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": true
+        }
+      },
+      "alerts": [
+        "ANEMIC_PATCH_SIGNAL"
+      ],
+      "final_status": "Yellow"
+    },
+    {
+      "cell_id": "CELL_0012",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 10,
+        "confidence": 0.41078001260757446,
+        "bbox_xyxy": [
+          329,
+          306,
+          468,
+          443
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 161,
+        "height_px": 159
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 7.314231143494554e-16
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999992847442627,
+          "probabilities": {
+            "normal": 0.9999992847442627,
+            "oval": 7.558683137176558e-07
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0010",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.904624342918396,
+          "probabilities": {
+            "Anemic": 0.09537559747695923,
+            "Healthy": 0.904624342918396
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0013",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 11,
+        "confidence": 0.30188921093940735,
+        "bbox_xyxy": [
+          227,
+          321,
+          325,
+          413
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 114,
+        "height_px": 108
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 3.6254639290689283e-09
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9998928308486938,
+          "probabilities": {
+            "normal": 0.9998928308486938,
+            "oval": 0.00010709812340792269
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0009",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.94619220495224,
+          "probabilities": {
+            "Anemic": 0.0538078248500824,
+            "Healthy": 0.94619220495224
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0014",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 12,
+        "confidence": 0.6911418437957764,
+        "bbox_xyxy": [
+          62,
+          369,
+          185,
+          480
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 143,
+        "height_px": 121
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.575953105714399e-16
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "oval": 1.7275010311124106e-09
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0012",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.8307754993438721,
+          "probabilities": {
+            "Anemic": 0.16922444105148315,
+            "Healthy": 0.8307754993438721
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    },
+    {
+      "cell_id": "CELL_0015",
+      "yolo": {
+        "type": "RBC",
+        "class_id": 0,
+        "type_index": 13,
+        "confidence": 0.696702241897583,
+        "bbox_xyxy": [
+          535,
+          374,
+          640,
+          477
+        ]
+      },
+      "crop": {
+        "readable": true,
+        "error": null,
+        "width_px": 113,
+        "height_px": 114
+      },
+      "expert_predictions": {
+        "sickle_model_9": {
+          "predicted_class": "normal",
+          "predicted_probability": 1.0,
+          "probabilities": {
+            "normal": 1.0,
+            "sickle": 1.5692573329290022e-25
+          },
+          "positive_class": "sickle",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "oval_model_10": {
+          "predicted_class": "normal",
+          "predicted_probability": 0.9999997615814209,
+          "probabilities": {
+            "normal": 0.9999997615814209,
+            "oval": 2.4828395339682174e-07
+          },
+          "positive_class": "oval",
+          "threshold": 0.5,
+          "candidate": false
+        },
+        "anemia_model_11": {
+          "patch_id": "ANEMIA_PATCH_0013",
+          "predicted_class": "Healthy",
+          "predicted_probability": 0.7211910486221313,
+          "probabilities": {
+            "Anemic": 0.27880895137786865,
+            "Healthy": 0.7211910486221313
+          },
+          "positive_class": "Anemic",
+          "threshold": 0.5,
+          "candidate": false
+        }
+      },
+      "alerts": [],
+      "final_status": "Green"
+    }
+  ],
+  "summary": {
+    "status": "Yellow",
+    "status_ru": "Жёлтый — требуется ручная проверка",
+    "research_only": true,
+    "detected_cells": {
+      "total": 15,
+      "RBC": 13,
+      "WBC": 1,
+      "Platelets": 1
+    },
+    "rbc_shape": {
+      "detected_count": 13,
+      "readable_crop_count": 13,
+      "unreadable_crop_count": 0,
+      "sickle_candidate_count": 0,
+      "sickle_candidate_percent": 0.0,
+      "oval_candidate_count": 0,
+      "oval_candidate_percent": 0.0,
+      "shape_anomaly_union_count": 0,
+      "shape_anomaly_union_percent": 0.0
+    },
+    "anemia_patches": {
+      "patch_size": 128,
+      "selection_rule": "Non-overlapping checkpoint-native grid; retain patches containing at least one YOLO RBC centre; white-pad right/bottom.",
+      "selected_patch_count": 13,
+      "anemic_candidate_count": 4,
+      "anemic_candidate_percent": 30.76923076923077,
+      "mean_anemic_probability": 0.3833355843447722,
+      "patches": [
+        {
+          "patch_id": "ANEMIA_PATCH_0001",
+          "bbox_xyxy": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "rbc_cell_ids": [
+            "CELL_0004"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.7189598679542542,
+            "probabilities": {
+              "Anemic": 0.28104013204574585,
+              "Healthy": 0.7189598679542542
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0002",
+          "bbox_xyxy": [
+            128,
+            0,
+            256,
+            128
+          ],
+          "rbc_cell_ids": [
+            "CELL_0003"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.7192538976669312,
+            "probabilities": {
+              "Anemic": 0.28074613213539124,
+              "Healthy": 0.7192538976669312
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0003",
+          "bbox_xyxy": [
+            512,
+            0,
+            640,
+            128
+          ],
+          "rbc_cell_ids": [
+            "CELL_0002"
+          ],
+          "prediction": {
+            "predicted_class": "Anemic",
+            "predicted_probability": 0.7005084156990051,
+            "probabilities": {
+              "Anemic": 0.7005084156990051,
+              "Healthy": 0.29949161410331726
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": true
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0004",
+          "bbox_xyxy": [
+            0,
+            128,
+            128,
+            256
+          ],
+          "rbc_cell_ids": [
+            "CELL_0007"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.9499675035476685,
+            "probabilities": {
+              "Anemic": 0.050032537430524826,
+              "Healthy": 0.9499675035476685
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0005",
+          "bbox_xyxy": [
+            384,
+            128,
+            512,
+            256
+          ],
+          "rbc_cell_ids": [
+            "CELL_0005"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.6181950569152832,
+            "probabilities": {
+              "Anemic": 0.381804883480072,
+              "Healthy": 0.6181950569152832
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0006",
+          "bbox_xyxy": [
+            512,
+            128,
+            640,
+            256
+          ],
+          "rbc_cell_ids": [
+            "CELL_0008"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.6543393135070801,
+            "probabilities": {
+              "Anemic": 0.3456606864929199,
+              "Healthy": 0.6543393135070801
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0007",
+          "bbox_xyxy": [
+            0,
+            256,
+            128,
+            384
+          ],
+          "rbc_cell_ids": [
+            "CELL_0010"
+          ],
+          "prediction": {
+            "predicted_class": "Anemic",
+            "predicted_probability": 0.790857195854187,
+            "probabilities": {
+              "Anemic": 0.790857195854187,
+              "Healthy": 0.2091427892446518
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": true
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0008",
+          "bbox_xyxy": [
+            128,
+            256,
+            256,
+            384
+          ],
+          "rbc_cell_ids": [
+            "CELL_0009"
+          ],
+          "prediction": {
+            "predicted_class": "Anemic",
+            "predicted_probability": 0.8617711663246155,
+            "probabilities": {
+              "Anemic": 0.8617711663246155,
+              "Healthy": 0.1382288932800293
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": true
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0009",
+          "bbox_xyxy": [
+            256,
+            256,
+            384,
+            384
+          ],
+          "rbc_cell_ids": [
+            "CELL_0013"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.94619220495224,
+            "probabilities": {
+              "Anemic": 0.0538078248500824,
+              "Healthy": 0.94619220495224
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0010",
+          "bbox_xyxy": [
+            384,
+            256,
+            512,
+            384
+          ],
+          "rbc_cell_ids": [
+            "CELL_0012"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.904624342918396,
+            "probabilities": {
+              "Anemic": 0.09537559747695923,
+              "Healthy": 0.904624342918396
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0011",
+          "bbox_xyxy": [
+            512,
+            256,
+            640,
+            384
+          ],
+          "rbc_cell_ids": [
+            "CELL_0011"
+          ],
+          "prediction": {
+            "predicted_class": "Anemic",
+            "predicted_probability": 0.6937246322631836,
+            "probabilities": {
+              "Anemic": 0.6937246322631836,
+              "Healthy": 0.3062753677368164
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": true
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0012",
+          "bbox_xyxy": [
+            0,
+            384,
+            128,
+            480
+          ],
+          "rbc_cell_ids": [
+            "CELL_0014"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.8307754993438721,
+            "probabilities": {
+              "Anemic": 0.16922444105148315,
+              "Healthy": 0.8307754993438721
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        },
+        {
+          "patch_id": "ANEMIA_PATCH_0013",
+          "bbox_xyxy": [
+            512,
+            384,
+            640,
+            480
+          ],
+          "rbc_cell_ids": [
+            "CELL_0015"
+          ],
+          "prediction": {
+            "predicted_class": "Healthy",
+            "predicted_probability": 0.7211910486221313,
+            "probabilities": {
+              "Anemic": 0.27880895137786865,
+              "Healthy": 0.7211910486221313
+            },
+            "positive_class": "Anemic",
+            "threshold": 0.5,
+            "candidate": false
+          }
+        }
+      ]
+    },
+    "wbc_leukemia": {
+      "detected_wbc_count": 1,
+      "readable_wbc_count": 1,
+      "unreadable_crop_count": 0,
+      "review_candidate_count": 0,
+      "red_candidate_count": 0,
+      "max_all_probability": 0.269512802362442
+    },
+    "wbc_formula": {
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "leukemia_gate_probability_threshold": 0.5,
+      "minimum_classification_confidence": 0.5,
+      "detected_wbc_count": 1,
+      "blast_gate_excluded_count": 0,
+      "eligible_non_blast_count": 1,
+      "classified_count": 1,
+      "low_confidence_unclassified_count": 0,
+      "unreadable_formula_crop_count": 0,
+      "coverage_percent": 100.0,
+      "class_counts": {
+        "Basophil": 0,
+        "Eosinophil": 0,
+        "Lymphocyte": 0,
+        "Monocyte": 1,
+        "Neutrophil": 0
+      },
+      "class_percentages": {
+        "Basophil": 0.0,
+        "Eosinophil": 0.0,
+        "Lymphocyte": 0.0,
+        "Monocyte": 100.0,
+        "Neutrophil": 0.0
+      },
+      "denominator_definition": "Readable YOLO WBC crops below the ALL-like gate and above the formula confidence threshold.",
+      "percentages_ru": {
+        "Базофилы": 0.0,
+        "Эозинофилы": 0.0,
+        "Лимфоциты": 0.0,
+        "Моноциты": 100.0,
+        "Нейтрофилы": 0.0
+      }
+    },
+    "platelets": {
+      "detected_count": 1,
+      "readable_crop_count": 1,
+      "unreadable_crop_count": 0,
+      "density_per_megapixel": 3.2552083333333335,
+      "density_definition": "YOLO Platelets detections per image megapixel; not PLT/µL.",
+      "reconstruction_mse_threshold": 0.0062902491306886105,
+      "anomaly_candidate_count": 0,
+      "anomaly_candidate_percent": 0.0
+    },
+    "adequacy": {
+      "rbc": true,
+      "wbc": true,
+      "wbc_formula": false,
+      "platelets": false,
+      "anemia_patches": true
+    },
+    "reasons": [
+      {
+        "code": "ANEMIA_PATCH_REVIEW",
+        "severity": "Yellow",
+        "message_ru": "Доля Anemic-подобных патчей превышает порог ручной проверки."
+      },
+      {
+        "code": "INSUFFICIENT_EVIDENCE",
+        "severity": "Yellow",
+        "message_ru": "Недостаточно объектов для надёжной агрегации модулей: wbc_formula, platelets"
+      }
+    ],
+    "clinical_conclusion": "Автоматизированная исследовательская сводка. Не является диагнозом; все Yellow/Red сигналы требуют проверки врачом и стандартными лабораторными методами."
+  }
+}

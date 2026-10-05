@@ -1,0 +1,41 @@
+# HemoScan LabOS backend (Stage 3).
+# Install into the same environment as the ML stack (.venv-1), because the
+# worker imports the Twin Brain pipeline in-process:
+#   .\.venv-1\Scripts\python.exe -m pip install -r requirements-backend.txt
+
+# API server
+fastapi>=0.115,<0.120
+uvicorn[standard]>=0.34,<0.40
+python-multipart>=0.0.20,<0.1   # smear image uploads
+pillow>=10.0,<12.0              # uploaded-image validation and crop handling
+numpy>=1.26,<2.2                # Quality Gate metrics and HemoScan LIVE analysis
+opencv-python-headless>=4.10,<5.0  # HemoScan LIVE: decoding uploaded capillary videos
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+
+# Database
+sqlalchemy>=2.0.36,<2.1
+alembic>=1.14,<2.0
+psycopg[binary]>=3.2,<4.0
+
+# Queue / cache
+redis>=5.2,<7.0
+
+# Object storage (MinIO speaks the S3 API)
+boto3>=1.35,<2.0
+
+# Security
+argon2-cffi>=23.1,<26.0         # password hashing and recovery-code hashing
+pyjwt>=2.10,<3.0                # access / refresh / mfa tokens
+pyotp>=2.9,<3.0                 # TOTP multi-factor authentication
+
+# Virtual council (Stage 6). Optional: without keys the backend runs exactly
+# as before and every council endpoint answers 503. Two providers, split by
+# what code can verify — see src/hemoscan_backend/council/providers.py.
+anthropic>=0.69,<1.0
+openai>=1.60,<3.0
+google-genai>=1.0,<2.0
+
+# Tests
+pytest>=8.3,<9.0
+httpx>=0.28,<0.29               # FastAPI TestClient transport

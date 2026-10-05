@@ -1,0 +1,32 @@
+{
+  "datasets": {
+    "bccd": {
+      "description": "BCCD — detection, platelet analysis, and leukocyte formula",
+      "candidate_paths": [
+        "data/raw/bccd",
+        "5 Blood Cell Images BCCD"
+      ]
+    },
+    "rbc_morphology": {
+      "description": "BCCD copy used as a baseline for red-cell morphology",
+      "candidate_paths": [
+        "data/raw/rbc_morphology",
+        "норм эретроциты чтобы на основе их находить геометрич аномалии"
+      ]
+    },
+    "c_nmc_leukemia": {
+      "description": "C-NMC Leukemia Dataset — ALL versus HEM cell images",
+      "candidate_paths": [
+        "data/raw/c_nmc_leukemia",
+        "C-NMC Leukemia Dataset"
+      ]
+    },
+    "sickle_cell": {
+      "description": "Sickle-cell image classification dataset",
+      "candidate_paths": [
+        "data/raw/sickle_cell",
+        "серповидная анемия"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0.0",
+  "research_only": true,
+  "architecture": "twin_brain",
+  "decision_authority": "twin_brain_consensus",
+  "description": "PyTorch #0-#6 and Keras #8-#14 are two production inference brains. Every case is evaluated by both stacks and a deterministic Consensus Engine creates the final research workflow status.",
+  "production_stacks": {
+    "pytorch": {
+      "model_numbers": [0, 1, 2, 3, 4, 5, 6],
+      "brain_id": "pytorch_brain",
+      "may_propose_status": true
+    },
+    "keras": {
+      "model_numbers": [8, 9, 10, 11, 12, 13, 14],
+      "brain_id": "keras_brain",
+      "may_propose_status": true
+    }
+  },
+  "execution": {
+    "run_both_for_every_case": true,
+    "recommended_order_native_windows": ["pytorch", "keras"],
+    "pytorch_device": "cuda:0",
+    "keras_device": "cpu",
+    "parallel_execution_required": false,
+    "publish_standalone_brain_reports": true,
+    "publish_consensus_report": true
+  },
+  "consensus_rules": {
+    "status_fusion": "maximum_severity",
+    "severity_order": ["Green", "Yellow", "Red"],
+    "probability_averaging_allowed": false,
+    "platelet_mse_direct_comparison_allowed": false,
+    "both_green_required_for_consensus_green": true,
+    "any_red_makes_consensus_red": true,
+    "any_yellow_makes_consensus_at_least_yellow": true,
+    "material_cell_disagreement_makes_consensus_at_least_yellow": true,
+    "cell_matching": {
+      "same_yolo_class_required": true,
+      "minimum_iou": 0.5,
+      "algorithm": "deterministic_greedy_highest_iou"
+    },
+    "expert_evidence_routing": {
+      "shared_evidence": "PyTorch canonical boxes are analyzed by both expert stacks",
+      "keras_native_only": "retained, analyzed by Keras experts, excluded from strict dual-brain percentages, manual review required",
+      "keras_native_only_valid_red": "retained_by_no_veto_fusion"
+    }
+  },
+  "failure_policy": {
+    "both_stacks_failed": "case_failed_no_consensus",
+    "one_stack_failed_other_red": "publish_red_degraded_consensus_and_require_manual_review",
+    "one_stack_failed_other_green_or_yellow": "publish_yellow_degraded_consensus_and_require_manual_review",
+    "model_disagreement": "keep_maximum_severity_and_require_manual_review",
+    "llm_attempted_downgrade": "reject_and_audit"
+  },
+  "interpretation_limits": {
+    "technical_agreement_is_clinical_confirmation": false,
+    "keras_detector_is_independent_of_pytorch_detector": false,
+    "reason": "Model pairs often share datasets, and Keras #8 is an export of PyTorch #0. Twin Brain is a runtime and implementation cross-check, not two independent clinical studies."
+  }
+}

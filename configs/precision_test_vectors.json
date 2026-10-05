@@ -1,0 +1,35 @@
+{
+  "description": "Reference values shared by the Python Precision Engine (src/hemoscan/precision) and its TypeScript twin (frontend/src/lib/precision.ts). Both test suites read this file, so the numbers a clinician sees in the browser and the numbers in an exported report cannot drift apart. Values are textbook references (Clopper-Pearson, Wilson, Garwood Poisson) at 95 % confidence.",
+  "tolerance": 0.0001,
+  "confidence": 0.95,
+  "z_value": 1.959964,
+  "wilson": [
+    { "k": 5, "n": 10, "low": 0.236593, "high": 0.763407 },
+    { "k": 0, "n": 17, "low": 0.0, "high": 0.184318 },
+    { "k": 0, "n": 0, "low": 0.0, "high": 1.0 },
+    { "k": 10, "n": 10, "low": 0.722467, "high": 1.0 }
+  ],
+  "clopper_pearson": [
+    { "k": 0, "n": 10, "low": 0.0, "high": 0.308497 },
+    { "k": 5, "n": 10, "low": 0.187086, "high": 0.812914 },
+    { "k": 1, "n": 100, "low": 0.000253, "high": 0.054459 }
+  ],
+  "poisson": [
+    { "k": 0, "low": 0.0, "high": 3.688879 },
+    { "k": 1, "low": 0.025318, "high": 5.571643 },
+    { "k": 10, "low": 4.795389, "high": 18.390356 }
+  ],
+  "required_sample_size": [
+    { "proportion": 0.5, "half_width": 0.05, "n": 381 },
+    { "proportion": 0.1, "half_width": 0.05, "n": 141 },
+    { "proportion": 0.05, "half_width": 0.02, "n": 469 }
+  ],
+  "detection_sample_size": [
+    { "prevalence": 0.01, "n": 299 },
+    { "prevalence": 0.001, "n": 2995 }
+  ],
+  "max_undetected_prevalence": [
+    { "n": 299, "value": 0.009969 },
+    { "n": 17, "value": 0.161566 }
+  ]
+}

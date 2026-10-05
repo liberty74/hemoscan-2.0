@@ -1,0 +1,54 @@
+{
+  "policy_version": "quality-gate/0.1.0",
+  "status": "provisional",
+  "calibration_note": "Thresholds calibrated on the BCCD training domain (the images the detector learned from) and on synthetic degradations of them. A new microscope or camera (for example ESP32-CAM on an eyepiece) needs its own calibration series before these numbers are trusted for it.",
+  "analysis_width_px": 640,
+  "minimum_side_px": 256,
+  "blur": {
+    "metric": "crete_2007_no_reference_blur",
+    "warn_above": 0.60,
+    "fail_above": 0.68,
+    "calibration": "BCCD reference frames read 0.50-0.51; Gaussian defocus sigma 1.0 / 1.5 / 2.0 px reads 0.58 / 0.68 / 0.72."
+  },
+  "exposure": {
+    "highlight_level": 250,
+    "shadow_level": 5,
+    "highlight_warn_fraction": 0.05,
+    "highlight_fail_fraction": 0.25,
+    "shadow_warn_fraction": 0.05,
+    "shadow_fail_fraction": 0.25,
+    "mean_luma_warn_low": 90,
+    "mean_luma_warn_high": 240
+  },
+  "contrast": {
+    "metric": "luma_p99_minus_p1",
+    "warn_below": 60,
+    "fail_below": 30
+  },
+  "noise": {
+    "metric": "immerkaer_1996_sigma",
+    "warn_above": 4.0,
+    "fail_above": 10.0,
+    "calibration": "BCCD reference frames read 0.3; noise masks the blur metric, so above warn_above the blur verdict is reported as unreliable."
+  },
+  "stain": {
+    "metric": "hasler_susstrunk_2003_colorfulness",
+    "warn_below": 12.0,
+    "background_cast_warn_above": 14.0
+  },
+  "field": {
+    "foreground_margin_luma": 18,
+    "empty_coverage_below": 0.04,
+    "sparse_coverage_below": 0.15,
+    "crowded_coverage_above": 0.72,
+    "crowded_fail_above": 0.9
+  },
+  "score_weights": {
+    "blur": 35,
+    "exposure": 20,
+    "contrast": 15,
+    "noise": 10,
+    "stain": 10,
+    "field": 10
+  }
+}

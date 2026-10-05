@@ -1,0 +1,1241 @@
+{
+  "schema_version": "2.0.0",
+  "registry_version": "2.0.0-research",
+  "research_only": true,
+  "inventory_as_of_utc": "2026-07-14T14:28:16.854129+00:00",
+  "author": "HemoScan AI project team",
+  "architecture": "twin_brain",
+  "decision_authority": "twin_brain_consensus",
+  "production_stacks": {
+    "pytorch_brain": {
+      "framework": "pytorch",
+      "model_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "execution_role": "production"
+    },
+    "keras_brain": {
+      "framework": "keras",
+      "model_numbers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "execution_role": "production"
+    }
+  },
+  "deployment_policy_path": "configs/ml_deployment_policy.json",
+  "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+  "source_catalog_path": "configs/model_registry_sources.json",
+  "source_catalog_sha256": "e0c3b165bcedb970e74ae704b320b36356f7e5fb4b9aec7c34ea98d3e9e9b21e",
+  "models": [
+    {
+      "model_id": "pt_0_yolo_bccd_detector",
+      "model_number": 0,
+      "clinical_role": "RBC/WBC/Platelets object detection on a full smear image",
+      "framework": "pytorch_ultralytics",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+      "checkpoint_hash": "sha256:a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+      "checkpoint_size_bytes": 6238826,
+      "training_dataset": "BCCD YOLO conversion",
+      "training_dataset_path": "data/processed/bccd_yolo",
+      "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+      "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "classes": [
+        "RBC",
+        "WBC",
+        "Platelets"
+      ],
+      "input_size": [
+        640,
+        640
+      ],
+      "thresholds": {
+        "detector_confidence": 0.25,
+        "nms_iou": 0.7
+      },
+      "metrics": {
+        "evaluation_split": "validation",
+        "selection": "best observed validation mAP50-95 row",
+        "epoch": 33,
+        "precision": 0.85418,
+        "recall": 0.86572,
+        "map50": 0.91136,
+        "map50_95": 0.63369,
+        "independent_test_metrics_available": false,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "models/checkpoints/bccd_yolov8n_baseline/results.csv",
+      "metrics_source_sha256": "57b03a55995e32e6757cb9a9ae4e16574305540ca198f8729f8f30282090a45e",
+      "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
+      "metadata_sha256": "c99e093b2428cb692566d021c80be30ee4cdd3cd0096bcb4ecdb14ab0cd3404f",
+      "training_date": "2026-07-13T14:44:34.129366+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "BCCD-domain detector; external microscope and staining validation is pending."
+      ]
+    },
+    {
+      "model_id": "pt_1_sickle_mobilenetv3_small",
+      "model_number": 1,
+      "clinical_role": "Sickle-like RBC morphology signal",
+      "framework": "pytorch_torchvision",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+      "checkpoint_hash": "sha256:6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+      "checkpoint_size_bytes": 6203177,
+      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+      "training_dataset_path": "data/processed/rbc_shape_classification",
+      "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "classes": [
+        "normal",
+        "sickle"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "sickle_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9992242048099301,
+        "macro_f1": 0.9978684948994356,
+        "loss": 0.0040456887970610365,
+        "confusion_matrix": [
+          [
+            1158,
+            1
+          ],
+          [
+            0,
+            130
+          ]
+        ],
+        "per_class": [
+          {
+            "precision": 1.0,
+            "recall": 0.999137187230371,
+            "f1": 0.9995684074233924,
+            "support": 1159
+          },
+          {
+            "precision": 0.9923664122137404,
+            "recall": 1.0,
+            "f1": 0.9961685823754789,
+            "support": 130
+          }
+        ],
+        "best_validation_macro_f1": 1.0,
+        "positive_class": "sickle",
+        "true_positive": 130,
+        "false_negative": 0,
+        "false_positive": 1,
+        "true_negative": 1158,
+        "sensitivity": 1.0,
+        "specificity": 0.999137187230371,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/rbc_shape_mobilenetv3_small/metrics.json",
+      "metrics_source_sha256": "c831ab6e119a7aef8fd8a60a3e4885948dc7e69af15cc6e7b6b8ee97d42cc265",
+      "metadata_path": "models/checkpoints/1 (Детектор серповидных клеток)/training_config.json",
+      "metadata_sha256": "4c392a8c3c97bd5e45f8c764edd934c62045585a4b19959ec25a3c8e9fbc90b6",
+      "training_date": "2026-07-13T15:25:56.539361+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+      ],
+      "positive_class": "sickle"
+    },
+    {
+      "model_id": "pt_2_oval_mobilenetv3_small",
+      "model_number": 2,
+      "clinical_role": "Oval-like RBC morphology signal",
+      "framework": "pytorch_torchvision",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+      "checkpoint_hash": "sha256:8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+      "checkpoint_size_bytes": 6203241,
+      "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+      "training_dataset_path": "data/processed/rbc_normal_oval_classification",
+      "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+      "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+      "classes": [
+        "normal",
+        "oval"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "oval_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "loss": 0.00037559381499621935,
+        "confusion_matrix": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            166
+          ]
+        ],
+        "per_class": [
+          {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          },
+          {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          }
+        ],
+        "best_validation_macro_f1": 1.0,
+        "positive_class": "oval",
+        "true_positive": 166,
+        "false_negative": 0,
+        "false_positive": 0,
+        "true_negative": 166,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/rbc_normal_oval_mobilenetv3_small/metrics.json",
+      "metrics_source_sha256": "3174b481147553af41e7e0c77e23c4bc3df4ab1f681d0746e89b54f0def0f94c",
+      "metadata_path": "models/checkpoints/2 (Детектор шаров и овалов)/training_config.json",
+      "metadata_sha256": "8a488687ad9d3610061c012187d161ce409c1970cd669434e2e751678e846881",
+      "training_date": "2026-07-13T16:01:05.843416+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+      ],
+      "positive_class": "oval"
+    },
+    {
+      "model_id": "pt_3_anemia_mobilenetv3_small",
+      "model_number": 3,
+      "clinical_role": "Anemic image-pattern signal on selected RGB patches",
+      "framework": "pytorch_torchvision",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/3anemia_mobilenetv3/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+      "checkpoint_hash": "sha256:1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+      "checkpoint_size_bytes": 6203433,
+      "training_dataset": "AneRBC-II RGB Segmented",
+      "training_dataset_path": "data/processed/anemia_classification",
+      "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "classes": [
+        "Anemic",
+        "Healthy"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "anemic_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.8466666666666667,
+        "macro_f1": 0.844550830751901,
+        "loss": 0.32305924475193026,
+        "confusion_matrix": [
+          [
+            438,
+            162
+          ],
+          [
+            22,
+            578
+          ]
+        ],
+        "per_class": {
+          "Anemic": {
+            "precision": 0.9521739130434783,
+            "recall": 0.73,
+            "f1": 0.8264150943396226,
+            "support": 600
+          },
+          "Healthy": {
+            "precision": 0.7810810810810811,
+            "recall": 0.9633333333333334,
+            "f1": 0.8626865671641792,
+            "support": 600
+          }
+        },
+        "best_validation_macro_f1": 0.8757332855671489,
+        "positive_class": "Anemic",
+        "true_positive": 438,
+        "false_negative": 162,
+        "false_positive": 22,
+        "true_negative": 578,
+        "sensitivity": 0.73,
+        "specificity": 0.9633333333333334,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/anemia_mobilenetv3/metrics.json",
+      "metrics_source_sha256": "e3e313a4d093f7422bf8b0acd983974648a130747353ca4511dd4d83eef8fbb7",
+      "metadata_path": "models/checkpoints/3anemia_mobilenetv3/training_config.json",
+      "metadata_sha256": "e329c85ce3dcdba7ac0d3eab41bbfc3cc9a59e9a63f1f4d1a04100946d5079e1",
+      "training_date": "2026-07-14T07:51:13.979086+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+      ],
+      "positive_class": "Anemic"
+    },
+    {
+      "model_id": "pt_4_leukemia_mobilenetv3_small",
+      "model_number": 4,
+      "clinical_role": "ALL-like WBC triage signal",
+      "framework": "pytorch_torchvision",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+      "checkpoint_hash": "sha256:f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+      "checkpoint_size_bytes": 6203241,
+      "training_dataset": "C-NMC leukemia classification",
+      "training_dataset_path": "data/processed/leukemia_classification",
+      "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "classes": [
+        "all",
+        "hem"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "review_probability": 0.5,
+        "red_probability": 0.5,
+        "formula_gate_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9006622516556292,
+        "macro_f1": 0.8834696712455625,
+        "loss": 0.26442398832124825,
+        "confusion_matrix": [
+          [
+            679,
+            39
+          ],
+          [
+            66,
+            273
+          ]
+        ],
+        "per_class": {
+          "all": {
+            "precision": 0.9114093959731544,
+            "recall": 0.9456824512534819,
+            "f1": 0.9282296650717703,
+            "support": 718
+          },
+          "hem": {
+            "precision": 0.875,
+            "recall": 0.8053097345132744,
+            "f1": 0.8387096774193548,
+            "support": 339
+          }
+        },
+        "best_validation_macro_f1": 0.8750613273782335,
+        "positive_class": "all",
+        "true_positive": 679,
+        "false_negative": 39,
+        "false_positive": 66,
+        "true_negative": 273,
+        "sensitivity": 0.9456824512534819,
+        "specificity": 0.8053097345132744,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/leukemia_mobilenetv3/metrics.json",
+      "metrics_source_sha256": "d71b4a679fc4f8866b3af83238f1841a67154788536ac556ddb0fe679ed58f02",
+      "metadata_path": "models/checkpoints/4 leukemia_mobilenetv3/training_config.json",
+      "metadata_sha256": "5af3c3a080422cb9de2006abfebdebbee0652b95a7bfb3914b0cd9465eeb5717",
+      "training_date": "2026-07-13T16:42:52.162160+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+      ],
+      "positive_class": "all"
+    },
+    {
+      "model_id": "pt_5_wbc_formula_mobilenetv3_small",
+      "model_number": 5,
+      "clinical_role": "Closed-set five-class WBC formula signal",
+      "framework": "pytorch_torchvision",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+      "checkpoint_hash": "sha256:4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+      "checkpoint_size_bytes": 6216489,
+      "training_dataset": "Five-class WBC formula dataset",
+      "training_dataset_path": "data/processed/wbc_formula",
+      "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+      "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
+      "dataset_manifest_sha256": "22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "minimum_class_confidence": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9924458962841977,
+        "balanced_accuracy": 0.972973322894634,
+        "macro_precision": 0.9797252393344295,
+        "macro_recall": 0.972973322894634,
+        "macro_f1": 0.9762046964485591,
+        "loss": 0.026809719711753693,
+        "confusion_matrix": [
+          [
+            44,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            139,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1148,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            16,
+            264,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3266
+          ]
+        ],
+        "per_class": {
+          "Basophil": {
+            "precision": 0.9565217391304348,
+            "recall": 0.9565217391304348,
+            "f1": 0.9565217391304348,
+            "support": 46
+          },
+          "Eosinophil": {
+            "precision": 0.9858156028368794,
+            "recall": 0.9928571428571429,
+            "f1": 0.9893238434163701,
+            "support": 140
+          },
+          "Lymphocyte": {
+            "precision": 0.9845626072041166,
+            "recall": 0.9939393939393939,
+            "f1": 0.9892287806979749,
+            "support": 1155
+          },
+          "Monocyte": {
+            "precision": 0.974169741697417,
+            "recall": 0.9230769230769231,
+            "f1": 0.947935368043088,
+            "support": 286
+          },
+          "Neutrophil": {
+            "precision": 0.9975565058032987,
+            "recall": 0.9984714154692754,
+            "f1": 0.9980137509549275,
+            "support": 3271
+          }
+        },
+        "best_validation_macro_f1": 0.9764638161080473,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/5 wbc_formula_mobilenetv3/metrics.json",
+      "metrics_source_sha256": "4acd5d474b14a3d225d71d2d5f58e2d39fff934e0e359dbe1c79170d2bec53a8",
+      "metadata_path": "models/checkpoints/5 wbc_formula_mobilenetv3/training_config.json",
+      "metadata_sha256": "558ab16a2b211382e86eb741c5b9d40ece4f64c3a97db0dac115224f1cbdf1a0",
+      "training_date": "2026-07-14T09:20:32.121176+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Closed-set crop classification; percentages are not a validated clinical CBC differential."
+      ]
+    },
+    {
+      "model_id": "pt_6_platelet_autoencoder",
+      "model_number": 6,
+      "clinical_role": "Platelet reference-distribution reconstruction outlier",
+      "framework": "pytorch_custom_autoencoder",
+      "stack": "pytorch",
+      "brain_id": "pytorch_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints/6 platelets_nn/best.pt",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+      "checkpoint_hash": "sha256:87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+      "checkpoint_size_bytes": 893565,
+      "training_dataset": "BCCD platelet reference crops",
+      "training_dataset_path": "data/processed/platelets_anomaly",
+      "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+      "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+      "dataset_manifest_sha256": "8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+      "classes": [
+        "reference_outlier_score"
+      ],
+      "input_size": [
+        64,
+        64
+      ],
+      "thresholds": {
+        "reconstruction_mse": 0.0039094636682421
+      },
+      "metrics": {
+        "evaluation_split": "reference-only validation/test",
+        "best_val_reconstruction_mse": 0.0013095374758306303,
+        "anomaly_threshold": 0.0039094636682421,
+        "threshold_percentile": 99.0,
+        "validation_reference_errors": {
+          "count": 38,
+          "mean": 0.00130953753097473,
+          "std": 0.0007255756009485376,
+          "min": 0.00048390228766947985,
+          "median": 0.0011334905284456909,
+          "p95": 0.0025673125172033895,
+          "p99": 0.0039094636682421,
+          "max": 0.004368320573121309,
+          "above_threshold_count": 1,
+          "above_threshold_fraction": 0.02631578947368421
+        },
+        "test_reference_errors": {
+          "count": 35,
+          "mean": 0.0015803771675564349,
+          "std": 0.0015691577950786488,
+          "min": 0.0005519320839084685,
+          "median": 0.0009892515372484922,
+          "p95": 0.005923962872475385,
+          "p99": 0.006600809004157778,
+          "max": 0.006895711179822683,
+          "above_threshold_count": 3,
+          "above_threshold_fraction": 0.08571428571428572
+        },
+        "abnormal_ground_truth_available": false,
+        "sensitivity_specificity_available": false,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation/platelets_nn/metrics.json",
+      "metrics_source_sha256": "11a333d36e99aacb684de0d2db7e075d16957706780e8f8b6152954cce8d7c12",
+      "metadata_path": "models/checkpoints/6 platelets_nn/training_config.json",
+      "metadata_sha256": "a9fe316c3f6ee7d5910c6c7b925c8424c4a7e182ee2d3d5dddaf38be47117d8a",
+      "training_date": "2026-07-13T17:00:36.241108+00:00",
+      "training_date_source": "evaluation.created_at_utc",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+      ]
+    },
+    {
+      "model_id": "keras_8_yolo_saved_model",
+      "model_number": 8,
+      "clinical_role": "Twin Brain RBC/WBC/Platelets object detection",
+      "framework": "tensorflow_saved_model",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
+      "checkpoint_type": "directory",
+      "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+      "checkpoint_hash": "sha256:ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+      "checkpoint_size_bytes": 30680371,
+      "training_dataset": "Export of registered PyTorch BCCD detector",
+      "training_dataset_path": "data/processed/bccd_yolo",
+      "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+      "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "classes": [
+        "RBC",
+        "WBC",
+        "Platelets"
+      ],
+      "input_size": [
+        640,
+        640
+      ],
+      "thresholds": {
+        "detector_confidence": 0.25,
+        "nms_iou": 0.7
+      },
+      "metrics": {
+        "evaluation_split": "export smoke test only",
+        "tensorflow_version": "2.19.1",
+        "finite_smoke_outputs": true,
+        "independent_detection_metrics_available": false,
+        "numerical_equivalence_to_source_validated": false,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/8_yolo_detector/export_manifest.json",
+      "metrics_source_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
+      "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
+      "metadata_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
+      "training_date": "2026-07-14T14:14:24.780078+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
+      ]
+    },
+    {
+      "model_id": "keras_9_sickle_mobilenetv3_large",
+      "model_number": 9,
+      "clinical_role": "Twin Brain sickle-like RBC morphology signal",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+      "checkpoint_hash": "sha256:90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+      "checkpoint_size_bytes": 21520686,
+      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+      "training_dataset_path": "data/processed/rbc_shape_classification",
+      "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "classes": [
+        "normal",
+        "sickle"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "sickle_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9945694336695112,
+        "balanced_accuracy": 0.9901506603836199,
+        "macro_precision": 0.9803379556156828,
+        "macro_recall": 0.9901506603836199,
+        "macro_f1": 0.9851801361594494,
+        "confusion_matrix": [
+          [
+            1154,
+            5
+          ],
+          [
+            2,
+            128
+          ]
+        ],
+        "per_class": {
+          "normal": {
+            "precision": 0.9982698961937716,
+            "recall": 0.9956859361518551,
+            "f1": 0.9969762419006479,
+            "support": 1159
+          },
+          "sickle": {
+            "precision": 0.9624060150375939,
+            "recall": 0.9846153846153847,
+            "f1": 0.973384030418251,
+            "support": 130
+          }
+        },
+        "positive_class": "sickle",
+        "true_positive": 128,
+        "false_negative": 2,
+        "false_positive": 5,
+        "true_negative": 1154,
+        "sensitivity": 0.9846153846153847,
+        "specificity": 0.9956859361518551,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/9_sickle_mobilenetv3_large/evaluation.json",
+      "metrics_source_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
+      "metadata_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/metadata.json",
+      "metadata_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
+      "training_date": "2026-07-14T13:13:37.659964+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+      ],
+      "positive_class": "sickle"
+    },
+    {
+      "model_id": "keras_10_oval_mobilenetv3_large",
+      "model_number": 10,
+      "clinical_role": "Twin Brain oval-like RBC morphology signal",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+      "checkpoint_hash": "sha256:05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+      "checkpoint_size_bytes": 21520686,
+      "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+      "training_dataset_path": "data/processed/rbc_normal_oval_classification",
+      "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+      "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+      "classes": [
+        "normal",
+        "oval"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "oval_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            166
+          ]
+        ],
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          },
+          "oval": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          }
+        },
+        "positive_class": "oval",
+        "true_positive": 166,
+        "false_negative": 0,
+        "false_positive": 0,
+        "true_negative": 166,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/10_oval_mobilenetv3_large/evaluation.json",
+      "metrics_source_sha256": "0a7ac05304ff401cf62611c1d713cb55294fa3813ec6bdf11d103800d3adb59c",
+      "metadata_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/metadata.json",
+      "metadata_sha256": "0a7ac05304ff401cf62611c1d713cb55294fa3813ec6bdf11d103800d3adb59c",
+      "training_date": "2026-07-14T13:17:06.182417+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain morphology member; domain separation may inflate internal metrics."
+      ],
+      "positive_class": "oval"
+    },
+    {
+      "model_id": "keras_11_anemia_mobilenetv3_small",
+      "model_number": 11,
+      "clinical_role": "Twin Brain anemic image-pattern signal",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/11_anemia_keras/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+      "checkpoint_hash": "sha256:f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+      "checkpoint_size_bytes": 6692084,
+      "training_dataset": "AneRBC-II RGB Segmented",
+      "training_dataset_path": "data/processed/anemia_classification",
+      "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "classes": [
+        "Anemic",
+        "Healthy"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "anemic_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.6825,
+        "balanced_accuracy": 0.6825,
+        "macro_precision": 0.6938196032155763,
+        "macro_recall": 0.6825,
+        "macro_f1": 0.677795591888511,
+        "confusion_matrix": [
+          [
+            337,
+            263
+          ],
+          [
+            118,
+            482
+          ]
+        ],
+        "per_class": {
+          "Anemic": {
+            "precision": 0.7406593406593407,
+            "recall": 0.5616666666666666,
+            "f1": 0.6388625592417062,
+            "support": 600
+          },
+          "Healthy": {
+            "precision": 0.6469798657718121,
+            "recall": 0.8033333333333333,
+            "f1": 0.7167286245353159,
+            "support": 600
+          }
+        },
+        "positive_class": "Anemic",
+        "true_positive": 337,
+        "false_negative": 263,
+        "false_positive": 118,
+        "true_negative": 482,
+        "sensitivity": 0.5616666666666666,
+        "specificity": 0.8033333333333333,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/11_anemia_keras/evaluation.json",
+      "metrics_source_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
+      "metadata_path": "models/checkpoints_keras/11_anemia_keras/metadata.json",
+      "metadata_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
+      "training_date": "2026-07-14T14:28:16.854129+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain image-pattern member; does not diagnose anaemia."
+      ],
+      "positive_class": "Anemic"
+    },
+    {
+      "model_id": "keras_12_leukemia_densenet121",
+      "model_number": 12,
+      "clinical_role": "Twin Brain ALL-like WBC triage signal",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+      "checkpoint_hash": "sha256:7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+      "checkpoint_size_bytes": 33557920,
+      "training_dataset": "C-NMC leukemia classification",
+      "training_dataset_path": "data/processed/leukemia_classification",
+      "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+      "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "classes": [
+        "all",
+        "hem"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "review_probability": 0.5,
+        "red_probability": 0.5,
+        "formula_gate_probability": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.7417218543046358,
+        "balanced_accuracy": 0.7530546174641128,
+        "macro_precision": 0.7236479960494688,
+        "macro_recall": 0.7530546174641128,
+        "macro_f1": 0.7261567077423855,
+        "confusion_matrix": [
+          [
+            518,
+            200
+          ],
+          [
+            73,
+            266
+          ]
+        ],
+        "per_class": {
+          "all": {
+            "precision": 0.8764805414551607,
+            "recall": 0.7214484679665738,
+            "f1": 0.7914438502673797,
+            "support": 718
+          },
+          "hem": {
+            "precision": 0.5708154506437768,
+            "recall": 0.7846607669616519,
+            "f1": 0.6608695652173913,
+            "support": 339
+          }
+        },
+        "positive_class": "all",
+        "true_positive": 518,
+        "false_negative": 200,
+        "false_positive": 73,
+        "true_negative": 266,
+        "sensitivity": 0.7214484679665738,
+        "specificity": 0.7846607669616519,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/12_leukemia_densenet121/evaluation.json",
+      "metrics_source_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
+      "metadata_path": "models/checkpoints_keras/12_leukemia_densenet121/metadata.json",
+      "metadata_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
+      "training_date": "2026-07-14T13:43:59.461717+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+      ],
+      "positive_class": "all"
+    },
+    {
+      "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+      "model_number": 13,
+      "clinical_role": "Twin Brain closed-set five-class WBC formula signal",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+      "checkpoint_hash": "sha256:07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+      "checkpoint_size_bytes": 25253788,
+      "training_dataset": "Five-class WBC formula dataset",
+      "training_dataset_path": "data/processed/wbc_formula",
+      "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+      "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
+      "dataset_manifest_sha256": "22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "minimum_class_confidence": 0.5
+      },
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9759085340955492,
+        "balanced_accuracy": 0.9829727940458606,
+        "macro_precision": 0.8785839519557601,
+        "macro_recall": 0.9829727940458606,
+        "macro_f1": 0.9203020602122762,
+        "confusion_matrix": [
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            138,
+            0,
+            2,
+            0
+          ],
+          [
+            8,
+            0,
+            1126,
+            20,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            280,
+            2
+          ],
+          [
+            20,
+            3,
+            14,
+            44,
+            3190
+          ]
+        ],
+        "per_class": {
+          "Basophil": {
+            "precision": 0.6216216216216216,
+            "recall": 1.0,
+            "f1": 0.7666666666666667,
+            "support": 46
+          },
+          "Eosinophil": {
+            "precision": 0.9787234042553191,
+            "recall": 0.9857142857142858,
+            "f1": 0.9822064056939502,
+            "support": 140
+          },
+          "Lymphocyte": {
+            "precision": 0.9842657342657343,
+            "recall": 0.9748917748917749,
+            "f1": 0.9795563288386255,
+            "support": 1155
+          },
+          "Monocyte": {
+            "precision": 0.8092485549132948,
+            "recall": 0.9790209790209791,
+            "f1": 0.8860759493670888,
+            "support": 286
+          },
+          "Neutrophil": {
+            "precision": 0.9990604447228312,
+            "recall": 0.9752369306022624,
+            "f1": 0.9870049504950495,
+            "support": 3271
+          }
+        },
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/13_wbc_formula_mobilenetv3_large/evaluation.json",
+      "metrics_source_sha256": "a3a4584e8038bd25901ac726201f1d036da3d51fd66499854334e3b732e35811",
+      "metadata_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/metadata.json",
+      "metadata_sha256": "a3a4584e8038bd25901ac726201f1d036da3d51fd66499854334e3b732e35811",
+      "training_date": "2026-07-14T14:09:25.502131+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain closed-set member; not a clinical CBC differential."
+      ]
+    },
+    {
+      "model_id": "keras_14_platelet_autoencoder",
+      "model_number": 14,
+      "clinical_role": "Twin Brain platelet reference-distribution reconstruction outlier",
+      "framework": "tensorflow_keras",
+      "stack": "keras",
+      "brain_id": "keras_brain",
+      "execution_role": "production",
+      "version": "1.0.0",
+      "checkpoint_path": "models/checkpoints_keras/14_platelet_autoencoder/best.keras",
+      "checkpoint_type": "file",
+      "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+      "checkpoint_hash": "sha256:3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+      "checkpoint_size_bytes": 1950311,
+      "training_dataset": "BCCD platelet reference crops",
+      "training_dataset_path": "data/processed/platelets_anomaly",
+      "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+      "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+      "dataset_manifest_sha256": "8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+      "classes": [
+        "reference_outlier_score"
+      ],
+      "input_size": [
+        64,
+        64
+      ],
+      "thresholds": {
+        "reconstruction_mse": 0.0062902491306886105
+      },
+      "metrics": {
+        "evaluation_split": "reference-only validation/test",
+        "threshold": {
+          "schema_version": "1.0.0",
+          "score": "per-image mean squared reconstruction error over H,W,C",
+          "higher_is_more_outlying": true,
+          "value": 0.0062902491306886105,
+          "percentile": 99.0,
+          "calibration_count": 38,
+          "calibration_split": "validation reference only",
+          "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+          "preprocessing": {
+            "image_size": 64,
+            "channels": 3,
+            "input_range": [
+              0.0,
+              1.0
+            ]
+          },
+          "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+        },
+        "validation_reference_errors": {
+          "count": 38,
+          "mean": 0.0025841817903136345,
+          "std": 0.0012573693878071045,
+          "min": 0.0008097491227090359,
+          "p50": 0.002333151176571846,
+          "p95": 0.0053587151691317555,
+          "p99": 0.0062902491306886105,
+          "max": 0.006731582805514336
+        },
+        "test_reference_errors": {
+          "count": 35,
+          "mean": 0.0028861666331067683,
+          "std": 0.002629912355740767,
+          "min": 0.0008212833781726658,
+          "p50": 0.0018643448129296303,
+          "p95": 0.009605081100016831,
+          "p99": 0.011184820253401988,
+          "max": 0.011850767768919468
+        },
+        "test_reference_above_threshold": {
+          "count": 3,
+          "percent": 8.571428571428571
+        },
+        "abnormal_ground_truth_available": false,
+        "sensitivity_specificity_available": false,
+        "clinical_validation": "not_established"
+      },
+      "metrics_source_path": "reports/evaluation_keras/14_platelet_autoencoder/evaluation.json",
+      "metrics_source_sha256": "440e6b5129314173ac2cf5ed0e78f628ec0a156d37d8bfcf6538e42df3b4af31",
+      "metadata_path": "models/checkpoints_keras/14_platelet_autoencoder/metadata.json",
+      "metadata_sha256": "440e6b5129314173ac2cf5ed0e78f628ec0a156d37d8bfcf6538e42df3b4af31",
+      "training_date": "2026-07-14T14:12:23.213494+00:00",
+      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "author": "HemoScan AI project team",
+      "deployment_status": "research_twin_brain",
+      "research_only": true,
+      "limitations": [
+        "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+      ]
+    }
+  ],
+  "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203"
+}

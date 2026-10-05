@@ -1,0 +1,11 @@
+**
+!requirements-backend.txt
+!src/
+!src/**
+!scripts/
+!scripts/**
+!configs/
+!configs/**
+!deploy_backend/
+!deploy_backend/requirements-worker-cpu.txt
+

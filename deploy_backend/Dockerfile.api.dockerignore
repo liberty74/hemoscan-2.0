@@ -1,0 +1,11 @@
+**
+!requirements-backend.txt
+!src/
+!src/**
+!configs/
+!configs/**
+!alembic/
+!alembic/**
+!alembic.ini
+!deploy_backend/
+!deploy_backend/api-entrypoint.sh

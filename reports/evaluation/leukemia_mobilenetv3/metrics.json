@@ -1,0 +1,136 @@
+{
+  "created_at_utc": "2026-07-13T16:42:52.162160+00:00",
+  "architecture": "mobilenet_v3_small",
+  "device": "cuda:0",
+  "classes": [
+    "all",
+    "hem"
+  ],
+  "train_class_counts": {
+    "all": 5744,
+    "hem": 2701
+  },
+  "best_val_macro_f1": 0.8750613273782335,
+  "test": {
+    "accuracy": 0.9006622516556292,
+    "macro_f1": 0.8834696712455625,
+    "confusion_matrix": [
+      [
+        679,
+        39
+      ],
+      [
+        66,
+        273
+      ]
+    ],
+    "per_class": {
+      "all": {
+        "precision": 0.9114093959731544,
+        "recall": 0.9456824512534819,
+        "f1": 0.9282296650717703,
+        "support": 718
+      },
+      "hem": {
+        "precision": 0.875,
+        "recall": 0.8053097345132744,
+        "f1": 0.8387096774193548,
+        "support": 339
+      }
+    },
+    "loss": 0.26442398832124825
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.00029815325108927063,
+      "train_loss": 0.4897708098093669,
+      "train_accuracy": 0.7645944345766725,
+      "train_macro_f1": 0.7639211310461262,
+      "val_loss": 0.47222485506173334,
+      "val_accuracy": 0.7962085308056872,
+      "val_macro_f1": 0.7346955007304428
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.00029265847744427303,
+      "train_loss": 0.4312431869859045,
+      "train_accuracy": 0.7996447602131439,
+      "train_macro_f1": 0.7994619173929518,
+      "val_loss": 0.4666964682665738,
+      "val_accuracy": 0.771563981042654,
+      "val_macro_f1": 0.6557054277632058
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0002836509786282552,
+      "train_loss": 0.3855233771557158,
+      "train_accuracy": 0.8245115452930728,
+      "train_macro_f1": 0.8244554221472115,
+      "val_loss": 0.4059312063636202,
+      "val_accuracy": 0.8274881516587678,
+      "val_macro_f1": 0.8048964379196539
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0002713525491562421,
+      "train_loss": 0.366041429453727,
+      "train_accuracy": 0.8370633510953227,
+      "train_macro_f1": 0.8369516900881032,
+      "val_loss": 0.27397225842331396,
+      "val_accuracy": 0.8938388625592417,
+      "val_macro_f1": 0.8750613273782335
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0002560660171779821,
+      "train_loss": 0.34976124577224255,
+      "train_accuracy": 0.8406157489638839,
+      "train_macro_f1": 0.8405647761202069,
+      "val_loss": 0.3077764863317663,
+      "val_accuracy": 0.8691943127962085,
+      "val_macro_f1": 0.852913245182982
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.000238167787843871,
+      "train_loss": 0.32244616521127295,
+      "train_accuracy": 0.8603907637655417,
+      "train_macro_f1": 0.860166765582294,
+      "val_loss": 0.2866231112769156,
+      "val_accuracy": 0.8900473933649289,
+      "val_macro_f1": 0.8635370205173952
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00021809857496093204,
+      "train_loss": 0.31676517268925003,
+      "train_accuracy": 0.8596802841918295,
+      "train_macro_f1": 0.8596547096278441,
+      "val_loss": 0.4998348109198339,
+      "val_accuracy": 0.7639810426540284,
+      "val_macro_f1": 0.757065532519344
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.00019635254915624216,
+      "train_loss": 0.29790045416942146,
+      "train_accuracy": 0.8717584369449378,
+      "train_macro_f1": 0.8717064489148941,
+      "val_loss": 0.2969285832210021,
+      "val_accuracy": 0.8748815165876778,
+      "val_macro_f1": 0.8582889659551606
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.00017346516975603468,
+      "train_loss": 0.2910802448168397,
+      "train_accuracy": 0.8732978093546477,
+      "train_macro_f1": 0.8731839900785381,
+      "val_loss": 0.4321617759538419,
+      "val_accuracy": 0.7981042654028436,
+      "val_macro_f1": 0.789774773721262
+    }
+  ],
+  "clinical_note": "Research model only. This classifies C-NMC single-cell images and is not clinically validated to diagnose acute leukemia from a patient smear."
+}

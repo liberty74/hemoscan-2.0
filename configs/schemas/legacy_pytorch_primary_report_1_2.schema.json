@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hemoscan.local/schemas/primary-report-1.2.0.json",
+  "title": "HemoScan Legacy PyTorch Primary Report 1.2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "research_only",
+    "governance",
+    "input",
+    "models",
+    "thresholds",
+    "detector",
+    "modules",
+    "verdict",
+    "limitations",
+    "analysis_fingerprint_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2.0"
+    },
+    "research_only": {
+      "const": true
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "decision_authority",
+        "primary_stack",
+        "keras_role",
+        "keras_may_change_final_status",
+        "model_registry_sha256"
+      ],
+      "properties": {
+        "decision_authority": {
+          "const": "pytorch_primary"
+        },
+        "primary_stack": {
+          "const": "pytorch"
+        },
+        "keras_role": {
+          "const": "shadow_only"
+        },
+        "keras_may_change_final_status": {
+          "const": false
+        },
+        "model_registry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "input": {
+      "type": "object",
+      "required": ["sha256", "width_px", "height_px"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "width_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height_px": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "models": {
+      "type": "object",
+      "minProperties": 7,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "model_id",
+          "version",
+          "sha256",
+          "execution_role",
+          "registry_sha256"
+        ],
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "execution_role": {
+            "const": "production"
+          },
+          "registry_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "thresholds": {
+      "type": "object"
+    },
+    "detector": {
+      "type": "object"
+    },
+    "modules": {
+      "type": "object"
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "object",
+          "required": ["code"],
+          "properties": {
+            "code": {
+              "enum": ["Green", "Yellow", "Red"]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "analysis_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,37 @@
+{$HEMOSCAN_API_SITE_ADDRESS} {
+	encode zstd gzip
+
+	# Exact-origin CORS bridge for the separately hosted Render frontend.
+	# This is deliberately not "*": authenticated medical data must never be
+	# readable by an arbitrary website.
+	@cors_preflight {
+		method OPTIONS
+		header Origin {$HEMOSCAN_FRONTEND_ORIGIN}
+	}
+	header @cors_preflight {
+		Access-Control-Allow-Origin "{$HEMOSCAN_FRONTEND_ORIGIN}"
+		Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+		Access-Control-Allow-Headers "Authorization, Content-Type"
+		Access-Control-Allow-Credentials "true"
+		Access-Control-Max-Age "600"
+		Vary "Origin"
+	}
+	respond @cors_preflight 204
+
+	@cors_actual header Origin {$HEMOSCAN_FRONTEND_ORIGIN}
+	header @cors_actual {
+		Access-Control-Allow-Origin "{$HEMOSCAN_FRONTEND_ORIGIN}"
+		Access-Control-Allow-Credentials "true"
+		Vary "Origin"
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	reverse_proxy api:8000
+}
+

@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-07-13T12:28:01.324123+00:00",
+  "project_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI",
+  "datasets": {
+    "bccd": {
+      "path": "5 Blood Cell Images BCCD",
+      "images_found": 364,
+      "images_readable": 364,
+      "images_unreadable": 0,
+      "extensions": {
+        ".jpeg": 364
+      },
+      "color_modes": {
+        "RGB": 364
+      },
+      "failures": [],
+      "failures_truncated": false,
+      "dimensions_px": {
+        "min_width": 640,
+        "max_width": 640,
+        "min_height": 480,
+        "max_height": 480
+      }
+    },
+    "rbc_morphology": {
+      "status": "missing",
+      "candidate_paths": [
+        "data/raw/rbc_morphology",
+        "норм эритроциты чтобы на основе их находить геометрич аномалии"
+      ]
+    },
+    "c_nmc_leukemia": {
+      "path": "C-NMC Leukemia Dataset",
+      "images_found": 10661,
+      "images_readable": 10661,
+      "images_unreadable": 0,
+      "extensions": {
+        ".bmp": 10661
+      },
+      "color_modes": {
+        "RGB": 10661
+      },
+      "failures": [],
+      "failures_truncated": false,
+      "dimensions_px": {
+        "min_width": 450,
+        "max_width": 450,
+        "min_height": 450,
+        "max_height": 450
+      }
+    },
+    "sickle_cell": {
+      "path": "серповидная анемия",
+      "images_found": 991,
+      "images_readable": 991,
+      "images_unreadable": 0,
+      "extensions": {
+        ".jpg": 991
+      },
+      "color_modes": {
+        "RGB": 991
+      },
+      "failures": [],
+      "failures_truncated": false,
+      "dimensions_px": {
+        "min_width": 469,
+        "max_width": 4160,
+        "min_height": 436,
+        "max_height": 3440
+      }
+    }
+  }
+}

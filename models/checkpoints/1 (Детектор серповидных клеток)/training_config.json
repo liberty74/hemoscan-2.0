@@ -1,0 +1,16 @@
+{
+  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_shape_classification",
+  "architecture": "mobilenet_v3_small",
+  "image_size": 128,
+  "epochs": 15,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "workers": 0,
+  "device": "0",
+  "seed": 42,
+  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\rbc_shape_mobilenetv3_small",
+  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\rbc_shape_mobilenetv3_small",
+  "overwrite": false
+}

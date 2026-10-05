@@ -1,0 +1,78 @@
+# Python
+.venv/
+.venv-1/
+.venv-runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# Backend secrets and local state. `.env` holds the JWT secret and database
+# credentials; only `.env.example` is tracked.
+.env
+*.db
+*.sqlite3
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datasets only — raw and processed. Both are regenerated from the source
+# datasets, which are transferred between machines separately (not via git).
+data/raw/*
+!data/raw/README.md
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Live landing zone for images uploaded through the running API. Excluded
+# permanently, independent of repo-transfer decisions: this is where real
+# patient material will land once the product is used for real cases.
+data/uploads/
+
+# Trained checkpoints (models/checkpoints*, models/exports), evaluation
+# reports and demo Case Bundles/Twin Brain runs are tracked: they are the
+# actual product of GPU time, not regenerable from source in a few minutes.
+
+# Raw dataset copies supplied in the project root (see README "Source dataset
+# names"), pending move into data/raw/. Tens of gigabytes; transferred between
+# machines separately, never via git.
+/5 Blood Cell Images BCCD/
+/C-NMC Leukemia Dataset/
+/Erythrocytes Classification/
+/Анемия для 3 иишки/
+/норм эретроциты чтобы на основе их находить геометрич аномалии/
+/серповидная анемия/
+
+# Frontend (Stage 5)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.tsbuildinfo
+
+# Tooling dependencies and logs generated while preparing presentations or
+# running the application are reproducible and must not bloat the repository.
+**/node_modules/
+tmp/
+
+# Source media kept outside the app. The clip the app actually serves lives in
+# frontend/public/video/ and is tracked; these are the originals and the
+# reference boards, excluded so the 9 MB video is not committed twice.
+frontend/video/
+frontend/images/
+
+# Live output from a running API and worker. Already-committed sample bundles
+# and Twin Brain runs stay tracked (an ignore rule does not untrack a file);
+# this only stops new operational output from being added. Once the product
+# analyses real smears, everything under here is patient material.
+reports/case_bundles/
+reports/twin_brain/
+
+# Logs and local build output
+*.log
+hardware/**/.pio/
+edge/**/spool/

@@ -1,0 +1,38 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src \
+    TF_CPP_MIN_LOG_LEVEL=2 \
+    CUDA_VISIBLE_DEVICES=-1 \
+    OMP_NUM_THREADS=2 \
+    TF_NUM_INTRAOP_THREADS=2 \
+    TF_NUM_INTEROP_THREADS=2
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 hemoscan \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin hemoscan
+
+COPY requirements-backend.txt /app/requirements-backend.txt
+COPY deploy_backend/requirements-worker-cpu.txt /app/requirements-worker-cpu.txt
+RUN python -m pip install --upgrade pip \
+    && python -m pip install -r /app/requirements-backend.txt \
+    && python -m pip install -r /app/requirements-worker-cpu.txt
+
+COPY src /app/src
+COPY scripts /app/scripts
+COPY configs /app/configs
+
+RUN mkdir -p /app/models /app/data/uploads /app/reports \
+    && chown -R hemoscan:hemoscan /app
+
+USER hemoscan
+
+CMD ["python", "-m", "hemoscan_backend.worker"]
+

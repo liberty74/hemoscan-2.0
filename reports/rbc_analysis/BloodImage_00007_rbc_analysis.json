@@ -1,0 +1,903 @@
+{
+  "created_at_utc": "2026-07-13T14:57:21.570554+00:00",
+  "image": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\5 Blood Cell Images BCCD\\test\\img\\BloodImage_00007.jpeg",
+  "summary": {
+    "detected_rbc": 17,
+    "quality_usable_rbc": 7,
+    "flag_counts": {
+      "microcytosis_signal": 1,
+      "oval_form_signal": 6
+    },
+    "flag_fractions": {
+      "microcytosis_signal": 0.1429,
+      "oval_form_signal": 0.8571
+    },
+    "research_pattern_flags": [],
+    "clinical_note": "Image-derived morphology is not a diagnosis. Correlate with CBC indices, iron studies, haemoglobin electrophoresis, and clinician review."
+  },
+  "cells": [
+    {
+      "cell_id": 1,
+      "xyxy": [
+        491.89288330078125,
+        303.3055419921875,
+        601.9214477539062,
+        400.9666748046875
+      ],
+      "detector_confidence": 0.898808,
+      "area_px": 6198.5,
+      "perimeter_px": 400.4335,
+      "equivalent_diameter_px": 88.8379,
+      "circularity": 0.485775,
+      "aspect_ratio": 1.22535,
+      "solidity": 0.889375,
+      "area_ratio_in_crop": 0.491398,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 183.7136,
+      "lab_a_mean": 136.6912,
+      "lab_b_mean": 125.8892,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.06402,
+        0.812961,
+        0.123019,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 180.0,
+      "rim_luminance": 184.0,
+      "pallor_contrast_l": -4.0,
+      "pallor_fraction": 0.03699,
+      "flags": [],
+      "z_scores": {
+        "equivalent_diameter_px": -0.1192,
+        "pallor_contrast_l": -0.6745,
+        "pallor_fraction": -0.6177
+      }
+    },
+    {
+      "cell_id": 2,
+      "xyxy": [
+        15.059188842773438,
+        294.8284912109375,
+        138.39683532714844,
+        397.4893798828125
+      ],
+      "detector_confidence": 0.862158,
+      "area_px": 8041.0,
+      "perimeter_px": 371.5635,
+      "equivalent_diameter_px": 101.1836,
+      "circularity": 0.731904,
+      "aspect_ratio": 1.339345,
+      "solidity": 0.959203,
+      "area_ratio_in_crop": 0.543899,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 170.7443,
+      "lab_a_mean": 138.1431,
+      "lab_b_mean": 128.5902,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.028641,
+        0.760146,
+        0.2078,
+        0.000853,
+        0.001341,
+        0.000609,
+        0.000609
+      ],
+      "center_luminance": 170.0,
+      "rim_luminance": 170.0,
+      "pallor_contrast_l": 0.0,
+      "pallor_fraction": 0.076055,
+      "flags": [
+        "oval_form_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 1.0394,
+        "pallor_contrast_l": -0.2248,
+        "pallor_fraction": -0.5164
+      }
+    },
+    {
+      "cell_id": 3,
+      "xyxy": [
+        163.3306884765625,
+        268.88165283203125,
+        276.27593994140625,
+        391.10009765625
+      ],
+      "detector_confidence": 0.806959,
+      "area_px": 8834.0,
+      "perimeter_px": 421.5046,
+      "equivalent_diameter_px": 106.0556,
+      "circularity": 0.624831,
+      "aspect_ratio": 1.478738,
+      "solidity": 0.935062,
+      "area_ratio_in_crop": 0.548559,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 180.9438,
+      "lab_a_mean": 137.7506,
+      "lab_b_mean": 129.7096,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.000444,
+        0.279663,
+        0.633733,
+        0.080395,
+        0.002218,
+        0.001774,
+        0.001774
+      ],
+      "center_luminance": 176.0,
+      "rim_luminance": 182.0,
+      "pallor_contrast_l": -6.0,
+      "pallor_fraction": 0.056417,
+      "flags": [
+        "oval_form_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 1.4966,
+        "pallor_contrast_l": -0.8993,
+        "pallor_fraction": -0.5673
+      }
+    },
+    {
+      "cell_id": 4,
+      "xyxy": [
+        535.224609375,
+        374.7063903808594,
+        640.0,
+        478.2275695800781
+      ],
+      "detector_confidence": 0.78253,
+      "area_px": 7775.0,
+      "perimeter_px": 446.0488,
+      "equivalent_diameter_px": 99.4959,
+      "circularity": 0.491072,
+      "aspect_ratio": 1.546746,
+      "solidity": 0.899988,
+      "area_ratio_in_crop": 0.648457,
+      "contour_border_sides": 4,
+      "quality_pass": false,
+      "lab_l_mean": 182.0564,
+      "lab_a_mean": 136.5322,
+      "lab_b_mean": 126.9876,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.213166,
+        0.676865,
+        0.109843,
+        0.000125,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 184.0,
+      "rim_luminance": 177.0,
+      "pallor_contrast_l": 7.0,
+      "pallor_fraction": 0.477659,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 0.881,
+        "pallor_contrast_l": 0.5621,
+        "pallor_fraction": 0.5255
+      }
+    },
+    {
+      "cell_id": 5,
+      "xyxy": [
+        60.21548843383789,
+        367.531982421875,
+        186.13876342773438,
+        479.61767578125
+      ],
+      "detector_confidence": 0.740095,
+      "area_px": 10035.0,
+      "perimeter_px": 487.1615,
+      "equivalent_diameter_px": 113.0352,
+      "circularity": 0.531351,
+      "aspect_ratio": 1.246282,
+      "solidity": 0.8431,
+      "area_ratio_in_crop": 0.635328,
+      "contour_border_sides": 3,
+      "quality_pass": false,
+      "lab_l_mean": 176.1298,
+      "lab_a_mean": 136.9438,
+      "lab_b_mean": 129.4876,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005756,
+        0.501122,
+        0.484245,
+        0.008877,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 174.0,
+      "rim_luminance": 176.0,
+      "pallor_contrast_l": -2.0,
+      "pallor_fraction": 0.019672,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 2.1516,
+        "pallor_contrast_l": -0.4497,
+        "pallor_fraction": -0.6626
+      }
+    },
+    {
+      "cell_id": 6,
+      "xyxy": [
+        23.765487670898438,
+        124.01512145996094,
+        137.38406372070312,
+        230.94554138183594
+      ],
+      "detector_confidence": 0.691347,
+      "area_px": 9725.5,
+      "perimeter_px": 600.0071,
+      "equivalent_diameter_px": 111.2784,
+      "circularity": 0.339476,
+      "aspect_ratio": 1.28706,
+      "solidity": 0.818059,
+      "area_ratio_in_crop": 0.687557,
+      "contour_border_sides": 4,
+      "quality_pass": false,
+      "lab_l_mean": 163.2109,
+      "lab_a_mean": 137.8302,
+      "lab_b_mean": 130.9591,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.453028,
+        0.460624,
+        0.086348,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 156.0,
+      "rim_luminance": 161.0,
+      "pallor_contrast_l": -5.0,
+      "pallor_fraction": 0.026364,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 1.9867,
+        "pallor_contrast_l": -0.7869,
+        "pallor_fraction": -0.6453
+      }
+    },
+    {
+      "cell_id": 7,
+      "xyxy": [
+        244.74664306640625,
+        426.92572021484375,
+        347.19659423828125,
+        479.86090087890625
+      ],
+      "detector_confidence": 0.674874,
+      "area_px": 2967.0,
+      "perimeter_px": 269.6812,
+      "equivalent_diameter_px": 61.463,
+      "circularity": 0.512656,
+      "aspect_ratio": 2.996558,
+      "solidity": 0.896646,
+      "area_ratio_in_crop": 0.456743,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 190.1573,
+      "lab_a_mean": 135.1285,
+      "lab_b_mean": 129.3081,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.53301,
+        0.46699,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 182.0,
+      "rim_luminance": 192.0,
+      "pallor_contrast_l": -10.0,
+      "pallor_fraction": 0.0,
+      "flags": [
+        "oval_form_signal",
+        "microcytosis_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": -2.6881,
+        "pallor_contrast_l": -1.349,
+        "pallor_fraction": -0.7137
+      }
+    },
+    {
+      "cell_id": 8,
+      "xyxy": [
+        496.91949462890625,
+        171.59371948242188,
+        613.9614868164062,
+        299.1837463378906
+      ],
+      "detector_confidence": 0.635548,
+      "area_px": 10907.5,
+      "perimeter_px": 450.0904,
+      "equivalent_diameter_px": 117.8468,
+      "circularity": 0.676606,
+      "aspect_ratio": 1.262928,
+      "solidity": 0.936749,
+      "area_ratio_in_crop": 0.631879,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 164.6116,
+      "lab_a_mean": 138.7865,
+      "lab_b_mean": 131.3748,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0009,
+        0.305511,
+        0.589231,
+        0.101387,
+        0.002971,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 158.0,
+      "rim_luminance": 165.0,
+      "pallor_contrast_l": -7.0,
+      "pallor_fraction": 0.051606,
+      "flags": [
+        "oval_form_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 2.6031,
+        "pallor_contrast_l": -1.0117,
+        "pallor_fraction": -0.5798
+      }
+    },
+    {
+      "cell_id": 9,
+      "xyxy": [
+        301.220947265625,
+        433.1272277832031,
+        396.7166748046875,
+        480.0
+      ],
+      "detector_confidence": 0.594592,
+      "area_px": 2525.0,
+      "perimeter_px": 289.196,
+      "equivalent_diameter_px": 56.7004,
+      "circularity": 0.379391,
+      "aspect_ratio": 2.080287,
+      "solidity": 0.779321,
+      "area_ratio_in_crop": 0.476056,
+      "contour_border_sides": 3,
+      "quality_pass": false,
+      "lab_l_mean": 188.1858,
+      "lab_a_mean": 135.7319,
+      "lab_b_mean": 128.419,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.636329,
+        0.363671,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 182.0,
+      "rim_luminance": 190.0,
+      "pallor_contrast_l": -8.0,
+      "pallor_fraction": 0.0,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": -3.1351,
+        "pallor_contrast_l": -1.1242,
+        "pallor_fraction": -0.7137
+      }
+    },
+    {
+      "cell_id": 10,
+      "xyxy": [
+        511.122802734375,
+        20.107635498046875,
+        636.8253173828125,
+        154.00643920898438
+      ],
+      "detector_confidence": 0.550611,
+      "area_px": 11148.0,
+      "perimeter_px": 540.7594,
+      "equivalent_diameter_px": 119.1389,
+      "circularity": 0.47907,
+      "aspect_ratio": 1.423727,
+      "solidity": 0.876208,
+      "area_ratio_in_crop": 0.586151,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 176.4844,
+      "lab_a_mean": 134.222,
+      "lab_b_mean": 128.7852,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.005182,
+        0.038911,
+        0.446728,
+        0.437418,
+        0.060079,
+        0.011682,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 173.0,
+      "rim_luminance": 175.0,
+      "pallor_contrast_l": -2.0,
+      "pallor_fraction": 0.215119,
+      "flags": [
+        "oval_form_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 2.7243,
+        "pallor_contrast_l": -0.4497,
+        "pallor_fraction": -0.1556
+      }
+    },
+    {
+      "cell_id": 11,
+      "xyxy": [
+        64.40339660644531,
+        63.850955963134766,
+        191.7737274169922,
+        177.12139892578125
+      ],
+      "detector_confidence": 0.499819,
+      "area_px": 12605.5,
+      "perimeter_px": 590.4335,
+      "equivalent_diameter_px": 126.6879,
+      "circularity": 0.454389,
+      "aspect_ratio": 1.45228,
+      "solidity": 0.887618,
+      "area_ratio_in_crop": 0.753557,
+      "contour_border_sides": 4,
+      "quality_pass": false,
+      "lab_l_mean": 164.4795,
+      "lab_a_mean": 138.1961,
+      "lab_b_mean": 129.5134,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.312466,
+        0.593631,
+        0.093903,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 159.0,
+      "rim_luminance": 164.0,
+      "pallor_contrast_l": -5.0,
+      "pallor_fraction": 0.02186,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 3.4328,
+        "pallor_contrast_l": -0.7869,
+        "pallor_fraction": -0.6569
+      }
+    },
+    {
+      "cell_id": 12,
+      "xyxy": [
+        291.42578125,
+        0.0,
+        395.569580078125,
+        74.34465026855469
+      ],
+      "detector_confidence": 0.461085,
+      "area_px": 7166.5,
+      "perimeter_px": 340.1838,
+      "equivalent_diameter_px": 95.5231,
+      "circularity": 0.778197,
+      "aspect_ratio": 1.137269,
+      "solidity": 0.987121,
+      "area_ratio_in_crop": 0.802789,
+      "contour_border_sides": 3,
+      "quality_pass": false,
+      "lab_l_mean": 163.4318,
+      "lab_a_mean": 138.5747,
+      "lab_b_mean": 131.2726,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.324741,
+        0.628751,
+        0.046508,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 165.0,
+      "rim_luminance": 159.0,
+      "pallor_contrast_l": 6.0,
+      "pallor_fraction": 0.38035,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 0.5082,
+        "pallor_contrast_l": 0.4497,
+        "pallor_fraction": 0.273
+      }
+    },
+    {
+      "cell_id": 13,
+      "xyxy": [
+        362.1321716308594,
+        89.93247985839844,
+        471.8739929199219,
+        190.8615264892578
+      ],
+      "detector_confidence": 0.459548,
+      "area_px": 8977.5,
+      "perimeter_px": 418.0071,
+      "equivalent_diameter_px": 106.9136,
+      "circularity": 0.645651,
+      "aspect_ratio": 1.521607,
+      "solidity": 0.940397,
+      "area_ratio_in_crop": 0.691641,
+      "contour_border_sides": 3,
+      "quality_pass": false,
+      "lab_l_mean": 165.2104,
+      "lab_a_mean": 141.0723,
+      "lab_b_mean": 119.2835,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.024981,
+        0.090869,
+        0.076579,
+        0.601724,
+        0.205847,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 166.0,
+      "rim_luminance": 168.0,
+      "pallor_contrast_l": -2.0,
+      "pallor_fraction": 0.144938,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 1.5771,
+        "pallor_contrast_l": -0.4497,
+        "pallor_fraction": -0.3377
+      }
+    },
+    {
+      "cell_id": 14,
+      "xyxy": [
+        330.1435546875,
+        304.993408203125,
+        467.595703125,
+        442.510498046875
+      ],
+      "detector_confidence": 0.442447,
+      "area_px": 12207.0,
+      "perimeter_px": 465.4457,
+      "equivalent_diameter_px": 124.6693,
+      "circularity": 0.708077,
+      "aspect_ratio": 1.415928,
+      "solidity": 0.923444,
+      "area_ratio_in_crop": 0.568773,
+      "contour_border_sides": 2,
+      "quality_pass": true,
+      "lab_l_mean": 173.2408,
+      "lab_a_mean": 139.177,
+      "lab_b_mean": 131.6455,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.006528,
+        0.742585,
+        0.242344,
+        0.008543,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 169.0,
+      "rim_luminance": 173.0,
+      "pallor_contrast_l": -4.0,
+      "pallor_fraction": 0.0,
+      "flags": [
+        "oval_form_signal"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 3.2433,
+        "pallor_contrast_l": -0.6745,
+        "pallor_fraction": -0.7137
+      }
+    },
+    {
+      "cell_id": 15,
+      "xyxy": [
+        151.36566162109375,
+        45.74365234375,
+        299.0348205566406,
+        159.5723876953125
+      ],
+      "detector_confidence": 0.318223,
+      "area_px": 14362.5,
+      "perimeter_px": 791.9138,
+      "equivalent_diameter_px": 135.2291,
+      "circularity": 0.287796,
+      "aspect_ratio": 1.400522,
+      "solidity": 0.791235,
+      "area_ratio_in_crop": 0.743747,
+      "contour_border_sides": 4,
+      "quality_pass": false,
+      "lab_l_mean": 164.3442,
+      "lab_a_mean": 139.1792,
+      "lab_b_mean": 127.3589,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.010464,
+        0.286675,
+        0.596521,
+        0.10634,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 159.0,
+      "rim_luminance": 164.0,
+      "pallor_contrast_l": -5.0,
+      "pallor_fraction": 0.036758,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 4.2343,
+        "pallor_contrast_l": -0.7869,
+        "pallor_fraction": -0.6183
+      }
+    },
+    {
+      "cell_id": 16,
+      "xyxy": [
+        0.0,
+        28.648406982421875,
+        31.868019104003906,
+        135.56634521484375
+      ],
+      "detector_confidence": 0.278605,
+      "area_px": 2444.0,
+      "perimeter_px": 324.8528,
+      "equivalent_diameter_px": 55.7835,
+      "circularity": 0.29103,
+      "aspect_ratio": 2.66966,
+      "solidity": 0.843923,
+      "area_ratio_in_crop": 0.585249,
+      "contour_border_sides": 3,
+      "quality_pass": false,
+      "lab_l_mean": 171.5229,
+      "lab_a_mean": 135.4983,
+      "lab_b_mean": 128.3985,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.157996,
+        0.339884,
+        0.502119,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_luminance": 161.0,
+      "rim_luminance": 176.0,
+      "pallor_contrast_l": -15.0,
+      "pallor_fraction": 0.0,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": -3.2211,
+        "pallor_contrast_l": -1.9111,
+        "pallor_fraction": -0.7137
+      }
+    },
+    {
+      "cell_id": 17,
+      "xyxy": [
+        227.98944091796875,
+        322.3092041015625,
+        324.37286376953125,
+        412.1226806640625
+      ],
+      "detector_confidence": 0.262796,
+      "area_px": 7188.5,
+      "perimeter_px": 419.3797,
+      "equivalent_diameter_px": 95.6697,
+      "circularity": 0.51361,
+      "aspect_ratio": 2.066487,
+      "solidity": 0.897665,
+      "area_ratio_in_crop": 0.68501,
+      "contour_border_sides": 4,
+      "quality_pass": false,
+      "lab_l_mean": 185.0668,
+      "lab_a_mean": 137.0127,
+      "lab_b_mean": 130.4809,
+      "lab_l_histogram_16": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.000542,
+        0.066378,
+        0.73476,
+        0.191276,
+        0.002709,
+        0.002167,
+        0.002167
+      ],
+      "center_luminance": 181.0,
+      "rim_luminance": 185.0,
+      "pallor_contrast_l": -4.0,
+      "pallor_fraction": 0.080549,
+      "flags": [
+        "low_segmentation_quality"
+      ],
+      "z_scores": {
+        "equivalent_diameter_px": 0.5219,
+        "pallor_contrast_l": -0.6745,
+        "pallor_fraction": -0.5047
+      }
+    }
+  ]
+}

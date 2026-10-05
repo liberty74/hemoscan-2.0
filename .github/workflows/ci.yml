@@ -1,0 +1,62 @@
+# HemoScan 2.0 continuous integration (audit item R02).
+#
+# Runs on every push and pull request. The heavy ML stack (PyTorch,
+# TensorFlow, model weights) is deliberately not installed: these jobs guard
+# the API, the safety invariants, the evidence contract and the 2.0 modules,
+# which must stay testable without a GPU or licensed datasets.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend, safety invariants, 2.0 engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-backend.txt
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements-backend.txt
+      - name: Backend and 2.0 tests
+        run: >
+          python -m pytest -q
+          tests/backend
+          tests/test_precision_engine.py
+          tests/test_quality_gate.py
+          tests/test_live_analyzer.py
+          tests/test_case_bundle_rgba_source.py
+          tests/test_trust_layer.py
+          tests/test_trust_bundle.py
+          tests/test_model_cards.py
+
+  frontend:
+    name: Frontend engines, types and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Precision, Quality Gate and LIVE cross-checks
+        run: npm test
+      - name: Typecheck and production build
+        run: npm run build

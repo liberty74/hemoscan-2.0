@@ -1,0 +1,31 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src
+
+WORKDIR /app
+
+RUN groupadd --gid 10001 hemoscan \
+    && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin hemoscan
+
+COPY requirements-backend.txt /app/requirements-backend.txt
+RUN python -m pip install --upgrade pip \
+    && python -m pip install -r /app/requirements-backend.txt
+
+COPY src /app/src
+COPY configs /app/configs
+COPY alembic /app/alembic
+COPY alembic.ini /app/alembic.ini
+COPY deploy_backend/api-entrypoint.sh /app/api-entrypoint.sh
+
+RUN chmod 0555 /app/api-entrypoint.sh \
+    && mkdir -p /app/data/uploads /app/reports \
+    && chown -R hemoscan:hemoscan /app
+
+USER hemoscan
+EXPOSE 8000
+
+ENTRYPOINT ["/app/api-entrypoint.sh"]

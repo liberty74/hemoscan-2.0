@@ -1,0 +1,155 @@
+{
+  "created_at_utc": "2026-07-13T16:01:05.843416+00:00",
+  "architecture": "mobilenet_v3_small",
+  "classes": [
+    "normal",
+    "oval"
+  ],
+  "train_class_counts": {
+    "normal": 775,
+    "oval": 775
+  },
+  "best_val_macro_f1": 1.0,
+  "test": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": [
+      [
+        166,
+        0
+      ],
+      [
+        0,
+        166
+      ]
+    ],
+    "per_class": [
+      {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 166
+      },
+      {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 166
+      }
+    ],
+    "loss": 0.00037559381499621935
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.00029917828430524096,
+      "train_loss": 0.08530286607232743,
+      "train_accuracy": 0.9580645161290322,
+      "train_macro_f1": 0.9580605884005786,
+      "val_loss": 0.025952004438625987,
+      "val_accuracy": 0.996969696969697,
+      "val_macro_f1": 0.9969696691429674
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.0002967221401100708,
+      "train_loss": 0.0006062829807906753,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 0.006897694956437176,
+      "val_accuracy": 0.996969696969697,
+      "val_macro_f1": 0.9969696691429674
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.00029265847744427303,
+      "train_loss": 0.0001929547561674702,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 0.0013857736504922452,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0002870318186463901,
+      "train_loss": 0.00018523834400444424,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 0.00024417205283746375,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0002799038105676658,
+      "train_loss": 0.00015915395915169715,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 5.172904242168773e-05,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.0002713525491562421,
+      "train_loss": 0.0017539921919910275,
+      "train_accuracy": 0.9993548387096775,
+      "train_macro_f1": 0.9993548169574084,
+      "val_loss": 0.0003900161520339845,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00026147172382160914,
+      "train_loss": 9.107914462795318e-05,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 5.932240322760084e-05,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.00025036959095382875,
+      "train_loss": 0.00010668124689670679,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 1.340420408268983e-05,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.000238167787843871,
+      "train_loss": 0.00029809176705421865,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 3.840726884941535e-05,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 10,
+      "learning_rate": 0.00022500000000000002,
+      "train_loss": 0.0001169109265011146,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 5.2726404233412305e-06,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 11,
+      "learning_rate": 0.0002110104964613701,
+      "train_loss": 2.7512029117467454e-05,
+      "train_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "val_loss": 2.9956075257525132e-06,
+      "val_accuracy": 1.0,
+      "val_macro_f1": 1.0
+    }
+  ],
+  "clinical_note": "Research model only. No clinical diagnostic use without independent validation."
+}

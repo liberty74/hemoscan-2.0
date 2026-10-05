@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 10,
+  "run_name": "10_oval_mobilenetv3_large",
+  "architecture": {
+    "architecture": "mobilenet_v3_large",
+    "initial_weights": "imagenet",
+    "trainable_policy": "last 24 backbone layers eligible; BatchNormalization frozen",
+    "backbone_layer_count": 188,
+    "trainable_parameter_count": 1102322,
+    "non_trainable_parameter_count": 1895952,
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_large include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "normal",
+    "oval"
+  ],
+  "class_to_index": {
+    "normal": 0,
+    "oval": 1
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_normal_oval_classification",
+  "dataset_manifest": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_normal_oval_classification\\dataset_manifest.json",
+  "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+  "split_class_counts": {
+    "train": {
+      "normal": 775,
+      "oval": 775
+    },
+    "val": {
+      "normal": 165,
+      "oval": 165
+    },
+    "test": {
+      "normal": 166,
+      "oval": 166
+    }
+  },
+  "training_class_weights": {
+    "normal": 1.0,
+    "oval": 1.0
+  },
+  "runtime": {
+    "tensorflow_version": "2.19.1",
+    "keras_version": "3.15.0",
+    "physical_gpus": [],
+    "selected_gpu": null,
+    "mixed_precision_policy": "float32",
+    "deterministic_ops": true
+  },
+  "training": {
+    "epochs_requested": 25,
+    "epochs_completed": 25,
+    "best_epoch_by_val_loss": 25,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "patience": 5,
+    "fine_tune_layers": 24,
+    "dropout": 0.3,
+    "seed": 42,
+    "cache_mode": "disk",
+    "cache_references": {
+      "train": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\10_oval_mobilenetv3_large\\train_14de392d3f11602c.cache",
+      "val": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\10_oval_mobilenetv3_large\\val_4846b951b6d739a2.cache",
+      "test": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\10_oval_mobilenetv3_large\\test_b992cfa4f0be8b32.cache"
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\10_oval_mobilenetv3_large\\best.keras",
+    "sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+    "selection_metric": "val_loss",
+    "selection_mode": "min"
+  },
+  "test": {
+    "keras_evaluate": {
+      "accuracy": 1.0,
+      "loss": 1.4335009836941026e-05
+    },
+    "classification": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 166
+        },
+        "oval": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 166
+        }
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0
+        ],
+        [
+          0,
+          166
+        ]
+      ]
+    }
+  },
+  "clinical_note": "Research-only morphology classifier. Training classes come from different image domains; an oval-like crop is not a confirmed hereditary diagnosis."
+}

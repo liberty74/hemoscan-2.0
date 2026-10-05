@@ -1,0 +1,900 @@
+{
+  "schema_version": "2.0.0",
+  "created_at_utc": "2026-07-23T13:28:41.760530+00:00",
+  "research_only": true,
+  "registry_path": "configs/model_registry.json",
+  "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+  "architecture": "twin_brain",
+  "decision_authority": "twin_brain_consensus",
+  "production_brains": [
+    "pytorch_brain",
+    "keras_brain"
+  ],
+  "silent_pilot_entry_ready": false,
+  "human_review_pilot_entry_ready": false,
+  "pilot_ready": false,
+  "clinical_use_ready": false,
+  "gates": [
+    {
+      "gate_id": "G0_registry_integrity",
+      "passed": true,
+      "evidence": "14 production artifacts verified against SHA-256; PyTorch and Keras Twin Brain contract valid."
+    },
+    {
+      "gate_id": "G1_data_integrity",
+      "passed": false,
+      "evidence": {
+        "leukemia_group_audit": {
+          "records": 10557,
+          "uid_token_definition": "first token after UID_ in source filename",
+          "unique_uid_tokens": 73,
+          "uid_tokens_in_multiple_splits": 72,
+          "uid_overlap_examples": {
+            "1": [
+              "test",
+              "train",
+              "val"
+            ],
+            "11": [
+              "test",
+              "train",
+              "val"
+            ],
+            "13": [
+              "test",
+              "train",
+              "val"
+            ],
+            "14": [
+              "test",
+              "train",
+              "val"
+            ],
+            "15": [
+              "test",
+              "train",
+              "val"
+            ],
+            "16": [
+              "test",
+              "train",
+              "val"
+            ],
+            "17": [
+              "test",
+              "train",
+              "val"
+            ],
+            "18": [
+              "test",
+              "train",
+              "val"
+            ],
+            "19": [
+              "test",
+              "train"
+            ],
+            "2": [
+              "test",
+              "train",
+              "val"
+            ],
+            "20": [
+              "test",
+              "train",
+              "val"
+            ],
+            "22": [
+              "test",
+              "train",
+              "val"
+            ],
+            "23": [
+              "test",
+              "train",
+              "val"
+            ],
+            "24": [
+              "test",
+              "train",
+              "val"
+            ],
+            "25": [
+              "test",
+              "train",
+              "val"
+            ],
+            "26": [
+              "test",
+              "train",
+              "val"
+            ],
+            "27": [
+              "test",
+              "train",
+              "val"
+            ],
+            "28": [
+              "test",
+              "train",
+              "val"
+            ],
+            "3": [
+              "test",
+              "train",
+              "val"
+            ],
+            "30": [
+              "test",
+              "train",
+              "val"
+            ]
+          },
+          "exact_sha256_in_multiple_splits": 0,
+          "interpretation": "A UID token may represent or correlate with a subject/source group. Its exact semantics must be confirmed from C-NMC documentation. Until then, overlap is treated as probable group leakage.",
+          "gate_passed": false
+        },
+        "required": [
+          "confirmed patient/source identifiers for every dataset",
+          "patient/source-wise locked splits",
+          "duplicate and near-duplicate audit across splits",
+          "immutable dataset versions and manifests"
+        ]
+      }
+    },
+    {
+      "gate_id": "G2_per_brain_offline_performance",
+      "passed": false,
+      "evidence": {
+        "oval_domain_confounding": "All normal crops come from BCCD and all oval crops from a separate Roboflow export. A high internal score can therefore reflect staining, background, resolution, or mask-rendering differences between sources rather than morphology alone.",
+        "anemia_sample_unit": "AneRBC-II RGB_segmented multi-cell field patch (306x320 before resizing), not an isolated individual RBC.",
+        "platelet_abnormal_ground_truth_available": false,
+        "wbc_formula_target_yolo_crop_transfer_validated": false,
+        "missing": [
+          "locked patient/source-wise test for every brain model",
+          "ROC-AUC and PR-AUC where applicable",
+          "calibration curve, ECE and Brier score",
+          "bootstrap confidence intervals",
+          "audited false-positive/false-negative case books",
+          "device/stain/operator/domain subgroup analysis"
+        ]
+      }
+    },
+    {
+      "gate_id": "G3_paired_same_evidence_validation",
+      "passed": false,
+      "missing": [
+        "locked paired cohort using identical canonical crops and patches",
+        "per-module agreement and threshold-split rates",
+        "paired false-positive and false-negative analysis",
+        "detector export parity acceptance study",
+        "error-correlation analysis between both brains"
+      ]
+    },
+    {
+      "gate_id": "G4_fusion_safety_and_end_to_end",
+      "passed": false,
+      "evidence": {
+        "implemented": [
+          "maximum-severity no-veto fusion",
+          "no cross-framework probability averaging",
+          "LLM status immutability contract",
+          "degraded single-brain failure policy",
+          "versioned Twin Brain JSON report"
+        ],
+        "missing": [
+          "CI evidence for the complete automated suite",
+          "fault-injection tests for every model/runtime failure",
+          "locked end-to-end acceptance cohort",
+          "formal review of all adequacy and disagreement thresholds"
+        ]
+      }
+    },
+    {
+      "gate_id": "G5_external_end_to_end_validation",
+      "passed": false,
+      "missing": [
+        "full-smear target-laboratory cohort",
+        "independent blinded morphology review",
+        "cross-microscope and cross-stain evaluation"
+      ]
+    },
+    {
+      "gate_id": "G6_prospective_silent_pilot",
+      "passed": false,
+      "missing": [
+        "approved protocol and responsible clinical owner",
+        "silent prospective cases with no workflow influence",
+        "turnaround-time, failure-rate and subgroup monitoring",
+        "predefined stop criteria and incident workflow"
+      ]
+    },
+    {
+      "gate_id": "G7_human_in_the_loop_research_pilot",
+      "passed": false,
+      "missing": [
+        "successful G0-G6 review",
+        "privacy, security and access-control approval",
+        "human factors/usability validation",
+        "medical, statistical, ethical and regulatory approval"
+      ]
+    }
+  ],
+  "current_brain_metrics": [
+    {
+      "model_id": "pt_0_yolo_bccd_detector",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+      "metrics": {
+        "evaluation_split": "validation",
+        "selection": "best observed validation mAP50-95 row",
+        "epoch": 33,
+        "precision": 0.85418,
+        "recall": 0.86572,
+        "map50": 0.91136,
+        "map50_95": 0.63369,
+        "independent_test_metrics_available": false,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_1_sickle_mobilenetv3_small",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9992242048099301,
+        "macro_f1": 0.9978684948994356,
+        "loss": 0.0040456887970610365,
+        "confusion_matrix": [
+          [
+            1158,
+            1
+          ],
+          [
+            0,
+            130
+          ]
+        ],
+        "per_class": [
+          {
+            "precision": 1.0,
+            "recall": 0.999137187230371,
+            "f1": 0.9995684074233924,
+            "support": 1159
+          },
+          {
+            "precision": 0.9923664122137404,
+            "recall": 1.0,
+            "f1": 0.9961685823754789,
+            "support": 130
+          }
+        ],
+        "best_validation_macro_f1": 1.0,
+        "positive_class": "sickle",
+        "true_positive": 130,
+        "false_negative": 0,
+        "false_positive": 1,
+        "true_negative": 1158,
+        "sensitivity": 1.0,
+        "specificity": 0.999137187230371,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_2_oval_mobilenetv3_small",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "loss": 0.00037559381499621935,
+        "confusion_matrix": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            166
+          ]
+        ],
+        "per_class": [
+          {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          },
+          {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          }
+        ],
+        "best_validation_macro_f1": 1.0,
+        "positive_class": "oval",
+        "true_positive": 166,
+        "false_negative": 0,
+        "false_positive": 0,
+        "true_negative": 166,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_3_anemia_mobilenetv3_small",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.8466666666666667,
+        "macro_f1": 0.844550830751901,
+        "loss": 0.32305924475193026,
+        "confusion_matrix": [
+          [
+            438,
+            162
+          ],
+          [
+            22,
+            578
+          ]
+        ],
+        "per_class": {
+          "Anemic": {
+            "precision": 0.9521739130434783,
+            "recall": 0.73,
+            "f1": 0.8264150943396226,
+            "support": 600
+          },
+          "Healthy": {
+            "precision": 0.7810810810810811,
+            "recall": 0.9633333333333334,
+            "f1": 0.8626865671641792,
+            "support": 600
+          }
+        },
+        "best_validation_macro_f1": 0.8757332855671489,
+        "positive_class": "Anemic",
+        "true_positive": 438,
+        "false_negative": 162,
+        "false_positive": 22,
+        "true_negative": 578,
+        "sensitivity": 0.73,
+        "specificity": 0.9633333333333334,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_4_leukemia_mobilenetv3_small",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9006622516556292,
+        "macro_f1": 0.8834696712455625,
+        "loss": 0.26442398832124825,
+        "confusion_matrix": [
+          [
+            679,
+            39
+          ],
+          [
+            66,
+            273
+          ]
+        ],
+        "per_class": {
+          "all": {
+            "precision": 0.9114093959731544,
+            "recall": 0.9456824512534819,
+            "f1": 0.9282296650717703,
+            "support": 718
+          },
+          "hem": {
+            "precision": 0.875,
+            "recall": 0.8053097345132744,
+            "f1": 0.8387096774193548,
+            "support": 339
+          }
+        },
+        "best_validation_macro_f1": 0.8750613273782335,
+        "positive_class": "all",
+        "true_positive": 679,
+        "false_negative": 39,
+        "false_positive": 66,
+        "true_negative": 273,
+        "sensitivity": 0.9456824512534819,
+        "specificity": 0.8053097345132744,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_5_wbc_formula_mobilenetv3_small",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9924458962841977,
+        "balanced_accuracy": 0.972973322894634,
+        "macro_precision": 0.9797252393344295,
+        "macro_recall": 0.972973322894634,
+        "macro_f1": 0.9762046964485591,
+        "loss": 0.026809719711753693,
+        "confusion_matrix": [
+          [
+            44,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            139,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1148,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            16,
+            264,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            3266
+          ]
+        ],
+        "per_class": {
+          "Basophil": {
+            "precision": 0.9565217391304348,
+            "recall": 0.9565217391304348,
+            "f1": 0.9565217391304348,
+            "support": 46
+          },
+          "Eosinophil": {
+            "precision": 0.9858156028368794,
+            "recall": 0.9928571428571429,
+            "f1": 0.9893238434163701,
+            "support": 140
+          },
+          "Lymphocyte": {
+            "precision": 0.9845626072041166,
+            "recall": 0.9939393939393939,
+            "f1": 0.9892287806979749,
+            "support": 1155
+          },
+          "Monocyte": {
+            "precision": 0.974169741697417,
+            "recall": 0.9230769230769231,
+            "f1": 0.947935368043088,
+            "support": 286
+          },
+          "Neutrophil": {
+            "precision": 0.9975565058032987,
+            "recall": 0.9984714154692754,
+            "f1": 0.9980137509549275,
+            "support": 3271
+          }
+        },
+        "best_validation_macro_f1": 0.9764638161080473,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "pt_6_platelet_autoencoder",
+      "brain_id": "pytorch_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+      "metrics": {
+        "evaluation_split": "reference-only validation/test",
+        "best_val_reconstruction_mse": 0.0013095374758306303,
+        "anomaly_threshold": 0.0039094636682421,
+        "threshold_percentile": 99.0,
+        "validation_reference_errors": {
+          "count": 38,
+          "mean": 0.00130953753097473,
+          "std": 0.0007255756009485376,
+          "min": 0.00048390228766947985,
+          "median": 0.0011334905284456909,
+          "p95": 0.0025673125172033895,
+          "p99": 0.0039094636682421,
+          "max": 0.004368320573121309,
+          "above_threshold_count": 1,
+          "above_threshold_fraction": 0.02631578947368421
+        },
+        "test_reference_errors": {
+          "count": 35,
+          "mean": 0.0015803771675564349,
+          "std": 0.0015691577950786488,
+          "min": 0.0005519320839084685,
+          "median": 0.0009892515372484922,
+          "p95": 0.005923962872475385,
+          "p99": 0.006600809004157778,
+          "max": 0.006895711179822683,
+          "above_threshold_count": 3,
+          "above_threshold_fraction": 0.08571428571428572
+        },
+        "abnormal_ground_truth_available": false,
+        "sensitivity_specificity_available": false,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_8_yolo_saved_model",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+      "metrics": {
+        "evaluation_split": "export smoke test only",
+        "tensorflow_version": "2.19.1",
+        "finite_smoke_outputs": true,
+        "independent_detection_metrics_available": false,
+        "numerical_equivalence_to_source_validated": false,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_9_sickle_mobilenetv3_large",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9945694336695112,
+        "balanced_accuracy": 0.9901506603836199,
+        "macro_precision": 0.9803379556156828,
+        "macro_recall": 0.9901506603836199,
+        "macro_f1": 0.9851801361594494,
+        "confusion_matrix": [
+          [
+            1154,
+            5
+          ],
+          [
+            2,
+            128
+          ]
+        ],
+        "per_class": {
+          "normal": {
+            "precision": 0.9982698961937716,
+            "recall": 0.9956859361518551,
+            "f1": 0.9969762419006479,
+            "support": 1159
+          },
+          "sickle": {
+            "precision": 0.9624060150375939,
+            "recall": 0.9846153846153847,
+            "f1": 0.973384030418251,
+            "support": 130
+          }
+        },
+        "positive_class": "sickle",
+        "true_positive": 128,
+        "false_negative": 2,
+        "false_positive": 5,
+        "true_negative": 1154,
+        "sensitivity": 0.9846153846153847,
+        "specificity": 0.9956859361518551,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_10_oval_mobilenetv3_large",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "confusion_matrix": [
+          [
+            166,
+            0
+          ],
+          [
+            0,
+            166
+          ]
+        ],
+        "per_class": {
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          },
+          "oval": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 166
+          }
+        },
+        "positive_class": "oval",
+        "true_positive": 166,
+        "false_negative": 0,
+        "false_positive": 0,
+        "true_negative": 166,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_11_anemia_mobilenetv3_small",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.6825,
+        "balanced_accuracy": 0.6825,
+        "macro_precision": 0.6938196032155763,
+        "macro_recall": 0.6825,
+        "macro_f1": 0.677795591888511,
+        "confusion_matrix": [
+          [
+            337,
+            263
+          ],
+          [
+            118,
+            482
+          ]
+        ],
+        "per_class": {
+          "Anemic": {
+            "precision": 0.7406593406593407,
+            "recall": 0.5616666666666666,
+            "f1": 0.6388625592417062,
+            "support": 600
+          },
+          "Healthy": {
+            "precision": 0.6469798657718121,
+            "recall": 0.8033333333333333,
+            "f1": 0.7167286245353159,
+            "support": 600
+          }
+        },
+        "positive_class": "Anemic",
+        "true_positive": 337,
+        "false_negative": 263,
+        "false_positive": 118,
+        "true_negative": 482,
+        "sensitivity": 0.5616666666666666,
+        "specificity": 0.8033333333333333,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_12_leukemia_densenet121",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.7417218543046358,
+        "balanced_accuracy": 0.7530546174641128,
+        "macro_precision": 0.7236479960494688,
+        "macro_recall": 0.7530546174641128,
+        "macro_f1": 0.7261567077423855,
+        "confusion_matrix": [
+          [
+            518,
+            200
+          ],
+          [
+            73,
+            266
+          ]
+        ],
+        "per_class": {
+          "all": {
+            "precision": 0.8764805414551607,
+            "recall": 0.7214484679665738,
+            "f1": 0.7914438502673797,
+            "support": 718
+          },
+          "hem": {
+            "precision": 0.5708154506437768,
+            "recall": 0.7846607669616519,
+            "f1": 0.6608695652173913,
+            "support": 339
+          }
+        },
+        "positive_class": "all",
+        "true_positive": 518,
+        "false_negative": 200,
+        "false_positive": 73,
+        "true_negative": 266,
+        "sensitivity": 0.7214484679665738,
+        "specificity": 0.7846607669616519,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+      "metrics": {
+        "evaluation_split": "test",
+        "accuracy": 0.9759085340955492,
+        "balanced_accuracy": 0.9829727940458606,
+        "macro_precision": 0.8785839519557601,
+        "macro_recall": 0.9829727940458606,
+        "macro_f1": 0.9203020602122762,
+        "confusion_matrix": [
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            138,
+            0,
+            2,
+            0
+          ],
+          [
+            8,
+            0,
+            1126,
+            20,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            280,
+            2
+          ],
+          [
+            20,
+            3,
+            14,
+            44,
+            3190
+          ]
+        ],
+        "per_class": {
+          "Basophil": {
+            "precision": 0.6216216216216216,
+            "recall": 1.0,
+            "f1": 0.7666666666666667,
+            "support": 46
+          },
+          "Eosinophil": {
+            "precision": 0.9787234042553191,
+            "recall": 0.9857142857142858,
+            "f1": 0.9822064056939502,
+            "support": 140
+          },
+          "Lymphocyte": {
+            "precision": 0.9842657342657343,
+            "recall": 0.9748917748917749,
+            "f1": 0.9795563288386255,
+            "support": 1155
+          },
+          "Monocyte": {
+            "precision": 0.8092485549132948,
+            "recall": 0.9790209790209791,
+            "f1": 0.8860759493670888,
+            "support": 286
+          },
+          "Neutrophil": {
+            "precision": 0.9990604447228312,
+            "recall": 0.9752369306022624,
+            "f1": 0.9870049504950495,
+            "support": 3271
+          }
+        },
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    },
+    {
+      "model_id": "keras_14_platelet_autoencoder",
+      "brain_id": "keras_brain",
+      "version": "1.0.0",
+      "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+      "metrics": {
+        "evaluation_split": "reference-only validation/test",
+        "threshold": {
+          "schema_version": "1.0.0",
+          "score": "per-image mean squared reconstruction error over H,W,C",
+          "higher_is_more_outlying": true,
+          "value": 0.0062902491306886105,
+          "percentile": 99.0,
+          "calibration_count": 38,
+          "calibration_split": "validation reference only",
+          "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+          "preprocessing": {
+            "image_size": 64,
+            "channels": 3,
+            "input_range": [
+              0.0,
+              1.0
+            ]
+          },
+          "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+        },
+        "validation_reference_errors": {
+          "count": 38,
+          "mean": 0.0025841817903136345,
+          "std": 0.0012573693878071045,
+          "min": 0.0008097491227090359,
+          "p50": 0.002333151176571846,
+          "p95": 0.0053587151691317555,
+          "p99": 0.0062902491306886105,
+          "max": 0.006731582805514336
+        },
+        "test_reference_errors": {
+          "count": 35,
+          "mean": 0.0028861666331067683,
+          "std": 0.002629912355740767,
+          "min": 0.0008212833781726658,
+          "p50": 0.0018643448129296303,
+          "p95": 0.009605081100016831,
+          "p99": 0.011184820253401988,
+          "max": 0.011850767768919468
+        },
+        "test_reference_above_threshold": {
+          "count": 3,
+          "percent": 8.571428571428571
+        },
+        "abnormal_ground_truth_available": false,
+        "sensitivity_specificity_available": false,
+        "clinical_validation": "not_established"
+      },
+      "clinical_validation": "not_established"
+    }
+  ],
+  "release_decision": "BLOCKED_FOR_CLINICAL_PILOT",
+  "next_required_action": "Rebuild C-NMC group-wise using a confirmed patient/source identifier, then retrain and re-evaluate both leukemia brain models #4 and #12 on a locked test cohort."
+}

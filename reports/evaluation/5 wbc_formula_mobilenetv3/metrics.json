@@ -1,0 +1,246 @@
+{
+  "created_at_utc": "2026-07-14T09:20:32.121176+00:00",
+  "architecture": "mobilenet_v3_small",
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "classes": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+  ],
+  "class_to_idx": {
+    "Basophil": 0,
+    "Eosinophil": 1,
+    "Lymphocyte": 2,
+    "Monocyte": 3,
+    "Neutrophil": 4
+  },
+  "split_sizes": {
+    "train": 18763,
+    "val": 2344,
+    "test": 4898
+  },
+  "split_class_counts": {
+    "train": {
+      "Basophil": 479,
+      "Eosinophil": 1663,
+      "Lymphocyte": 4020,
+      "Monocyte": 963,
+      "Neutrophil": 11638
+    },
+    "val": {
+      "Basophil": 21,
+      "Eosinophil": 59,
+      "Lymphocyte": 587,
+      "Monocyte": 132,
+      "Neutrophil": 1545
+    },
+    "test": {
+      "Basophil": 46,
+      "Eosinophil": 140,
+      "Lymphocyte": 1155,
+      "Monocyte": 286,
+      "Neutrophil": 3271
+    }
+  },
+  "training_class_weights": {
+    "Basophil": 7.834237995824635,
+    "Eosinophil": 2.256524353577871,
+    "Lymphocyte": 0.9334825870646766,
+    "Monocyte": 3.896780893042575,
+    "Neutrophil": 0.32244371885203643
+  },
+  "best_epoch": 4,
+  "best_val_macro_f1": 0.9764638161080473,
+  "test": {
+    "accuracy": 0.9924458962841977,
+    "balanced_accuracy": 0.972973322894634,
+    "macro_precision": 0.9797252393344295,
+    "macro_recall": 0.972973322894634,
+    "macro_f1": 0.9762046964485591,
+    "confusion_matrix": [
+      [
+        44,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        139,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1148,
+        4,
+        1
+      ],
+      [
+        0,
+        0,
+        16,
+        264,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        3266
+      ]
+    ],
+    "per_class": {
+      "Basophil": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9565217391304348,
+        "f1": 0.9565217391304348,
+        "support": 46
+      },
+      "Eosinophil": {
+        "precision": 0.9858156028368794,
+        "recall": 0.9928571428571429,
+        "f1": 0.9893238434163701,
+        "support": 140
+      },
+      "Lymphocyte": {
+        "precision": 0.9845626072041166,
+        "recall": 0.9939393939393939,
+        "f1": 0.9892287806979749,
+        "support": 1155
+      },
+      "Monocyte": {
+        "precision": 0.974169741697417,
+        "recall": 0.9230769230769231,
+        "f1": 0.947935368043088,
+        "support": 286
+      },
+      "Neutrophil": {
+        "precision": 0.9975565058032987,
+        "recall": 0.9984714154692754,
+        "f1": 0.9980137509549275,
+        "support": 3271
+      }
+    },
+    "loss": 0.026809719711753693
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.00029815325108927063,
+      "train_loss": 0.22275497603458455,
+      "train_accuracy": 0.9336993018174066,
+      "train_balanced_accuracy": 0.9191536609925736,
+      "train_macro_f1": 0.8652815295362668,
+      "val_loss": 0.07271792996769429,
+      "val_accuracy": 0.9722696245733788,
+      "val_balanced_accuracy": 0.9800593069511876,
+      "val_macro_f1": 0.936632072263726
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.00029265847744427303,
+      "train_loss": 0.07126090768580735,
+      "train_accuracy": 0.9784149656238341,
+      "train_balanced_accuracy": 0.976532921976726,
+      "train_macro_f1": 0.9561993243430799,
+      "val_loss": 0.03622074544684006,
+      "val_accuracy": 0.9914675767918089,
+      "val_balanced_accuracy": 0.9721253438264291,
+      "val_macro_f1": 0.955381469268907
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0002836509786282552,
+      "train_loss": 0.06886830920086887,
+      "train_accuracy": 0.9784682620050099,
+      "train_balanced_accuracy": 0.9747915269580117,
+      "train_macro_f1": 0.9529585183620437,
+      "val_loss": 0.029153854404691017,
+      "val_accuracy": 0.9910409556313993,
+      "val_balanced_accuracy": 0.9791089560514422,
+      "val_macro_f1": 0.9689896616945383
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0002713525491562421,
+      "train_loss": 0.049037811579120696,
+      "train_accuracy": 0.9842242711719874,
+      "train_balanced_accuracy": 0.9830201894161956,
+      "train_macro_f1": 0.9670949973877991,
+      "val_loss": 0.025492213741397096,
+      "val_accuracy": 0.9944539249146758,
+      "val_balanced_accuracy": 0.9804489783949213,
+      "val_macro_f1": 0.9764638161080473
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0002560660171779821,
+      "train_loss": 0.0332548908201648,
+      "train_accuracy": 0.9902467622448435,
+      "train_balanced_accuracy": 0.9894197816697778,
+      "train_macro_f1": 0.979883698108884,
+      "val_loss": 0.022939320215840383,
+      "val_accuracy": 0.9957337883959044,
+      "val_balanced_accuracy": 0.9840977085797713,
+      "val_macro_f1": 0.9756734545460567
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.000238167787843871,
+      "train_loss": 0.0377738409112902,
+      "train_accuracy": 0.9887544635719234,
+      "train_balanced_accuracy": 0.9872412204113704,
+      "train_macro_f1": 0.9747705617533573,
+      "val_loss": 0.029411313384345727,
+      "val_accuracy": 0.9944539249146758,
+      "val_balanced_accuracy": 0.9734034907344918,
+      "val_macro_f1": 0.9714134139902997
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00021809857496093204,
+      "train_loss": 0.033678115776186866,
+      "train_accuracy": 0.9892874273836807,
+      "train_balanced_accuracy": 0.98919590205115,
+      "train_macro_f1": 0.9784651737332449,
+      "val_loss": 0.03618590292858347,
+      "val_accuracy": 0.9927474402730375,
+      "val_balanced_accuracy": 0.9712887240404097,
+      "val_macro_f1": 0.9639007376180684
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.00019635254915624216,
+      "train_loss": 0.0253707178130258,
+      "train_accuracy": 0.9928049885412781,
+      "train_balanced_accuracy": 0.9922187169309037,
+      "train_macro_f1": 0.9851927175930489,
+      "val_loss": 0.02768174991572244,
+      "val_accuracy": 0.9940273037542662,
+      "val_balanced_accuracy": 0.9805307942211015,
+      "val_macro_f1": 0.9741633931915109
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.00017346516975603468,
+      "train_loss": 0.026977341996786253,
+      "train_accuracy": 0.9916324681554123,
+      "train_balanced_accuracy": 0.990273530814316,
+      "train_macro_f1": 0.9806105958078056,
+      "val_loss": 0.031608573506844,
+      "val_accuracy": 0.9931740614334471,
+      "val_balanced_accuracy": 0.9674206728089396,
+      "val_macro_f1": 0.9693257241298507
+    }
+  ],
+  "sample_unit": "expert_annotated_isolated_wbc_crop",
+  "clinical_note": "Research-only closed-set classifier of five WBC differential types. Patient-level internal test metrics do not validate deployment on BCCD YOLO crops, absolute counts, or clinical differential percentages."
+}

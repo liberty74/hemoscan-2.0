@@ -1,0 +1,1506 @@
+{
+  "schema_version": "1.1.0",
+  "created_at_utc": "2026-07-14T10:14:55.244856+00:00",
+  "system": "HemoScan AI research supervisor",
+  "research_only": true,
+  "input": {
+    "path": "C:\\Users\\admin\\Downloads\\my_blood_smear.jpg",
+    "sha256": "755e14516780d5004727cd92f5f9fc066609aacd0a9aa2f900661f84294ccf14",
+    "width_px": 1397,
+    "height_px": 874
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce GTX 1650"
+  },
+  "models": {
+    "detector": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\bccd_yolov8n_baseline\\weights\\best.pt",
+      "sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+      "classes": {
+        "0": "RBC",
+        "1": "WBC",
+        "2": "Platelets"
+      }
+    },
+    "sickle": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\1 (Детектор серповидных клеток)\\best.pt",
+      "sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+      "architecture": "mobilenet_v3_small",
+      "task": null,
+      "class_names": [
+        "normal",
+        "sickle"
+      ],
+      "class_to_idx": {
+        "normal": 0,
+        "sickle": 1
+      },
+      "image_size": 128,
+      "training_best_validation_metric": 1.0
+    },
+    "oval": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\2 (Детектор шаров и овалов)\\best.pt",
+      "sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+      "architecture": "mobilenet_v3_small",
+      "task": "normal_vs_ovalocyte_rbc_shape_classification",
+      "class_names": [
+        "normal",
+        "oval"
+      ],
+      "class_to_idx": {
+        "normal": 0,
+        "oval": 1
+      },
+      "image_size": 128,
+      "training_best_validation_metric": 1.0
+    },
+    "anemia": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\3anemia_mobilenetv3\\best.pt",
+      "sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+      "architecture": "mobilenet_v3_small",
+      "task": "anerbc_ii_anemic_vs_healthy_rgb_patch_classification",
+      "class_names": [
+        "Anemic",
+        "Healthy"
+      ],
+      "class_to_idx": {
+        "Anemic": 0,
+        "Healthy": 1
+      },
+      "image_size": 128,
+      "training_best_validation_metric": 0.8757332855671489
+    },
+    "leukemia": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\4 leukemia_mobilenetv3\\best.pt",
+      "sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+      "architecture": "mobilenet_v3_small",
+      "task": "c_nmc_all_vs_hem_cell_classification",
+      "class_names": [
+        "all",
+        "hem"
+      ],
+      "class_to_idx": {
+        "all": 0,
+        "hem": 1
+      },
+      "image_size": 128,
+      "training_best_validation_metric": 0.8750613273782335
+    },
+    "wbc_formula": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\5 wbc_formula_mobilenetv3\\best.pt",
+      "sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+      "architecture": "mobilenet_v3_small",
+      "task": "five_class_wbc_differential_classification",
+      "class_names": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "class_to_idx": {
+        "Basophil": 0,
+        "Eosinophil": 1,
+        "Lymphocyte": 2,
+        "Monocyte": 3,
+        "Neutrophil": 4
+      },
+      "image_size": 128,
+      "training_best_validation_metric": 0.9764638161080473
+    },
+    "platelets": {
+      "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\6 platelets_nn\\best.pt",
+      "sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+      "architecture": "platelet_conv_autoencoder_v1",
+      "task": "one_class_platelet_appearance_anomaly_detection",
+      "image_size": 64,
+      "anomaly_threshold": 0.0039094636682421,
+      "threshold_percentile": 99.0
+    }
+  },
+  "thresholds": {
+    "detector_confidence": 0.25,
+    "sickle_probability": 0.5,
+    "oval_probability": 0.5,
+    "anemia_patch_probability": 0.5,
+    "leukemia_review_probability": 0.5,
+    "leukemia_red_probability": 0.5,
+    "leukemia_formula_gate_probability": 0.5,
+    "wbc_formula_min_confidence": 0.5,
+    "rbc_warning_percent": 5.0,
+    "rbc_critical_percent": 30.0,
+    "anemia_warning_percent": 30.0,
+    "anemia_critical_percent": 80.0,
+    "platelet_warning_percent": 10.0,
+    "platelet_critical_percent": 50.0
+  },
+  "detector": {
+    "total_detections": 37,
+    "counts": {
+      "RBC": 29,
+      "WBC": 7,
+      "Platelets": 1
+    }
+  },
+  "modules": {
+    "rbc_shape": {
+      "rbc_count": 29,
+      "detected_but_unreadable_crop_count": 0,
+      "sickle": {
+        "probability_threshold": 0.5,
+        "candidate_count": 6,
+        "candidate_percent": 20.689655172413794
+      },
+      "oval": {
+        "probability_threshold": 0.5,
+        "candidate_count": 4,
+        "candidate_percent": 13.793103448275861
+      },
+      "cells": [
+        {
+          "cell_id": "RBC_0001",
+          "bbox_xyxy": [
+            557,
+            354,
+            663,
+            466
+          ],
+          "detector_confidence": 0.8900654911994934,
+          "sickle_probability": 0.013623706996440887,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.007388676051050425,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0002",
+          "bbox_xyxy": [
+            276,
+            209,
+            390,
+            347
+          ],
+          "detector_confidence": 0.8611080646514893,
+          "sickle_probability": 0.895613968372345,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.010662808082997799,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0003",
+          "bbox_xyxy": [
+            443,
+            314,
+            551,
+            429
+          ],
+          "detector_confidence": 0.839562177658081,
+          "sickle_probability": 6.895198748679832e-05,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.31607893109321594,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0004",
+          "bbox_xyxy": [
+            67,
+            213,
+            172,
+            318
+          ],
+          "detector_confidence": 0.8288489580154419,
+          "sickle_probability": 0.012932933866977692,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.2711069583892822,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0005",
+          "bbox_xyxy": [
+            1145,
+            14,
+            1248,
+            113
+          ],
+          "detector_confidence": 0.7899795770645142,
+          "sickle_probability": 0.11581064015626907,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.014364656992256641,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0006",
+          "bbox_xyxy": [
+            145,
+            336,
+            287,
+            447
+          ],
+          "detector_confidence": 0.7674496173858643,
+          "sickle_probability": 0.9421085715293884,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.3030094504356384,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0007",
+          "bbox_xyxy": [
+            845,
+            162,
+            952,
+            266
+          ],
+          "detector_confidence": 0.7295578122138977,
+          "sickle_probability": 0.3023911118507385,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.002596031641587615,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0008",
+          "bbox_xyxy": [
+            66,
+            746,
+            172,
+            843
+          ],
+          "detector_confidence": 0.725040853023529,
+          "sickle_probability": 0.9525079727172852,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.12934772670269012,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0009",
+          "bbox_xyxy": [
+            995,
+            48,
+            1101,
+            145
+          ],
+          "detector_confidence": 0.7023197412490845,
+          "sickle_probability": 0.5104964971542358,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.004876886960119009,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0010",
+          "bbox_xyxy": [
+            693,
+            323,
+            796,
+            425
+          ],
+          "detector_confidence": 0.6987892985343933,
+          "sickle_probability": 0.37221989035606384,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.009577910415828228,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0011",
+          "bbox_xyxy": [
+            0,
+            31,
+            136,
+            142
+          ],
+          "detector_confidence": 0.6950967907905579,
+          "sickle_probability": 0.9942697286605835,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.15335887670516968,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0012",
+          "bbox_xyxy": [
+            45,
+            418,
+            182,
+            533
+          ],
+          "detector_confidence": 0.6844964027404785,
+          "sickle_probability": 0.009764972142875195,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.7781281471252441,
+          "oval_predicted_class": "oval",
+          "oval_candidate": true
+        },
+        {
+          "cell_id": "RBC_0013",
+          "bbox_xyxy": [
+            135,
+            670,
+            232,
+            774
+          ],
+          "detector_confidence": 0.674015462398529,
+          "sickle_probability": 0.03792804479598999,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.5501391887664795,
+          "oval_predicted_class": "oval",
+          "oval_candidate": true
+        },
+        {
+          "cell_id": "RBC_0014",
+          "bbox_xyxy": [
+            1007,
+            738,
+            1117,
+            851
+          ],
+          "detector_confidence": 0.6712028980255127,
+          "sickle_probability": 0.11476478725671768,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.0378924235701561,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0015",
+          "bbox_xyxy": [
+            355,
+            456,
+            450,
+            562
+          ],
+          "detector_confidence": 0.6631672382354736,
+          "sickle_probability": 0.008728266693651676,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.0119842030107975,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0016",
+          "bbox_xyxy": [
+            737,
+            22,
+            880,
+            125
+          ],
+          "detector_confidence": 0.6419495344161987,
+          "sickle_probability": 0.14999768137931824,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.07201425731182098,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0017",
+          "bbox_xyxy": [
+            0,
+            173,
+            86,
+            275
+          ],
+          "detector_confidence": 0.6037507057189941,
+          "sickle_probability": 0.05215838924050331,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.016434572637081146,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0018",
+          "bbox_xyxy": [
+            1043,
+            525,
+            1170,
+            664
+          ],
+          "detector_confidence": 0.5624496936798096,
+          "sickle_probability": 0.07309852540493011,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.10026028007268906,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0019",
+          "bbox_xyxy": [
+            0,
+            600,
+            68,
+            729
+          ],
+          "detector_confidence": 0.5337207317352295,
+          "sickle_probability": 0.00847840216010809,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.7588012218475342,
+          "oval_predicted_class": "oval",
+          "oval_candidate": true
+        },
+        {
+          "cell_id": "RBC_0020",
+          "bbox_xyxy": [
+            975,
+            573,
+            1080,
+            683
+          ],
+          "detector_confidence": 0.5336825251579285,
+          "sickle_probability": 0.10021623969078064,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.31619107723236084,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0021",
+          "bbox_xyxy": [
+            314,
+            610,
+            411,
+            708
+          ],
+          "detector_confidence": 0.5097670555114746,
+          "sickle_probability": 0.007331598084419966,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.07126733660697937,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0022",
+          "bbox_xyxy": [
+            376,
+            231,
+            496,
+            358
+          ],
+          "detector_confidence": 0.4974516034126282,
+          "sickle_probability": 0.0015129382954910398,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.0018494504038244486,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0023",
+          "bbox_xyxy": [
+            671,
+            549,
+            783,
+            662
+          ],
+          "detector_confidence": 0.49733710289001465,
+          "sickle_probability": 8.563707524444908e-06,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.04986590892076492,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0024",
+          "bbox_xyxy": [
+            0,
+            305,
+            57,
+            409
+          ],
+          "detector_confidence": 0.2974359691143036,
+          "sickle_probability": 0.14435982704162598,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.609117329120636,
+          "oval_predicted_class": "oval",
+          "oval_candidate": true
+        },
+        {
+          "cell_id": "RBC_0025",
+          "bbox_xyxy": [
+            440,
+            416,
+            580,
+            526
+          ],
+          "detector_confidence": 0.2880479097366333,
+          "sickle_probability": 0.0026214411482214928,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.17902764678001404,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0026",
+          "bbox_xyxy": [
+            185,
+            509,
+            275,
+            597
+          ],
+          "detector_confidence": 0.286215603351593,
+          "sickle_probability": 0.004801641218364239,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.03240552172064781,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0027",
+          "bbox_xyxy": [
+            528,
+            511,
+            644,
+            639
+          ],
+          "detector_confidence": 0.2815133333206177,
+          "sickle_probability": 0.010013571009039879,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.007093861699104309,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0028",
+          "bbox_xyxy": [
+            1078,
+            5,
+            1157,
+            120
+          ],
+          "detector_confidence": 0.2610308527946472,
+          "sickle_probability": 0.39036691188812256,
+          "sickle_predicted_class": "normal",
+          "sickle_candidate": false,
+          "oval_probability": 0.043365802615880966,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        },
+        {
+          "cell_id": "RBC_0029",
+          "bbox_xyxy": [
+            1341,
+            650,
+            1397,
+            779
+          ],
+          "detector_confidence": 0.25434133410453796,
+          "sickle_probability": 0.9979129433631897,
+          "sickle_predicted_class": "sickle",
+          "sickle_candidate": true,
+          "oval_probability": 0.003721708431839943,
+          "oval_predicted_class": "normal",
+          "oval_candidate": false
+        }
+      ]
+    },
+    "anemia_patches": {
+      "patch_size": 128,
+      "selection_rule": "Non-overlapping 128x128 grid after white right/bottom padding; select patches containing at least one YOLO RBC centre.",
+      "selected_patch_count": 24,
+      "anemic_probability_threshold": 0.5,
+      "anemic_candidate_count": 10,
+      "anemic_candidate_percent": 41.666666666666664,
+      "mean_anemic_probability": 0.4101413168633978,
+      "patches": [
+        {
+          "patch_id": "patch_r00_c00",
+          "grid_row": 0,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0011"
+          ],
+          "anemic_probability": 0.33163362741470337,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r00_c06",
+          "grid_row": 0,
+          "grid_col": 6,
+          "bbox_xyxy": [
+            768,
+            0,
+            896,
+            128
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0016"
+          ],
+          "anemic_probability": 0.6320061087608337,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r00_c08",
+          "grid_row": 0,
+          "grid_col": 8,
+          "bbox_xyxy": [
+            1024,
+            0,
+            1152,
+            128
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0009",
+            "RBC_0028"
+          ],
+          "anemic_probability": 0.48993054032325745,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r00_c09",
+          "grid_row": 0,
+          "grid_col": 9,
+          "bbox_xyxy": [
+            1152,
+            0,
+            1280,
+            128
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0005"
+          ],
+          "anemic_probability": 0.29052773118019104,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r01_c00",
+          "grid_row": 1,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            128,
+            128,
+            256
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0017"
+          ],
+          "anemic_probability": 0.20745545625686646,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r01_c07",
+          "grid_row": 1,
+          "grid_col": 7,
+          "bbox_xyxy": [
+            896,
+            128,
+            1024,
+            256
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0007"
+          ],
+          "anemic_probability": 0.760205864906311,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r02_c00",
+          "grid_row": 2,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            256,
+            128,
+            384
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0004",
+            "RBC_0024"
+          ],
+          "anemic_probability": 0.6256382465362549,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r02_c02",
+          "grid_row": 2,
+          "grid_col": 2,
+          "bbox_xyxy": [
+            256,
+            256,
+            384,
+            384
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0002"
+          ],
+          "anemic_probability": 0.15707220137119293,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r02_c03",
+          "grid_row": 2,
+          "grid_col": 3,
+          "bbox_xyxy": [
+            384,
+            256,
+            512,
+            384
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0003",
+            "RBC_0022"
+          ],
+          "anemic_probability": 0.5397111177444458,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r02_c05",
+          "grid_row": 2,
+          "grid_col": 5,
+          "bbox_xyxy": [
+            640,
+            256,
+            768,
+            384
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0010"
+          ],
+          "anemic_probability": 0.38760340213775635,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r03_c00",
+          "grid_row": 3,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            384,
+            128,
+            512
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0012"
+          ],
+          "anemic_probability": 0.29206499457359314,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r03_c01",
+          "grid_row": 3,
+          "grid_col": 1,
+          "bbox_xyxy": [
+            128,
+            384,
+            256,
+            512
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0006"
+          ],
+          "anemic_probability": 0.5476455092430115,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r03_c03",
+          "grid_row": 3,
+          "grid_col": 3,
+          "bbox_xyxy": [
+            384,
+            384,
+            512,
+            512
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0015",
+            "RBC_0025"
+          ],
+          "anemic_probability": 0.2140335589647293,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r03_c04",
+          "grid_row": 3,
+          "grid_col": 4,
+          "bbox_xyxy": [
+            512,
+            384,
+            640,
+            512
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0001"
+          ],
+          "anemic_probability": 0.5393471717834473,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r04_c01",
+          "grid_row": 4,
+          "grid_col": 1,
+          "bbox_xyxy": [
+            128,
+            512,
+            256,
+            640
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0026"
+          ],
+          "anemic_probability": 0.3970467746257782,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r04_c04",
+          "grid_row": 4,
+          "grid_col": 4,
+          "bbox_xyxy": [
+            512,
+            512,
+            640,
+            640
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0027"
+          ],
+          "anemic_probability": 0.50244140625,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r04_c05",
+          "grid_row": 4,
+          "grid_col": 5,
+          "bbox_xyxy": [
+            640,
+            512,
+            768,
+            640
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0023"
+          ],
+          "anemic_probability": 0.5975931882858276,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r04_c08",
+          "grid_row": 4,
+          "grid_col": 8,
+          "bbox_xyxy": [
+            1024,
+            512,
+            1152,
+            640
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0018",
+            "RBC_0020"
+          ],
+          "anemic_probability": 0.23974962532520294,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r05_c00",
+          "grid_row": 5,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            640,
+            128,
+            768
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0019"
+          ],
+          "anemic_probability": 0.5899083614349365,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        },
+        {
+          "patch_id": "patch_r05_c01",
+          "grid_row": 5,
+          "grid_col": 1,
+          "bbox_xyxy": [
+            128,
+            640,
+            256,
+            768
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0013"
+          ],
+          "anemic_probability": 0.46194204688072205,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r05_c02",
+          "grid_row": 5,
+          "grid_col": 2,
+          "bbox_xyxy": [
+            256,
+            640,
+            384,
+            768
+          ],
+          "valid_image_fraction": 1.0,
+          "rbc_detection_ids": [
+            "RBC_0021"
+          ],
+          "anemic_probability": 0.20601409673690796,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r05_c10",
+          "grid_row": 5,
+          "grid_col": 10,
+          "bbox_xyxy": [
+            1280,
+            640,
+            1397,
+            768
+          ],
+          "valid_image_fraction": 0.9140625,
+          "rbc_detection_ids": [
+            "RBC_0029"
+          ],
+          "anemic_probability": 0.08321738988161087,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r06_c00",
+          "grid_row": 6,
+          "grid_col": 0,
+          "bbox_xyxy": [
+            0,
+            768,
+            128,
+            874
+          ],
+          "valid_image_fraction": 0.828125,
+          "rbc_detection_ids": [
+            "RBC_0008"
+          ],
+          "anemic_probability": 0.18765316903591156,
+          "predicted_class": "Healthy",
+          "anemic_candidate": false
+        },
+        {
+          "patch_id": "patch_r06_c08",
+          "grid_row": 6,
+          "grid_col": 8,
+          "bbox_xyxy": [
+            1024,
+            768,
+            1152,
+            874
+          ],
+          "valid_image_fraction": 0.828125,
+          "rbc_detection_ids": [
+            "RBC_0014"
+          ],
+          "anemic_probability": 0.5629500150680542,
+          "predicted_class": "Anemic",
+          "anemic_candidate": true
+        }
+      ]
+    },
+    "wbc_leukemia": {
+      "wbc_count": 7,
+      "detected_but_unreadable_crop_count": 0,
+      "review_probability_threshold": 0.5,
+      "red_probability_threshold": 0.5,
+      "review_candidate_count": 0,
+      "red_candidate_count": 1,
+      "max_all_probability": 0.649199903011322,
+      "cells": [
+        {
+          "cell_id": "WBC_0001",
+          "bbox_xyxy": [
+            378,
+            742,
+            511,
+            870
+          ],
+          "detector_confidence": 0.6809506416320801,
+          "all_probability": 0.2783180773258209,
+          "hem_probability": 0.7216818928718567,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        },
+        {
+          "cell_id": "WBC_0002",
+          "bbox_xyxy": [
+            1289,
+            164,
+            1397,
+            322
+          ],
+          "detector_confidence": 0.6534085273742676,
+          "all_probability": 0.35541123151779175,
+          "hem_probability": 0.6445887088775635,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        },
+        {
+          "cell_id": "WBC_0003",
+          "bbox_xyxy": [
+            443,
+            56,
+            617,
+            234
+          ],
+          "detector_confidence": 0.6253496408462524,
+          "all_probability": 0.3847965896129608,
+          "hem_probability": 0.6152034401893616,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        },
+        {
+          "cell_id": "WBC_0004",
+          "bbox_xyxy": [
+            1066,
+            270,
+            1226,
+            427
+          ],
+          "detector_confidence": 0.4990646541118622,
+          "all_probability": 0.07429850846529007,
+          "hem_probability": 0.9257014989852905,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        },
+        {
+          "cell_id": "WBC_0005",
+          "bbox_xyxy": [
+            717,
+            426,
+            882,
+            595
+          ],
+          "detector_confidence": 0.44343215227127075,
+          "all_probability": 0.056600261479616165,
+          "hem_probability": 0.9433997869491577,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        },
+        {
+          "cell_id": "WBC_0006",
+          "bbox_xyxy": [
+            305,
+            124,
+            474,
+            237
+          ],
+          "detector_confidence": 0.3633829653263092,
+          "all_probability": 0.649199903011322,
+          "hem_probability": 0.3508000671863556,
+          "predicted_class": "all",
+          "review_candidate": false,
+          "red_candidate": true
+        },
+        {
+          "cell_id": "WBC_0007",
+          "bbox_xyxy": [
+            705,
+            235,
+            951,
+            356
+          ],
+          "detector_confidence": 0.2685612440109253,
+          "all_probability": 0.267264723777771,
+          "hem_probability": 0.732735276222229,
+          "predicted_class": "hem",
+          "review_candidate": false,
+          "red_candidate": false
+        }
+      ]
+    },
+    "wbc_formula": {
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "leukemia_gate_probability_threshold": 0.5,
+      "minimum_classification_confidence": 0.5,
+      "denominator_definition": "Confidently classified, readable YOLO WBC crops with P(ALL) below the leukemia gate.",
+      "detected_wbc_count": 7,
+      "leukemia_readable_wbc_count": 7,
+      "blast_gate_excluded_count": 1,
+      "eligible_non_blast_count": 6,
+      "formula_readable_crop_count": 6,
+      "classified_count": 4,
+      "low_confidence_unclassified_count": 2,
+      "unreadable_formula_crop_count": 0,
+      "coverage_percent": 66.66666666666667,
+      "minimum_adequate_classified_count": 5,
+      "adequate_cell_count": false,
+      "class_counts": {
+        "Basophil": 0,
+        "Eosinophil": 0,
+        "Lymphocyte": 0,
+        "Monocyte": 4,
+        "Neutrophil": 0
+      },
+      "class_percentages": {
+        "Basophil": 0.0,
+        "Eosinophil": 0.0,
+        "Lymphocyte": 0.0,
+        "Monocyte": 100.0,
+        "Neutrophil": 0.0
+      },
+      "cells": [
+        {
+          "cell_id": "WBC_0001",
+          "bbox_xyxy": [
+            378,
+            742,
+            511,
+            870
+          ],
+          "all_probability": 0.2783180773258209,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "classified",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.6281297206878662,
+          "accepted_class": "Monocyte",
+          "probabilities": {
+            "Basophil": 0.1844436079263687,
+            "Eosinophil": 0.06626906991004944,
+            "Lymphocyte": 0.06701748818159103,
+            "Monocyte": 0.6281297206878662,
+            "Neutrophil": 0.054140083491802216
+          }
+        },
+        {
+          "cell_id": "WBC_0002",
+          "bbox_xyxy": [
+            1289,
+            164,
+            1397,
+            322
+          ],
+          "all_probability": 0.35541123151779175,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "classified",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.605920135974884,
+          "accepted_class": "Monocyte",
+          "probabilities": {
+            "Basophil": 0.21368689835071564,
+            "Eosinophil": 0.050421614199876785,
+            "Lymphocyte": 0.09826386719942093,
+            "Monocyte": 0.605920135974884,
+            "Neutrophil": 0.031707488000392914
+          }
+        },
+        {
+          "cell_id": "WBC_0003",
+          "bbox_xyxy": [
+            443,
+            56,
+            617,
+            234
+          ],
+          "all_probability": 0.3847965896129608,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "classified",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.6906290650367737,
+          "accepted_class": "Monocyte",
+          "probabilities": {
+            "Basophil": 0.09932465851306915,
+            "Eosinophil": 0.031862542033195496,
+            "Lymphocyte": 0.12959913909435272,
+            "Monocyte": 0.6906290650367737,
+            "Neutrophil": 0.04858457297086716
+          }
+        },
+        {
+          "cell_id": "WBC_0004",
+          "bbox_xyxy": [
+            1066,
+            270,
+            1226,
+            427
+          ],
+          "all_probability": 0.07429850846529007,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "classified",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.6585198640823364,
+          "accepted_class": "Monocyte",
+          "probabilities": {
+            "Basophil": 0.07122711837291718,
+            "Eosinophil": 0.058790434151887894,
+            "Lymphocyte": 0.10614428669214249,
+            "Monocyte": 0.6585198640823364,
+            "Neutrophil": 0.10531827062368393
+          }
+        },
+        {
+          "cell_id": "WBC_0005",
+          "bbox_xyxy": [
+            717,
+            426,
+            882,
+            595
+          ],
+          "all_probability": 0.056600261479616165,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "unclassified_low_confidence",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.3839532136917114,
+          "accepted_class": null,
+          "probabilities": {
+            "Basophil": 0.15332378447055817,
+            "Eosinophil": 0.08949849754571915,
+            "Lymphocyte": 0.2032202184200287,
+            "Monocyte": 0.3839532136917114,
+            "Neutrophil": 0.1700042486190796
+          }
+        },
+        {
+          "cell_id": "WBC_0006",
+          "bbox_xyxy": [
+            305,
+            124,
+            474,
+            237
+          ],
+          "all_probability": 0.649199903011322,
+          "eligible_after_leukemia_gate": false,
+          "formula_status": "excluded_all_like",
+          "predicted_class": null,
+          "predicted_probability": null,
+          "accepted_class": null,
+          "probabilities": null
+        },
+        {
+          "cell_id": "WBC_0007",
+          "bbox_xyxy": [
+            705,
+            235,
+            951,
+            356
+          ],
+          "all_probability": 0.267264723777771,
+          "eligible_after_leukemia_gate": true,
+          "formula_status": "unclassified_low_confidence",
+          "predicted_class": "Monocyte",
+          "predicted_probability": 0.4024539291858673,
+          "accepted_class": null,
+          "probabilities": {
+            "Basophil": 0.17270809412002563,
+            "Eosinophil": 0.10863681137561798,
+            "Lymphocyte": 0.26993104815483093,
+            "Monocyte": 0.4024539291858673,
+            "Neutrophil": 0.046270038932561874
+          }
+        }
+      ]
+    },
+    "platelets": {
+      "platelet_count": 1,
+      "analyzed_crop_count": 1,
+      "detected_but_unreadable_crop_count": 0,
+      "density_per_megapixel": 0.8190155760382252,
+      "density_definition": "YOLO Platelets detections / (image pixel area / 1e6); not PLT per microlitre.",
+      "anomaly_threshold": 0.0039094636682421,
+      "anomaly_candidate_count": 0,
+      "anomaly_candidate_percent": 0.0,
+      "cells": [
+        {
+          "cell_id": "Platelets_0001",
+          "bbox_xyxy": [
+            220,
+            698,
+            296,
+            775
+          ],
+          "detector_confidence": 0.43988925218582153,
+          "reconstruction_mse": 0.003373296931385994,
+          "anomaly_candidate": false
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "status": {
+      "code": "Red",
+      "title_ru": "Критическая модельная тревога — срочная ручная проверка",
+      "autonomous_diagnosis": false
+    },
+    "red_reasons": [
+      {
+        "code": "high_probability_all_like_wbc",
+        "severity": "Red",
+        "module": "wbc_leukemia",
+        "message_ru": "Есть 1 WBC с высокой вероятностью ALL-like; требуется срочная ручная проверка."
+      }
+    ],
+    "yellow_reasons": [
+      {
+        "code": "elevated_sickle_rbc_fraction",
+        "severity": "Yellow",
+        "module": "rbc_shape",
+        "message_ru": "Повышенная модельная доля серповидных RBC: 20.7%."
+      },
+      {
+        "code": "elevated_oval_rbc_fraction",
+        "severity": "Yellow",
+        "module": "rbc_shape",
+        "message_ru": "Повышенная модельная доля овальных RBC: 13.8%."
+      },
+      {
+        "code": "elevated_anemic_patch_fraction",
+        "severity": "Yellow",
+        "module": "anemia_patches",
+        "message_ru": "Повышенная модельная доля Anemic-патчей: 41.7%."
+      },
+      {
+        "code": "insufficient_wbc_formula_cells",
+        "severity": "Yellow",
+        "module": "wbc_formula",
+        "message_ru": "Для модельной лейкоцитарной формулы уверенно классифицировано только 4 WBC; требуется минимум 5."
+      },
+      {
+        "code": "insufficient_platelet_detections",
+        "severity": "Yellow",
+        "module": "platelets",
+        "message_ru": "Для автоэнкодера доступны только 1 platelet-кропа; требуется минимум 3."
+      }
+    ],
+    "all_reasons": [
+      {
+        "code": "high_probability_all_like_wbc",
+        "severity": "Red",
+        "module": "wbc_leukemia",
+        "message_ru": "Есть 1 WBC с высокой вероятностью ALL-like; требуется срочная ручная проверка."
+      },
+      {
+        "code": "elevated_sickle_rbc_fraction",
+        "severity": "Yellow",
+        "module": "rbc_shape",
+        "message_ru": "Повышенная модельная доля серповидных RBC: 20.7%."
+      },
+      {
+        "code": "elevated_oval_rbc_fraction",
+        "severity": "Yellow",
+        "module": "rbc_shape",
+        "message_ru": "Повышенная модельная доля овальных RBC: 13.8%."
+      },
+      {
+        "code": "elevated_anemic_patch_fraction",
+        "severity": "Yellow",
+        "module": "anemia_patches",
+        "message_ru": "Повышенная модельная доля Anemic-патчей: 41.7%."
+      },
+      {
+        "code": "insufficient_wbc_formula_cells",
+        "severity": "Yellow",
+        "module": "wbc_formula",
+        "message_ru": "Для модельной лейкоцитарной формулы уверенно классифицировано только 4 WBC; требуется минимум 5."
+      },
+      {
+        "code": "insufficient_platelet_detections",
+        "severity": "Yellow",
+        "module": "platelets",
+        "message_ru": "Для автоэнкодера доступны только 1 platelet-кропа; требуется минимум 3."
+      }
+    ],
+    "interpretation": "Traffic-light status is a configurable research triage rule, not a diagnosis."
+  },
+  "limitations": [
+    "No output is a confirmed diagnosis; every alert requires clinician and laboratory review.",
+    "Sickle and oval classifiers were trained on datasets that differ from deployment YOLO crops; probabilities are not clinically calibrated.",
+    "AneRBC model was trained on AneRBC-II RGB_segmented multi-cell patches, while deployment patches are unsegmented BCCD image tiles; this is a substantial domain shift.",
+    "C-NMC leukemia model was trained on isolated cells; BCCD YOLO WBC crops have a different acquisition and crop distribution. A high ALL probability means ALL-like model signal, not a confirmed blast.",
+    "The WBC formula classifier was trained on isolated KU-Optofil/Sysmex DI-60 crops. BCCD YOLO WBC crops have different optics, staining, resolution and framing; 97.6% internal test macro-F1 is not deployment accuracy on BCCD.",
+    "The WBC formula is closed-set. A softmax confidence threshold is not a validated out-of-distribution detector, and non-ALL-like does not prove that a crop belongs to one of the five normal differential classes.",
+    "Formula percentages use only confidently classified non-ALL-like WBC crops in this single image. Small denominators and subtype-dependent YOLO sensitivity make them model-estimated proportions, not a clinical CBC differential.",
+    "Platelet autoencoder has no abnormal/aggregate ground-truth labels. Its score is a reference-distribution outlier only.",
+    "Platelet density per megapixel is not a calibrated platelet concentration per microlitre.",
+    "Green means configured model thresholds were not exceeded and does not rule out disease."
+  ],
+  "artifacts": {
+    "report_json": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\detailed_runs\\run_my_blood_smear_20260714T101453_913540Z\\report.json",
+    "summary_txt": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\detailed_runs\\run_my_blood_smear_20260714T101453_913540Z\\summary.txt",
+    "annotated_image": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\detailed_runs\\run_my_blood_smear_20260714T101453_913540Z\\annotated.jpg"
+  }
+}

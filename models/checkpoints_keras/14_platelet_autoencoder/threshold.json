@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "score": "per-image mean squared reconstruction error over H,W,C",
+  "higher_is_more_outlying": true,
+  "value": 0.0062902491306886105,
+  "percentile": 99.0,
+  "calibration_count": 38,
+  "calibration_split": "validation reference only",
+  "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+  "preprocessing": {
+    "image_size": 64,
+    "channels": 3,
+    "input_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+}

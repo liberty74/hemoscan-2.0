@@ -1,0 +1,2798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hemoscan.local/schemas/case-bundle-1.0.0.json",
+  "title": "HemoScan Canonical Case Bundle v1",
+  "description": "Strict research-only digital passport for one HemoScan case revision. Generated from hemoscan.case_bundle/1.0.0; do not hand-edit.",
+  "$defs": {
+    "ActorRef": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_type": {
+          "enum": [
+            "service",
+            "model",
+            "agent",
+            "human",
+            "system"
+          ],
+          "title": "Actor Type",
+          "type": "string"
+        },
+        "actor_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Actor Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actor_type",
+        "actor_id"
+      ],
+      "title": "ActorRef",
+      "type": "object"
+    },
+    "AgentClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "text",
+        "evidence_refs"
+      ],
+      "title": "AgentClaim",
+      "type": "object"
+    },
+    "AgentOpinion": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_opinion_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Agent Opinion Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "agent_role": {
+          "enum": [
+            "intake",
+            "image_quality",
+            "rbc_specialist",
+            "wbc_specialist",
+            "platelet_specialist",
+            "history",
+            "protocol_rag",
+            "safety_validator",
+            "report_writer",
+            "case_orchestrator"
+          ],
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "agent_version": {
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "failed",
+            "blocked"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "input_bundle_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Bundle Sha256",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/AgentClaim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "proposed_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposed Actions",
+          "type": "array"
+        },
+        "attempted_status_override": {
+          "const": false,
+          "default": false,
+          "title": "Attempted Status Override",
+          "type": "boolean"
+        },
+        "may_change_consensus_status": {
+          "const": false,
+          "default": false,
+          "title": "May Change Consensus Status",
+          "type": "boolean"
+        },
+        "output_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Output Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent_opinion_id",
+        "analysis_id",
+        "agent_role",
+        "agent_version",
+        "state",
+        "created_at",
+        "input_bundle_sha256",
+        "output_sha256"
+      ],
+      "title": "AgentOpinion",
+      "type": "object"
+    },
+    "AnalysisCycle": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "consensus_run_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Consensus Run Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "source_image_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Image Sha256",
+          "type": "string"
+        },
+        "model_registry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Model Registry Sha256",
+          "type": "string"
+        },
+        "deployment_policy_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Deployment Policy Sha256",
+          "type": "string"
+        },
+        "twin_report_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Twin Report Artifact Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "failed",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "Green",
+            "Yellow",
+            "Red",
+            "NoResult"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "consensus_run_id",
+        "created_at",
+        "source_image_sha256",
+        "model_registry_sha256",
+        "deployment_policy_sha256",
+        "twin_report_artifact_id",
+        "state",
+        "status"
+      ],
+      "title": "AnalysisCycle",
+      "type": "object"
+    },
+    "ArtifactImageMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "width_px": {
+          "exclusiveMinimum": 0,
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "height_px": {
+          "exclusiveMinimum": 0,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "channels": {
+          "exclusiveMinimum": 0,
+          "maximum": 4,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "color_space": {
+          "enum": [
+            "BGR",
+            "RGB",
+            "GRAY"
+          ],
+          "title": "Color Space",
+          "type": "string"
+        },
+        "pixel_tensor_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hash of shape, dtype and decoded pixel bytes. This is distinct from the encoded artifact file SHA-256.",
+          "title": "Pixel Tensor Sha256"
+        }
+      },
+      "required": [
+        "width_px",
+        "height_px",
+        "channels",
+        "color_space"
+      ],
+      "title": "ArtifactImageMetadata",
+      "type": "object"
+    },
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source_image",
+            "cell_crop",
+            "anemia_patch",
+            "annotated_image",
+            "pytorch_brain_report",
+            "keras_brain_report",
+            "twin_brain_report",
+            "model_registry",
+            "deployment_policy",
+            "text_summary",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "relative_path": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "storage_uri": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Storage Uri",
+          "type": "string"
+        },
+        "media_type": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "created_by": {
+          "$ref": "#/$defs/ActorRef"
+        },
+        "parent_artifact_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Artifact Id"
+        },
+        "image_metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactImageMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "immutable": {
+          "const": true,
+          "default": true,
+          "title": "Immutable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "relative_path",
+        "storage_uri",
+        "media_type",
+        "sha256",
+        "size_bytes",
+        "created_at",
+        "created_by"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "AuditEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "actor": {
+          "$ref": "#/$defs/ActorRef"
+        },
+        "action": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "target_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Target Refs",
+          "type": "array"
+        },
+        "details": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Details",
+          "type": "object"
+        },
+        "payload_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Payload Sha256",
+          "type": "string"
+        },
+        "previous_event_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Event Hash"
+        },
+        "event_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Event Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "sequence",
+        "timestamp",
+        "actor",
+        "action",
+        "payload_sha256",
+        "event_hash"
+      ],
+      "title": "AuditEvent",
+      "type": "object"
+    },
+    "BrainSupervisorResult": {
+      "additionalProperties": false,
+      "properties": {
+        "brain_id": {
+          "enum": [
+            "pytorch_brain",
+            "keras_brain"
+          ],
+          "title": "Brain Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "failed",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "provisional_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "Green",
+                "Yellow",
+                "Red"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provisional Status"
+        },
+        "standalone_status_is_final": {
+          "const": false,
+          "default": false,
+          "title": "Standalone Status Is Final",
+          "type": "boolean"
+        },
+        "source_report_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Source Report Artifact Id",
+          "type": "string"
+        },
+        "source_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Report Sha256",
+          "type": "string"
+        },
+        "analysis_fingerprint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Analysis Fingerprint Sha256",
+          "type": "string"
+        },
+        "detected_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Detected Counts",
+          "type": "object"
+        },
+        "adequacy": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "title": "Adequacy",
+          "type": "object"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/StatusReason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "brain_id",
+        "state",
+        "provisional_status",
+        "source_report_artifact_id",
+        "source_report_sha256",
+        "analysis_fingerprint_sha256"
+      ],
+      "title": "BrainSupervisorResult",
+      "type": "object"
+    },
+    "BundleIntegrity": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalization": {
+          "const": "json_sort_keys_utf8_v1",
+          "default": "json_sort_keys_utf8_v1",
+          "title": "Canonicalization",
+          "type": "string"
+        },
+        "hash_algorithm": {
+          "const": "SHA-256",
+          "default": "SHA-256",
+          "title": "Hash Algorithm",
+          "type": "string"
+        },
+        "artifact_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Artifact Manifest Sha256",
+          "type": "string"
+        },
+        "immutable_sections_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Immutable Sections Sha256",
+          "type": "string"
+        },
+        "audit_chain_head_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Audit Chain Head Sha256",
+          "type": "string"
+        },
+        "bundle_content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Bundle Content Sha256",
+          "type": "string"
+        },
+        "previous_bundle_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Bundle Sha256"
+        },
+        "verification_status": {
+          "const": "verified",
+          "default": "verified",
+          "title": "Verification Status",
+          "type": "string"
+        },
+        "sealed_at": {
+          "format": "date-time",
+          "title": "Sealed At",
+          "type": "string"
+        },
+        "signature": {
+          "default": null,
+          "title": "Signature",
+          "type": "null"
+        }
+      },
+      "required": [
+        "artifact_manifest_sha256",
+        "immutable_sections_sha256",
+        "audit_chain_head_sha256",
+        "bundle_content_sha256",
+        "sealed_at"
+      ],
+      "title": "BundleIntegrity",
+      "type": "object"
+    },
+    "CBCObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "code": {
+          "enum": [
+            "HB",
+            "MCV",
+            "MCH",
+            "WBC",
+            "PLT"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_type": {
+          "default": "unknown",
+          "enum": [
+            "manual",
+            "lis",
+            "import",
+            "unknown"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Ref"
+        },
+        "reference_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "supersedes_observation_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Observation Id"
+        }
+      },
+      "required": [
+        "observation_id",
+        "code",
+        "value",
+        "unit"
+      ],
+      "title": "CBCObservation",
+      "type": "object"
+    },
+    "CBCSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "hb": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CBCObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mcv": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CBCObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CBCObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wbc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CBCObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "plt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CBCObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CBCSnapshot",
+      "type": "object"
+    },
+    "CaseInput": {
+      "additionalProperties": false,
+      "properties": {
+        "source_image_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Source Image Artifact Id",
+          "type": "string"
+        },
+        "image_path": {
+          "description": "Portable path relative to the Case Bundle, never a patient folder.",
+          "minLength": 1,
+          "title": "Image Path",
+          "type": "string"
+        },
+        "image_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Image Sha256",
+          "type": "string"
+        },
+        "decoded_pixel_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Decoded Pixel Sha256",
+          "type": "string"
+        },
+        "original_filename": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Original Filename",
+          "type": "string"
+        },
+        "width_px": {
+          "exclusiveMinimum": 0,
+          "title": "Width Px",
+          "type": "integer"
+        },
+        "height_px": {
+          "exclusiveMinimum": 0,
+          "title": "Height Px",
+          "type": "integer"
+        },
+        "channels": {
+          "exclusiveMinimum": 0,
+          "maximum": 4,
+          "title": "Channels",
+          "type": "integer"
+        },
+        "color_space": {
+          "default": "BGR",
+          "enum": [
+            "BGR",
+            "RGB",
+            "GRAY"
+          ],
+          "title": "Color Space",
+          "type": "string"
+        },
+        "bbox_convention": {
+          "const": "xyxy_half_open_source_pixels",
+          "default": "xyxy_half_open_source_pixels",
+          "title": "Bbox Convention",
+          "type": "string"
+        },
+        "microscope_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Microscope Id",
+          "type": "string"
+        },
+        "magnification": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Magnification"
+        },
+        "stain": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stain"
+        },
+        "acquisition_time": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Acquisition Time"
+        }
+      },
+      "required": [
+        "source_image_artifact_id",
+        "image_path",
+        "image_sha256",
+        "decoded_pixel_sha256",
+        "original_filename",
+        "width_px",
+        "height_px",
+        "channels",
+        "microscope_id"
+      ],
+      "title": "CaseInput",
+      "type": "object"
+    },
+    "CellAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "cell_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Cell Id",
+          "type": "string"
+        },
+        "display_id": {
+          "pattern": "^#[0-9]{3,6}$",
+          "title": "Display Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "source_cell_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Source Cell Ids",
+          "type": "object"
+        },
+        "canonical_type": {
+          "enum": [
+            "RBC",
+            "WBC",
+            "Platelets"
+          ],
+          "title": "Canonical Type",
+          "type": "string"
+        },
+        "canonical_bbox_xyxy": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Canonical Bbox Xyxy",
+          "type": "array"
+        },
+        "canonical_bbox_source": {
+          "enum": [
+            "pytorch",
+            "keras"
+          ],
+          "title": "Canonical Bbox Source",
+          "type": "string"
+        },
+        "crop_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Crop Artifact Id",
+          "type": "string"
+        },
+        "canonical_pixel_tensor_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Pixel Tensor Sha256",
+          "type": "string"
+        },
+        "detector_evidence": {
+          "$ref": "#/$defs/DetectorEvidence"
+        },
+        "routing_provenance": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Routing Provenance",
+          "type": "object"
+        },
+        "expert_assessments": {
+          "items": {
+            "$ref": "#/$defs/ModelEvidence"
+          },
+          "title": "Expert Assessments",
+          "type": "array"
+        },
+        "related_patch_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Patch Ids",
+          "type": "array"
+        },
+        "fused_cell_status": {
+          "enum": [
+            "Green",
+            "Yellow",
+            "Red"
+          ],
+          "title": "Fused Cell Status",
+          "type": "string"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "technical_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Technical Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cell_id",
+        "display_id",
+        "analysis_id",
+        "canonical_type",
+        "canonical_bbox_xyxy",
+        "canonical_bbox_source",
+        "crop_artifact_id",
+        "canonical_pixel_tensor_sha256",
+        "detector_evidence",
+        "routing_provenance",
+        "expert_assessments",
+        "fused_cell_status",
+        "review_required"
+      ],
+      "title": "CellAnalysis",
+      "type": "object"
+    },
+    "ClinicalContext": {
+      "additionalProperties": false,
+      "properties": {
+        "cbc": {
+          "$ref": "#/$defs/CBCSnapshot"
+        },
+        "cbc_observations": {
+          "items": {
+            "$ref": "#/$defs/CBCObservation"
+          },
+          "title": "Cbc Observations",
+          "type": "array"
+        },
+        "history_case_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "History Case Ids",
+          "type": "array"
+        },
+        "context_status": {
+          "default": "not_provided",
+          "enum": [
+            "not_provided",
+            "partial",
+            "provided"
+          ],
+          "title": "Context Status",
+          "type": "string"
+        }
+      },
+      "title": "ClinicalContext",
+      "type": "object"
+    },
+    "ConsensusSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "source_schema": {
+          "const": "twin_brain_report/2.0.0",
+          "default": "twin_brain_report/2.0.0",
+          "title": "Source Schema",
+          "type": "string"
+        },
+        "source_report_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Source Report Artifact Id",
+          "type": "string"
+        },
+        "source_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Report Sha256",
+          "type": "string"
+        },
+        "analysis_fingerprint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Analysis Fingerprint Sha256",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "Green",
+            "Yellow",
+            "Red",
+            "NoResult"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "decision_quality": {
+          "enum": [
+            "full",
+            "limited",
+            "no_result"
+          ],
+          "title": "Decision Quality",
+          "type": "string"
+        },
+        "technical_agreement": {
+          "enum": [
+            "full",
+            "partial",
+            "discordant"
+          ],
+          "title": "Technical Agreement",
+          "type": "string"
+        },
+        "manual_review_required": {
+          "title": "Manual Review Required",
+          "type": "boolean"
+        },
+        "fusion_rule": {
+          "const": "safety_union_maximum_severity_no_veto",
+          "title": "Fusion Rule",
+          "type": "string"
+        },
+        "probabilities_averaged": {
+          "const": false,
+          "default": false,
+          "title": "Probabilities Averaged",
+          "type": "boolean"
+        },
+        "platelet_mse_directly_compared": {
+          "const": false,
+          "default": false,
+          "title": "Platelet Mse Directly Compared",
+          "type": "boolean"
+        },
+        "immutable_by_llm": {
+          "const": true,
+          "default": true,
+          "title": "Immutable By Llm",
+          "type": "boolean"
+        },
+        "both_brains_completed": {
+          "title": "Both Brains Completed",
+          "type": "boolean"
+        },
+        "degraded_consensus": {
+          "title": "Degraded Consensus",
+          "type": "boolean"
+        },
+        "consensus_configuration": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Consensus Configuration",
+          "type": "object"
+        },
+        "wbc_formula": {
+          "$ref": "#/$defs/WBCFormulaSummary"
+        },
+        "module_summaries": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Module Summaries",
+          "type": "object"
+        },
+        "detector_reconciliation": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Detector Reconciliation"
+        },
+        "reasons": {
+          "items": {
+            "$ref": "#/$defs/StatusReason"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "technical_differences": {
+          "items": {
+            "additionalProperties": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "object"
+          },
+          "title": "Technical Differences",
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "source_report_artifact_id",
+        "source_report_sha256",
+        "analysis_fingerprint_sha256",
+        "status",
+        "decision_quality",
+        "technical_agreement",
+        "manual_review_required",
+        "fusion_rule",
+        "both_brains_completed",
+        "degraded_consensus",
+        "consensus_configuration",
+        "wbc_formula",
+        "module_summaries",
+        "detector_reconciliation",
+        "reasons"
+      ],
+      "title": "ConsensusSummary",
+      "type": "object"
+    },
+    "DetectionObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "detection_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Detection Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "model_run_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Model Run Id",
+          "type": "string"
+        },
+        "brain_id": {
+          "enum": [
+            "pytorch_brain",
+            "keras_brain"
+          ],
+          "title": "Brain Id",
+          "type": "string"
+        },
+        "native_cell_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Native Cell Id",
+          "type": "string"
+        },
+        "class_name": {
+          "enum": [
+            "RBC",
+            "WBC",
+            "Platelets"
+          ],
+          "title": "Class Name",
+          "type": "string"
+        },
+        "class_index": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Class Index",
+          "type": "integer"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "bbox_xyxy": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Bbox Xyxy",
+          "type": "array"
+        },
+        "bbox_space": {
+          "const": "source_image_pixels",
+          "default": "source_image_pixels",
+          "title": "Bbox Space",
+          "type": "string"
+        },
+        "bbox_convention": {
+          "const": "xyxy_half_open",
+          "default": "xyxy_half_open",
+          "title": "Bbox Convention",
+          "type": "string"
+        },
+        "was_clipped": {
+          "const": false,
+          "default": false,
+          "title": "Was Clipped",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "detection_id",
+        "analysis_id",
+        "model_run_id",
+        "brain_id",
+        "native_cell_id",
+        "class_name",
+        "class_index",
+        "confidence",
+        "bbox_xyxy"
+      ],
+      "title": "DetectionObservation",
+      "type": "object"
+    },
+    "DetectorEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "pytorch_detection_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pytorch Detection Id"
+        },
+        "keras_detection_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keras Detection Id"
+        },
+        "match_iou": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Match Iou"
+        },
+        "support": {
+          "enum": [
+            "dual_native_match",
+            "pytorch_native_only_keras_expert_on_pytorch_box",
+            "keras_native_only",
+            "native_class_conflict"
+          ],
+          "title": "Support",
+          "type": "string"
+        }
+      },
+      "required": [
+        "support"
+      ],
+      "title": "DetectorEvidence",
+      "type": "object"
+    },
+    "HumanCorrection": {
+      "additionalProperties": false,
+      "properties": {
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "model_value": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "human_value": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "reason_code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Reason Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_path",
+        "model_value",
+        "human_value",
+        "reason_code"
+      ],
+      "title": "HumanCorrection",
+      "type": "object"
+    },
+    "HumanReview": {
+      "additionalProperties": false,
+      "properties": {
+        "human_review_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Human Review Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "reviewer_pseudonym": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Reviewer Pseudonym",
+          "type": "string"
+        },
+        "reviewer_role": {
+          "enum": [
+            "laboratory_specialist",
+            "hematologist",
+            "clinical_reviewer",
+            "senior_adjudicator"
+          ],
+          "title": "Reviewer Role",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "target_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Refs",
+          "type": "array"
+        },
+        "action": {
+          "enum": [
+            "confirm",
+            "reject",
+            "relabel",
+            "mark_unusable",
+            "request_reanalysis",
+            "escalate",
+            "comment",
+            "close_case"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "corrections": {
+          "items": {
+            "$ref": "#/$defs/HumanCorrection"
+          },
+          "title": "Corrections",
+          "type": "array"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        },
+        "adjudication_state": {
+          "enum": [
+            "single_review",
+            "adjudicated"
+          ],
+          "title": "Adjudication State",
+          "type": "string"
+        },
+        "eligible_for_active_learning": {
+          "default": false,
+          "title": "Eligible For Active Learning",
+          "type": "boolean"
+        },
+        "supersedes_review_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Review Id"
+        },
+        "model_facts_modified": {
+          "const": false,
+          "default": false,
+          "title": "Model Facts Modified",
+          "type": "boolean"
+        },
+        "consensus_status_modified": {
+          "const": false,
+          "default": false,
+          "title": "Consensus Status Modified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "human_review_id",
+        "analysis_id",
+        "reviewer_pseudonym",
+        "reviewer_role",
+        "created_at",
+        "target_refs",
+        "action",
+        "adjudication_state"
+      ],
+      "title": "HumanReview",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "MigrationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "migration_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Migration Id",
+          "type": "string"
+        },
+        "from_schema_version": {
+          "title": "From Schema Version",
+          "type": "string"
+        },
+        "to_schema_version": {
+          "title": "To Schema Version",
+          "type": "string"
+        },
+        "migrator_id": {
+          "title": "Migrator Id",
+          "type": "string"
+        },
+        "migrator_version": {
+          "title": "Migrator Version",
+          "type": "string"
+        },
+        "input_bundle_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Bundle Sha256",
+          "type": "string"
+        },
+        "output_bundle_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Output Bundle Sha256",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "migration_id",
+        "from_schema_version",
+        "to_schema_version",
+        "migrator_id",
+        "migrator_version",
+        "input_bundle_sha256",
+        "output_bundle_sha256",
+        "created_at"
+      ],
+      "title": "MigrationRecord",
+      "type": "object"
+    },
+    "ModelEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "model_run_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Model Run Id",
+          "type": "string"
+        },
+        "brain_id": {
+          "enum": [
+            "pytorch_brain",
+            "keras_brain"
+          ],
+          "title": "Brain Id",
+          "type": "string"
+        },
+        "expert_role": {
+          "enum": [
+            "sickle",
+            "oval",
+            "anemia",
+            "leukemia",
+            "wbc_formula",
+            "platelets"
+          ],
+          "title": "Expert Role",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "excluded",
+            "unreadable",
+            "unavailable",
+            "low_confidence"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "score_kind": {
+          "enum": [
+            "probability_distribution",
+            "positive_class_probability",
+            "reconstruction_mse"
+          ],
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "scores": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "scores_complete_distribution": {
+          "default": false,
+          "title": "Scores Complete Distribution",
+          "type": "boolean"
+        },
+        "score_semantics": {
+          "minLength": 1,
+          "title": "Score Semantics",
+          "type": "string"
+        },
+        "predicted_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Predicted Label"
+        },
+        "accepted_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted Label"
+        },
+        "positive_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Positive Class"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Thresholds",
+          "type": "object"
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate"
+        },
+        "decision": {
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "eligible_for_downstream": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eligible For Downstream"
+        },
+        "source_json_pointer": {
+          "minLength": 1,
+          "title": "Source Json Pointer",
+          "type": "string"
+        },
+        "technical_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Technical Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "analysis_id",
+        "model_run_id",
+        "brain_id",
+        "expert_role",
+        "state",
+        "score_kind",
+        "score_semantics",
+        "decision",
+        "source_json_pointer"
+      ],
+      "title": "ModelEvidence",
+      "type": "object"
+    },
+    "ModelRun": {
+      "additionalProperties": false,
+      "properties": {
+        "model_run_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Model Run Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "brain_id": {
+          "enum": [
+            "pytorch_brain",
+            "keras_brain"
+          ],
+          "title": "Brain Id",
+          "type": "string"
+        },
+        "expert_role": {
+          "enum": [
+            "detector",
+            "sickle",
+            "oval",
+            "anemia",
+            "leukemia",
+            "wbc_formula",
+            "platelets"
+          ],
+          "title": "Expert Role",
+          "type": "string"
+        },
+        "model_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_number": {
+          "minimum": 0,
+          "title": "Model Number",
+          "type": "integer"
+        },
+        "model_version": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "framework": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Framework",
+          "type": "string"
+        },
+        "checkpoint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Checkpoint Sha256",
+          "type": "string"
+        },
+        "registry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Registry Sha256",
+          "type": "string"
+        },
+        "deployment_policy_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Deployment Policy Sha256",
+          "type": "string"
+        },
+        "clinical_role": {
+          "minLength": 1,
+          "title": "Clinical Role",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "completed",
+            "failed",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "execution_role": {
+          "const": "production",
+          "default": "production",
+          "title": "Execution Role",
+          "type": "string"
+        },
+        "deployment_status": {
+          "title": "Deployment Status",
+          "type": "string"
+        },
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "source_report_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Source Report Artifact Id",
+          "type": "string"
+        },
+        "source_report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Report Sha256",
+          "type": "string"
+        },
+        "analysis_fingerprint_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Analysis Fingerprint Sha256",
+          "type": "string"
+        },
+        "training_dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Training Dataset"
+        },
+        "dataset_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Version"
+        },
+        "classes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Classes",
+          "type": "array"
+        },
+        "input_size": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Input Size",
+          "type": "array"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Thresholds",
+          "type": "object"
+        },
+        "preprocessing": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Preprocessing",
+          "type": "object"
+        },
+        "registered_metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Registered Metrics",
+          "type": "object"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "model_run_id",
+        "analysis_id",
+        "brain_id",
+        "expert_role",
+        "model_id",
+        "model_number",
+        "model_version",
+        "framework",
+        "checkpoint_sha256",
+        "registry_sha256",
+        "deployment_policy_sha256",
+        "clinical_role",
+        "state",
+        "deployment_status",
+        "device",
+        "finished_at",
+        "source_report_artifact_id",
+        "source_report_sha256",
+        "analysis_fingerprint_sha256"
+      ],
+      "title": "ModelRun",
+      "type": "object"
+    },
+    "PatchAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "patch_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Patch Id",
+          "type": "string"
+        },
+        "display_id": {
+          "pattern": "^P#[0-9]{3,6}$",
+          "title": "Display Id",
+          "type": "string"
+        },
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "bbox_xyxy": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Bbox Xyxy",
+          "type": "array"
+        },
+        "crop_artifact_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Crop Artifact Id",
+          "type": "string"
+        },
+        "canonical_pixel_tensor_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Pixel Tensor Sha256",
+          "type": "string"
+        },
+        "related_cell_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Cell Ids",
+          "type": "array"
+        },
+        "expert_assessments": {
+          "items": {
+            "$ref": "#/$defs/ModelEvidence"
+          },
+          "title": "Expert Assessments",
+          "type": "array"
+        },
+        "safety_union_candidate": {
+          "title": "Safety Union Candidate",
+          "type": "boolean"
+        },
+        "fused_status": {
+          "enum": [
+            "Green",
+            "Yellow",
+            "Red"
+          ],
+          "title": "Fused Status",
+          "type": "string"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "disagreement_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disagreement Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "patch_id",
+        "display_id",
+        "analysis_id",
+        "bbox_xyxy",
+        "crop_artifact_id",
+        "canonical_pixel_tensor_sha256",
+        "expert_assessments",
+        "safety_union_candidate",
+        "fused_status",
+        "review_required"
+      ],
+      "title": "PatchAnalysis",
+      "type": "object"
+    },
+    "PrivacyPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "data_classification": {
+          "default": "pseudonymized_research",
+          "enum": [
+            "pseudonymized_research",
+            "pseudonymized_sensitive_health_data"
+          ],
+          "title": "Data Classification",
+          "type": "string"
+        },
+        "direct_identifiers_present": {
+          "const": false,
+          "default": false,
+          "title": "Direct Identifiers Present",
+          "type": "boolean"
+        },
+        "patient_reference_method": {
+          "default": "externally_supplied_pseudonym",
+          "enum": [
+            "externally_supplied_pseudonym",
+            "tenant_scoped_hmac_sha256",
+            "random_token"
+          ],
+          "title": "Patient Reference Method",
+          "type": "string"
+        },
+        "deidentification_profile": {
+          "default": "hemoscan-research-v1",
+          "title": "Deidentification Profile",
+          "type": "string"
+        },
+        "metadata_sanitized": {
+          "default": true,
+          "title": "Metadata Sanitized",
+          "type": "boolean"
+        },
+        "external_llm_access_allowed": {
+          "const": false,
+          "default": false,
+          "title": "External Llm Access Allowed",
+          "type": "boolean"
+        },
+        "retention_class": {
+          "default": "research_mvp",
+          "title": "Retention Class",
+          "type": "string"
+        }
+      },
+      "title": "PrivacyPolicy",
+      "type": "object"
+    },
+    "QualitySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "overall_quality": {
+          "enum": [
+            "adequate",
+            "limited",
+            "unusable",
+            "unknown"
+          ],
+          "title": "Overall Quality",
+          "type": "string"
+        },
+        "input_readable": {
+          "title": "Input Readable",
+          "type": "boolean"
+        },
+        "analysis_completeness": {
+          "enum": [
+            "complete",
+            "degraded",
+            "failed"
+          ],
+          "title": "Analysis Completeness",
+          "type": "string"
+        },
+        "detector_adequacy": {
+          "enum": [
+            "adequate",
+            "limited",
+            "unavailable"
+          ],
+          "title": "Detector Adequacy",
+          "type": "string"
+        },
+        "formula_adequacy": {
+          "enum": [
+            "adequate",
+            "insufficient",
+            "unavailable"
+          ],
+          "title": "Formula Adequacy",
+          "type": "string"
+        },
+        "cell_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Cell Counts",
+          "type": "object"
+        },
+        "unreadable_crop_count": {
+          "minimum": 0,
+          "title": "Unreadable Crop Count",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/QualityWarning"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "focus_assessment_available": {
+          "default": false,
+          "title": "Focus Assessment Available",
+          "type": "boolean"
+        },
+        "stain_assessment_available": {
+          "default": false,
+          "title": "Stain Assessment Available",
+          "type": "boolean"
+        },
+        "exposure_assessment_available": {
+          "default": false,
+          "title": "Exposure Assessment Available",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "overall_quality",
+        "input_readable",
+        "analysis_completeness",
+        "detector_adequacy",
+        "formula_adequacy",
+        "cell_counts",
+        "unreadable_crop_count"
+      ],
+      "title": "QualitySummary",
+      "type": "object"
+    },
+    "QualityWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "QualityWarning",
+      "type": "object"
+    },
+    "ReferenceRange": {
+      "additionalProperties": false,
+      "properties": {
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "title": "ReferenceRange",
+      "type": "object"
+    },
+    "StatusReason": {
+      "additionalProperties": false,
+      "properties": {
+        "reason_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Reason Id",
+          "type": "string"
+        },
+        "code": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "workflow_effect": {
+          "anyOf": [
+            {
+              "enum": [
+                "Green",
+                "Yellow",
+                "Red"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Effect"
+        },
+        "source": {
+          "enum": [
+            "pytorch_supervisor",
+            "keras_supervisor",
+            "consensus",
+            "quality"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "module": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Module"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reason_id",
+        "code",
+        "severity",
+        "source",
+        "message",
+        "evidence_refs"
+      ],
+      "title": "StatusReason",
+      "type": "object"
+    },
+    "SupervisorSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "decision_authority": {
+          "const": "twin_brain_consensus",
+          "default": "twin_brain_consensus",
+          "title": "Decision Authority",
+          "type": "string"
+        },
+        "pytorch": {
+          "$ref": "#/$defs/BrainSupervisorResult"
+        },
+        "keras": {
+          "$ref": "#/$defs/BrainSupervisorResult"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "pytorch",
+        "keras"
+      ],
+      "title": "SupervisorSummary",
+      "type": "object"
+    },
+    "WBCFormulaSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "classes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Classes",
+          "type": "array"
+        },
+        "denominator": {
+          "minimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        },
+        "class_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Class Counts",
+          "type": "object"
+        },
+        "class_percentages": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Class Percentages",
+          "type": "object"
+        },
+        "excluded_all_like_count": {
+          "minimum": 0,
+          "title": "Excluded All Like Count",
+          "type": "integer"
+        },
+        "unresolved_disagreement_count": {
+          "minimum": 0,
+          "title": "Unresolved Disagreement Count",
+          "type": "integer"
+        },
+        "adequate": {
+          "title": "Adequate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "classes",
+        "denominator",
+        "class_counts",
+        "class_percentages",
+        "excluded_all_like_count",
+        "unresolved_disagreement_count",
+        "adequate"
+      ],
+      "title": "WBCFormulaSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_name": {
+      "const": "hemoscan.case_bundle",
+      "default": "hemoscan.case_bundle",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "bundle_id": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "bundle_revision": {
+      "minimum": 1,
+      "title": "Bundle Revision",
+      "type": "integer"
+    },
+    "case_id": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "sample_id": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "patient_pseudonym": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Patient Pseudonym",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "analysis_id": {
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "created",
+        "input_validated",
+        "analysis_running",
+        "brain_runs_complete",
+        "consensus_complete",
+        "awaiting_human_review",
+        "review_in_progress",
+        "reviewed",
+        "closed",
+        "failed",
+        "archived"
+      ],
+      "title": "Lifecycle Status",
+      "type": "string"
+    },
+    "research_only": {
+      "const": true,
+      "default": true,
+      "title": "Research Only",
+      "type": "boolean"
+    },
+    "privacy": {
+      "$ref": "#/$defs/PrivacyPolicy"
+    },
+    "input": {
+      "$ref": "#/$defs/CaseInput"
+    },
+    "clinical_context": {
+      "$ref": "#/$defs/ClinicalContext"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "minItems": 4,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "analysis_cycles": {
+      "items": {
+        "$ref": "#/$defs/AnalysisCycle"
+      },
+      "minItems": 1,
+      "title": "Analysis Cycles",
+      "type": "array"
+    },
+    "model_runs": {
+      "items": {
+        "$ref": "#/$defs/ModelRun"
+      },
+      "maxItems": 14,
+      "minItems": 14,
+      "title": "Model Runs",
+      "type": "array"
+    },
+    "detections": {
+      "items": {
+        "$ref": "#/$defs/DetectionObservation"
+      },
+      "title": "Detections",
+      "type": "array"
+    },
+    "cells_analysis": {
+      "items": {
+        "$ref": "#/$defs/CellAnalysis"
+      },
+      "title": "Cells Analysis",
+      "type": "array"
+    },
+    "patches_analysis": {
+      "items": {
+        "$ref": "#/$defs/PatchAnalysis"
+      },
+      "title": "Patches Analysis",
+      "type": "array"
+    },
+    "supervisor_summary": {
+      "$ref": "#/$defs/SupervisorSummary"
+    },
+    "consensus_summary": {
+      "$ref": "#/$defs/ConsensusSummary"
+    },
+    "quality_summary": {
+      "$ref": "#/$defs/QualitySummary"
+    },
+    "agent_opinions": {
+      "items": {
+        "$ref": "#/$defs/AgentOpinion"
+      },
+      "title": "Agent Opinions",
+      "type": "array"
+    },
+    "human_reviews": {
+      "items": {
+        "$ref": "#/$defs/HumanReview"
+      },
+      "title": "Human Reviews",
+      "type": "array"
+    },
+    "audit_log": {
+      "items": {
+        "$ref": "#/$defs/AuditEvent"
+      },
+      "minItems": 1,
+      "title": "Audit Log",
+      "type": "array"
+    },
+    "migrations": {
+      "items": {
+        "$ref": "#/$defs/MigrationRecord"
+      },
+      "title": "Migrations",
+      "type": "array"
+    },
+    "extensions": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "integrity": {
+      "$ref": "#/$defs/BundleIntegrity"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "bundle_revision",
+    "case_id",
+    "sample_id",
+    "patient_pseudonym",
+    "tenant_id",
+    "analysis_id",
+    "created_at",
+    "updated_at",
+    "lifecycle_status",
+    "privacy",
+    "input",
+    "clinical_context",
+    "artifacts",
+    "analysis_cycles",
+    "model_runs",
+    "detections",
+    "cells_analysis",
+    "patches_analysis",
+    "supervisor_summary",
+    "consensus_summary",
+    "quality_summary",
+    "audit_log",
+    "integrity"
+  ],
+  "type": "object"
+}

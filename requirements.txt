@@ -1,0 +1,10 @@
+# Step 1: dataset validation
+Pillow>=10.0,<12.0
+tqdm>=4.66,<5.0
+numpy>=1.26,<3.0
+opencv-python>=4.10,<6.0
+pydantic>=2.10,<3.0
+
+# Step 3: YOLOv8 detector training
+ultralytics>=8.3,<9.0
+PyYAML>=6.0,<7.0

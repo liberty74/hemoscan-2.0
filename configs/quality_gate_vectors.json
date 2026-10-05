@@ -1,0 +1,303 @@
+{
+  "description": "Procedural frames and the Python Quality Gate's verdicts on them. Regenerate with scripts/export_quality_gate_vectors.py; frontend/scripts/check-quality-gate.ts must reproduce them.",
+  "width": 640,
+  "height": 480,
+  "metric_tolerance": 1e-06,
+  "vectors": [
+    {
+      "case": {
+        "name": "clean_monolayer",
+        "seed": 11,
+        "cells": 60,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "accept",
+        "score": 100,
+        "field_zone": "monolayer_like",
+        "codes": [],
+        "metrics": {
+          "crete_blur": 0.46143779268930746,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 208.48396615559903,
+          "luma_p99_minus_p1": 62.595,
+          "immerkaer_sigma": 0.12733944903559463,
+          "colourfulness": 30.549539175763453,
+          "background_cast": 8.524474568362947,
+          "background_luma": 221.697,
+          "cell_coverage": 0.23919596354166667
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "defocused",
+        "seed": 11,
+        "cells": 60,
+        "blur_passes": 14,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_required",
+        "score": 49,
+        "field_zone": "monolayer_like",
+        "codes": [
+          "BLUR_SEVERE"
+        ],
+        "metrics": {
+          "crete_blur": 0.8165222410156147,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 206.14586821940108,
+          "luma_p99_minus_p1": 62.595,
+          "immerkaer_sigma": 0.10882267350677086,
+          "colourfulness": 29.030972300686066,
+          "background_cast": 8.524474568362947,
+          "background_luma": 221.697,
+          "cell_coverage": 0.27650065104166666
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "overexposed",
+        "seed": 12,
+        "cells": 60,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 160,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_required",
+        "score": 49,
+        "field_zone": "sparse",
+        "codes": [
+          "FIELD_SPARSE",
+          "MEAN_BRIGHTNESS_OFF",
+          "NO_CONTRAST",
+          "OVEREXPOSED"
+        ],
+        "metrics": {
+          "crete_blur": 0.26588243525868116,
+          "highlight_fraction": 0.846279296875,
+          "shadow_fraction": 0.0,
+          "mean_luma": 251.29256014322917,
+          "luma_p99_minus_p1": 22.254999999999995,
+          "immerkaer_sigma": 0.15395074093084166,
+          "colourfulness": 16.690537346236766,
+          "background_cast": 0.0,
+          "background_luma": 255.0,
+          "cell_coverage": 0.13693033854166667
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "noisy",
+        "seed": 13,
+        "cells": 60,
+        "blur_passes": 1,
+        "noise": 30,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_required",
+        "score": 49,
+        "field_zone": "monolayer_like",
+        "codes": [
+          "BLUR_UNRELIABLE",
+          "NOISE_SEVERE",
+          "WHITE_BALANCE_CAST"
+        ],
+        "metrics": {
+          "crete_blur": 0.14007461667197912,
+          "highlight_fraction": 0.0002799479166666667,
+          "shadow_fraction": 0.0,
+          "mean_luma": 208.39440050455727,
+          "luma_p99_minus_p1": 106.90200999999999,
+          "immerkaer_sigma": 11.93454771509642,
+          "colourfulness": 47.31968861217438,
+          "background_cast": 17.061532460220377,
+          "background_luma": 235.68499999999997,
+          "cell_coverage": 0.53779296875
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "empty_glass",
+        "seed": 14,
+        "cells": 0,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_required",
+        "score": 35,
+        "field_zone": "empty",
+        "codes": [
+          "BLUR_SEVERE",
+          "FIELD_EMPTY",
+          "NO_CONTRAST",
+          "STAIN_NOT_DETECTED"
+        ],
+        "metrics": {
+          "crete_blur": 1.0,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 221.69700000000006,
+          "luma_p99_minus_p1": 0.0,
+          "immerkaer_sigma": 0.0,
+          "colourfulness": 3.220636583037583,
+          "background_cast": 8.524474568362947,
+          "background_luma": 221.697,
+          "cell_coverage": 0.0
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "greyscale",
+        "seed": 15,
+        "cells": 60,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": true
+      },
+      "expected": {
+        "verdict": "retake_recommended",
+        "score": 79,
+        "field_zone": "monolayer_like",
+        "codes": [
+          "STAIN_NOT_DETECTED"
+        ],
+        "metrics": {
+          "crete_blur": 0.457216194832154,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 208.86648763020833,
+          "luma_p99_minus_p1": 62.0,
+          "immerkaer_sigma": 0.10918134243609663,
+          "colourfulness": 0.0,
+          "background_cast": 0.0,
+          "background_luma": 221.0,
+          "cell_coverage": 0.22131510416666667
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "colour_cast",
+        "seed": 16,
+        "cells": 60,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          80,
+          120
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_recommended",
+        "score": 79,
+        "field_zone": "monolayer_like",
+        "codes": [
+          "LOW_CONTRAST",
+          "WHITE_BALANCE_CAST"
+        ],
+        "metrics": {
+          "crete_blur": 0.45672514187768515,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 189.1633623177084,
+          "luma_p99_minus_p1": 53.870000000000005,
+          "immerkaer_sigma": 0.1011959067241713,
+          "colourfulness": 43.24747846111857,
+          "background_cast": 56.515484603779164,
+          "background_luma": 199.956,
+          "cell_coverage": 0.22666341145833332
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "crowded",
+        "seed": 17,
+        "cells": 900,
+        "blur_passes": 1,
+        "noise": 0,
+        "gain": 100,
+        "cast": [
+          100,
+          100,
+          100
+        ],
+        "grey": false
+      },
+      "expected": {
+        "verdict": "retake_recommended",
+        "score": 79,
+        "field_zone": "monolayer_like",
+        "codes": [
+          "WHITE_BALANCE_CAST"
+        ],
+        "metrics": {
+          "crete_blur": 0.3879160952243456,
+          "highlight_fraction": 0.0,
+          "shadow_fraction": 0.0,
+          "mean_luma": 166.99450322591144,
+          "luma_p99_minus_p1": 62.595,
+          "immerkaer_sigma": 0.18811374736756675,
+          "colourfulness": 33.090557409669096,
+          "background_cast": 31.79563233168882,
+          "background_luma": 185.03599999999997,
+          "cell_coverage": 0.6875520833333333
+        }
+      }
+    }
+  ]
+}

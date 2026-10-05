@@ -1,0 +1,19 @@
+# Modern TensorFlow GPU is supported on Windows through WSL2, not a native
+# Windows virtual environment.  Python 3.12 + TensorFlow 2.19 matches the
+# TensorFlow export constraints in Ultralytics 8.4.95 used by this project.
+--extra-index-url https://pypi.ngc.nvidia.com
+
+tensorflow[and-cuda]==2.19.0
+tf-keras==2.19.0
+numpy>=1.26,<2.0
+pillow>=10,<12
+
+ultralytics[export-base,export-tensorflow]==8.4.95
+onnx2tf>=1.26.3,<1.29.0
+sng4onnx>=1.0.1
+onnx-graphsurgeon>=0.3.26
+ai-edge-litert>=1.2.0
+onnx>=1.12,<2.0
+onnxslim>=0.1.82
+onnxruntime>=1.20
+protobuf>=5,<6

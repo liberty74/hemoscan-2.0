@@ -1,0 +1,1731 @@
+{
+  "generated_by": "scripts/export_frontend_demo.py",
+  "source_image": "BloodImage_00007.jpeg",
+  "image_width": 640,
+  "image_height": 480,
+  "analysis_id": "run_BloodImage_00007_20260728T105534_340321Z",
+  "input_sha256": "9bbeb1779f6c06d624ad5303749513a2d7567d6a142aa67306964c4122edb309",
+  "model_registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+  "analysis_fingerprint_sha256": "9c1956c3aea29ff20ecdcac66fc6334af8daa295c8c854af65595270d2dde860",
+  "cells_analysis": [
+    {
+      "cell_id": "RBC_0001",
+      "display_id": "#001",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        491,
+        303,
+        602,
+        401
+      ],
+      "crop_artifact_id": "ART-CROP-0001",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0001-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.0234215234102592e-15
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0001-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 8.832008305855853e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0001-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 8.95778794074431e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0001-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 3.0288660127553158e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "WBC_0001",
+      "display_id": "#002",
+      "canonical_type": "WBC",
+      "canonical_bbox_xyxy": [
+        193,
+        91,
+        403,
+        281
+      ],
+      "crop_artifact_id": "ART-CROP-0002",
+      "fused_cell_status": "Red",
+      "review_required": true,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0002-leukemia-PY",
+          "model_run_id": "MR-004-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "leukemia",
+          "state": "completed",
+          "scores": {
+            "all": 0.6598710417747498
+          },
+          "thresholds": {
+            "all": 0.5
+          },
+          "decision": "candidate"
+        },
+        {
+          "evidence_id": "EV-0002-leukemia-KE",
+          "model_run_id": "MR-012-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "leukemia",
+          "state": "completed",
+          "scores": {
+            "all": 0.6930721998214722
+          },
+          "thresholds": {
+            "all": 0.5
+          },
+          "decision": "candidate"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0002",
+      "display_id": "#003",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        15,
+        294,
+        139,
+        398
+      ],
+      "crop_artifact_id": "ART-CROP-0003",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0003-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.6134566488304296e-14
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0003-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 8.099733923394407e-15
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0003-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0004897656617686152
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0003-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 1.955018547050713e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0003",
+      "display_id": "#004",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        163,
+        268,
+        277,
+        392
+      ],
+      "crop_artifact_id": "ART-CROP-0004",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0004-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 8.448861654105415e-18
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0004-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.0067818559565178e-17
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0004-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 8.547616744181141e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0004-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 1.4278921867116878e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0004",
+      "display_id": "#005",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        535,
+        374,
+        640,
+        479
+      ],
+      "crop_artifact_id": "ART-CROP-0005",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0005-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 5.30944074140637e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0005-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.5692573329290022e-25
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0005-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.00015781863476149738
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0005-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 2.4828347022776143e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0005",
+      "display_id": "#006",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        60,
+        367,
+        187,
+        480
+      ],
+      "crop_artifact_id": "ART-CROP-0006",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0006-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.0879678940140776e-14
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0006-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.0458420656351006e-14
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0006-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 3.426849434617907e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0006-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 1.4233582090739105e-09
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0006",
+      "display_id": "#007",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        23,
+        124,
+        138,
+        231
+      ],
+      "crop_artifact_id": "ART-CROP-0007",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0007-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.283561915221579e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0007-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.1155525288242263e-12
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0007-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.00017434556502848864
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0007-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 6.775430705374674e-08
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0007",
+      "display_id": "#008",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        244,
+        426,
+        348,
+        480
+      ],
+      "crop_artifact_id": "ART-CROP-0008",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "pytorch_detector_only",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0008-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.5404906517080263e-10
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0008-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 3.8486371946983087e-19
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0008-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0008247465593740344
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0008-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 2.546744099163334e-06
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0008",
+      "display_id": "#009",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        496,
+        171,
+        614,
+        300
+      ],
+      "crop_artifact_id": "ART-CROP-0009",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0009-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.863788930174599e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0009-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 7.908138650763176e-18
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0009-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 6.339210813166574e-06
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0009-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 6.96976371727942e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0009",
+      "display_id": "#010",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        301,
+        433,
+        397,
+        480
+      ],
+      "crop_artifact_id": "ART-CROP-0010",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "pytorch_detector_only",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0010-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.8333957402537635e-10
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0010-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.00859232077255e-09
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0010-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.005888159386813641
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0010-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 4.8846214895093e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0010",
+      "display_id": "#011",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        511,
+        20,
+        637,
+        155
+      ],
+      "crop_artifact_id": "ART-CROP-0011",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0011-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.7896923905965506e-13
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0011-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.2307486132393918e-15
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0011-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 5.518923353520222e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0011-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 3.937241217499832e-06
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0011",
+      "display_id": "#012",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        64,
+        63,
+        192,
+        178
+      ],
+      "crop_artifact_id": "ART-CROP-0012",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0012-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 6.924816216323862e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0012-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 6.626760939355039e-17
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0012-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 3.734356869244948e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0012-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 3.8303875271594734e-07
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0012",
+      "display_id": "#013",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        291,
+        0,
+        396,
+        75
+      ],
+      "crop_artifact_id": "ART-CROP-0013",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "pytorch_detector_only",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0013-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 9.140853628490306e-14
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0013-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.437370971719588e-09
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0013-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0015158916357904673
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0013-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.00028743743314407766
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0013",
+      "display_id": "#014",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        362,
+        89,
+        472,
+        191
+      ],
+      "crop_artifact_id": "ART-CROP-0014",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0014-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.5528590472025797e-15
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0014-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 4.3283841531881857e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0014-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.00020342697098385543
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0014-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 1.1820235158666037e-05
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0014",
+      "display_id": "#015",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        330,
+        304,
+        468,
+        443
+      ],
+      "crop_artifact_id": "ART-CROP-0015",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0015-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 9.337969884371054e-15
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0015-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.1652442996453258e-16
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0015-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0009271923918277025
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0015-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 1.232359522873594e-06
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0015",
+      "display_id": "#016",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        151,
+        45,
+        300,
+        160
+      ],
+      "crop_artifact_id": "ART-CROP-0016",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0016-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.2326250046698628e-12
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0016-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 2.734554804817435e-10
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0016-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.000498446577694267
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0016-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 2.2630417788604973e-06
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "Platelets_0001",
+      "display_id": "#017",
+      "canonical_type": "Platelets",
+      "canonical_bbox_xyxy": [
+        191,
+        1,
+        249,
+        52
+      ],
+      "crop_artifact_id": "ART-CROP-0017",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0017-plt-PY",
+          "model_run_id": "MR-006-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "platelet_autoencoder",
+          "state": "completed",
+          "scores": {
+            "reconstruction_mse": 0.0012401279527693987
+          },
+          "thresholds": {
+            "anomaly": 0.0039094636682421
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0017-plt-KE",
+          "model_run_id": "MR-014-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "platelet_autoencoder",
+          "state": "completed",
+          "scores": {
+            "reconstruction_mse": 0.0019647511653602123
+          },
+          "thresholds": {
+            "anomaly": 0.0062902491306886105
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0016",
+      "display_id": "#018",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        0,
+        28,
+        32,
+        136
+      ],
+      "crop_artifact_id": "ART-CROP-0018",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "pytorch_detector_only",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0018-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.933358362293802e-06
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0018-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 1.9467301171971485e-05
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0018-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.05872255191206932
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0018-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0017514718929305673
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    },
+    {
+      "cell_id": "RBC_0017",
+      "display_id": "#019",
+      "canonical_type": "RBC",
+      "canonical_bbox_xyxy": [
+        227,
+        322,
+        325,
+        413
+      ],
+      "crop_artifact_id": "ART-CROP-0019",
+      "fused_cell_status": "Green",
+      "review_required": false,
+      "reason_codes": [],
+      "detector_support": "dual_detector_match",
+      "expert_assessments": [
+        {
+          "evidence_id": "EV-0019-rbc_shape-PY",
+          "model_run_id": "MR-001-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 3.235839651782868e-10
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0019-rbc_shape-KE",
+          "model_run_id": "MR-009-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "sickle": 3.2969196261944944e-09
+          },
+          "thresholds": {
+            "sickle": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0019-rbc_shape-PY",
+          "model_run_id": "MR-002-PT",
+          "brain_id": "pytorch_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0011559006525203586
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        },
+        {
+          "evidence_id": "EV-0019-rbc_shape-KE",
+          "model_run_id": "MR-010-KR",
+          "brain_id": "keras_brain",
+          "expert_role": "rbc_shape",
+          "state": "completed",
+          "scores": {
+            "oval": 0.0001266731123905629
+          },
+          "thresholds": {
+            "oval": 0.5
+          },
+          "decision": "below_threshold"
+        }
+      ]
+    }
+  ],
+  "patches_analysis": [
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0001",
+      "bbox_xyxy": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pytorch": {
+        "probability": 0.13796745240688324,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.28104013204574585,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0002",
+      "bbox_xyxy": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "pytorch": {
+        "probability": 0.4839837849140167,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.050032537430524826,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0003",
+      "bbox_xyxy": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "pytorch": {
+        "probability": 0.3607141971588135,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.790857195854187,
+        "candidate": true
+      },
+      "safety_union_candidate": true
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0004",
+      "bbox_xyxy": [
+        0,
+        384,
+        128,
+        480
+      ],
+      "pytorch": {
+        "probability": 0.3159997761249542,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.16922444105148315,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0005",
+      "bbox_xyxy": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "pytorch": {
+        "probability": 0.024940254166722298,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.28074613213539124,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0006",
+      "bbox_xyxy": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "pytorch": {
+        "probability": 0.18843594193458557,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.8617711663246155,
+        "candidate": true
+      },
+      "safety_union_candidate": true
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0007",
+      "bbox_xyxy": [
+        256,
+        0,
+        384,
+        128
+      ],
+      "pytorch": {
+        "probability": 0.17265954613685608,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.48639926314353943,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0008",
+      "bbox_xyxy": [
+        256,
+        256,
+        384,
+        384
+      ],
+      "pytorch": {
+        "probability": 0.15713685750961304,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.0538078248500824,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0009",
+      "bbox_xyxy": [
+        256,
+        384,
+        384,
+        480
+      ],
+      "pytorch": {
+        "probability": 0.21771150827407837,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.37193238735198975,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0010",
+      "bbox_xyxy": [
+        384,
+        128,
+        512,
+        256
+      ],
+      "pytorch": {
+        "probability": 0.19291920959949493,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.381804883480072,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0011",
+      "bbox_xyxy": [
+        384,
+        256,
+        512,
+        384
+      ],
+      "pytorch": {
+        "probability": 0.049958523362874985,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.09537559747695923,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0012",
+      "bbox_xyxy": [
+        512,
+        0,
+        640,
+        128
+      ],
+      "pytorch": {
+        "probability": 0.3912169337272644,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.7005084156990051,
+        "candidate": true
+      },
+      "safety_union_candidate": true
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0013",
+      "bbox_xyxy": [
+        512,
+        128,
+        640,
+        256
+      ],
+      "pytorch": {
+        "probability": 0.3022366464138031,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.3456606864929199,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0014",
+      "bbox_xyxy": [
+        512,
+        256,
+        640,
+        384
+      ],
+      "pytorch": {
+        "probability": 0.047381773591041565,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.6937246322631836,
+        "candidate": true
+      },
+      "safety_union_candidate": true
+    },
+    {
+      "patch_id": "ANEMIA_CONSENSUS_0015",
+      "bbox_xyxy": [
+        512,
+        384,
+        640,
+        480
+      ],
+      "pytorch": {
+        "probability": 0.4984588623046875,
+        "candidate": false
+      },
+      "keras": {
+        "probability": 0.27880892157554626,
+        "candidate": false
+      },
+      "safety_union_candidate": false
+    }
+  ],
+  "consensus_summary": {
+    "status": "Red",
+    "decision_quality": "limited",
+    "technical_agreement": "discordant",
+    "manual_review_required": true,
+    "fusion_rule": "safety_union_maximum_severity_no_veto",
+    "probabilities_averaged": false,
+    "immutable_by_llm": true,
+    "both_brains_completed": true,
+    "degraded_consensus": false,
+    "wbc_formula": {
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "denominator": 0,
+      "class_counts": {
+        "Basophil": 0,
+        "Eosinophil": 0,
+        "Lymphocyte": 0,
+        "Monocyte": 0,
+        "Neutrophil": 0
+      },
+      "class_percentages": {
+        "Basophil": 0.0,
+        "Eosinophil": 0.0,
+        "Lymphocyte": 0.0,
+        "Monocyte": 0.0,
+        "Neutrophil": 0.0
+      },
+      "adequate": false
+    },
+    "reasons": [
+      {
+        "reason_id": "RSN-0001",
+        "code": "TB_DETECTOR_DISAGREEMENT",
+        "severity": "warning",
+        "message": "Detector parity coverage/localization did not meet the configured Twin Brain gate.",
+        "evidence_refs": []
+      },
+      {
+        "reason_id": "RSN-0002",
+        "code": "TB_INSUFFICIENT_SHARED_EVIDENCE",
+        "severity": "warning",
+        "message": "Too few WBC received the same accepted subtype from both brains.",
+        "evidence_refs": []
+      },
+      {
+        "reason_id": "RSN-0003",
+        "code": "TB_ANEMIA_PATCH_SPLIT",
+        "severity": "warning",
+        "message": "TB_ANEMIA_PATCH_SPLIT · scope module",
+        "evidence_refs": []
+      },
+      {
+        "reason_id": "RSN-0004",
+        "code": "TB_ANEMIA_AGGREGATE_SPLIT",
+        "severity": "warning",
+        "message": "TB_ANEMIA_AGGREGATE_SPLIT · scope module",
+        "evidence_refs": []
+      }
+    ]
+  },
+  "quality_summary": {
+    "overall_quality": "adequate_with_limitations",
+    "input_readable": true,
+    "analysis_completeness": "complete",
+    "detector_adequacy": "limited",
+    "formula_adequacy": "limited",
+    "cell_counts": {
+      "RBC": 17,
+      "WBC": 1,
+      "Platelets": 1
+    },
+    "unreadable_crop_count": 0,
+    "warnings": [
+      {
+        "code": "TB_DETECTOR_DISAGREEMENT",
+        "message": "Совпало 15 клеток; покрытие PyTorch 78.9%, Keras 100.0%."
+      },
+      {
+        "code": "LOW_PLATELET_COUNT",
+        "message": "Обнаружено 1 тромбоцитов. Оценка плотности статистически не надёжна."
+      }
+    ]
+  },
+  "detector_reconciliation": {
+    "matched": 15,
+    "pytorch_only": 4,
+    "keras_only": 0,
+    "mean_iou": 0.9688283461697496,
+    "pytorch_coverage": 0.7894736842105263,
+    "keras_coverage": 1.0
+  }
+}

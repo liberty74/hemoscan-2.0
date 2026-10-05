@@ -1,0 +1,6 @@
+true\predicted,Basophil,Eosinophil,Lymphocyte,Monocyte,Neutrophil
+Basophil,46,0,0,0,0
+Eosinophil,0,138,0,2,0
+Lymphocyte,8,0,1126,20,1
+Monocyte,0,0,4,280,2
+Neutrophil,20,3,14,44,3190
