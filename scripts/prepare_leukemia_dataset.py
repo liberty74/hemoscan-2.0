@@ -1,9 +1,16 @@
-"""Create a de-duplicated, stratified C-NMC ALL/HEM classification dataset.
+"""Create a de-duplicated, subject-wise C-NMC ALL/HEM classification dataset.
 
 The raw C-NMC archive is never modified. Every image is SHA-256 hashed; one
 deterministic representative of each exact-byte duplicate group is copied to
-``data/processed/leukemia_classification``. New train/val/test splits are made
-after de-duplication, stratified by ``all`` and ``hem`` labels.
+``data/processed/leukemia_classification``.
+
+Splits are made per subject (audit item D01): C-NMC file names carry the
+subject as the token after ``UID_`` (``UID_11_3_2_all.bmp`` -> subject ``11``,
+``UID_H10_4_1_hem.bmp`` -> ``H10``), and an image-wise split put 72 of 73
+subjects into more than one split. Now every subject lands in exactly one
+split, and near-duplicate images (perceptual dHash within a few bits) are
+glued into the same group so a re-saved copy cannot straddle train and test.
+``--group-by image`` restores the old image-wise split for comparison only.
 """
 
 from __future__ import annotations
@@ -54,6 +61,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--val-ratio", type=float, default=0.10)
     parser.add_argument("--test-ratio", type=float, default=0.10)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--group-by", choices=("subject", "image"), default="subject",
+        help="subject: every C-NMC UID in one split (default); image: old image-wise split, comparison only.",
+    )
+    parser.add_argument(
+        "--near-dup-distance", type=int, default=4,
+        help="dHash bits within which two images are glued into one group (0 disables).",
+    )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     return parser.parse_args()
@@ -165,6 +180,162 @@ def deduplicate(records: Iterable[ImageRecord]) -> tuple[list[ImageRecord], dict
     return canonical, report
 
 
+def subject_of(relative_path: str) -> str | None:
+    """Subject token after ``UID_`` in the file name, or None when absent."""
+
+    name = Path(relative_path).name
+    if not name.upper().startswith("UID_"):
+        return None
+    parts = name.split("_")
+    return parts[1] if len(parts) > 1 and parts[1] else None
+
+
+def dhash64(path: Path) -> int:
+    """64-bit difference hash: robust to re-encoding, small brightness shifts and noise."""
+
+    from PIL import Image
+
+    with Image.open(path) as image:
+        g = image.convert("L").resize((9, 8))
+        px = list(g.getdata())
+    value = 0
+    for row in range(8):
+        for col in range(8):
+            value = (value << 1) | int(px[row * 9 + col] > px[row * 9 + col + 1])
+    return value
+
+
+def near_duplicate_pairs(hashes: list[int], max_distance: int) -> list[tuple[int, int]]:
+    """Index pairs whose hashes differ in at most ``max_distance`` bits.
+
+    Banding: split each hash into ``max_distance + 1`` bands; by pigeonhole two
+    hashes within the distance share at least one band exactly, so only those
+    candidates are compared."""
+
+    if max_distance <= 0 or len(hashes) < 2:
+        return []
+    bands = max_distance + 1
+    width = 64 // bands
+    buckets: defaultdict[tuple[int, int], list[int]] = defaultdict(list)
+    for i, h in enumerate(hashes):
+        for b in range(bands):
+            shift = b * width
+            size = 64 - shift if b == bands - 1 else width
+            buckets[(b, (h >> shift) & ((1 << size) - 1))].append(i)
+    pairs: set[tuple[int, int]] = set()
+    for members in buckets.values():
+        for a in range(len(members)):
+            for c in range(a + 1, len(members)):
+                i, j = members[a], members[c]
+                if bin(hashes[i] ^ hashes[j]).count("1") <= max_distance:
+                    pairs.add((min(i, j), max(i, j)))
+    return sorted(pairs)
+
+
+def build_groups(records: list[ImageRecord], group_by: str,
+                 near_pairs: list[tuple[int, int]]) -> tuple[list[str], dict[str, Any]]:
+    """Group id per record: the subject (or the image itself), merged across
+    near-duplicate links between images of the same label."""
+
+    parent = list(range(len(records)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i: int, j: int) -> None:
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[max(ri, rj)] = min(ri, rj)
+
+    if group_by == "subject":
+        missing = [r.source_relative_path for r in records if subject_of(r.source_relative_path) is None]
+        if missing:
+            raise SystemExit(
+                f"{len(missing)} files have no UID_ subject token, so a subject-wise split is impossible; "
+                f"examples: {missing[:5]}. Fix the names or run with --group-by image (not patient-wise)."
+            )
+        first_of: dict[tuple[str, str], int] = {}
+        for i, record in enumerate(records):
+            key = (record.label, subject_of(record.source_relative_path) or "")
+            if key in first_of:
+                union(i, first_of[key])
+            else:
+                first_of[key] = i
+    merged_by_near = 0
+    for i, j in near_pairs:
+        if records[i].label == records[j].label and find(i) != find(j):
+            union(i, j)
+            merged_by_near += 1
+    roots = [find(i) for i in range(len(records))]
+    names: dict[int, str] = {}
+    for root in roots:
+        if root not in names:
+            subject = subject_of(records[root].source_relative_path)
+            if group_by == "subject" and subject:
+                names[root] = f"{records[root].label}:{subject}"
+            else:
+                names[root] = records[root].sha256[:16]
+    groups = [f"G-{names[root]}" for root in roots]
+    conflicting = [(records[i].source_relative_path, records[j].source_relative_path)
+                   for i, j in near_pairs if records[i].label != records[j].label]
+    report = {
+        "group_by": group_by,
+        "groups": len(set(groups)),
+        "near_duplicate_pairs": len(near_pairs),
+        "near_duplicate_merges": merged_by_near,
+        "near_duplicates_with_conflicting_labels": conflicting[:50],
+    }
+    return groups, report
+
+
+def group_stratified_split(records: list[ImageRecord], groups: list[str],
+                           args: argparse.Namespace) -> dict[str, list[ImageRecord]]:
+    """Whole groups go to one split. Per label, every split first gets one
+    small group, then groups are taken largest first and each goes to the
+    split furthest below its target share."""
+
+    ratios = {"train": args.train_ratio, "val": args.val_ratio, "test": args.test_ratio}
+    result: dict[str, list[ImageRecord]] = {split: [] for split in SPLITS}
+    for label in CLASSES:
+        members: defaultdict[str, list[ImageRecord]] = defaultdict(list)
+        for record, group in zip(records, groups):
+            if record.label == label:
+                members[group].append(record)
+        if len(members) < len(SPLITS):
+            raise SystemExit(f"Class {label!r} has only {len(members)} groups; need at least {len(SPLITS)}.")
+        order = sorted(members)
+        random.Random(f"{args.seed}:{label}:groups").shuffle(order)
+        order.sort(key=lambda g: -len(members[g]))
+        total = sum(len(v) for v in members.values())
+        filled = {split: 0 for split in SPLITS}
+        for split in sorted(SPLITS, key=lambda s: ratios[s]):
+            group = order.pop()
+            result[split].extend(members[group])
+            filled[split] += len(members[group])
+        for group in order:
+            split = max(SPLITS, key=lambda s: ratios[s] * total - filled[s])
+            result[split].extend(members[group])
+            filled[split] += len(members[group])
+    for split in SPLITS:
+        result[split].sort(key=lambda record: (record.label, record.sha256))
+    return result
+
+
+def audit_group_leakage(split_records: dict[str, list[ImageRecord]], group_of: dict[str, str]) -> dict[str, Any]:
+    seen: defaultdict[str, set[str]] = defaultdict(set)
+    for split, items in split_records.items():
+        for record in items:
+            seen[group_of[record.sha256]].add(split)
+    leaking = sorted(g for g, splits in seen.items() if len(splits) > 1)
+    if leaking:
+        raise SystemExit(f"Group leakage after split, nothing written: {leaking[:10]}")
+    per_split = {split: len({group_of[r.sha256] for r in items}) for split, items in split_records.items()}
+    return {"groups_per_split": per_split, "groups_in_more_than_one_split": 0}
+
+
 def stratified_split(records: Iterable[ImageRecord], args: argparse.Namespace) -> dict[str, list[ImageRecord]]:
     """Preserve every class's distribution while producing deterministic 80/10/10 splits."""
     by_label: defaultdict[str, list[ImageRecord]] = defaultdict(list)
@@ -204,7 +375,8 @@ def prepare_destination(destination: Path, overwrite: bool) -> Path:
 
 
 def copy_split_records(
-    split_records: dict[str, list[ImageRecord]], destination: Path, quiet: bool
+    split_records: dict[str, list[ImageRecord]], destination: Path, quiet: bool,
+    group_of: dict[str, str] | None = None,
 ) -> tuple[dict[str, dict[str, int]], list[dict[str, str]]]:
     counts: dict[str, dict[str, int]] = {}
     registry: list[dict[str, str]] = []
@@ -223,6 +395,7 @@ def copy_split_records(
             registry.append(
                 {
                     "split": split,
+                    "group": (group_of or {}).get(record.sha256, ""),
                     "label": record.label,
                     "sha256": record.sha256,
                     "source_fold": record.source_fold or "",
@@ -237,6 +410,7 @@ def copy_split_records(
 def write_registry(destination: Path, rows: list[dict[str, str]]) -> None:
     field_names = [
         "split",
+        "group",
         "label",
         "sha256",
         "source_fold",
@@ -268,9 +442,20 @@ def main() -> int:
         examples = "\n".join(hash_errors[:10])
         raise SystemExit(f"Could not hash {len(hash_errors)} source files; no output was written:\n{examples}")
     clean_records, duplicate_report = deduplicate(hashed_records)
-    split_records = stratified_split(clean_records, args)
+    hashes = (
+        [dhash64(r.source_path) for r in tqdm(clean_records, desc="dHash", unit="image", disable=args.quiet)]
+        if args.near_dup_distance > 0 else []
+    )
+    near_pairs = near_duplicate_pairs(hashes, args.near_dup_distance)
+    groups, group_report = build_groups(clean_records, args.group_by, near_pairs)
+    group_of = {record.sha256: group for record, group in zip(clean_records, groups)}
+    if args.group_by == "subject":
+        split_records = group_stratified_split(clean_records, groups, args)
+        group_report.update(audit_group_leakage(split_records, group_of))
+    else:
+        split_records = stratified_split(clean_records, args)
     destination = prepare_destination(args.destination, args.overwrite)
-    split_counts, registry = copy_split_records(split_records, destination, args.quiet)
+    split_counts, registry = copy_split_records(split_records, destination, args.quiet, group_of)
     validate_output_counts(split_counts)
     write_registry(destination, registry)
 
@@ -287,7 +472,13 @@ def main() -> int:
         "exact_sha256_duplicate_audit": duplicate_report,
         "split_ratios_requested": {"train": args.train_ratio, "val": args.val_ratio, "test": args.test_ratio},
         "split_counts": split_counts,
-        "split_policy": "New deterministic image-level, label-stratified split after SHA-256 de-duplication. Each retained SHA-256 hash appears in exactly one split.",
+        "split_policy": (
+            "Subject-wise: every C-NMC UID subject, merged with its near-duplicate images, appears in exactly one "
+            "split; label-stratified by greedy group assignment after SHA-256 de-duplication."
+            if args.group_by == "subject" else
+            "Image-wise, label-stratified split after SHA-256 de-duplication (comparison only: subjects cross splits)."
+        ),
+        "group_audit": group_report,
         "class_balance_policy": "All de-duplicated cells are retained. ALL/HEM proportions are stratified across splits; class-balanced sampling is applied only during model training.",
         "registry": "records.csv",
         "clinical_note": "C-NMC labels individual cells as ALL/HEM. This research dataset cannot by itself validate diagnosis of acute leukemia from a patient blood smear.",
