@@ -15,9 +15,12 @@ import tailwindcss from "@tailwindcss/vite";
  * - Network calls only to this origin and the configured API.
  * - Images may come from http(s): the ESP32-CAM live preview is an MJPEG
  *   stream from a camera on the lab network, rendered in a plain <img>.
+ * - The CyberDeck's local API is reachable only at the origins listed in
+ *   VITE_DECK_ORIGINS (comma-separated, e.g. http://192.168.1.50:8765).
  */
 function contentSecurityPolicy(): Plugin {
   let apiOrigin = "";
+  let deckOrigins: string[] = [];
   return {
     name: "hemoscan-csp",
     apply: "build",
@@ -28,6 +31,16 @@ function contentSecurityPolicy(): Plugin {
       } catch {
         apiOrigin = "";
       }
+      deckOrigins = (config.env.VITE_DECK_ORIGINS ?? "")
+        .split(",")
+        .map((s: string) => s.trim())
+        .flatMap((s: string) => {
+          try {
+            return s ? [new URL(s).origin] : [];
+          } catch {
+            return [];
+          }
+        });
     },
     transformIndexHtml(html) {
       const policy = [
@@ -37,7 +50,7 @@ function contentSecurityPolicy(): Plugin {
         "font-src 'self' data: https://fonts.gstatic.com",
         "img-src 'self' data: blob: http: https:",
         "media-src 'self' data: blob:",
-        `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ""}`,
+        `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ""}${deckOrigins.map((o) => ` ${o}`).join("")}`,
         "worker-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",

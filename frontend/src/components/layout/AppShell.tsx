@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   MessageSquareText,
+  Microscope,
   Radar,
   Search,
   Users2,
@@ -50,6 +51,9 @@ interface NavItem {
 const NAV: NavItem[] = [
   { to: "/app", label: "Обзор", icon: LayoutDashboard, permissions: ["case:read"] },
   { to: "/app/new", label: "Новый анализ", icon: UploadCloud, permissions: ["case:create"] },
+  // The CyberDeck scans a smear and hands the result to "new case", so it
+  // needs the same right as uploading one by hand.
+  { to: "/app/scanner", label: "Сканер", icon: Microscope, permissions: ["case:create"] },
   { to: "/app/cases", label: "Кейсы", icon: FlaskConical, permissions: ["case:read"] },
   { to: "/app/panic", label: "Panic Room", icon: ShieldAlert, permissions: ["alert:read", "bundle:read"], badgeKey: "alerts" },
   { to: "/app/tasks", label: "Задачи", icon: ClipboardCheck, permissions: ["task:read"], badgeKey: "tasks" },
