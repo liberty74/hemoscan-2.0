@@ -16,10 +16,18 @@ Outputs
     reports/trust/trust_report.md           — human-readable summary
 
     python scripts/build_trust_calibration.py
+    python scripts/build_trust_calibration.py --stack pytorch
+
+``--stack pytorch`` calibrates the PyTorch brain from the predictions written
+by ``scripts/export_pytorch_test_predictions.py`` into
+``reports/evaluation_pytorch`` and writes ``configs/trust_calibration_pytorch.json``
+and ``reports/trust/trust_report_pytorch.md``. The browser copy and the
+cross-check vectors stay Keras-only until the product shows both brains.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -62,6 +70,15 @@ MODELS = [
     ("oval", "10_oval_mobilenetv3_large", "Овальные эритроциты", "клетка RBC"),
 ]
 
+# Same roles for the PyTorch brain; runs written by export_pytorch_test_predictions.py.
+MODELS_PT = [
+    ("wbc_formula", "5_wbc_formula_mobilenetv3_small", "Лейкоцитарная формула", "клетка WBC"),
+    ("leukemia", "4_leukemia_mobilenetv3_small", "ALL-like сигнал", "клетка WBC"),
+    ("anemia", "3_anemia_mobilenetv3_small", "Анемический паттерн", "патч мазка"),
+    ("sickle", "1_sickle_mobilenetv3_small", "Серповидные эритроциты", "клетка RBC"),
+    ("oval", "2_oval_mobilenetv3_small", "Овальные эритроциты", "клетка RBC"),
+]
+
 LIMITATIONS = [
     "Гарантия покрытия действует для каждого истинного класса в среднем по клеткам этого класса, а не для отдельной клетки.",
     "Если калибровочных клеток класса меньше, чем нужно для уровня (19 для 95 %), класс получает общий порог, и гарантия по этому классу не заявляется — такие классы перечислены явно.",
@@ -88,8 +105,31 @@ def _registry_sha_ok(model_number: int, checkpoint_sha: str) -> bool:
     return entry is not None and checkpoint_sha in json.dumps(entry)
 
 
-def load_predictions(run: str) -> tuple[np.ndarray, np.ndarray, list[str], dict, Path]:
-    run_dir = EVAL_ROOT / run
+STACKS = {
+    "keras": {
+        "eval_root": EVAL_ROOT, "models": MODELS, "brain": "keras_brain", "label": "Keras",
+        "out_config": OUT_CONFIG, "out_report": OUT_REPORT, "browser_copy": True,
+    },
+    "pytorch": {
+        "eval_root": PROJECT_ROOT / "reports" / "evaluation_pytorch", "models": MODELS_PT,
+        "brain": "pytorch_brain", "label": "PyTorch",
+        "out_config": PROJECT_ROOT / "configs" / "trust_calibration_pytorch.json",
+        "out_report": PROJECT_ROOT / "reports" / "trust" / "trust_report_pytorch.md", "browser_copy": False,
+    },
+}
+
+
+def _limitations(stack: str) -> list[str]:
+    if stack == "keras":
+        return LIMITATIONS
+    return [x for x in LIMITATIONS if "только для Keras" not in x] + [
+        "PyTorch-стек калибруется отдельно от Keras на своих сохранённых тестовых вероятностях; "
+        "согласие двух откалиброванных стеков не делает их независимыми доказательствами.",
+    ]
+
+
+def load_predictions(run: str, eval_root: Path = EVAL_ROOT) -> tuple[np.ndarray, np.ndarray, list[str], dict, Path]:
+    run_dir = eval_root / run
     evaluation = json.loads((run_dir / "evaluation.json").read_text(encoding="utf-8"))
     csv_path = run_dir / "test_predictions.csv"
     with csv_path.open(encoding="utf-8", newline="") as fh:
@@ -107,12 +147,13 @@ def load_predictions(run: str) -> tuple[np.ndarray, np.ndarray, list[str], dict,
     return probs, labels, classes, evaluation, csv_path
 
 
-def build() -> tuple[dict, dict]:
+def build(stack: str = "keras") -> tuple[dict, dict]:
+    spec = STACKS[stack]
     ids = _registry_ids()
     models: dict[str, dict] = {}
     vectors: dict[str, list] = {}
-    for role, run, label, unit in MODELS:
-        probs, labels, classes, evaluation, csv_path = load_predictions(run)
+    for role, run, label, unit in spec["models"]:
+        probs, labels, classes, evaluation, csv_path = load_predictions(run, spec["eval_root"])
         number = int(evaluation["model_number"])
         checkpoint = evaluation["checkpoint"]["sha256"]
         if not _registry_sha_ok(number, checkpoint):
@@ -180,14 +221,14 @@ def build() -> tuple[dict, dict]:
 
     config = {
         "schema": "hemoscan.trust_calibration.v1",
-        "brain": "keras_brain",
+        "brain": spec["brain"],
         "method": "class-conditional split conformal, score 1 - p(class), top label always kept; reliability with equal-width bins",
         "seed": SEED,
         "calibration_fraction": CAL_FRACTION,
         "alphas": [f"{a:.2f}" for a in ALPHAS],
         "default_alpha": f"{DEFAULT_ALPHA:.2f}",
         "bins": N_BINS,
-        "limitations": LIMITATIONS,
+        "limitations": _limitations(stack),
         "models": models,
     }
     return config, {"schema": "hemoscan.trust_vectors.v1", "models": vectors}
@@ -197,7 +238,8 @@ def _report(config: dict) -> str:
     lines = [
         "# HemoScan 2.0 · Trust Layer — калибровка и конформные множества",
         "",
-        "Сгенерировано `scripts/build_trust_calibration.py` из сохранённых тестовых предсказаний Keras-стека.",
+        f"Сгенерировано `scripts/build_trust_calibration.py` из сохранённых тестовых предсказаний "
+        f"{'PyTorch' if config.get('brain') == 'pytorch_brain' else 'Keras'}-стека.",
         f"Разбиение: {int(CAL_FRACTION * 100)} % калибровка / {100 - int(CAL_FRACTION * 100)} % оценка, seed {config['seed']}.",
         "",
         "| Модуль | n | Точность | ECE | ECE после T | Покрытие 95 % | Однозначных | Худший класс | Общий порог |",
@@ -219,14 +261,19 @@ def _report(config: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
-    config, vectors = build()
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description="Build the Trust Layer calibration.")
+    ap.add_argument("--stack", choices=sorted(STACKS), default="keras")
+    stack = ap.parse_args(argv).stack
+    spec = STACKS[stack]
+    config, vectors = build(stack)
     text = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
-    OUT_CONFIG.write_text(text, encoding="utf-8")
-    OUT_FRONTEND.write_text(text, encoding="utf-8")
-    OUT_VECTORS.write_text(json.dumps(vectors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    OUT_REPORT.parent.mkdir(parents=True, exist_ok=True)
-    OUT_REPORT.write_text(_report(config), encoding="utf-8")
+    spec["out_config"].write_text(text, encoding="utf-8")
+    if spec["browser_copy"]:
+        OUT_FRONTEND.write_text(text, encoding="utf-8")
+        OUT_VECTORS.write_text(json.dumps(vectors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    spec["out_report"].parent.mkdir(parents=True, exist_ok=True)
+    spec["out_report"].write_text(_report(config), encoding="utf-8")
     print(_report(config))
 
 
