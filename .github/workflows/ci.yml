@@ -44,6 +44,7 @@ jobs:
           tests/test_model_cards.py
           tests/test_calibrate_quality_gate.py
           tests/test_prepare_leukemia_split.py
+          tests/test_dataset_tools.py
           tests/test_consensus_scenarios.py
           tests/test_twin_brain.py
           tests/edge
