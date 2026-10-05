@@ -7,6 +7,7 @@
  */
 
 import { IS_MOCK_MODE } from "./api";
+import { detectionSampleSize, requiredSampleSize } from "./precision";
 
 export interface DeckConfig {
   url: string;
@@ -34,6 +35,10 @@ export interface ScanSummary {
   seconds: number;
   error: string;
   z_path: number[];
+  /** Smart stop (plan §2.3): WBC counted on accepted fields and the target; 0 = off. Older decks omit them. */
+  wbc_counted?: number;
+  wbc_target?: number;
+  stop_reason?: "target_reached" | "plan_exhausted" | "plan_complete" | "operator" | "failed_focus" | "robot_error" | "stop_when" | "";
 }
 
 export interface DeckStatus {
@@ -83,6 +88,19 @@ export interface ScanRequest {
   area_um: [number, number];
   origin?: [number, number];
   z_start?: number;
+  smart_stop?: SmartStopRequest | null;
+}
+
+export interface SmartStopRequest {
+  target_half_width: number;
+  detect_prevalence?: number | null;
+  min_fields?: number;
+}
+
+/** Same arithmetic as the deck's StopRule and the Precision Engine. */
+export function smartStopTarget(rule: SmartStopRequest): number {
+  const formula = requiredSampleSize(0.5, rule.target_half_width);
+  return rule.detect_prevalence ? Math.max(formula, detectionSampleSize(rule.detect_prevalence)) : formula;
 }
 
 export interface UploadRequest {
@@ -191,6 +209,7 @@ interface DemoScan {
   cols: number;
   startedMs: number;
   stopped: boolean;
+  rule: SmartStopRequest | null;
 }
 
 const demoState: { scans: DemoScan[]; homed: boolean } = { scans: [], homed: false };
@@ -215,9 +234,18 @@ function demoAdvance(): DemoScan | undefined {
     s.summary.accepted += accepted ? 1 : 0;
     s.summary.rejected += accepted ? 0 : 1;
     s.summary.z_path.push(z);
+    if (s.rule && accepted) {
+      s.summary.wbc_counted = (s.summary.wbc_counted ?? 0) + 2 + ((i * 7) % 4);
+      if (s.summary.accepted >= (s.rule.min_fields ?? 5) && s.summary.wbc_counted >= (s.summary.wbc_target ?? 0)) {
+        s.summary.stop_reason = "target_reached";
+        break;
+      }
+    }
   }
-  if (s.stopped || s.detail.frames.length >= s.summary.planned) {
+  const reached = s.summary.stop_reason === "target_reached";
+  if (s.stopped || reached || s.detail.frames.length >= s.summary.planned) {
     s.summary.status = s.stopped ? "stopped" : "complete";
+    if (!s.summary.stop_reason) s.summary.stop_reason = s.stopped ? "operator" : s.rule ? "plan_exhausted" : "plan_complete";
     s.detail.status = s.summary.status;
     s.detail.finished_at = new Date().toISOString();
   }
@@ -247,9 +275,10 @@ const demoDeck: DeckClient = {
     const id = `SCAN-DEMO-${String(demoState.scans.length + 1).padStart(3, "0")}`;
     demoState.homed = true;
     demoState.scans.unshift({
-      cols, startedMs: Date.now(), stopped: false,
+      cols, startedMs: Date.now(), stopped: false, rule: req.smart_stop ?? null,
       summary: { scan_id: id, status: "scanning", planned: req.fields, captured: 0, accepted: 0, rejected: 0,
-                 refocus_retries: 0, seconds: 0, error: "", z_path: [] },
+                 refocus_retries: 0, seconds: 0, error: "", z_path: [], wbc_counted: 0,
+                 wbc_target: req.smart_stop ? smartStopTarget(req.smart_stop) : 0, stop_reason: "" },
       detail: { scan_id: id, status: "scanning", started_at: new Date().toISOString(), finished_at: null,
                 remote_case_id: null, frames: [] },
     });

@@ -16,10 +16,14 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
+
 from .camera import Camera
+from .cells import count_wbc
 from .focus import FocusConfig, autofocus
 from .quality import quick_check
 from .robot import RobotClient, RobotError
+from .smart_stop import StopRule
 from .spool import Spool
 
 
@@ -93,6 +97,10 @@ class ScanSummary:
     seconds: float = 0.0
     error: str = ""
     z_path: list[int] = field(default_factory=list)
+    # Smart stop: WBC counted on accepted fields, the target (0 = off), why the scan ended.
+    wbc_counted: int = 0
+    wbc_target: int = 0
+    stop_reason: str = ""
 
 
 class Scanner:
@@ -106,11 +114,22 @@ class Scanner:
 
     def run(self, cfg: ScanConfig, sample: dict | None = None,
             stop_when: Callable[[ScanSummary], bool] | None = None,
-            on_field: Callable[[ScanSummary], None] | None = None) -> ScanSummary:
+            on_field: Callable[[ScanSummary], None] | None = None,
+            rule: StopRule | None = None,
+            counter: Callable[[np.ndarray], int] | None = None) -> ScanSummary:
+        """``rule`` turns on smart stop: accepted fields are counted for WBC
+        (``counter``, by default the stain-colour counter) until the rule's
+        target is met."""
+
         t0 = time.monotonic()
         meta = {"calibration": asdict(self.calib), "config": _cfg_dict(cfg), "sample": sample or {}}
+        if rule:
+            meta["smart_stop"] = {**asdict(rule), "wbc_target": rule.wbc_target}
         scan_id = self.spool.start_scan(self.device_id, meta)
-        summary = ScanSummary(scan_id=scan_id)
+        summary = ScanSummary(scan_id=scan_id, wbc_target=rule.wbc_target if rule else 0)
+        if rule and counter is None:
+            def counter(image: np.ndarray) -> int:
+                return count_wbc(image, self.calib.um_per_px).wbc
         try:
             self.robot.home()
             plan = plan_serpentine(cfg.origin, cfg.area_um, self.calib, cfg.overlap)[: cfg.max_fields]
@@ -123,13 +142,13 @@ class Scanner:
                 wide = FocusConfig(**{**asdict(cfg.focus), "coarse_range": cfg.focus.coarse_range * 2})
                 fr = autofocus(self.robot, self.camera, first.x, first.y, cfg.z_start, wide)
             if not fr.ok:
-                summary.status, summary.error = "failed_focus", fr.reason
+                summary.status, summary.error, summary.stop_reason = "failed_focus", fr.reason, "failed_focus"
                 self.spool.finish_scan(scan_id, summary.status)
                 return summary
             z = fr.z
             for f in plan:
                 if self.stop_event.is_set():
-                    summary.status = "stopped"
+                    summary.status, summary.stop_reason = "stopped", "operator"
                     self.robot.stop_quietly()
                     break
                 # refine around the previous field's focus: follows a tilted slide
@@ -146,24 +165,33 @@ class Scanner:
                 accepted = v.ok and fr.ok
                 if fr.ok:
                     z = fr.z
+                wbc = counter(img) if (counter and accepted) else None
                 self.spool.add_frame(
                     scan_id, f.row, f.col, (f.x, f.y, fr.z), img, v.sharpness, accepted,
                     meta={"reasons": list(v.reasons), "focus_ok": fr.ok, "focus_reason": fr.reason,
                           "focus_score": fr.score, "mean_luma": v.mean_luma, "clipped": v.clipped,
-                          "device_id": self.device_id},
+                          "device_id": self.device_id, "wbc_count": wbc},
                 )
+                summary.wbc_counted += wbc or 0
                 summary.captured += 1
                 summary.accepted += int(accepted)
                 summary.rejected += int(not accepted)
                 summary.z_path.append(fr.z)
+                if rule and rule.reached(summary.accepted, summary.wbc_counted):
+                    summary.stop_reason = "target_reached"
                 if on_field:
                     on_field(summary)
+                if summary.stop_reason == "target_reached":
+                    break
                 if stop_when and stop_when(summary):
+                    summary.stop_reason = summary.stop_reason or "stop_when"
                     break
             if summary.status == "scanning":
                 summary.status = "complete"
+                # every planned field was used; with smart stop on, the target was not met
+                summary.stop_reason = summary.stop_reason or ("plan_exhausted" if rule else "plan_complete")
         except RobotError as e:
-            summary.status, summary.error = "aborted", e.error
+            summary.status, summary.error, summary.stop_reason = "aborted", e.error, "robot_error"
         finally:
             summary.seconds = round(time.monotonic() - t0, 2)
             self.spool.finish_scan(scan_id, summary.status)

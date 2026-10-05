@@ -18,6 +18,7 @@ from .camera import Camera, Esp32Camera, PiCamera
 from .focus import FocusConfig, autofocus
 from .robot import RobotClient, RobotError, SerialLink
 from .scan import ScanConfig, Scanner, StageCalibration
+from .smart_stop import StopRule
 from .selftest import repeatability
 from .sim import SimCamera, SimRobot
 from .spool import Spool
@@ -61,6 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("--area", type=float, nargs=2, default=[800.0, 600.0], help="ширина и высота, мкм")
     sc.add_argument("--origin", type=int, nargs=2, default=[2000, 2000])
     sc.add_argument("--z", type=int, default=3000, help="ожидаемый фокус, шаги")
+    sc.add_argument("--smart-stop", action="store_true", help="снимать, пока не наберётся нужное число лейкоцитов")
+    sc.add_argument("--half-width", type=float, default=0.10, help="точность доли в формуле, ± (по умолчанию 0,10)")
+    sc.add_argument("--detect", type=float, default=None, help="увидеть популяцию этой доли, например 0.01")
+    sc.add_argument("--min-fields", type=int, default=5)
     sv = sub.add_parser("serve", help="локальный API для страницы «Сканер»")
     sv.add_argument("--host", default="0.0.0.0")
     sv.add_argument("--listen", type=int, default=8765, help="порт API")
@@ -122,10 +127,19 @@ def main(argv: list[str] | None = None) -> int:
             spool = Spool(args.spool)
             scanner = Scanner(robot, camera, spool, calib)
             cfg = ScanConfig(origin=tuple(args.origin), area_um=tuple(args.area), max_fields=args.fields, z_start=args.z)
-            s = scanner.run(cfg, on_field=lambda s: s.captured and print(
-                f"  поле {s.captured}/{s.planned}: принято {s.accepted}"))
+            rule = (StopRule(target_half_width=args.half_width, detect_prevalence=args.detect, min_fields=args.min_fields)
+                    if args.smart_stop else None)
+            if rule:
+                print(rule.describe())
+            s = scanner.run(cfg, rule=rule, on_field=lambda s: s.captured and print(
+                f"  поле {s.captured}/{s.planned}: принято {s.accepted}"
+                + (f", лейкоцитов {s.wbc_counted}/{s.wbc_target}" if s.wbc_target else "")))
             print(f"Скан {s.scan_id}: {s.status}, полей {s.captured}, принято {s.accepted}, "
                   f"отбраковано {s.rejected}, время {s.seconds} с" + (f", ошибка {s.error}" if s.error else ""))
+            if rule:
+                reached = s.stop_reason == "target_reached"
+                print(f"Лейкоцитов {s.wbc_counted} из {s.wbc_target}: "
+                      + ("цель достигнута." if reached else f"цель не достигнута, нужно ещё {max(0, s.wbc_target - s.wbc_counted)}; расширьте площадь."))
             print(f"Кадры: {spool.root / s.scan_id}")
     except RobotError as e:
         print(f"Робот: {e}")

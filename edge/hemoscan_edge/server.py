@@ -25,6 +25,7 @@ from urllib.parse import urlparse
 from .camera import Camera
 from .robot import RobotClient, RobotError
 from .scan import ScanConfig, Scanner, ScanSummary, StageCalibration
+from .smart_stop import StopRule
 from .spool import Spool
 from .uploader import CaseUploader, UploadError
 
@@ -73,6 +74,7 @@ class DeckService:
             max_fields=max(1, min(400, int(params.get("fields", 30)))),
             z_start=int(params.get("z_start", 3000)),
         )
+        rule = StopRule.from_params(params.get("smart_stop"))   # ValueError on a bad target
         self.scanner.stop_event.clear()
         self.current, self.phase = None, "starting"
 
@@ -81,7 +83,7 @@ class DeckService:
 
         def work() -> None:
             with self._lock:
-                self.current = self.scanner.run(cfg, sample=params.get("sample") or {}, on_field=on_field)
+                self.current = self.scanner.run(cfg, sample=params.get("sample") or {}, on_field=on_field, rule=rule)
             self.phase = "done"
 
         self._thread = threading.Thread(target=work, name="deck-scan", daemon=True)

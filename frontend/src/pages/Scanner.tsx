@@ -8,7 +8,7 @@ import {
 } from "../components/ui";
 import { IS_MOCK_MODE, tokens } from "../lib/api";
 import {
-  DeckError, FAULT_TEXT, SCAN_STATUS_TEXT, deckClient, loadDeckConfig, saveDeckConfig,
+  DeckError, FAULT_TEXT, SCAN_STATUS_TEXT, deckClient, loadDeckConfig, saveDeckConfig, smartStopTarget,
   type DeckConfig, type DeckFrame, type RobotState,
 } from "../lib/deck";
 
@@ -36,6 +36,10 @@ export function Scanner() {
   const deck = useMemo(() => deckClient(cfg), [cfg]);
   const [fields, setFields] = useState(30);
   const [area, setArea] = useState<[number, number]>([800, 600]);
+  // Smart stop: keep scanning until enough WBC for the chosen precision (plan §2.3).
+  const [smart, setSmart] = useState(true);
+  const [halfWidth, setHalfWidth] = useState(0.1);
+  const [rareOnePercent, setRareOnePercent] = useState(false);
   const [selectedScan, setSelectedScan] = useState<string | null>(null);
   const [selectedFrame, setSelectedFrame] = useState<DeckFrame | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -102,7 +106,12 @@ export function Scanner() {
   }, [deck, selectedFrame, shownScanId]);
 
   const start = useMutation({
-    mutationFn: () => deck.startScan({ fields, area_um: area }),
+    mutationFn: () =>
+      deck.startScan({
+        fields,
+        area_um: area,
+        smart_stop: smart ? { target_half_width: halfWidth, detect_prevalence: rareOnePercent ? 0.01 : null, min_fields: 5 } : null,
+      }),
     onSuccess: () => {
       setSelectedScan(null);
       setSelectedFrame(null);
@@ -205,6 +214,33 @@ export function Scanner() {
                   onChange={(e) => setArea([area[0], Number(e.target.value) || 100])} />
               </Field>
             </div>
+            <div className="mt-4 space-y-2 text-[12px] text-fog">
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={smart} onChange={(e) => setSmart(e.target.checked)} />
+                Остановиться, когда лейкоцитов достаточно
+              </label>
+              {smart && (
+                <div className="space-y-2 pl-6">
+                  <label className="flex items-center gap-2">
+                    Точность формулы ±
+                    <select className={inputClass + " w-auto"} value={halfWidth} onChange={(e) => setHalfWidth(Number(e.target.value))}>
+                      <option value={0.15}>15 %</option>
+                      <option value={0.1}>10 %</option>
+                      <option value={0.07}>7 %</option>
+                      <option value={0.05}>5 %</option>
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input type="checkbox" checked={rareOnePercent} onChange={(e) => setRareOnePercent(e.target.checked)} />
+                    Не пропустить популяцию 1 % (например, бласты)
+                  </label>
+                  <p className="text-smoke">
+                    Цель: {smartStopTarget({ target_half_width: halfWidth, detect_prevalence: rareOnePercent ? 0.01 : null })} лейкоцитов,
+                    не меньше 5 полей. Поля скана — предел: если лейкоцитов меньше, скан закончится без цели.
+                  </p>
+                </div>
+              )}
+            </div>
             <div className="mt-4 flex gap-2">
               <Button variant="solid" disabled={!st || st.busy || start.isPending} onClick={() => start.mutate()}>
                 Скан
@@ -244,6 +280,14 @@ export function Scanner() {
                   <span>отбраковано {scan.rejected}</span>
                   <span>перефокусировок {scan.refocus_retries}</span>
                   <span>{scan.seconds} с</span>
+                  {!!scan.wbc_target && (
+                    <span className="text-bone">
+                      лейкоцитов {scan.wbc_counted ?? 0} из {scan.wbc_target}
+                      {scan.stop_reason === "target_reached" && " · цель достигнута"}
+                      {scan.stop_reason === "plan_exhausted" &&
+                        ` · цель не достигнута, нужно ещё ${Math.max(0, scan.wbc_target - (scan.wbc_counted ?? 0))} — увеличьте площадь`}
+                    </span>
+                  )}
                   {scan.error && <span>ошибка: {FAULT_TEXT[scan.error] ?? scan.error}</span>}
                 </div>
               </div>
