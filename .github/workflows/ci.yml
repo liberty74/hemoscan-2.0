@@ -37,6 +37,7 @@ jobs:
           tests/test_quality_gate.py
           tests/test_live_analyzer.py
           tests/test_live_video_quality.py
+          tests/test_live_phantom_report.py
           tests/test_case_bundle_rgba_source.py
           tests/test_trust_layer.py
           tests/test_trust_bundle.py
