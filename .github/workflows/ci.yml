@@ -40,6 +40,7 @@ jobs:
           tests/test_trust_layer.py
           tests/test_trust_bundle.py
           tests/test_model_cards.py
+          tests/edge
 
   frontend:
     name: Frontend engines, types and build

@@ -1,0 +1,5 @@
+# CyberDeck agent. On the Raspberry Pi prefer the apt packages listed in README.md.
+numpy>=1.24
+Pillow>=10.0
+pyserial>=3.5        # robot over USB (not needed for --sim)
+# picamera2          # Raspberry Pi only: sudo apt install python3-picamera2
