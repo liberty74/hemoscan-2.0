@@ -647,6 +647,22 @@ class AgreementRow(BaseModel):
     confirm_interval: list[float] | None
 
 
+class DriftAlarmRow(BaseModel):
+    """A microscope or operator whose recent quality rate left its own baseline."""
+
+    scope_type: Literal["microscope", "operator"]
+    scope: str
+    metric: Literal["no_result", "discordant", "unreadable"]
+    recent_events: int
+    recent_cases: int
+    baseline_events: int
+    baseline_cases: int
+    recent_rate: float
+    baseline_rate: float
+    upper_limit: float
+    message: str
+
+
 class LabRadarOut(BaseModel):
     window_days: int
     total_cases: int
@@ -658,6 +674,8 @@ class LabRadarOut(BaseModel):
     review_agreement: list[AgreementRow] = []
     #: Why physicians did not confirm a signal, most frequent first.
     rejection_reasons: list[dict] = []
+    #: Drift alarms: last 7 days against the 28 before, per microscope and operator (plan §11).
+    drift: list[DriftAlarmRow] = []
 
 
 class TimelinePoint(BaseModel):

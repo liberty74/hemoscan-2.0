@@ -10,6 +10,7 @@ fabricated chart is worse than an empty one.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from typing import Annotated, Any, Iterable
 
@@ -17,7 +18,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
-from ...db.enums import AlertSeverity, ConsensusStatus, ReviewDecision
+from ...db.enums import AlertSeverity, AnalysisState, CaseLifecycle, ConsensusStatus, ReviewDecision
 from ...db.base import get_session
 from ...db.models import (
     Alert,
@@ -31,12 +32,14 @@ from ...db.models import (
 )
 from ...schemas import (
     AgreementRow,
+    DriftAlarmRow,
     LabRadarOut,
     MicroscopeRow,
     PatientTimelineOut,
     TimelinePoint,
 )
 from ...security import Permission, can_read_every_case
+from ...services import drift
 from ..deps import require
 
 router = APIRouter(prefix="/api/analytics", tags=["analytics"])
@@ -75,6 +78,58 @@ def _latest_bundles(session: Session, cases: Iterable[Case]) -> dict[Any, dict]:
 
 def _day(moment: datetime) -> str:
     return moment.strftime("%d.%m")
+
+
+def _latest_analyses(session: Session, cases: Iterable[Case]) -> dict[Any, Analysis]:
+    case_pks = [case.id for case in cases]
+    if not case_pks:
+        return {}
+    rows = session.execute(
+        select(Analysis).where(Analysis.case_pk.in_(case_pks)).order_by(Analysis.created_at)
+    ).scalars().all()
+    return {analysis.case_pk: analysis for analysis in rows}
+
+
+def _drift_alarms(session: Session, user: User) -> list[DriftAlarmRow]:
+    """Process drift per microscope and operator; see services/drift.py."""
+
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=drift.RECENT_DAYS + drift.BASELINE_DAYS)
+    cases = session.execute(_visible_cases(user).where(Case.created_at >= since)).scalars().all()
+    if not cases:
+        return []
+    bundles = _latest_bundles(session, cases)
+    analyses = _latest_analyses(session, cases)
+    names = {
+        person.id: person.full_name
+        for person in session.execute(
+            select(User).where(User.id.in_({case.created_by_user_id for case in cases}))
+        ).scalars()
+    }
+    facts = []
+    for case in cases:
+        analysis = analyses.get(case.id)
+        bundle = bundles.get(case.id)
+        created = case.created_at if case.created_at.tzinfo else case.created_at.replace(tzinfo=timezone.utc)
+        quality = (bundle or {}).get("quality_summary") or {}
+        facts.append(
+            drift.CaseFacts(
+                created_at=created,
+                microscope=case.microscope_id,
+                operator=names.get(case.created_by_user_id, "—"),
+                no_result=(
+                    case.consensus_status is ConsensusStatus.NO_RESULT
+                    or case.lifecycle_status is CaseLifecycle.FAILED
+                ),
+                discordant=(
+                    analysis.technical_agreement == "discordant"
+                    if analysis is not None and analysis.state is AnalysisState.COMPLETED
+                    else None
+                ),
+                unreadable=int(quality.get("unreadable_crop_count") or 0) > 0 if bundle else None,
+            )
+        )
+    return [DriftAlarmRow(**asdict(alarm)) for alarm in drift.detect(facts, now)]
 
 
 @router.get(
@@ -208,6 +263,7 @@ def lab_radar(
         review_latency=review_latency,
         review_agreement=agreement,
         rejection_reasons=reasons,
+        drift=_drift_alarms(session, user),
     )
 
 

@@ -154,6 +154,35 @@ export function LabRadar() {
             </ChartFrame>
           </div>
 
+          {/* ------------------------------------------------ drift alarms */}
+          <div className="mt-6 rounded-lg border border-slate-elevated bg-graphite-card px-5 py-4">
+            <SectionTitle hint="Последние 7 дней против 28 дней до них, по каждому микроскопу и оператору. Тревога — когда доля вышла за верхнюю границу контрольной карты (3 стандартные ошибки) при достаточном числе кейсов.">
+              Дрейф качества
+            </SectionTitle>
+            {(data.drift?.length ?? 0) === 0 ? (
+              <p className="text-[12px] text-fog">
+                Отклонений нет: ни один прибор и ни один оператор не вышел за свою обычную долю сбоев, расхождений
+                стеков и нечитаемых клеток.
+              </p>
+            ) : (
+              <ul className="space-y-2.5">
+                {data.drift!.map((alarm) => (
+                  <li key={`${alarm.scope_type}-${alarm.scope}-${alarm.metric}`} className="text-[12px]">
+                    <div className="text-bone">{alarm.message}</div>
+                    <div className="mt-0.5 font-mono text-[11px] tabular-nums text-smoke">
+                      {alarm.recent_events}/{alarm.recent_cases} против {alarm.baseline_events}/{alarm.baseline_cases} ·
+                      граница {Math.round(alarm.upper_limit * 100)} %
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-3 text-[11px] leading-relaxed text-smoke">
+              Это сигнал о процессе в лаборатории — приборе, окраске, съёмке. Статусы кейсов он не меняет и о
+              пациентах ничего не говорит.
+            </p>
+          </div>
+
           {/* ------------------------------------------ physician agreement */}
           {(data.review_agreement?.length ?? 0) > 0 && (
             <div className="mt-6 rounded-lg border border-slate-elevated bg-graphite-card px-5 pt-4">

@@ -663,6 +663,15 @@ export const MOCK_RADAR = {
     { reason: "cell_overlapped", count: 5 },
     { reason: "poor_crop", count: 3 },
   ],
+  // Demo only, matching MIC-03's figures above; same wording as services/drift.py.
+  drift: [
+    {
+      scope_type: "microscope" as const, scope: "MIC-03", metric: "unreadable" as const,
+      recent_events: 9, recent_cases: 22, baseline_events: 6, baseline_cases: 71,
+      recent_rate: 0.4091, baseline_rate: 0.0845, upper_limit: 0.2626,
+      message: "Нечитаемые клетки, прибор MIC-03: 41% за 7 дней (9 из 22) против 8% за 28 дней до этого. Проверьте толщину мазка, фокус и чистоту оптики.",
+    },
+  ],
 };
 
 // Same shape as GET /api/analytics/patient-timeline.

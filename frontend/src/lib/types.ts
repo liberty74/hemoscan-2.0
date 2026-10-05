@@ -618,6 +618,22 @@ export interface LabRadarOut {
   review_latency: LabRadarLatency[];
   review_agreement?: AgreementRow[];
   rejection_reasons?: { reason: string; count: number }[];
+  /** Plan §11: last 7 days against the 28 before, per microscope and operator. */
+  drift?: DriftAlarmRow[];
+}
+
+export interface DriftAlarmRow {
+  scope_type: "microscope" | "operator";
+  scope: string;
+  metric: "no_result" | "discordant" | "unreadable";
+  recent_events: number;
+  recent_cases: number;
+  baseline_events: number;
+  baseline_cases: number;
+  recent_rate: number;
+  baseline_rate: number;
+  upper_limit: number;
+  message: string;
 }
 
 /**
