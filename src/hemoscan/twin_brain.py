@@ -1195,6 +1195,41 @@ class TwinBrainConsensusEngine:
             keras_state=keras_state,
             material_cell_disagreement=material_disagreement,
         )
+        final_status = policy["final_status"]
+
+        # A brain's verdict must never be milder than its own cells. Both
+        # stacks marking a WBC as ALL-like and still reporting Green is a
+        # contradiction inside the reports; the cell evidence wins, as in the
+        # rest of the no-veto fusion (scenarios LEUK-17/18, RBC-08, PLT-04).
+        cell_floor = max(
+            (str(cell["fused_cell_status"]) for cell in cells_analysis),
+            key=STATUS_ORDER.__getitem__,
+            default="Green",
+        )
+        if STATUS_ORDER[cell_floor] > STATUS_ORDER[final_status]:
+            driving = [
+                str(cell["cell_id"])
+                for cell in cells_analysis
+                if cell["fused_cell_status"] == cell_floor
+            ]
+            material_disagreement = True
+            disagreements.append(
+                {
+                    "code": "TB_CELL_STATUS_ELEVATION",
+                    "severity": "critical" if cell_floor == "Red" else "warning",
+                    "scope": "case",
+                    "cell_id": driving[0],
+                    "cell_ids": driving,
+                    "brain_status": final_status,
+                    "cell_status": cell_floor,
+                    "message": (
+                        f"Brain verdicts gave {final_status}, but {len(driving)} "
+                        f"cell(s) carry {cell_floor} evidence; the case follows the cells."
+                    ),
+                }
+            )
+            final_status = cell_floor
+
         if policy["degraded_consensus"]:
             disagreements.append(
                 {
@@ -1210,7 +1245,7 @@ class TwinBrainConsensusEngine:
                 {
                     "code": "TB_STATUS_SPLIT",
                     "severity": "critical"
-                    if policy["final_status"] == "Red"
+                    if final_status == "Red"
                     else "warning",
                     "scope": "case",
                     "pytorch_status": pt_status,
@@ -1242,10 +1277,12 @@ class TwinBrainConsensusEngine:
             "module_consensus": module_consensus,
             "disagreements": disagreements,
             "fusion": {
-                "status": policy["final_status"],
+                "status": final_status,
                 "decision_quality": decision_quality,
                 "technical_agreement": agreement_level,
-                "manual_review_required": policy["manual_review_required"],
+                "manual_review_required": bool(
+                    policy["manual_review_required"] or final_status != "Green"
+                ),
                 "fusion_rule": "safety_union_maximum_severity_no_veto",
                 "probabilities_averaged": False,
                 "immutable_by_llm": True,
