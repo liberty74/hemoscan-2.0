@@ -489,6 +489,18 @@ export function CaseView() {
               </dl>
             </Card>
 
+            {c.scan_id && (
+              <Card>
+                <SectionTitle hint="Это одно поле стекла. Статус всего скана считается по всем его полям.">
+                  Скан
+                </SectionTitle>
+                <Link to={`/app/scans/${c.scan_id}`} className="font-mono text-[13px] text-voltage-blue hover:underline">
+                  {c.scan_id}
+                </Link>
+                <span className="ml-2 text-[12px] text-fog">· поле {c.field_index}</span>
+              </Card>
+            )}
+
             {c.acquisition && (
               <Card>
                 <SectionTitle hint="Как снято поле: прибор, положение столика, резкость, калибровка и скан вокруг него.">

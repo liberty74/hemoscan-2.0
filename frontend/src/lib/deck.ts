@@ -111,6 +111,14 @@ export interface UploadRequest {
   microscope_id: string;
   stain?: string;
   magnification?: string;
+  /** Every accepted field as one server scan (each field an ordinary case). */
+  all_fields?: boolean;
+}
+
+/** Either one case (sharpest field) or one multi-field scan. */
+export interface UploadResult {
+  case_id?: string;
+  scan_id?: string;
 }
 
 export class DeckError extends Error {
@@ -143,7 +151,7 @@ export interface DeckClient {
   scan(scanId: string): Promise<DeckScanDetail>;
   /** Object URL (or a static URL in demo) for a frame image; the deck needs its key header. */
   frameSrc(scanId: string, file: string): Promise<string>;
-  upload(scanId: string, req: UploadRequest): Promise<string>;
+  upload(scanId: string, req: UploadRequest): Promise<UploadResult>;
 }
 
 export function deckClient(cfg: DeckConfig): DeckClient {
@@ -190,11 +198,10 @@ export function deckClient(cfg: DeckConfig): DeckClient {
       return URL.createObjectURL(await res.blob());
     },
     upload: async (scanId, req) => {
-      const out = await call<{ case_id: string }>(`/api/deck/scans/${encodeURIComponent(scanId)}/upload`, {
+      return call<UploadResult>(`/api/deck/scans/${encodeURIComponent(scanId)}/upload`, {
         method: "POST",
         body: JSON.stringify(req),
       });
-      return out.case_id;
     },
   };
 }
@@ -308,12 +315,12 @@ const demoDeck: DeckClient = {
   async frameSrc() {
     return "/demo/smear.jpg";
   },
-  async upload(scanId) {
+  async upload(scanId, req) {
     const s = demoState.scans.find((x) => x.summary.scan_id === scanId);
     if (!s) throw new DeckError(404, "no_such_scan");
-    s.detail.remote_case_id = "CASE-2026-000001";
+    s.detail.remote_case_id = req.all_fields ? scanId : "CASE-2026-000001";
     s.detail.status = "uploaded";
-    return s.detail.remote_case_id;
+    return req.all_fields ? { scan_id: scanId } : { case_id: s.detail.remote_case_id };
   },
 };
 

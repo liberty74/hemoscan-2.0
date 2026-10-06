@@ -46,6 +46,8 @@ export function Scanner() {
   const [sampleId, setSampleId] = useState("");
   const [pseudonym, setPseudonym] = useState("");
   const [microscopeId, setMicroscopeId] = useState("MIC-01");
+  // Plan §2/§6: the whole smear, not one field. Each field becomes an ordinary case.
+  const [allFields, setAllFields] = useState(true);
 
   const status = useQuery({
     queryKey: ["deck", cfg.url, "status"],
@@ -127,6 +129,7 @@ export function Scanner() {
         sample_id: sampleId.trim().toUpperCase(),
         patient_pseudonym: pseudonym.trim(),
         microscope_id: microscopeId.trim().toUpperCase(),
+        all_fields: allFields,
       }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["deck", cfg.url] }),
   });
@@ -355,9 +358,19 @@ export function Scanner() {
 
           {canUpload && (
             <Card>
-              <SectionTitle hint="Сейчас сервер принимает одно поле на кейс: уйдёт самое резкое принятое, все поля остаются на кибердеке">
+              <SectionTitle
+                hint={
+                  allFields
+                    ? "Все принятые поля уходят одним сканом: каждое поле — отдельный кейс, статус скана считается по всем полям"
+                    : "Уйдёт только самое резкое принятое поле; остальные останутся на кибердеке"
+                }
+              >
                 Отправить на анализ
               </SectionTitle>
+              <label className="mb-3 flex items-center gap-2 text-[12px] text-fog">
+                <input type="checkbox" checked={allFields} onChange={(e) => setAllFields(e.target.checked)} />
+                Все принятые поля одним сканом
+              </label>
               <div className="grid gap-3 sm:grid-cols-3">
                 <Field label="Образец" hint="Например LAB-2026-0001">
                   <input className={inputClass} value={sampleId} onChange={(e) => setSampleId(e.target.value)} />
@@ -374,9 +387,14 @@ export function Scanner() {
                   Отправить
                 </Button>
                 {upload.isError && <span className="text-[12px] text-fog">{errorText(upload.error)}</span>}
-                {upload.data && (
-                  <Link to={`/app/cases/${upload.data}`} className="text-[13px] text-voltage-blue hover:underline">
-                    Открыть кейс {upload.data}
+                {upload.data?.scan_id && (
+                  <Link to={`/app/scans/${upload.data.scan_id}`} className="text-[13px] text-voltage-blue hover:underline">
+                    Открыть скан {upload.data.scan_id}
+                  </Link>
+                )}
+                {upload.data?.case_id && (
+                  <Link to={`/app/cases/${upload.data.case_id}`} className="text-[13px] text-voltage-blue hover:underline">
+                    Открыть кейс {upload.data.case_id}
                   </Link>
                 )}
               </div>
@@ -414,7 +432,10 @@ export function Scanner() {
                       <Td>{s.accepted}</Td>
                       <Td>
                         {s.remote_case_id ? (
-                          <Link to={`/app/cases/${s.remote_case_id}`} className="text-voltage-blue hover:underline">
+                          <Link
+                            to={s.remote_case_id.startsWith("SCAN-") ? `/app/scans/${s.remote_case_id}` : `/app/cases/${s.remote_case_id}`}
+                            className="text-voltage-blue hover:underline"
+                          >
                             {s.remote_case_id}
                           </Link>
                         ) : (

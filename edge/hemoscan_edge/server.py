@@ -132,12 +132,13 @@ class DeckService:
                 return self.spool.read_frame(f)
         return None
 
-    def upload(self, scan_id: str, body: dict) -> str:
+    def upload(self, scan_id: str, body: dict) -> dict:
         uploader = CaseUploader(str(body["api_base"]), str(body["token"]))
-        return uploader.upload_scan(
-            self.spool, scan_id, str(body.get("sample_id", "")), str(body.get("patient_pseudonym", "")),
-            str(body.get("microscope_id", "MIC-01")), body.get("stain") or None, body.get("magnification") or None,
-        )
+        args = (self.spool, scan_id, str(body.get("sample_id", "")), str(body.get("patient_pseudonym", "")),
+                str(body.get("microscope_id", "MIC-01")), body.get("stain") or None, body.get("magnification") or None)
+        if body.get("all_fields"):
+            return {"scan_id": uploader.upload_all_fields(*args)}
+        return {"case_id": uploader.upload_scan(*args)}
 
 
 def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
@@ -233,7 +234,7 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
                 if service.spool.scan(parts[3]) is None:
                     return self._send(404, {"error": "no_such_scan"})
                 try:
-                    return self._send(201, {"case_id": service.upload(parts[3], body)})
+                    return self._send(201, service.upload(parts[3], body))
                 except KeyError as e:
                     return self._send(400, {"error": f"missing_{e.args[0]}"})
                 except UploadError as e:

@@ -189,6 +189,9 @@ export interface CaseDetail extends CaseSummary {
   source_image_sha256: string;
   /** CyberDeck acquisition passport (plan §2.2); absent for manual uploads. */
   acquisition?: AcquisitionPassport | null;
+  /** The multi-field scan this case is a field of. */
+  scan_id?: string | null;
+  field_index?: number | null;
   cbc: CbcContext;
   analyses: AnalysisOut[];
   bundle_revisions: BundleRevisionOut[];
@@ -213,6 +216,54 @@ export interface AcquisitionPassport {
     wbc_counted: number | null;
     wbc_target: number | null;
   };
+}
+
+export interface ScanFieldOut {
+  field_index: number;
+  case_id: string;
+  lifecycle_status: string;
+  consensus_status: ConsensusStatus | null;
+  cell_counts: Record<string, number> | null;
+  stage_xyz_steps: [number, number, number] | null;
+}
+
+export interface PooledFormulaRow {
+  class: string;
+  count: number;
+  denominator: number;
+  share: number | null;
+  interval: [number, number];
+  half_width: number;
+  status: "adequate" | "wide" | "insufficient";
+}
+
+/** A multi-field scan: computed from the fields' sealed results on every read. */
+export interface ScanOut {
+  scan_id: string;
+  sample_id: string;
+  patient_pseudonym: string;
+  microscope_id: string;
+  device_id: string | null;
+  created_at: string;
+  closed_at: string | null;
+  status: ConsensusStatus | null;
+  status_final: boolean;
+  provisional_status: ConsensusStatus | null;
+  reasons: string[];
+  fields: ScanFieldOut[];
+  pooled_wbc_formula: {
+    denominator: number;
+    classes: PooledFormulaRow[];
+    status: string;
+    cells_needed_for_target: number;
+    fields_pooled: number;
+    wbc_detected: number;
+    excluded_all_like_count: number;
+    wbc_per_field: number;
+    additional_fields_for_target: number | null;
+  };
+  rules: string;
+  research_only_notice: string;
 }
 
 export interface CaseListOut {

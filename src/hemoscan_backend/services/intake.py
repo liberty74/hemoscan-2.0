@@ -59,6 +59,9 @@ class SmearContext:
     plt: float | None = None
     #: Raw JSON from the CyberDeck; validated in `accept_smear` against the image hash.
     acquisition_json: str | None = None
+    #: Set by services/scans.py when the smear is one field of a scan.
+    scan_pk: uuid.UUID | None = None
+    field_index: int | None = None
 
 
 def find_by_image_hash(
@@ -154,6 +157,8 @@ def accept_smear(
             cbc_wbc=context.wbc,
             cbc_plt=context.plt,
             acquisition=passport,
+            scan_pk=context.scan_pk,
+            field_index=context.field_index,
         )
         session.add(case)
         try:

@@ -1,8 +1,9 @@
 """Hand a finished scan to the HemoScan server.
 
-Today the server's ``POST /api/cases`` takes one image per case, so the deck
-sends the sharpest accepted field and keeps every field in its spool. A
-multi-field endpoint is the next server step (PRODUCT_PLAN.md, section 2).
+Two ways: ``upload_scan`` sends the sharpest accepted field as one case;
+``upload_all_fields`` sends every accepted field as one server scan
+(``/api/scans``), where each field is an ordinary case and the scan's status
+is the safety union over them (PRODUCT_PLAN.md, sections 2 and 6).
 Identifiers are checked here with the server's own rules so a case never
 fails after upload because of a malformed ID.
 """
@@ -119,3 +120,60 @@ class CaseUploader:
             raise UploadError("ответ сервера без case_id")
         spool.mark_uploaded(scan_id, case_id)
         return case_id
+
+    # --- multi-field scans (server: api/routers/scans.py) -----------------
+
+    def _request(self, method: str, path: str, body: bytes | None = None, ctype: str | None = None) -> dict:
+        headers = {"Authorization": f"Bearer {self.token}"}
+        if ctype:
+            headers["Content-Type"] = ctype
+        req = urllib.request.Request(f"{self.api_base}{path}", data=body, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 - configured server
+                return json.loads(r.read().decode("utf-8") or "{}")
+        except urllib.error.HTTPError as e:
+            raise UploadError(f"сервер ответил {e.code}: {e.read()[:300]!r}") from e
+        except urllib.error.URLError as e:
+            raise UploadError(f"сервер недоступен: {e.reason}") from e
+
+    def upload_all_fields(self, spool: Spool, scan_id: str, sample_id: str, patient_pseudonym: str,
+                          microscope_id: str, stain: str | None = None, magnification: str | None = None) -> str:
+        """Every accepted field becomes one case of one server scan with the deck's scan ID.
+
+        Safe to repeat after an interruption: fields the server already has are skipped.
+        """
+
+        sample_id, microscope_id = sample_id.strip().upper(), microscope_id.strip().upper()
+        if not CONTRACT_ID.fullmatch(sample_id):
+            raise UploadError(f"sample_id «{sample_id}» не подходит: нужен вид LAB-2026-0001")
+        if not CONTRACT_ID.fullmatch(microscope_id):
+            raise UploadError(f"microscope_id «{microscope_id}» не подходит: нужен вид MIC-01")
+        if not PSEUDONYM.fullmatch(patient_pseudonym or ""):
+            raise UploadError("псевдоним пациента: только латиница, цифры, _ и -, без ФИО")
+        frames = sorted((f for f in spool.frames(scan_id) if f["accepted"]), key=lambda f: f["frame_id"])
+        if not frames:
+            raise UploadError("в скане нет принятых полей")
+        row = spool.scan(scan_id)
+        spec = {"sample_id": sample_id, "patient_pseudonym": patient_pseudonym, "microscope_id": microscope_id,
+                "scan_id": scan_id, "device_id": row["device_id"] if row else None,
+                "stain": stain, "magnification": magnification}
+        try:
+            self._request("POST", "/api/scans", json.dumps(spec).encode(), "application/json")
+            have: set[int] = set()
+        except UploadError as error:
+            if "422" not in str(error):
+                raise
+            existing = self._request("GET", f"/api/scans/{scan_id}")   # a repeat after an interruption
+            have = {int(f["field_index"]) for f in existing.get("fields", [])}
+        for index, frame in enumerate(frames):
+            if index in have:
+                continue
+            fields = {"field_index": str(index)}
+            passport = build_passport(spool, scan_id, frame)
+            if passport:
+                fields["acquisition"] = json.dumps(passport, separators=(",", ":"))
+            body, ctype = _multipart(fields, "image", f"{scan_id}_{index:03d}.png", spool.read_frame(frame), "image/png")
+            self._request("POST", f"/api/scans/{scan_id}/fields", body, ctype)
+        self._request("POST", f"/api/scans/{scan_id}/close", b"", "application/json")
+        spool.mark_uploaded(scan_id, scan_id)
+        return scan_id

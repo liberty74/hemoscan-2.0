@@ -24,7 +24,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from ...db.base import get_session
 from ...db.enums import AnalysisState, AuditAction, CaseLifecycle, ConsensusStatus
-from ...db.models import Analysis, Case, CaseBundleRevision, HumanReview, Patient, User
+from ...db.models import Analysis, Case, CaseBundleRevision, HumanReview, Patient, Scan, User
 from ...queue import QueueError, get_queue
 from ...schemas import (
     AnalysisOut,
@@ -267,6 +267,8 @@ def get_case(
         magnification=case.magnification,
         source_image_sha256=case.source_image_sha256,
         acquisition=case.acquisition,
+        scan_id=(session.get(Scan, case.scan_pk).scan_id if case.scan_pk else None),
+        field_index=case.field_index,
         cbc=CbcContext(
             hb=case.cbc_hb,
             mcv=case.cbc_mcv,

@@ -16,6 +16,7 @@ import { SessionProvider, useSession } from "./store/session";
 // Command Center is fetched the first time it is opened.
 const NewAnalysis = lazy(() => import("./pages/NewAnalysis").then((m) => ({ default: m.NewAnalysis })));
 const Scanner = lazy(() => import("./pages/Scanner").then((m) => ({ default: m.Scanner })));
+const ScanView = lazy(() => import("./pages/ScanView").then((m) => ({ default: m.ScanView })));
 const PanicRoom = lazy(() => import("./pages/PanicRoom").then((m) => ({ default: m.PanicRoom })));
 const Tasks = lazy(() => import("./pages/Tasks").then((m) => ({ default: m.Tasks })));
 const Imports = lazy(() => import("./pages/Imports").then((m) => ({ default: m.Imports })));
@@ -186,6 +187,7 @@ export default function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="new" element={<NewAnalysis />} />
                 <Route path="scanner" element={<Scanner />} />
+                <Route path="scans/:scanId" element={<ScanView />} />
                 <Route path="cases" element={<Cases />} />
                 <Route path="cases/:caseId" element={<CaseView />} />
                 <Route path="panic" element={<PanicRoom />} />

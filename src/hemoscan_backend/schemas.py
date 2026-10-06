@@ -254,11 +254,59 @@ class CaseDetail(CaseSummary):
     source_image_sha256: str
     #: CyberDeck acquisition passport, when the image came from a scan.
     acquisition: dict | None = None
+    #: The multi-field scan this case is a field of, if any.
+    scan_id: str | None = None
+    field_index: int | None = None
     cbc: CbcContext
     analyses: list[AnalysisOut]
     bundle_revisions: list[BundleRevisionOut]
     reviews: list[ReviewOut]
     research_only_notice: str = RESEARCH_ONLY_NOTICE
+
+
+class ScanCreateRequest(BaseModel):
+    sample_id: str = Field(max_length=64)
+    patient_pseudonym: str = Field(max_length=64)
+    microscope_id: str = Field(max_length=64)
+    #: The CyberDeck's own scan ID (SCAN-…), so its passports match; generated if absent.
+    scan_id: str | None = Field(default=None, max_length=64)
+    device_id: str | None = Field(default=None, max_length=32)
+    stain: str | None = Field(default=None, max_length=64)
+    magnification: str | None = Field(default=None, max_length=32)
+
+
+class ScanFieldOut(BaseModel):
+    field_index: int
+    case_id: str
+    lifecycle_status: str
+    consensus_status: str | None
+    cell_counts: dict | None
+    stage_xyz_steps: list[int] | None
+
+
+class ScanOut(BaseModel):
+    """A scan and its derived status. Nothing here is stored: it is computed
+    from the fields' sealed results on every read (services/scans.py)."""
+
+    scan_id: str
+    sample_id: str
+    patient_pseudonym: str
+    microscope_id: str
+    device_id: str | None
+    created_at: datetime
+    closed_at: datetime | None
+    status: str | None
+    status_final: bool
+    provisional_status: str | None
+    reasons: list[str]
+    fields: list[ScanFieldOut]
+    pooled_wbc_formula: dict
+    rules: str
+    research_only_notice: str = RESEARCH_ONLY_NOTICE
+
+
+class ScanListOut(BaseModel):
+    items: list[ScanOut]
 
 
 class CaseCreatedOut(BaseModel):

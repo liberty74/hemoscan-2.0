@@ -11,6 +11,7 @@ import { assessImageSource, type GateReport } from "./qualityGate";
 import { loadRealDemo } from "./realDemo";
 import { verifyTotp } from "./totp";
 import type {
+  ScanOut,
   AlertListOut,
   AlertOut,
   AlertTimelineOut,
@@ -444,6 +445,14 @@ export const api = {
       Object.entries(params).filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]),
     );
     return request(`/api/cases?${query}`);
+  },
+
+  async getScan(scanId: string): Promise<ScanOut> {
+    if (USE_MOCKS) {
+      await delay(180);
+      return mock.mockScan(scanId);
+    }
+    return request(`/api/scans/${encodeURIComponent(scanId)}`);
   },
 
   async getCase(caseId: string): Promise<CaseDetail> {

@@ -79,14 +79,21 @@ def main(argv: list[str] | None = None) -> int:
     up.add_argument("--sample-id", required=True)
     up.add_argument("--pseudonym", default="")
     up.add_argument("--microscope-id", default="MIC-01")
+    up.add_argument("--all-fields", action="store_true", help="все принятые поля как один скан на сервере")
     args = p.parse_args(argv)
 
     if args.cmd == "upload":
         if not args.token:
             sys.exit("Нужен токен: --token или переменная HEMOSCAN_TOKEN")
+        uploader = CaseUploader(args.api, args.token)
         try:
-            case_id = CaseUploader(args.api, args.token).upload_scan(
-                Spool(args.spool), args.scan, args.sample_id, args.pseudonym, args.microscope_id)
+            if args.all_fields:
+                scan = uploader.upload_all_fields(Spool(args.spool), args.scan, args.sample_id, args.pseudonym,
+                                                  args.microscope_id)
+                print(f"Отправлено, скан {scan}: каждое поле — отдельный кейс, статус скана — по всем полям")
+                return 0
+            case_id = uploader.upload_scan(Spool(args.spool), args.scan, args.sample_id, args.pseudonym,
+                                           args.microscope_id)
         except UploadError as e:
             print(f"Не отправлено: {e}")
             return 1

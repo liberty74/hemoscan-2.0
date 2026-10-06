@@ -21,10 +21,13 @@ import type {
   CellAnalysis,
   ConsensusStatus,
   FeedbackLabelOut,
+  PooledFormulaRow,
+  ScanOut,
   TaskOut,
   UserOut,
   UserRole,
 } from "./types";
+import { halfWidth, requiredSampleSize, wilsonInterval } from "./precision";
 
 const now = Date.now();
 const iso = (minutesAgo: number) =>
@@ -699,3 +702,71 @@ export const MOCK_HEALTH = {
   queue_depth: 1,
   version: "0.1.0",
 };
+
+/* ------------------------------------------------------------------ scans */
+
+/**
+ * Demo multi-field scan: four fields of one slide, each an ordinary demo case.
+ * One Yellow field makes the whole scan Yellow — the same rule the server
+ * applies (services/scans.py). The pooled formula uses the Precision Engine.
+ */
+export function mockScan(scanId: string): ScanOut {
+  const fieldCases = ["CASE-2026-000006", "CASE-2026-000008", "CASE-2026-000009", "CASE-2026-000011"];
+  const fields = fieldCases.map((caseId, i) => {
+    const c = MOCK_CASES.find((x) => x.case_id === caseId)!;
+    return {
+      field_index: i,
+      case_id: caseId,
+      lifecycle_status: c.lifecycle_status,
+      consensus_status: c.consensus_status,
+      cell_counts: { RBC: 140 + 7 * i, WBC: 24 + i, Platelets: 9 + i },
+      stage_xyz_steps: [4000 + 288 * i, 4000, 3000 + 4 * i] as [number, number, number],
+    };
+  });
+  const counts: Record<string, number> = { Neutrophil: 58, Lymphocyte: 31, Monocyte: 6, Eosinophil: 4, Basophil: 1 };
+  const denominator = Object.values(counts).reduce((a, b) => a + b, 0);
+  const classes: PooledFormulaRow[] = Object.entries(counts).map(([name, k]) => {
+    const interval = wilsonInterval(k, denominator);
+    return {
+      class: name,
+      count: k,
+      denominator,
+      share: k / denominator,
+      interval,
+      half_width: halfWidth(interval),
+      status: halfWidth(interval) <= 0.05 ? "adequate" : "wide",
+    };
+  });
+  const needed = Math.max(...classes.map((r) => requiredSampleSize(r.share ?? 0.5, 0.05)));
+  return {
+    scan_id: scanId,
+    sample_id: "LAB-2026-00131",
+    patient_pseudonym: "PT-2C6F",
+    microscope_id: "MIC-01",
+    device_id: "DECK-DEMO",
+    created_at: iso(42),
+    closed_at: iso(38),
+    status: "Yellow",
+    status_final: true,
+    provisional_status: "Yellow",
+    reasons: ["Yellow в полях 2."],
+    fields,
+    pooled_wbc_formula: {
+      denominator,
+      classes,
+      status: classes.some((r) => r.status !== "adequate") ? "wide" : "adequate",
+      cells_needed_for_target: needed,
+      fields_pooled: 4,
+      wbc_detected: 102,
+      excluded_all_like_count: 0,
+      wbc_per_field: 26,
+      additional_fields_for_target: Math.ceil(Math.max(0, needed - denominator) / 26),
+    },
+    rules:
+      "Red любого поля сохраняется для всего скана; поле без результата не даёт скану стать Green; Green — только если все поля Green. Статус считается из запечатанных результатов полей при каждом чтении.",
+    research_only_notice: RESEARCH_ONLY_NOTICE_TEXT,
+  };
+}
+
+const RESEARCH_ONLY_NOTICE_TEXT =
+  "Research / clinical decision support use only. Статус — это приоритет рабочего процесса, выведенный из модельных сигналов, а не диагноз. Финальная интерпретация остаётся за квалифицированным врачом.";

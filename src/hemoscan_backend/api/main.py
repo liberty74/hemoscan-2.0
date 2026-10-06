@@ -31,6 +31,7 @@ from .routers import (
     quality,
     retention,
     reviews,
+    scans,
     workflow,
 )
 
@@ -85,6 +86,7 @@ app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(camera.router)
 app.include_router(cases.router)
+app.include_router(scans.router)
 app.include_router(reviews.router)
 app.include_router(workflow.router)
 app.include_router(feedback.router)

@@ -261,6 +261,13 @@ class Case(Base, TimestampMixin):
     #: closed schema, validated against the image hash — services/acquisition.py.
     acquisition: Mapped[dict | None] = mapped_column(JSONDocument, nullable=True)
 
+    #: Set when this case is one field of a multi-field scan (services/scans.py).
+    #: The case itself stays an ordinary case with its own sealed evidence.
+    scan_pk: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("scans.id", ondelete="RESTRICT"), nullable=True, index=True
+    )
+    field_index: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # --- Retention ---
@@ -536,6 +543,45 @@ class AlertNotification(Base):
     delivered: Mapped[bool] = mapped_column(Boolean, nullable=False)
     error: Mapped[str | None] = mapped_column(String(500), nullable=True)
     sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class Scan(Base):
+    """One slide scanned as many fields (plan §2, §6).
+
+    Every field is an ordinary Case with its own sealed Case Bundle, review
+    and alerts. The scan only groups them; its status and pooled counts are
+    computed from the fields' sealed results on every read and are never
+    stored, so nothing here can drift from the evidence or be edited.
+    """
+
+    __tablename__ = "scans"
+    __table_args__ = (
+        UniqueConstraint("organization_id", "scan_id", name="uq_scans_org_scan_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    scan_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    sample_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    patient_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("patients.id", ondelete="RESTRICT"), nullable=False
+    )
+    microscope_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    stain: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    magnification: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    device_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    created_by_user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
+    #: No more fields after this; until then the scan status is provisional.
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    patient: Mapped["Patient"] = relationship()
 
 
 class Task(Base):
