@@ -127,6 +127,7 @@ def evaluate(label: str, kind: str, checkpoint: Path, folder: Path, per_class: i
 
 def table() -> str:
     rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*.json"))]
+    rows = [r for r in rows if "macro_f1_95ci_cells" in r]   # five-class reports only
     lines = ["# Формула лейкоцитов на чужих клетках (PBC, Барселона)", "",
              "Внешний тест: эти клетки модели не видели. Интервалы по клеткам (пациентов в PBC нет) — оптимистичные.", "",
              "| Модель | Клеток | Macro-F1 | Точность | " + " | ".join(f"Recall {c}" for c in CLASSES) + " |",

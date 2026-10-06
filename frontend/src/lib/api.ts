@@ -10,6 +10,7 @@ import * as mock from "./mock";
 import { assessImageSource, type GateReport } from "./qualityGate";
 import { loadRealDemo } from "./realDemo";
 import { verifyTotp } from "./totp";
+import { getLang } from "../i18n/translate";
 import type {
   ScanOut,
   AlertListOut,
@@ -867,7 +868,9 @@ export const api = {
    * idea of the case, which is not what the clinician reviewed.
    */
   async exportReport(caseId: string): Promise<Blob> {
-    return requestBlob(`/api/cases/${caseId}/export/report.html`);
+    // The report follows the interface language: Kazakh words, the same sealed evidence.
+    const lang = getLang() === "kk" ? "?lang=kk" : "";
+    return requestBlob(`/api/cases/${caseId}/export/report.html${lang}`);
   },
 };
 

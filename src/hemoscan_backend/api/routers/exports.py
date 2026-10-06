@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy import select
@@ -28,7 +28,7 @@ from ...db.base import get_session
 from ...db.enums import ActorType, AuditAction
 from ...db.models import Case, User
 from ...security import Permission, can_read_every_case, has_permission
-from ...services import audit, bundles, exporting
+from ...services import audit, bundles, exporting, report_i18n
 from ...storage import StorageError, case_object_key, get_storage
 from ..deps import client_ip, require
 
@@ -128,6 +128,7 @@ def export_report(
     case_id: str,
     request: Request,
     revision: Annotated[int | None, Query(ge=1)] = None,
+    lang: Annotated[Literal["ru", "kk"], Query(description="Report language")] = "ru",
     session: Session = Depends(get_session),
     # Embeds crops and the annotated smear, so it needs the artifact right as
     # well as the bundle right. A role that may not open an image must not
@@ -186,6 +187,8 @@ def export_report(
         fetch_artifact=fetch,
         generated_by=f"{user.email} ({user.role.value})",
     )
+    if lang == "kk":
+        document = report_i18n.translate_html(document)
     _record(request, session, user, case, row, "html")
 
     return Response(
@@ -195,7 +198,7 @@ def export_report(
             # `inline` on purpose: the PDF is produced by opening this and
             # printing it, which an attachment disposition would prevent.
             "Content-Disposition": (
-                f'inline; filename="{case.case_id}_r{row.revision}_report.html"'
+                f'inline; filename="{case.case_id}_r{row.revision}_report{"_kk" if lang == "kk" else ""}.html"'
             ),
             "X-HemoScan-Bundle-SHA256": row.bundle_content_sha256,
         },

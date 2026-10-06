@@ -85,7 +85,7 @@ def run(model, loader, device, optimizer=None, criterion=None):
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
                 optimizer.step()
-                losses.append(float(loss))
+                losses.append(float(loss.detach()))
             targets += y.tolist()
             preds += logits.argmax(1).tolist()
     return targets, preds, (float(np.mean(losses)) if losses else None)
@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--select", choices=("last", "val"), default="last")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--init", type=Path, help="start from this checkpoint (same architecture and classes) instead of ImageNet")
     args = ap.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -132,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
     }
     model = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
     model.classifier[3] = nn.Linear(model.classifier[3].in_features, len(classes))
+    if args.init:
+        start = torch.load(args.init, map_location="cpu", weights_only=False)
+        if list(start["class_names"]) != classes:
+            raise SystemExit(f"--init classes {start['class_names']} differ from {classes}")
+        model.load_state_dict(start["model_state_dict"])
+        print(f"initialised from {args.init}", flush=True)
     model.to(device)
     optimizer = AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs)
@@ -147,6 +154,7 @@ def main(argv: list[str] | None = None) -> int:
             "image_size": size, "normalization": {"mean": MEAN, "std": STD},
             "training_data": str(args.data.resolve()), "epoch": epoch, "selection": args.select,
             "val_macro_f1_present_classes": val_f1,
+            "initialised_from": str(args.init) if args.init else "imagenet",
         }, args.out / "best.pt")
 
     print(f"classes {classes}\ntrain counts {dict(sorted((classes[k], v) for k, v in counts.items()))}", flush=True)
