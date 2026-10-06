@@ -38,6 +38,8 @@ interface ModelCard {
   metrics: Metrics;
   limitations: string[];
   audit: { id: string; text: string }[];
+  /** Independent tests: patients or a laboratory the model never saw. */
+  external?: string[];
   calibration?: { ece: number; coverage: number; singleton_rate: number; n: number };
 }
 
@@ -147,6 +149,15 @@ function ModelPassport({ card }: { card: ModelCard }) {
           <Link to="/validation#trust" className="text-bone underline decoration-white/30 underline-offset-2 hover:decoration-white">
             Подробнее
           </Link>
+        </div>
+      )}
+
+      {(card.external?.length ?? 0) > 0 && (
+        <div className="mt-4 rounded-lg border border-white/[0.06] px-3.5 py-3 text-[12.5px] leading-relaxed text-fog">
+          <span className="text-bone">Независимая проверка:</span>
+          {card.external!.map((line) => (
+            <p key={line} className="mt-1">{line}</p>
+          ))}
         </div>
       )}
 

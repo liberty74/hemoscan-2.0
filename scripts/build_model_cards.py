@@ -57,8 +57,8 @@ AUDIT = {
     10: [("D02", "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму.")],
     3: [("D03", "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет.")],
     11: [("D03", "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет.")],
-    4: [("D01", "Вероятная утечка: в C-NMC изображения одних пациентов попали и в обучение, и в тест — метрики могут быть завышены.")],
-    12: [("D01", "Вероятная утечка: в C-NMC изображения одних пациентов попали и в обучение, и в тест — метрики могут быть завышены.")],
+    4: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке».")],
+    12: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке».")],
     6: [("—", "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет.")],
     14: [("—", "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет.")],
 }
@@ -68,6 +68,38 @@ ARCH = {
     "densenet121": "DenseNet-121", "autoencoder": "Автоэнкодер", "yolo_saved_model": "YOLOv8n (экспорт)",
 }
 TRUST_ROLE = {9: "sickle", 10: "oval", 11: "anemia", 12: "leukemia", 13: "wbc_formula"}
+
+# Independent tests written by scripts/evaluate_leukemia_unseen.py and
+# scripts/evaluate_wbc_external.py; a card shows them only if the report exists.
+EXTERNAL = {
+    4: ROOT / "reports" / "evaluation_unseen" / "registered_4_pytorch.json",
+    12: ROOT / "reports" / "evaluation_unseen" / "registered_12_keras.json",
+    5: ROOT / "reports" / "evaluation_external" / "registered_5_pytorch.json",
+    13: ROOT / "reports" / "evaluation_external" / "registered_13_keras.json",
+}
+
+
+def _ru(v: float, d: int = 3) -> str:
+    return f"{v:.{d}f}".replace(".", ",")
+
+
+def _external(number: int) -> list[str]:
+    path = EXTERNAL.get(number)
+    if not path or not path.exists():
+        return []
+    r = json.loads(path.read_text(encoding="utf-8"))
+    if "balanced_accuracy" in r:
+        ci = r["patient_bootstrap_95ci"]["balanced_accuracy"]
+        return [
+            f"Незнакомые пациенты (C-NMC, предварительный тест, {r['subjects']} пациентов, {r['cells']} клеток): "
+            f"сбалансированная точность {_ru(r['balanced_accuracy'])} (95 % по пациентам {_ru(ci[0], 2)}–{_ru(ci[1], 2)}), "
+            f"AUC {_ru(r['auc'])}, чувствительность к ALL {_ru(r['sensitivity_all'])}, специфичность {_ru(r['specificity_hem'])}."
+        ]
+    ci = r["macro_f1_95ci_cells"]
+    return [
+        f"Другая лаборатория (PBC, Барселона, {r['cells']} клеток, которых модель не видела): macro-F1 {_ru(r['macro_f1'])} "
+        f"({_ru(ci[0], 2)}–{_ru(ci[1], 2)} по клеткам), точность {_ru(r['accuracy'])}."
+    ]
 
 
 def _arch(model_id: str) -> str:
@@ -124,6 +156,7 @@ def build() -> dict:
                 "metrics": _metrics(m),
                 "limitations": m.get("limitations", []),
                 "audit": [{"id": i, "text": t} for i, t in AUDIT.get(number, [])],
+                "external": _external(number),
                 "clinical_validation": "не установлена",
             }
             role = TRUST_ROLE.get(number)
