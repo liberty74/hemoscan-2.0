@@ -10,9 +10,10 @@
     "typecheck": "tsc -b --noEmit",
     "test:precision": "node scripts/check-precision.ts",
     "test:quality": "node scripts/check-quality-gate.ts",
-    "test": "npm run test:precision && npm run test:quality && npm run test:live && npm run test:trust",
+    "test": "npm run test:precision && npm run test:quality && npm run test:live && npm run test:trust && npm run test:i18n",
     "test:live": "node scripts/check-live.ts",
-    "test:trust": "node scripts/check-trust.ts"
+    "test:trust": "node scripts/check-trust.ts",
+    "test:i18n": "node scripts/extract-ru.mjs --check --strict"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.0",

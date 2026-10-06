@@ -2,6 +2,7 @@ import { ArrowRight, ChevronDown, Gauge, ScanEye, ShieldCheck, Waves } from "luc
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { startDemoTour, TOUR_AVAILABLE } from "../components/layout/DemoTour";
+import { LangSwitch } from "../components/layout/LangSwitch";
 import { Wordmark } from "../components/layout/Wordmark";
 import { PUBLIC_NAV, PublicFooter } from "./public/PublicPage";
 
@@ -114,6 +115,7 @@ export function Landing() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <LangSwitch />
           {/* The desktop nav is hidden on phones; LIVE must stay one tap away
               for anyone who arrives from a QR code on a slide. */}
           <Link

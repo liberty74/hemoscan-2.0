@@ -1,6 +1,7 @@
 import { Check, Copy, KeyRound, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { LangSwitch } from "../components/layout/LangSwitch";
 import { Wordmark } from "../components/layout/Wordmark";
 import { Button, Notice, inputClass } from "../components/ui";
 import { MfaQr } from "../components/ui/MfaQr";
@@ -233,8 +234,9 @@ export function Login() {
       {/* Right: the flow */}
       <div className="flex w-full items-center justify-center px-8 lg:w-1/2">
         <div className="w-full max-w-[420px] animate-rise">
-          <div className="mb-10">
+          <div className="mb-10 flex items-center justify-between">
             <Wordmark size="lg" />
+            <LangSwitch />
           </div>
 
           {step === "credentials" && (

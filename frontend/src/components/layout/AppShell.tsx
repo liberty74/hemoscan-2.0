@@ -28,6 +28,7 @@ import { Loading } from "../ui";
 import { useSession } from "../../store/session";
 import { CommandPalette } from "./CommandPalette";
 import { DemoTour, startDemoTour, TOUR_AVAILABLE } from "./DemoTour";
+import { LangSwitch } from "./LangSwitch";
 import { Wordmark } from "./Wordmark";
 
 interface NavItem {
@@ -238,6 +239,7 @@ export function AppShell() {
         >
           Выйти на всех устройствах
         </button>
+        <LangSwitch className="mt-3" />
       </div>
     </>
   );
