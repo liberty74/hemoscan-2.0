@@ -42,7 +42,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--workers", type=int, default=0)
-    parser.add_argument("--device", default="cuda:0", help="This module requires cuda:0 by default.")
+    parser.add_argument("--device", default="cuda:0", help="cuda:0 (default) or cpu.")
+    parser.add_argument("--threads", type=int, default=0, help="CPU threads (0 = PyTorch default).")
+    parser.add_argument(
+        "--augment", choices=("standard", "strong"), default="standard",
+        help="strong: wider colour/stain jitter and mild blur — patients differ mostly in staining.",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--checkpoint-dir", type=Path, default=DEFAULT_CHECKPOINT_DIR)
     parser.add_argument("--evaluation-dir", type=Path, default=DEFAULT_EVALUATION_DIR)
@@ -60,8 +65,10 @@ def set_seed(seed: int) -> None:
 
 
 def require_cuda_zero(requested_device: str) -> torch.device:
+    if requested_device == "cpu":
+        return torch.device("cpu")
     if requested_device != "cuda:0":
-        raise SystemExit("This training script is configured for --device cuda:0 only.")
+        raise SystemExit("Use --device cuda:0 or --device cpu.")
     if not torch.cuda.is_available():
         raise SystemExit("CUDA is required for this run but is not available.")
     if torch.cuda.device_count() < 1:
@@ -69,7 +76,13 @@ def require_cuda_zero(requested_device: str) -> torch.device:
     return torch.device("cuda:0")
 
 
-def make_datasets(data_root: Path, image_size: int) -> dict[str, datasets.ImageFolder]:
+def make_datasets(data_root: Path, image_size: int, augment: str = "standard") -> dict[str, datasets.ImageFolder]:
+    colour = (
+        [transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.25, hue=0.06),
+         transforms.RandomApply([transforms.GaussianBlur(3, sigma=(0.1, 1.2))], p=0.25)]
+        if augment == "strong"
+        else [transforms.ColorJitter(brightness=0.12, contrast=0.12, saturation=0.08, hue=0.02)]
+    )
     train_transform = transforms.Compose(
         [
             transforms.Resize((image_size, image_size)),
@@ -77,7 +90,7 @@ def make_datasets(data_root: Path, image_size: int) -> dict[str, datasets.ImageF
             transforms.RandomVerticalFlip(),
             transforms.RandomRotation(15),
             transforms.RandomAffine(degrees=0, translate=(0.05, 0.05), scale=(0.90, 1.10)),
-            transforms.ColorJitter(brightness=0.12, contrast=0.12, saturation=0.08, hue=0.02),
+            *colour,
             transforms.ToTensor(),
             transforms.Normalize(IMAGE_MEAN, IMAGE_STD),
         ]
@@ -165,15 +178,17 @@ def run_epoch(
         labels = labels.to(device, non_blocking=True)
         if training:
             optimizer.zero_grad(set_to_none=True)
-        with torch.amp.autocast(device_type="cuda", enabled=True):
+        with torch.amp.autocast(device_type="cuda", enabled=device.type == "cuda"):
             logits = model(images)
             loss = criterion(logits, labels)
         if training:
-            if scaler is None:
-                raise RuntimeError("CUDA training requires an AMP GradScaler.")
-            scaler.scale(loss).backward()
-            scaler.step(optimizer)
-            scaler.update()
+            if scaler is not None:
+                scaler.scale(loss).backward()
+                scaler.step(optimizer)
+                scaler.update()
+            else:  # CPU: full precision, no scaler
+                loss.backward()
+                optimizer.step()
         losses.append(float(loss.detach().cpu()))
         targets.extend(labels.detach().cpu().tolist())
         predictions.extend(logits.argmax(dim=1).detach().cpu().tolist())
@@ -209,6 +224,8 @@ def main() -> int:
         raise SystemExit("epochs, batch-size and patience must be positive; workers must be non-negative.")
     set_seed(args.seed)
     device = require_cuda_zero(args.device)
+    if device.type == "cpu" and args.threads:
+        torch.set_num_threads(args.threads)
     data_root = args.data.resolve()
     if not all((data_root / split).is_dir() for split in SPLITS):
         raise SystemExit(f"Prepared train/val/test directories were not found under {data_root}.")
@@ -218,7 +235,7 @@ def main() -> int:
     evaluation_dir = prepare_output_directory(
         args.evaluation_dir, PROJECT_ROOT / "reports" / "evaluation", args.overwrite
     )
-    datasets_by_split = make_datasets(data_root, args.image_size)
+    datasets_by_split = make_datasets(data_root, args.image_size, args.augment)
     loaders = make_loaders(datasets_by_split, args.batch_size, args.workers, device)
     class_names = datasets_by_split["train"].classes
     train_class_counts = Counter(datasets_by_split["train"].targets)
@@ -226,13 +243,13 @@ def main() -> int:
     criterion = nn.CrossEntropyLoss()
     optimizer = AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
     scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs)
-    scaler = torch.amp.GradScaler("cuda", enabled=True)
+    scaler = torch.amp.GradScaler("cuda", enabled=True) if device.type == "cuda" else None
     best_path = checkpoint_dir / "best.pt"
     history: list[dict[str, Any]] = []
     best_f1 = -1.0
     no_improvement = 0
 
-    print(f"Device: {device} ({torch.cuda.get_device_name(0)})")
+    print(f"Device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else f", {torch.get_num_threads()} threads"))
     print(f"Classes: {class_names}")
     print(f"Train class counts: {[train_class_counts[index] for index in range(len(class_names))]}")
     for epoch in range(1, args.epochs + 1):

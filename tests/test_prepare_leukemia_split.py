@@ -112,3 +112,29 @@ def test_dhash_survives_noise_but_not_a_different_image(tmp_path):
     ha, hb, hc = (prep.dhash64(p) for p in paths)
     assert bin(ha ^ hb).count("1") <= 4
     assert bin(ha ^ hc).count("1") > 8
+
+
+def test_pixel_detector_links_resaved_cells_but_not_lookalikes(tmp_path):
+    """Measured on C-NMC: centred round cells on black fool a 64-bit dHash, so
+    unrelated cells chained into one group. The pixel detector links a
+    re-saved copy and leaves a different cell of the same size alone."""
+
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    def cell(seed: int) -> Image.Image:
+        rng = np.random.default_rng(seed)
+        img = Image.new("RGB", (120, 120), (0, 0, 0))
+        ImageDraw.Draw(img).ellipse((25, 25, 95, 95), fill=(150, 90, 170))
+        arr = np.asarray(img).astype(np.int16)
+        texture = rng.normal(0, 25, (120, 120, 1))
+        arr = np.where(arr.sum(2, keepdims=True) > 0, np.clip(arr + texture, 0, 255), 0)
+        return Image.fromarray(arr.astype(np.uint8))
+
+    a, b = tmp_path / "UID_1_1_1_all.png", tmp_path / "UID_9_4_1_all.jpg"
+    other = tmp_path / "UID_2_1_1_all.png"
+    cell(1).save(a)
+    cell(1).save(b, quality=90)          # the same cell, re-encoded under another subject
+    cell(2).save(other)                  # same shape and size, different cell
+    assert prep.pixel_near_duplicate_pairs([a, b, other]) == [(0, 1)]
+    assert prep.cell_difference(a, other) > prep.MAX_CELL_DIFFERENCE

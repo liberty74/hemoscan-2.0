@@ -70,8 +70,12 @@ def parse_args() -> argparse.Namespace:
         help="subject: every C-NMC UID in one split (default); image: old image-wise split, comparison only.",
     )
     parser.add_argument(
+        "--near-dup", choices=("pixel", "dhash", "off"), default="pixel",
+        help="pixel: thumbnail candidates confirmed on cell pixels (default); dhash: legacy 64-bit hash.",
+    )
+    parser.add_argument(
         "--near-dup-distance", type=int, default=4,
-        help="dHash bits within which two images are glued into one group (0 disables).",
+        help="dHash bits within which two images are glued (only with --near-dup dhash).",
     )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--quiet", action="store_true")
@@ -234,6 +238,64 @@ def near_duplicate_pairs(hashes: list[int], max_distance: int) -> list[tuple[int
                 if bin(hashes[i] ^ hashes[j]).count("1") <= max_distance:
                     pairs.add((min(i, j), max(i, j)))
     return sorted(pairs)
+
+
+THUMB_PX = 16
+THUMB_COSINE = 0.999
+MAX_CELL_DIFFERENCE = 8.0   # mean |difference| on cell pixels, 0-255 scale
+FOREGROUND_SUM = 45         # R+G+B above this is cell, not black background
+
+
+def _thumbnail(path: Path):
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(path) as image:
+        v = np.asarray(image.convert("L").resize((THUMB_PX, THUMB_PX), Image.BILINEAR), dtype=np.float32).ravel()
+    v -= v.mean()
+    norm = float(np.linalg.norm(v))
+    return v / norm if norm > 0 else v
+
+
+def cell_difference(a: Path, b: Path) -> float:
+    """Mean absolute RGB difference over pixels that are cell in either image."""
+
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(a) as ia, Image.open(b) as ib:
+        pa = np.asarray(ia.convert("RGB"), dtype=np.float32)
+        pb = np.asarray(ib.convert("RGB").resize(ia.size), dtype=np.float32)
+    mask = (pa.sum(2) > FOREGROUND_SUM) | (pb.sum(2) > FOREGROUND_SUM)
+    return float(np.abs(pa - pb)[mask].mean()) if mask.any() else 0.0
+
+
+def pixel_near_duplicate_pairs(paths: list[Path], *, quiet: bool = True) -> list[tuple[int, int]]:
+    """Re-saved copies of one cell, found in two stages.
+
+    A 64-bit dHash cannot tell C-NMC cells apart: they are round, centred and
+    on black, so unrelated cells differ by ~6 bits and union-find chains the
+    whole class into one group. Measured on the data: normalised 16-px
+    thumbnails propose candidates (cosine > 0.999), and the mean difference on
+    cell pixels confirms them — true copies differ by at most ~12 grey levels,
+    unrelated cells by at least 13, so the cut sits at 8.
+    """
+
+    import numpy as np
+
+    if len(paths) < 2:
+        return []
+    thumbs = np.stack([_thumbnail(p) for p in tqdm(paths, desc="thumbnails", unit="image", disable=quiet)])
+    candidates: list[tuple[int, int]] = []
+    for start in range(0, len(thumbs), 1000):
+        similarity = thumbs[start:start + 1000] @ thumbs.T
+        rows, cols = np.nonzero(similarity > THUMB_COSINE)
+        keep = cols > rows + start
+        candidates += list(zip((rows[keep] + start).tolist(), cols[keep].tolist()))
+    return sorted(
+        (i, j) for i, j in tqdm(candidates, desc="confirm", unit="pair", disable=quiet)
+        if cell_difference(paths[i], paths[j]) < MAX_CELL_DIFFERENCE
+    )
 
 
 def build_groups(records: list[ImageRecord], group_by: str,
@@ -446,12 +508,15 @@ def main() -> int:
         examples = "\n".join(hash_errors[:10])
         raise SystemExit(f"Could not hash {len(hash_errors)} source files; no output was written:\n{examples}")
     clean_records, duplicate_report = deduplicate(hashed_records)
-    hashes = (
-        [dhash64(r.source_path) for r in tqdm(clean_records, desc="dHash", unit="image", disable=args.quiet)]
-        if args.near_dup_distance > 0 else []
-    )
-    near_pairs = near_duplicate_pairs(hashes, args.near_dup_distance)
+    if args.near_dup == "pixel":
+        near_pairs = pixel_near_duplicate_pairs([r.source_path for r in clean_records], quiet=args.quiet)
+    elif args.near_dup == "dhash":
+        hashes = [dhash64(r.source_path) for r in tqdm(clean_records, desc="dHash", unit="image", disable=args.quiet)]
+        near_pairs = near_duplicate_pairs(hashes, args.near_dup_distance)
+    else:
+        near_pairs = []
     groups, group_report = build_groups(clean_records, args.group_by, near_pairs)
+    group_report["near_duplicate_method"] = args.near_dup
     group_of = {record.sha256: group for record, group in zip(clean_records, groups)}
     if args.group_by == "subject":
         split_records = group_stratified_split(clean_records, groups, args)

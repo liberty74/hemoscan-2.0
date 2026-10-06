@@ -1,0 +1,43 @@
+{
+ "label": "registered_12_keras",
+ "stack": "keras",
+ "checkpoint": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
+ "test_folder": "data/raw/c_nmc_prelim_test",
+ "subjects": 27,
+ "excluded_subjects": [
+  "55"
+ ],
+ "evaluated_at": "2026-10-06T15:36:22.804840+00:00",
+ "threshold": 0.5,
+ "cells": 1820,
+ "accuracy": 0.6241758241758242,
+ "sensitivity_all": 0.7303754266211604,
+ "specificity_hem": 0.43209876543209874,
+ "balanced_accuracy": 0.5812370960266295,
+ "macro_f1": 0.5823424893579332,
+ "auc": 0.6068949353221254,
+ "confusion": {
+  "tp": 856,
+  "fn": 316,
+  "fp": 368,
+  "tn": 280
+ },
+ "patient_bootstrap_95ci": {
+  "balanced_accuracy": [
+   0.48085791390280247,
+   0.6467289394861954
+  ],
+  "auc": [
+   0.4731318072900657,
+   0.700104823160965
+  ],
+  "sensitivity_all": [
+   0.6167788077062886,
+   0.8154780847036555
+  ],
+  "specificity_hem": [
+   0.2614119800020946,
+   0.537479554187854
+  ]
+ }
+}

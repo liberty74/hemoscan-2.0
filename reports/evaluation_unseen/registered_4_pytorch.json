@@ -1,0 +1,43 @@
+{
+ "label": "registered_4_pytorch",
+ "stack": "pytorch",
+ "checkpoint": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
+ "test_folder": "data/raw/c_nmc_prelim_test",
+ "subjects": 27,
+ "excluded_subjects": [
+  "55"
+ ],
+ "evaluated_at": "2026-10-06T15:35:33.720936+00:00",
+ "threshold": 0.5,
+ "cells": 1820,
+ "accuracy": 0.7543956043956044,
+ "sensitivity_all": 0.9402730375426621,
+ "specificity_hem": 0.4182098765432099,
+ "balanced_accuracy": 0.679241457042936,
+ "macro_f1": 0.6897063473386429,
+ "auc": 0.7885486453461426,
+ "confusion": {
+  "tp": 1102,
+  "fn": 70,
+  "fp": 377,
+  "tn": 271
+ },
+ "patient_bootstrap_95ci": {
+  "balanced_accuracy": [
+   0.5847419485449689,
+   0.7444928935595327
+  ],
+  "auc": [
+   0.6605780049685173,
+   0.8692878414963762
+  ],
+  "sensitivity_all": [
+   0.8893801964069855,
+   0.9723984420536835
+  ],
+  "specificity_hem": [
+   0.23818092952990313,
+   0.548623106060606
+  ]
+ }
+}

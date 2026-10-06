@@ -76,3 +76,6 @@ reports/twin_brain/
 *.log
 hardware/**/.pio/
 edge/**/spool/
+
+# Local helper libraries (pyarrow for dataset conversion), not part of the project
+.tools/
