@@ -1,0 +1,84 @@
+{
+ "label": "registered_5_pytorch",
+ "stack": "pytorch",
+ "checkpoint": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt",
+ "test_set": "PBC (Acevedo et al. 2020), 5 shared classes",
+ "cells": 10298,
+ "evaluated_at": "2026-10-06T16:23:32.350959+00:00",
+ "accuracy": 0.9440668090891435,
+ "macro_f1": 0.9284096693583767,
+ "per_class": {
+  "Basophil": {
+   "precision": 0.9489,
+   "recall": 0.853,
+   "f1": 0.8984,
+   "support": 1218
+  },
+  "Eosinophil": {
+   "precision": 0.9116,
+   "recall": 0.9987,
+   "f1": 0.9532,
+   "support": 3117
+  },
+  "Lymphocyte": {
+   "precision": 0.8952,
+   "recall": 0.9712,
+   "f1": 0.9316,
+   "support": 1214
+  },
+  "Monocyte": {
+   "precision": 0.9894,
+   "recall": 0.7887,
+   "f1": 0.8777,
+   "support": 1420
+  },
+  "Neutrophil": {
+   "precision": 0.9796,
+   "recall": 0.9826,
+   "f1": 0.9811,
+   "support": 3329
+  }
+ },
+ "confusion": [
+  [
+   1039,
+   133,
+   40,
+   3,
+   3
+  ],
+  [
+   0,
+   3113,
+   0,
+   0,
+   4
+  ],
+  [
+   13,
+   12,
+   1179,
+   1,
+   9
+  ],
+  [
+   38,
+   113,
+   97,
+   1120,
+   52
+  ],
+  [
+   5,
+   44,
+   1,
+   8,
+   3271
+  ]
+ ],
+ "macro_f1_95ci_cells": [
+  0.9224373185247842,
+  0.9345037594764357
+ ],
+ "note": "No patient IDs in PBC: intervals resample cells and are optimistic."
+}

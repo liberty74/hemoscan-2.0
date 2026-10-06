@@ -1,0 +1,43 @@
+{
+ "label": "candidate_4_85pct_standard",
+ "stack": "pytorch",
+ "checkpoint": "models\\checkpoints\\candidates\\4_leukemia_85\\best.pt",
+ "test_folder": "data/raw/c_nmc_prelim_test",
+ "subjects": 27,
+ "excluded_subjects": [
+  "55"
+ ],
+ "evaluated_at": "2026-10-06T16:34:03.192611+00:00",
+ "threshold": 0.5,
+ "cells": 1820,
+ "accuracy": 0.6983516483516483,
+ "sensitivity_all": 0.8319112627986348,
+ "specificity_hem": 0.4567901234567901,
+ "balanced_accuracy": 0.6443506931277124,
+ "macro_f1": 0.6495776224600269,
+ "auc": 0.7006014831668984,
+ "confusion": {
+  "tp": 975,
+  "fn": 197,
+  "fp": 352,
+  "tn": 296
+ },
+ "patient_bootstrap_95ci": {
+  "balanced_accuracy": [
+   0.5439622591414908,
+   0.7217930655804852
+  ],
+  "auc": [
+   0.541903614780447,
+   0.8057789404307062
+  ],
+  "sensitivity_all": [
+   0.7217852112676056,
+   0.9098452659752425
+  ],
+  "specificity_hem": [
+   0.2771693466054109,
+   0.5888896987366375
+  ]
+ }
+}
