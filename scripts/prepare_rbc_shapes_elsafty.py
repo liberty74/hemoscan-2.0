@@ -1,4 +1,4 @@
-"""Red-cell shapes from Elsafty_RBCs_for_Classification, split by slide (patient).
+"""Red-cell shapes from Elsafty_RBCs_for_Classification, split by slide, cut like the product.
 
     python scripts/prepare_rbc_shapes_elsafty.py [--zip data/interim/elsafty_classification.zip]
 
@@ -10,12 +10,18 @@ Why this set: every shape class was collected from every one of the 25 slides,
 so normal and abnormal cells share a microscope, a stain and patients. The
 registered oval models (#2/#10) were trained on normal cells from one source
 and oval cells from another (audit D02); here the source cannot give the
-answer away. File names start with the slide number, so the split is by
-slide: no patient has cells on both sides.
+answer away. Split by slide (patient): 17 train, 3 val, 5 test.
 
-Only the "Cropped images" are taken (not masks or segmented cells), at most
---train / --val / --test cells per class per split, written to
-data/processed/rbc_elsafty/<split>/<class>/<file>.png with a manifest.
+The archive holds one zip per class ("Cropped images/CROPPED - Class N -
+<name>.zip"); each picture is an 80 x 80 window centred on the cell, and the
+file name "Slide S (patch,x1,y1,x2,y2).png" gives the cell's box. The product
+classifies the detector box with an 8 % margin, squared by reflection and
+scaled to 128 px (pipeline_supervisor.crop_detection); this script cuts the
+same crop out of the window. One class zip at a time is unpacked to disk and
+deleted, so memory stays small.
+
+Writes data/processed/rbc_elsafty/<split>/<class>/S<slide>_<patch>_<x1>_<y1>.jpg
+(at most --train / --val / --test per class and split) and dataset_manifest.json.
 """
 
 from __future__ import annotations
@@ -25,42 +31,60 @@ import hashlib
 import json
 import random
 import re
+import shutil
 import sys
 import zipfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
+import cv2
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+
+from pipeline_supervisor import crop_detection  # noqa: E402
+
 ZIP = ROOT / "data" / "interim" / "elsafty_classification.zip"
 OUT = ROOT / "data" / "processed" / "rbc_elsafty"
 CLASSES = {
     "Rounded RBCs": "rounded", "Ovalocytes": "ovalocyte", "Borderline Ovalocytes": "borderline_ovalocyte",
     "Teardrops": "teardrop", "Burr Cells": "burr", "Fragmented RBCs": "fragmented",
-    "Two Overlapping Cells": "two_overlapping", "Three Overlapping Cells": "three_overlapping",
+    "Two Overlapping RBCs": "two_overlapping", "Three Overlapping RBCs": "three_overlapping",
     "Angled Cells": "angled",
 }
-# 25 slides: 17 to train, 3 to choose settings, 5 never touched until the test
+NAME = re.compile(r"Slide\s*(\d+)\s*\((\d+),(\d+),(\d+),(\d+),(\d+)\)\.png$", re.I)
 SPLIT_SEED = 2024
 N_VAL, N_TEST = 3, 5
+WINDOW = 80
+SIZE = 128
+PADDING = 0.08        # the product's rbc_crop_padding
 
 
-def class_of(folder: str) -> str | None:
-    """Map a folder name to a class code, tolerant of capitalisation and spacing."""
-    key = re.sub(r"[^a-z]", "", folder.lower())
-    for name, code in CLASSES.items():
-        if re.sub(r"[^a-z]", "", name.lower()) in key or key in re.sub(r"[^a-z]", "", name.lower()):
-            return code
-    if "overlap" in key:
-        return "three_overlapping" if "three" in key else "two_overlapping"
-    return None
+def class_zip_name(member: str) -> str | None:
+    match = re.search(r"Class\s*\d+\s*-\s*(.+?)\.zip$", member, re.I)
+    return CLASSES.get(match.group(1).strip()) if match else None
 
 
-def slide_of(filename: str) -> str:
-    match = re.match(r"\D*(\d+)", filename)
-    if not match:
-        raise ValueError(f"no slide number in {filename}")
-    return match.group(1)
+def product_crop(png: bytes, x1: int, y1: int, x2: int, y2: int) -> np.ndarray | None:
+    window = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+    if window is None:
+        return None
+    h, w = window.shape[:2]
+    bw, bh = x2 - x1, y2 - y1
+    left, top = round(w / 2 - bw / 2), round(h / 2 - bh / 2)
+    return crop_detection(window, (left, top, left + bw, top + bh), PADDING, SIZE)
+
+
+def split_slides(slides: list[str]) -> dict[str, str]:
+    order = sorted(slides, key=int)
+    random.Random(SPLIT_SEED).shuffle(order)
+    split = {s: "test" for s in order[:N_TEST]}
+    split.update({s: "val" for s in order[N_TEST:N_TEST + N_VAL]})
+    split.update({s: "train" for s in order[N_TEST + N_VAL:]})
+    return split
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,69 +94,67 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--val", type=int, default=600)
     ap.add_argument("--test", type=int, default=1500)
     args = ap.parse_args(argv)
-
-    with zipfile.ZipFile(args.zip) as zf:
-        members = defaultdict(list)          # class -> [(slide, member)]
-        folders = Counter()
-        for info in zf.infolist():
-            path = PurePosixPath(info.filename)
-            if info.is_dir() or path.suffix.lower() != ".png" or path.name.startswith("."):
-                continue
-            if not any("crop" in part.lower() for part in path.parts[:-1]):
-                continue                     # masks and segmented images are not used
-            folders[path.parent.name] += 1
-            code = class_of(path.parent.name)
+    caps = {"train": args.train, "val": args.val, "test": args.test}
+    split_of = split_slides([str(n) for n in range(1, 26)])
+    rng = random.Random(SPLIT_SEED)
+    counts: dict[str, dict[str, int]] = defaultdict(dict)
+    available: dict[str, dict[str, int]] = defaultdict(dict)
+    unreadable = 0
+    scratch = ROOT / "data" / "interim" / "_elsafty_class.zip"
+    with zipfile.ZipFile(args.zip) as outer:
+        class_zips = [i.filename for i in outer.infolist()
+                      if "cropped" in i.filename.lower() and i.filename.lower().endswith(".zip")]
+        for member in sorted(class_zips):
+            code = class_zip_name(member)
             if code is None:
-                continue
-            members[code].append((slide_of(path.name), info.filename))
-        unknown = [f for f in folders if class_of(f) is None]
-        if unknown:
-            raise SystemExit(f"unrecognised class folders: {unknown}")
-        slides = sorted({s for items in members.values() for s, _ in items}, key=int)
-        rng = random.Random(SPLIT_SEED)
-        order = slides[:]
-        rng.shuffle(order)
-        split_of = {s: "test" for s in order[:N_TEST]}
-        split_of.update({s: "val" for s in order[N_TEST:N_TEST + N_VAL]})
-        split_of.update({s: "train" for s in order[N_TEST + N_VAL:]})
-        caps = {"train": args.train, "val": args.val, "test": args.test}
-        counts: dict[str, Counter] = defaultdict(Counter)
-        available: dict[str, Counter] = defaultdict(Counter)
-        for code, items in sorted(members.items()):
-            by_split = defaultdict(list)
-            for slide, name in items:
-                by_split[split_of[slide]].append(name)
-            for split, names in by_split.items():
-                available[split][code] = len(names)
-                names.sort()
-                rng.shuffle(names)
-                target = OUT / split / code
-                target.mkdir(parents=True, exist_ok=True)
-                for name in names[:caps[split]]:
-                    data = zf.read(name)
-                    (target / PurePosixPath(name).name).write_bytes(data)
-                    counts[split][code] += 1
-            print(code, dict(counts_for(counts, code)), flush=True)
+                raise SystemExit(f"unrecognised class archive: {member}")
+            with outer.open(member) as src, scratch.open("wb") as dst:
+                shutil.copyfileobj(src, dst, 1 << 20)
+            with zipfile.ZipFile(scratch) as inner:
+                by_split: dict[str, list] = defaultdict(list)
+                for name in inner.namelist():
+                    match = NAME.search(PurePosixPath(name).name)
+                    if match:
+                        slide, patch, x1, y1, x2, y2 = match.groups()
+                        by_split[split_of[slide]].append((name, slide, patch, int(x1), int(y1), int(x2), int(y2)))
+                for split, items in sorted(by_split.items()):
+                    available[split][code] = len(items)
+                    items.sort()
+                    rng.shuffle(items)
+                    target = OUT / split / code
+                    target.mkdir(parents=True, exist_ok=True)
+                    written = 0
+                    for name, slide, patch, x1, y1, x2, y2 in items:
+                        if written >= caps[split]:
+                            break
+                        crop = product_crop(inner.read(name), x1, y1, x2, y2)
+                        if crop is None:
+                            unreadable += 1
+                            continue
+                        cv2.imwrite(str(target / f"S{slide}_{patch}_{x1}_{y1}.jpg"), crop, [cv2.IMWRITE_JPEG_QUALITY, 95])
+                        written += 1
+                    counts[split][code] = written
+            scratch.unlink()
+            print(code, {s: counts[s].get(code) for s in counts}, flush=True)
 
     manifest = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "Elsafty_RBCs_for_Classification, figshare 25599981 (collection 10.6084/m9.figshare.c.7220115), CC BY 4.0",
+        "source": "Elsafty_RBCs_for_Classification, figshare article 25599981 "
+                  "(collection 10.6084/m9.figshare.c.7220115), CC BY 4.0",
         "citation": "Elsafty A., Soliman A., Ahmed Y. Scientific Data 11, 722 (2024)",
         "archive_md5": md5(args.zip),
-        "class_folders": dict(folders),
-        "split": "by slide (patient); seed %d" % SPLIT_SEED,
-        "slides": {split: sorted([s for s, v in split_of.items() if v == split], key=int) for split in ("train", "val", "test")},
+        "split": f"by slide (patient), seed {SPLIT_SEED}",
+        "slides": {s: sorted((k for k, v in split_of.items() if v == s), key=int) for s in ("train", "val", "test")},
+        "crop": {"window": WINDOW, "box": "from the file name, centred in the window", "padding": PADDING,
+                 "size": SIZE, "same_as": "pipeline_supervisor.crop_detection (product RBC crop)"},
         "caps_per_class": caps,
-        "counts": {split: dict(sorted(c.items())) for split, c in counts.items()},
-        "available": {split: dict(sorted(c.items())) for split, c in available.items()},
+        "counts": {s: dict(sorted(c.items())) for s, c in counts.items()},
+        "available": {s: dict(sorted(c.items())) for s, c in available.items()},
+        "unreadable": unreadable,
     }
     (OUT / "dataset_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(json.dumps(manifest["slides"]), json.dumps(manifest["counts"]))
     return 0
-
-
-def counts_for(counts: dict[str, Counter], code: str) -> dict[str, int]:
-    return {split: c[code] for split, c in counts.items() if c[code]}
 
 
 def md5(path: Path) -> str:
