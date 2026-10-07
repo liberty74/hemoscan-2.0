@@ -9,6 +9,12 @@ train. Selection: --select last (default) trains a fixed cosine schedule and
 keeps the final weights, so no split is used to choose the epoch; --select
 val picks the best validation macro-F1 when validation covers every class.
 
+Folders can be regrouped without copying files:
+  --classes Basophil,Eosinophil,Lymphocyte,Monocyte,Neutrophil   only these folders
+  --group blast=Blast --rest other                                blast against everything else
+--augment strong adds blur, scale and stronger stain jitter, for cells from
+other microscopes and stains.
+
 The checkpoint describes itself (architecture, class names, image size,
 normalisation, data folder) exactly like the registered ones, so
 scripts/export_pytorch_test_predictions.py and the evaluators can load it.
@@ -39,8 +45,8 @@ EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 
 
 class Cells(Dataset):
-    def __init__(self, root: Path, classes: list[str], transform) -> None:
-        self.items = [(p, i) for i, c in enumerate(classes) if (root / c).is_dir()
+    def __init__(self, root: Path, layout: dict[str, list[str]], transform) -> None:
+        self.items = [(p, i) for i, folders in enumerate(layout.values()) for c in folders if (root / c).is_dir()
                       for p in sorted((root / c).iterdir()) if p.suffix.lower() in EXTS]
         self.transform = transform
 
@@ -106,25 +112,45 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--init", type=Path, help="start from this checkpoint (same architecture and classes) instead of ImageNet")
     ap.add_argument("--resume", action="store_true",
                     help="continue an interrupted run in --out (state.pt, or the weights in best.pt)")
+    ap.add_argument("--classes", help="comma-separated folders to use (default: every train folder)")
+    ap.add_argument("--group", action="append", default=[], metavar="NAME=FOLDER[,FOLDER]",
+                    help="one class made of these folders; repeatable")
+    ap.add_argument("--rest", metavar="NAME", help="one class made of every folder not named in --group")
+    ap.add_argument("--augment", choices=("standard", "strong"), default="standard")
     args = ap.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     if args.device == "cpu":
         torch.set_num_threads(args.threads)
     device = torch.device(args.device)
-    classes = sorted(p.name for p in (args.data / "train").iterdir() if p.is_dir())
+    folders = sorted(p.name for p in (args.data / "train").iterdir() if p.is_dir())
+    if args.classes:
+        folders = [c for c in args.classes.split(",") if c]
+    layout: dict[str, list[str]] = {}
+    for spec in args.group:
+        name, members = spec.split("=", 1)
+        layout[name] = members.split(",")
+    if args.rest:
+        named = {c for members in layout.values() for c in members}
+        layout[args.rest] = [c for c in folders if c not in named]
+    if not layout:
+        layout = {c: [c] for c in folders}
+    classes = list(layout)
     size = args.image_size
+    strong = args.augment == "strong"
     train_tf = transforms.Compose([
-        transforms.RandomResizedCrop(size, scale=(0.85, 1.0), ratio=(0.95, 1.05)),
+        transforms.RandomResizedCrop(size, scale=(0.7, 1.0) if strong else (0.85, 1.0), ratio=(0.9, 1.1) if strong else (0.95, 1.05)),
         transforms.RandomHorizontalFlip(), transforms.RandomVerticalFlip(),
         transforms.RandomApply([transforms.RandomRotation(90)], p=0.5),
-        transforms.ColorJitter(brightness=0.12, contrast=0.12, saturation=0.10, hue=0.02),
+        transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.25, hue=0.05) if strong
+        else transforms.ColorJitter(brightness=0.12, contrast=0.12, saturation=0.10, hue=0.02),
+        *([transforms.RandomApply([transforms.GaussianBlur(5, sigma=(0.1, 1.5))], p=0.3)] if strong else []),
         transforms.ToTensor(), transforms.Normalize(MEAN, STD),
     ])
     eval_tf = transforms.Compose([transforms.Resize((size, size)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
-    train = Cells(args.data / "train", classes, train_tf)
-    val = Cells(args.data / "val", classes, eval_tf)
-    test = Cells(args.data / "test", classes, eval_tf)
+    train = Cells(args.data / "train", layout, train_tf)
+    val = Cells(args.data / "val", layout, eval_tf)
+    test = Cells(args.data / "test", layout, eval_tf)
     counts = Counter(label for _, label in train.items)
     weights = [1.0 / counts[label] for _, label in train.items]
     loaders = {
@@ -174,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
             "training_data": str(args.data.resolve()), "epoch": epoch, "selection": args.select,
             "val_macro_f1_present_classes": val_f1,
             "initialised_from": str(args.init) if args.init else "imagenet",
+            "class_folders": layout, "augment": args.augment, "epochs": args.epochs,
         }, args.out / "best.pt")
 
     print(f"classes {classes}\ntrain counts {dict(sorted((classes[k], v) for k, v in counts.items()))}", flush=True)
@@ -196,7 +223,8 @@ def main(argv: list[str] | None = None) -> int:
     t, p, _ = run(model, loaders["test"], device)
     report = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "data": str(args.data), "classes": classes, "train_counts": {classes[k]: v for k, v in counts.items()},
+        "data": str(args.data), "classes": classes, "class_folders": layout, "augment": args.augment,
+        "train_counts": {classes[k]: v for k, v in counts.items()},
         "selection": args.select, "epoch_kept": ck["epoch"], "history": history,
         "test": metrics(t, p, classes),
         "note": "Research model. Patient-level split; test patients never seen in training.",
