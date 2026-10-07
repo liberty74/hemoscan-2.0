@@ -24,6 +24,7 @@ const ActiveLearning = lazy(() =>
   import("./pages/ActiveLearning").then((m) => ({ default: m.ActiveLearning })),
 );
 const Users = lazy(() => import("./pages/Users").then((m) => ({ default: m.Users })));
+const Academy = lazy(() => import("./pages/Academy").then((m) => ({ default: m.Academy })));
 const AskYourSmear = lazy(() =>
   import("./pages/AskYourSmear").then((m) => ({ default: m.AskYourSmear })),
 );
@@ -212,6 +213,7 @@ export default function App() {
                 <Route path="learning" element={<ActiveLearning />} />
                 <Route path="users" element={<Users />} />
                 <Route path="ask" element={<AskYourSmear />} />
+                <Route path="academy" element={<Academy />} />
                 <Route
                   path="live"
                   element={

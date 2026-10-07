@@ -822,3 +822,83 @@ class AskAnswerOut(BaseModel):
     model: str
     usage: dict
     research_only_notice: str
+
+
+# --------------------------------------------------------------- academy
+
+
+class AcademyLevelOut(BaseModel):
+    level: int
+    cells: list[str]
+    items: int
+
+
+class AcademySourceOut(BaseModel):
+    title: str
+    citation: str
+    license: str
+
+
+class AcademyLevelsOut(BaseModel):
+    levels: list[AcademyLevelOut]
+    sources: dict[str, AcademySourceOut]
+
+
+class AcademyQuestionOut(BaseModel):
+    """A cell to name. The label is not here: it comes back with the answer."""
+
+    item_id: str
+    level: int
+    cells: list[str]
+
+
+class AcademyAnswerRequest(BaseModel):
+    item_id: str = Field(pattern=r"^[0-9a-f]{16}$")
+    level: int = Field(ge=1, le=3)
+    answer: str = Field(min_length=1, max_length=32)
+
+
+class AcademyAnswerOut(BaseModel):
+    correct: bool
+    cell: str
+    answer: str
+    #: What the source labelled more finely, e.g. "band" or "metamyelocyte".
+    subtype: str | None
+    source: str
+
+
+class AcademyCellScoreOut(BaseModel):
+    cell: str
+    attempts: int
+    correct: int
+
+
+class AcademyConfusionOut(BaseModel):
+    cell: str
+    answer: str
+    count: int
+
+
+class AcademyStatsOut(BaseModel):
+    attempts: int
+    correct: int
+    recent_attempts: int
+    recent_correct: int
+    by_cell: list[AcademyCellScoreOut]
+    confusions: list[AcademyConfusionOut]
+
+
+class AcademyPersonOut(BaseModel):
+    user_id: str
+    full_name: str
+    role: str
+    attempts: int
+    correct: int
+    last_at: datetime
+    weakest_cell: str | None
+
+
+class AcademyTeamOut(BaseModel):
+    people: list[AcademyPersonOut]
+    by_cell: list[AcademyCellScoreOut]
+    confusions: list[AcademyConfusionOut]

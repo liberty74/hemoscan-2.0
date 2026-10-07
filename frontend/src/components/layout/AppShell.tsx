@@ -8,6 +8,7 @@ import {
   Database,
   FileSpreadsheet,
   FlaskConical,
+  GraduationCap,
   History,
   LayoutDashboard,
   LogOut,
@@ -66,6 +67,8 @@ const NAV: NavItem[] = [
   // to a role that can only read leaves them on a page whose one control is
   // disabled — the same empty-screen problem as Panic Room without a bundle.
   { to: "/app/ask", label: "Ask Your Smear", icon: MessageSquareText, permissions: ["bundle:read", "council:run"] },
+  // Training on open, labelled cells: no patient data, so every role may use it.
+  { to: "/app/academy", label: "Академия", icon: GraduationCap, permissions: [] },
   { to: "/app/users", label: "Пользователи", icon: Users2, permissions: ["user:manage"] },
   // Research module; it reads no patient data, so it needs no clinical right.
   { to: "/app/live", label: "LIVE · кровоток", icon: Waves, permissions: [] },

@@ -16,6 +16,7 @@ from ..config import get_settings
 from ..schemas import RESEARCH_ONLY_NOTICE
 from ..storage import StorageError, get_storage
 from .routers import (
+    academy,
     analytics,
     audit,
     auth,
@@ -100,6 +101,7 @@ app.include_router(exports.router)
 app.include_router(insights.router)
 app.include_router(quality.router)
 app.include_router(live.router)
+app.include_router(academy.router)
 
 
 @app.get("/", include_in_schema=False)

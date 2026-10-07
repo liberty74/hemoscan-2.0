@@ -56,7 +56,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     "task:claim", "task:assign", "feedback:read", "feedback:validate",
     "feedback:export", "golden_dataset:read", "golden_dataset:seal",
     "golden_dataset:export", "model_candidate:read", "model_candidate:manage",
-    "model_release:approve", "retention:manage",
+    "model_release:approve", "retention:manage", "academy:team_read",
   ],
   ml_engineer: [
     "case:read", "case:read_all", "bundle:read", "lab_radar:read",
@@ -77,7 +77,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
 /** Roles that cannot obtain a session on a password alone. */
 export const MFA_REQUIRED_ROLES: UserRole[] = ["hematologist", "lab_director", "admin"];
 
-const ROLE_LABEL: Record<UserRole, string> = {
+export const ROLE_LABEL: Record<UserRole, string> = {
   lab_tech: "Лаборант",
   hematologist: "Врач-гематолог",
   lab_director: "Заведующий лабораторией",

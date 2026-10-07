@@ -964,3 +964,66 @@ export interface LiveAnalysisOut {
   limitations: string[];
   research_only_notice: string;
 }
+
+/* ---------------------------------------------------------------- academy */
+
+export interface AcademySource {
+  title: string;
+  citation: string;
+  license: string;
+}
+
+export interface AcademyLevels {
+  levels: { level: number; cells: string[]; items: number }[];
+  sources: Record<string, AcademySource>;
+}
+
+/** A cell to name. The label is not here: it comes back with the answer. */
+export interface AcademyQuestion {
+  item_id: string;
+  level: number;
+  cells: string[];
+}
+
+export interface AcademyAnswer {
+  correct: boolean;
+  cell: string;
+  answer: string;
+  subtype: string | null;
+  source: string;
+}
+
+export interface AcademyCellScore {
+  cell: string;
+  attempts: number;
+  correct: number;
+}
+
+export interface AcademyConfusion {
+  cell: string;
+  answer: string;
+  count: number;
+}
+
+export interface AcademyStats {
+  attempts: number;
+  correct: number;
+  recent_attempts: number;
+  recent_correct: number;
+  by_cell: AcademyCellScore[];
+  confusions: AcademyConfusion[];
+}
+
+export interface AcademyTeam {
+  people: {
+    user_id: string;
+    full_name: string;
+    role: string;
+    attempts: number;
+    correct: number;
+    last_at: string;
+    weakest_cell: string | null;
+  }[];
+  by_cell: AcademyCellScore[];
+  confusions: AcademyConfusion[];
+}

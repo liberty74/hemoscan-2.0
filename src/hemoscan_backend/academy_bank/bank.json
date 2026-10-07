@@ -1,0 +1,2118 @@
+{
+ "seed": 2026,
+ "per_class": 30,
+ "sources": {
+  "pbc": {
+   "title": "PBC dataset normal DIB (Hospital Clinic de Barcelona)",
+   "citation": "Acevedo A. et al. A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. Data in Brief 30 (2020) 105474. doi:10.17632/snkd93bnjr.1",
+   "license": "CC BY 4.0"
+  },
+  "ku": {
+   "title": "KU-Optofil peripheral blood cell dataset",
+   "citation": "KU-Optofil PBC dataset, Zenodo record 17333317, https://zenodo.org/records/17333317",
+   "license": "CC BY 4.0"
+  }
+ },
+ "items": [
+  {
+   "id": "391b30158677746b",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_308878.jpg"
+  },
+  {
+   "id": "bfcba45105a26ed5",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_73281.jpg"
+  },
+  {
+   "id": "e9745275b6069c01",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_212416.jpg"
+  },
+  {
+   "id": "729060dc40acb309",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604305392_1604305392_108.jpg"
+  },
+  {
+   "id": "9bfe6e68612f00c2",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604364634_1604364634_061.jpg"
+  },
+  {
+   "id": "7b159809bb811d5c",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_975635.jpg"
+  },
+  {
+   "id": "c65f4bafa180dfc3",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604134335_1604134335_034.jpg"
+  },
+  {
+   "id": "0912cd19dbe3a4ba",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604257384_1604257384_012.jpg"
+  },
+  {
+   "id": "a7de70d75a6bf91f",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604305073_1604305073_034.jpg"
+  },
+  {
+   "id": "636c9848118650de",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_716525.jpg"
+  },
+  {
+   "id": "f7fec2155759c403",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604365492_1604365492_143.jpg"
+  },
+  {
+   "id": "8010a7f3de6e934b",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604320115_1604320115_048.jpg"
+  },
+  {
+   "id": "9c4bbc0d6a0e4c9e",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_774908.jpg"
+  },
+  {
+   "id": "1fcccbda962df531",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_722650.jpg"
+  },
+  {
+   "id": "53604fe010bd4220",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_832481.jpg"
+  },
+  {
+   "id": "88ceacffdfd7efaf",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604277967_1604277967_090.jpg"
+  },
+  {
+   "id": "f8b0a324c8a181c3",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_64421.jpg"
+  },
+  {
+   "id": "aaa0a21245d02d2e",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_340421.jpg"
+  },
+  {
+   "id": "844cc44de5e7af4a",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_974314.jpg"
+  },
+  {
+   "id": "335639498aebd10e",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604277097_1604277097_098.jpg"
+  },
+  {
+   "id": "536062308f7b5f7a",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_614777.jpg"
+  },
+  {
+   "id": "d48189d205d93e4d",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_278647.jpg"
+  },
+  {
+   "id": "7aba06acd65afd47",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_436569.jpg"
+  },
+  {
+   "id": "9fadc4b5c3973401",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_251761.jpg"
+  },
+  {
+   "id": "42ddad65a7f99383",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_801236.jpg"
+  },
+  {
+   "id": "d7b9ef71fb16c01d",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_657751.jpg"
+  },
+  {
+   "id": "4d946e4340bb0330",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_477716.jpg"
+  },
+  {
+   "id": "4e7e3561c8b31a6b",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604366477_1604366477_079.jpg"
+  },
+  {
+   "id": "f64655c0f5bf27c0",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc",
+   "origin": "SNE_238919.jpg"
+  },
+  {
+   "id": "cb351397e095614b",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc",
+   "origin": "BNE_233784.jpg"
+  },
+  {
+   "id": "c65aaa9523b65fbf",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604310002_1604310002_118.jpg"
+  },
+  {
+   "id": "785a78930ea5efc4",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_489929.jpg"
+  },
+  {
+   "id": "a69f7b84c81224bc",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_147843.jpg"
+  },
+  {
+   "id": "7ab62f2535242dfd",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_215530.jpg"
+  },
+  {
+   "id": "b6690d7e80d380da",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_862724.jpg"
+  },
+  {
+   "id": "ccb1a81773eef17e",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_175923.jpg"
+  },
+  {
+   "id": "538e476c54657658",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_693173.jpg"
+  },
+  {
+   "id": "c7a42da500e34be4",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_55694.jpg"
+  },
+  {
+   "id": "16ecdcdb9f342505",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_402565.jpg"
+  },
+  {
+   "id": "faffd7843cbabe81",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_606513.jpg"
+  },
+  {
+   "id": "2a73a4fc70db6f1f",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_430628.jpg"
+  },
+  {
+   "id": "de8988c272bea2b9",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_975861.jpg"
+  },
+  {
+   "id": "2e79e0f442c0a0d9",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604471690_1604471690_017.jpg"
+  },
+  {
+   "id": "a27fc4689f44feb1",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_232945.jpg"
+  },
+  {
+   "id": "b33c14211389678e",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_660629.jpg"
+  },
+  {
+   "id": "1ae8f84cbe5adc33",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604464707_1604464707_105.jpg"
+  },
+  {
+   "id": "734a830dbabc918c",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604376510_1604376510_119.jpg"
+  },
+  {
+   "id": "f446a7b4f459ca8f",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604266542_1604266542_014.jpg"
+  },
+  {
+   "id": "6fa861759a1928ca",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_317558.jpg"
+  },
+  {
+   "id": "11d84293ef19c4c3",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604320177_1604320177_017.jpg"
+  },
+  {
+   "id": "070e52f7fd400d4c",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_119559.jpg"
+  },
+  {
+   "id": "1971f2a09dae7d03",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247234_1604247234_098.jpg"
+  },
+  {
+   "id": "424b273729523e81",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_42732.jpg"
+  },
+  {
+   "id": "e96ba0fffc990f90",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604372461_1604372461_103.jpg"
+  },
+  {
+   "id": "be1d3bf57d38516d",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_724679.jpg"
+  },
+  {
+   "id": "cb3f28e019bb19ef",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_652285.jpg"
+  },
+  {
+   "id": "651c030ab41761fe",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604471802_1604471802_012.jpg"
+  },
+  {
+   "id": "776ca8039739136d",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604376066_1604376066_073.jpg"
+  },
+  {
+   "id": "f857eac5b2c8356a",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_117811.jpg"
+  },
+  {
+   "id": "081985322efc69ae",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "EO_640834.jpg"
+  },
+  {
+   "id": "b517f674fb621915",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_493706.jpg"
+  },
+  {
+   "id": "032fd913105ad075",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_188974.jpg"
+  },
+  {
+   "id": "6d45c7fe7cb1656e",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_689718.jpg"
+  },
+  {
+   "id": "0d409ae1a7bd4f7b",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604275498_1604275498_013.jpg"
+  },
+  {
+   "id": "5742a43a1298fe49",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604276836_1604276836_045.jpg"
+  },
+  {
+   "id": "5990f89ff032ecbe",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_338090.jpg"
+  },
+  {
+   "id": "b21786ad4db73b2e",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604278075_1604278075_016.jpg"
+  },
+  {
+   "id": "80e68e1b9171ff8d",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604323402_1604323402_116.jpg"
+  },
+  {
+   "id": "3657294debbc1019",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604293668_1604293668_032.jpg"
+  },
+  {
+   "id": "876e64215e65780a",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604470960_1604470960_166.jpg"
+  },
+  {
+   "id": "cfc4213ddc88f29c",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_284282.jpg"
+  },
+  {
+   "id": "8210f963357744a4",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_4744.jpg"
+  },
+  {
+   "id": "671f2c298f57d189",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247296_1604247296_076.jpg"
+  },
+  {
+   "id": "63a24eca015af09b",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_464087.jpg"
+  },
+  {
+   "id": "c21e120676937874",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_279986.jpg"
+  },
+  {
+   "id": "cb6cc9517eb6977d",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_152930.jpg"
+  },
+  {
+   "id": "8d1551b7dde5eac4",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_241069.jpg"
+  },
+  {
+   "id": "d6c15bd43e7d4dce",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604479277_1604479277_038.jpg"
+  },
+  {
+   "id": "c4886e7c360726c1",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_747919.jpg"
+  },
+  {
+   "id": "c8cfdfb1b61633ee",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_237069.jpg"
+  },
+  {
+   "id": "54748e8ad599411b",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_382161.jpg"
+  },
+  {
+   "id": "fae26a0aa82410ac",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_761947.jpg"
+  },
+  {
+   "id": "c77fab1bb540995c",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_476625.jpg"
+  },
+  {
+   "id": "25fa4cbfb4f0f31b",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604264366_1604264366_122.jpg"
+  },
+  {
+   "id": "09930468bc72fc14",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_801290.jpg"
+  },
+  {
+   "id": "0a7136e874871c87",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604275615_1604275615_017.jpg"
+  },
+  {
+   "id": "83ea37c5619c1d71",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_594428.jpg"
+  },
+  {
+   "id": "78a20887d2215bb0",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_653817.jpg"
+  },
+  {
+   "id": "2769450b37c436fc",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_492819.jpg"
+  },
+  {
+   "id": "7ea9e9a729491123",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "BA_93417.jpg"
+  },
+  {
+   "id": "2b6f9f290f5fe74f",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604178038_1604178038_057.jpg"
+  },
+  {
+   "id": "0fe92819ec8635bc",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604376510_1604376510_053.jpg"
+  },
+  {
+   "id": "a130d63d25d6cfe4",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604369288_1604369288_127.jpg"
+  },
+  {
+   "id": "9473d3b8e7f6acd5",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_759328.jpg"
+  },
+  {
+   "id": "675667433319a43d",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_801230.jpg"
+  },
+  {
+   "id": "5472709d72c06c85",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_198818.jpg"
+  },
+  {
+   "id": "7f12582cbae2068b",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_368040.jpg"
+  },
+  {
+   "id": "3128fdb8db8f4ccd",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_912598.jpg"
+  },
+  {
+   "id": "8743c9975fdd7bb6",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_865265.jpg"
+  },
+  {
+   "id": "60e0051152cf8eb2",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_372008.jpg"
+  },
+  {
+   "id": "c052ff39540cfe1b",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604332623_1604332623_012.jpg"
+  },
+  {
+   "id": "f70fbe4186020c5e",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_21798.jpg"
+  },
+  {
+   "id": "12e23d4ccc3db65f",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_815909.jpg"
+  },
+  {
+   "id": "16739015b6c5a3ec",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_60114.jpg"
+  },
+  {
+   "id": "944a3456888d9a34",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_415263.jpg"
+  },
+  {
+   "id": "d79a9a5612385d3b",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604253483_1604253483_075.jpg"
+  },
+  {
+   "id": "c053465deb26cb1b",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_43870.jpg"
+  },
+  {
+   "id": "ca0bd504ba78f968",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_86171.jpg"
+  },
+  {
+   "id": "ea6a5da43bfdad5f",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_665021.jpg"
+  },
+  {
+   "id": "48a2914b7b10263e",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604138765_1604138765_038.jpg"
+  },
+  {
+   "id": "b3a2b64f2062d8cc",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_554041.jpg"
+  },
+  {
+   "id": "3eb6446a20a8e02c",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_524589.jpg"
+  },
+  {
+   "id": "edd47b565a5c95f0",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604266542_1604266542_112.jpg"
+  },
+  {
+   "id": "a5a72e7a250fa304",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_472472.jpg"
+  },
+  {
+   "id": "c306fa069b6f78ed",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604372461_1604372461_011.jpg"
+  },
+  {
+   "id": "8d2d1544f96c3864",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604329871_1604329871_027.jpg"
+  },
+  {
+   "id": "5c9545ab9b183094",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_399400.jpg"
+  },
+  {
+   "id": "0f9884b301adf74d",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_812570.jpg"
+  },
+  {
+   "id": "26c2b177ab1f9b68",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604255951_1604255951_081.jpg"
+  },
+  {
+   "id": "7f9865a22bf8a9d0",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "LY_467984.jpg"
+  },
+  {
+   "id": "9312ae4a3a551ad5",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_658414.jpg"
+  },
+  {
+   "id": "721a604e2dad57e0",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604273838_1604273838_085.jpg"
+  },
+  {
+   "id": "878b788ad4c377c0",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604318678_1604318678_095.jpg"
+  },
+  {
+   "id": "73b5f7b1b29b7597",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_76055.jpg"
+  },
+  {
+   "id": "619619926d247be4",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_943027.jpg"
+  },
+  {
+   "id": "f9fbf43938418e7c",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604276317_1604276317_121.jpg"
+  },
+  {
+   "id": "d1496c002471bc0a",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_461638.jpg"
+  },
+  {
+   "id": "278d97bb5dc6e6dd",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604329871_1604329871_098.jpg"
+  },
+  {
+   "id": "4545a67e4d653910",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604363251_1604363251_100.jpg"
+  },
+  {
+   "id": "0974c8f61beb4a1e",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_766373.jpg"
+  },
+  {
+   "id": "e97291305d03d3dc",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_988224.jpg"
+  },
+  {
+   "id": "0a00a2d5bebc3b48",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604295493_1604295493_056.jpg"
+  },
+  {
+   "id": "038c763aad3be9e8",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604253802_1604253802_081.jpg"
+  },
+  {
+   "id": "a5412cc8443bbf8b",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_418203.jpg"
+  },
+  {
+   "id": "4dfb336359f14bd7",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604250311_1604250311_092.jpg"
+  },
+  {
+   "id": "8e62ae8a457d1b71",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_62355.jpg"
+  },
+  {
+   "id": "d9ae74289d62c6e3",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_854393.jpg"
+  },
+  {
+   "id": "a428ed5a8c7296bb",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247121_1604247121_003.jpg"
+  },
+  {
+   "id": "a4e658cfdc0cfadb",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_70630.jpg"
+  },
+  {
+   "id": "052e0cf87715310f",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_271075.jpg"
+  },
+  {
+   "id": "5bf2343fad14398e",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_998144.jpg"
+  },
+  {
+   "id": "f57cb9ff7e13983a",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_716428.jpg"
+  },
+  {
+   "id": "f55ddbce1e4004e3",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_888484.jpg"
+  },
+  {
+   "id": "8d413e3a49fb3c81",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_217315.jpg"
+  },
+  {
+   "id": "e2de22cfbf9696a3",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604323311_1604323311_039.jpg"
+  },
+  {
+   "id": "558d3fa0de778d69",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_689542.jpg"
+  },
+  {
+   "id": "0300eb9fb173af42",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_88257.jpg"
+  },
+  {
+   "id": "d9744ac142a6138b",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_650709.jpg"
+  },
+  {
+   "id": "fbcf6d3399ce89bf",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_409354.jpg"
+  },
+  {
+   "id": "435be5ce12b2a78d",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "MO_221446.jpg"
+  },
+  {
+   "id": "941ac26344132e14",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_594667.jpg"
+  },
+  {
+   "id": "83a90795987d54c1",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604482228_1604482228_093.jpg"
+  },
+  {
+   "id": "4ad923faf003327c",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_491002.jpg"
+  },
+  {
+   "id": "aaad4473ea833d26",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_166174.jpg"
+  },
+  {
+   "id": "0ccaaff7efe800c5",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604360003_1604360003_120.jpg"
+  },
+  {
+   "id": "f7879b659015fbc1",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_69761.jpg"
+  },
+  {
+   "id": "f2e521a321f89847",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604305813_1604305813_078.jpg"
+  },
+  {
+   "id": "a7b3f11b3c33a877",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604305680_1604305680_038.jpg"
+  },
+  {
+   "id": "ddd658691044e062",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_113359.jpg"
+  },
+  {
+   "id": "68fbf0b52c4649ec",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_670948.jpg"
+  },
+  {
+   "id": "509237d8cba77d42",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_287887.jpg"
+  },
+  {
+   "id": "ea470a8623a311a3",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_61193.jpg"
+  },
+  {
+   "id": "8d134cc06bd79070",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604459155_1604459155_016.jpg"
+  },
+  {
+   "id": "81c66a8ffe1d815b",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604277967_1604277967_113.jpg"
+  },
+  {
+   "id": "4b939d34d2d79d9e",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604313512_1604313512_073.jpg"
+  },
+  {
+   "id": "9746df828cd53b28",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_583764.jpg"
+  },
+  {
+   "id": "8d1e6f260930bfed",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_955833.jpg"
+  },
+  {
+   "id": "3b3662c8921604b8",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_607254.jpg"
+  },
+  {
+   "id": "cb99754f7382a227",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_913992.jpg"
+  },
+  {
+   "id": "8352e25c37d3715e",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604318181_1604318181_247.jpg"
+  },
+  {
+   "id": "45e9b2433b2e57fa",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604330393_1604330393_044.jpg"
+  },
+  {
+   "id": "e4a24513235496dd",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_609988.jpg"
+  },
+  {
+   "id": "4479edbf7b79cf70",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_474062.jpg"
+  },
+  {
+   "id": "5b2dc1f5fdccf0f1",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_764313.jpg"
+  },
+  {
+   "id": "c7f6e89b3ad393d3",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc",
+   "origin": "MMY_719838.jpg"
+  },
+  {
+   "id": "3490a5f88579f0d0",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_819359.jpg"
+  },
+  {
+   "id": "aaded4fed224889e",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc",
+   "origin": "MY_825047.jpg"
+  },
+  {
+   "id": "fe139f99fa125a59",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604250311_1604250311_017.jpg"
+  },
+  {
+   "id": "103c0ac5387edbba",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_915805.jpg"
+  },
+  {
+   "id": "4e6c6718c9df12b1",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc",
+   "origin": "PMY_822968.jpg"
+  },
+  {
+   "id": "2e114bb7f714cc72",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_674367.jpg"
+  },
+  {
+   "id": "9c3d4ca7359065c7",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604330393_1604330393_156.jpg"
+  },
+  {
+   "id": "6c239ba0caaf6b7a",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_401367.jpg"
+  },
+  {
+   "id": "67c88ea345cf0578",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_134895.jpg"
+  },
+  {
+   "id": "9915b572d0b61291",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604366477_1604366477_177.jpg"
+  },
+  {
+   "id": "63dd16d4fab55aea",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_742903.jpg"
+  },
+  {
+   "id": "d82d410522890e24",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_11480.jpg"
+  },
+  {
+   "id": "4e2c29c817e2e416",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_714153.jpg"
+  },
+  {
+   "id": "3d8af8fa7bc2c586",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_816662.jpg"
+  },
+  {
+   "id": "ea8251ff7f8f8365",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604154535_1604154535_097.jpg"
+  },
+  {
+   "id": "0e60506b9571dafd",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_132298.jpg"
+  },
+  {
+   "id": "65971a3471cde86a",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_180105.jpg"
+  },
+  {
+   "id": "9c1f456f1b80e0cd",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_947925.jpg"
+  },
+  {
+   "id": "aad9f1093b4ce830",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_901635.jpg"
+  },
+  {
+   "id": "c59235db41163ac5",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_293204.jpg"
+  },
+  {
+   "id": "b003335d319055b6",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_456982.jpg"
+  },
+  {
+   "id": "547d3a3081c5704c",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604362911_1604362911_010.jpg"
+  },
+  {
+   "id": "451c5f0ea94fd409",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604144357_1604144357_063.jpg"
+  },
+  {
+   "id": "79b6c5d7b23ccab7",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_316911.jpg"
+  },
+  {
+   "id": "812d496c9e5ef01f",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604365169_1604365169_138.jpg"
+  },
+  {
+   "id": "df6a9ef98f3f8caa",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_749929.jpg"
+  },
+  {
+   "id": "568eacee97f62e95",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_727394.jpg"
+  },
+  {
+   "id": "05b69b46ed3c247d",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_377610.jpg"
+  },
+  {
+   "id": "46adbd02638d1a87",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_174299.jpg"
+  },
+  {
+   "id": "38f5522307eef228",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604248788_1604248788_085.jpg"
+  },
+  {
+   "id": "bcf325fd5cbf1f17",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_838195.jpg"
+  },
+  {
+   "id": "a0c37191ecaa76b8",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "unknown_ERB_864401.jpg"
+  },
+  {
+   "id": "bde5be75234caa72",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "ERB_851280.jpg"
+  },
+  {
+   "id": "28a74ded53366260",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604394691_1604394691_040.jpg"
+  },
+  {
+   "id": "2c22efa6b4be9526",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604318181_1604318181_178.jpg"
+  },
+  {
+   "id": "feb6c7039009f056",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_565095.jpg"
+  },
+  {
+   "id": "65dab15998d2e8b4",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_741867.jpg"
+  },
+  {
+   "id": "7334f0c47baa4001",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_108287.jpg"
+  },
+  {
+   "id": "2d3a9d63eac91437",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_673380.jpg"
+  },
+  {
+   "id": "2fb12af18875e536",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_145953.jpg"
+  },
+  {
+   "id": "390fb374ab9a8586",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_403024.jpg"
+  },
+  {
+   "id": "00c4c932794e0a64",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_313624.jpg"
+  },
+  {
+   "id": "3d79c80f4bb75d3b",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_23679.jpg"
+  },
+  {
+   "id": "3ed2ab59629b39e4",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_954817.jpg"
+  },
+  {
+   "id": "a7d50a2468f71117",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_35724.jpg"
+  },
+  {
+   "id": "93b3366b5d53fa4d",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_835636.jpg"
+  },
+  {
+   "id": "31dd37b8cae0f594",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_208400.jpg"
+  },
+  {
+   "id": "1c5c7a4698b91e6d",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_71052.jpg"
+  },
+  {
+   "id": "a03d1a97126d9de5",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_827141.jpg"
+  },
+  {
+   "id": "0c3b4f1644296064",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_19868.jpg"
+  },
+  {
+   "id": "c17b4b83cc977028",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_857918.jpg"
+  },
+  {
+   "id": "36fa4017f273bf22",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_670903.jpg"
+  },
+  {
+   "id": "b11a0e5583f06edd",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_641661.jpg"
+  },
+  {
+   "id": "2fae9d9df74523ea",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_815342.jpg"
+  },
+  {
+   "id": "6a2afeea27f5f6d7",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_636919.jpg"
+  },
+  {
+   "id": "e9dd04ff50f11c5f",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_287780.jpg"
+  },
+  {
+   "id": "714acaad02283ce6",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_901665.jpg"
+  },
+  {
+   "id": "e634e3162b7f9cb8",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_955590.jpg"
+  },
+  {
+   "id": "f469034d0b051dbb",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_467686.jpg"
+  },
+  {
+   "id": "5a520278f2b39565",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_382572.jpg"
+  },
+  {
+   "id": "ca3db5f93f5d0c08",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_600104.jpg"
+  },
+  {
+   "id": "28a837929f9e7a18",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_534549.jpg"
+  },
+  {
+   "id": "4538d8382edd4a80",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_169281.jpg"
+  },
+  {
+   "id": "857e9c77106dd531",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_890075.jpg"
+  },
+  {
+   "id": "fe35b43eae473d15",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc",
+   "origin": "PLATELET_527338.jpg"
+  },
+  {
+   "id": "24cf561d5cbb56e2",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604394691_1604394691_152.jpg"
+  },
+  {
+   "id": "3f8b48421b90e776",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604366477_1604366477_113.jpg"
+  },
+  {
+   "id": "51f02e8c6db85e27",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604367661_1604367661_038.jpg"
+  },
+  {
+   "id": "6a7fd2600a06b6e0",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604367661_1604367661_036.jpg"
+  },
+  {
+   "id": "04f99335fab60b73",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604459155_1604459155_046.jpg"
+  },
+  {
+   "id": "ff23d528a6e535ef",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604468629_1604468629_091.jpg"
+  },
+  {
+   "id": "9c25997200567b66",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604413745_1604413745_099.jpg"
+  },
+  {
+   "id": "6b533e291256416d",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604360003_1604360003_144.jpg"
+  },
+  {
+   "id": "d6a72530dfccd31e",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604360003_1604360003_101.jpg"
+  },
+  {
+   "id": "39ee39ebbae6047f",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604394691_1604394691_029.jpg"
+  },
+  {
+   "id": "4ca71e6ae62d3e89",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604360003_1604360003_108.jpg"
+  },
+  {
+   "id": "0fdecfe6b09473de",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604469727_1604469727_078.jpg"
+  },
+  {
+   "id": "7d76d21a1aee9317",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604265212_1604265212_108.jpg"
+  },
+  {
+   "id": "9e7709d6ca94f81c",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604306748_1604306748_018.jpg"
+  },
+  {
+   "id": "d3c7d9ae78ba5cf6",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604306748_1604306748_105.jpg"
+  },
+  {
+   "id": "2fae55c150d790a8",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604306748_1604306748_033.jpg"
+  },
+  {
+   "id": "717473a5c128d5d1",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604367661_1604367661_064.jpg"
+  },
+  {
+   "id": "51bf61704425185e",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604413745_1604413745_083.jpg"
+  },
+  {
+   "id": "2ee53ba6bb7ae67b",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604459155_1604459155_057.jpg"
+  },
+  {
+   "id": "39e77928a40f4c7b",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "unknown_BL_931682.jpg"
+  },
+  {
+   "id": "7e52ac1a9de29b38",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604468629_1604468629_077.jpg"
+  },
+  {
+   "id": "4e3b3d80ac1f893b",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "unknown_BL_932133.jpg"
+  },
+  {
+   "id": "d4bf5a23dd805a37",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604366477_1604366477_145.jpg"
+  },
+  {
+   "id": "681bc47cc5d27869",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604469727_1604469727_028.jpg"
+  },
+  {
+   "id": "8c27b622a9e4bfed",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604469727_1604469727_001.jpg"
+  },
+  {
+   "id": "eb6e7c29725c33ff",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604413745_1604413745_033.jpg"
+  },
+  {
+   "id": "ee819a8f86e86ebc",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604252990_1604252990_126.jpg"
+  },
+  {
+   "id": "957dda7ce8a90d5f",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604366477_1604366477_143.jpg"
+  },
+  {
+   "id": "125ab6b05fcdc266",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604459155_1604459155_143.jpg"
+  },
+  {
+   "id": "43ef0db6f4cf68a4",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604252990_1604252990_094.jpg"
+  },
+  {
+   "id": "631fd5ecaa3f96ad",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604323386_1604323386_054.jpg"
+  },
+  {
+   "id": "b27d93358f5031d5",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604371383_1604371383_142.jpg"
+  },
+  {
+   "id": "ca97a8a966939bbd",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604276254_1604276254_105.jpg"
+  },
+  {
+   "id": "930d0f91f58c37bb",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247296_1604247296_016.jpg"
+  },
+  {
+   "id": "4837db0a0a3e853d",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604279720_1604279720_129.jpg"
+  },
+  {
+   "id": "875128f44eb574c7",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604365190_1604365190_003.jpg"
+  },
+  {
+   "id": "f704595b07ca87e5",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604462753_1604462753_092.jpg"
+  },
+  {
+   "id": "45ddbfe8e7eb7514",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604293815_1604293815_075.jpg"
+  },
+  {
+   "id": "8b4c7cfee1cb06c6",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604471289_1604471289_175.jpg"
+  },
+  {
+   "id": "0d9551d49c2f9074",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247234_1604247234_012.jpg"
+  },
+  {
+   "id": "e816b757929a6a43",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604372461_1604372461_056.jpg"
+  },
+  {
+   "id": "425ee67e9b3fc424",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604462616_1604462616_115.jpg"
+  },
+  {
+   "id": "23deef11ab7ac1ef",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604276317_1604276317_053.jpg"
+  },
+  {
+   "id": "bcb6f2b6d023fbee",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604253155_1604253155_106.jpg"
+  },
+  {
+   "id": "41bebcb3fdd708dd",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "unknown_VLY_907249.jpg"
+  },
+  {
+   "id": "127fb096b8a6d7a7",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604278573_1604278573_059.jpg"
+  },
+  {
+   "id": "525103c16c30c25e",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604468629_1604468629_114.jpg"
+  },
+  {
+   "id": "f74f6d5b86cba058",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604364634_1604364634_004.jpg"
+  },
+  {
+   "id": "60c555f8f8574e46",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604253483_1604253483_128.jpg"
+  },
+  {
+   "id": "fa539e882822dc28",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604367661_1604367661_003.jpg"
+  },
+  {
+   "id": "666ea1db8a69a0a5",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604464159_1604464159_138.jpg"
+  },
+  {
+   "id": "a65aa11d3eeee04f",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604253648_1604253648_103.jpg"
+  },
+  {
+   "id": "8f26594d0b40062b",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604295141_1604295141_076.jpg"
+  },
+  {
+   "id": "7d678d31240f30cc",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247055_1604247055_025.jpg"
+  },
+  {
+   "id": "dd600fec24255d9f",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604467232_1604467232_111.jpg"
+  },
+  {
+   "id": "e8d333667cd19dc4",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604266400_1604266400_024.jpg"
+  },
+  {
+   "id": "de83cb1de36b822f",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604373444_1604373444_086.jpg"
+  },
+  {
+   "id": "8f3679622d8e7f84",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604266096_1604266096_093.jpg"
+  },
+  {
+   "id": "c877061913a52a62",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604247121_1604247121_022.jpg"
+  },
+  {
+   "id": "86f4d3b6443a54f0",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku",
+   "origin": "1604277155_1604277155_087.jpg"
+  }
+ ]
+}

@@ -6,12 +6,18 @@
  * know which mode it is in.
  */
 
+import * as academyMock from "./academyMock";
 import * as mock from "./mock";
 import { assessImageSource, type GateReport } from "./qualityGate";
 import { loadRealDemo } from "./realDemo";
 import { verifyTotp } from "./totp";
 import { getLang } from "../i18n/translate";
 import type {
+  AcademyAnswer,
+  AcademyLevels,
+  AcademyQuestion,
+  AcademyStats,
+  AcademyTeam,
   ScanOut,
   AlertListOut,
   AlertOut,
@@ -871,6 +877,42 @@ export const api = {
     // The report follows the interface language: Kazakh words, the same sealed evidence.
     const lang = getLang() === "kk" ? "?lang=kk" : "";
     return requestBlob(`/api/cases/${caseId}/export/report.html${lang}`);
+  },
+
+  /* ------------------------------------------------------------- academy */
+
+  async academyLevels(): Promise<AcademyLevels> {
+    if (USE_MOCKS) return academyMock.levels();
+    return request("/api/academy/levels");
+  },
+
+  async academyQuestion(level: number): Promise<AcademyQuestion> {
+    if (USE_MOCKS) return academyMock.question(level);
+    return request(`/api/academy/question?level=${level}`);
+  },
+
+  /** A URL the page can put in <img>: the API needs the bearer header, so it is fetched to a blob. */
+  async academyImage(itemId: string): Promise<string> {
+    if (USE_MOCKS) return academyMock.imageUrl(itemId);
+    return URL.createObjectURL(await requestBlob(`/api/academy/items/${encodeURIComponent(itemId)}/image`));
+  },
+
+  async academyAnswer(body: { item_id: string; level: number; answer: string }): Promise<AcademyAnswer> {
+    if (USE_MOCKS) return academyMock.answer(body);
+    return request("/api/academy/answer", { method: "POST", body: JSON.stringify(body) });
+  },
+
+  async academyStats(): Promise<AcademyStats> {
+    if (USE_MOCKS) return academyMock.stats();
+    return request("/api/academy/stats");
+  },
+
+  async academyTeam(): Promise<AcademyTeam> {
+    if (USE_MOCKS) {
+      const me = mock.userForRole(demo.role());
+      return academyMock.team(me.full_name, me.role);
+    }
+    return request("/api/academy/team");
   },
 };
 

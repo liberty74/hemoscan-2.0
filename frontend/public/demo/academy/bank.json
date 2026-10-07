@@ -1,0 +1,376 @@
+{
+ "sources": {
+  "pbc": {
+   "title": "PBC dataset normal DIB (Hospital Clinic de Barcelona)",
+   "citation": "Acevedo A. et al. A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. Data in Brief 30 (2020) 105474. doi:10.17632/snkd93bnjr.1",
+   "license": "CC BY 4.0"
+  },
+  "ku": {
+   "title": "KU-Optofil peripheral blood cell dataset",
+   "citation": "KU-Optofil PBC dataset, Zenodo record 17333317, https://zenodo.org/records/17333317",
+   "license": "CC BY 4.0"
+  }
+ },
+ "items": [
+  {
+   "id": "391b30158677746b",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc"
+  },
+  {
+   "id": "bfcba45105a26ed5",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc"
+  },
+  {
+   "id": "e9745275b6069c01",
+   "cell": "neutrophil",
+   "subtype": "band",
+   "source": "pbc"
+  },
+  {
+   "id": "729060dc40acb309",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "9bfe6e68612f00c2",
+   "cell": "neutrophil",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "7b159809bb811d5c",
+   "cell": "neutrophil",
+   "subtype": "segmented",
+   "source": "pbc"
+  },
+  {
+   "id": "c65aaa9523b65fbf",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "785a78930ea5efc4",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "a69f7b84c81224bc",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "7ab62f2535242dfd",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "b6690d7e80d380da",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "ccb1a81773eef17e",
+   "cell": "eosinophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "b517f674fb621915",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "032fd913105ad075",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "6d45c7fe7cb1656e",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "0d409ae1a7bd4f7b",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "5742a43a1298fe49",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "5990f89ff032ecbe",
+   "cell": "basophil",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "2b6f9f290f5fe74f",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "0fe92819ec8635bc",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "a130d63d25d6cfe4",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "9473d3b8e7f6acd5",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "675667433319a43d",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "5472709d72c06c85",
+   "cell": "lymphocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "9312ae4a3a551ad5",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "721a604e2dad57e0",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "878b788ad4c377c0",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "73b5f7b1b29b7597",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "619619926d247be4",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "f9fbf43938418e7c",
+   "cell": "monocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "941ac26344132e14",
+   "cell": "ig",
+   "subtype": "myelocyte",
+   "source": "pbc"
+  },
+  {
+   "id": "83a90795987d54c1",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "4ad923faf003327c",
+   "cell": "ig",
+   "subtype": "promyelocyte",
+   "source": "pbc"
+  },
+  {
+   "id": "aaad4473ea833d26",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc"
+  },
+  {
+   "id": "0ccaaff7efe800c5",
+   "cell": "ig",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "f7879b659015fbc1",
+   "cell": "ig",
+   "subtype": "metamyelocyte",
+   "source": "pbc"
+  },
+  {
+   "id": "2e114bb7f714cc72",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "9c3d4ca7359065c7",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "6c239ba0caaf6b7a",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "67c88ea345cf0578",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "9915b572d0b61291",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "63dd16d4fab55aea",
+   "cell": "erythroblast",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "feb6c7039009f056",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "65dab15998d2e8b4",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "7334f0c47baa4001",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "2d3a9d63eac91437",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "2fb12af18875e536",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "390fb374ab9a8586",
+   "cell": "platelet",
+   "subtype": null,
+   "source": "pbc"
+  },
+  {
+   "id": "24cf561d5cbb56e2",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "3f8b48421b90e776",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "51f02e8c6db85e27",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "6a7fd2600a06b6e0",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "04f99335fab60b73",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "ff23d528a6e535ef",
+   "cell": "blast",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "631fd5ecaa3f96ad",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "b27d93358f5031d5",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "ca97a8a966939bbd",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "930d0f91f58c37bb",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "4837db0a0a3e853d",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  },
+  {
+   "id": "875128f44eb574c7",
+   "cell": "reactive_lymphocyte",
+   "subtype": null,
+   "source": "ku"
+  }
+ ]
+}

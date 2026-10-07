@@ -66,6 +66,8 @@ class Permission(str, Enum):
     LAB_RADAR_READ = "lab_radar:read"
     ML_METRICS_READ = "ml_metrics:read"
     AUDIT_READ = "audit:read"
+    # Academy: everyone trains; seeing colleagues' results is the director's.
+    ACADEMY_TEAM_READ = "academy:team_read"
 
     # Administration
     USER_MANAGE = "user:manage"
@@ -149,6 +151,7 @@ _LAB_DIRECTOR = frozenset(
         Permission.MODEL_RELEASE_APPROVE,
         Permission.RETENTION_MANAGE,
         Permission.DATA_IMPORT,
+        Permission.ACADEMY_TEAM_READ,
     }
 )
 

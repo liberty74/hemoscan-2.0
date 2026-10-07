@@ -1060,3 +1060,30 @@ class PriorStudy(Base, TimestampMixin):
     note: Mapped[str] = mapped_column(String(512), nullable=False, default="")
 
     patient: Mapped[Patient] = relationship()
+
+
+class AcademyAttempt(Base):
+    """One answer in the Academy quiz (plan §13).
+
+    Training, not clinical data: the cells come from the open bank in
+    academy_bank/, never from a case. Kept so a trainee sees their own typical
+    mistakes and the laboratory director sees the team's.
+    """
+
+    __tablename__ = "academy_attempts"
+    __table_args__ = (Index("ix_academy_attempts_user_time", "user_id", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    item_id: Mapped[str] = mapped_column(String(32), nullable=False)
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
+    #: The bank's label and the trainee's answer, both bank cell codes.
+    cell: Mapped[str] = mapped_column(String(32), nullable=False)
+    answer: Mapped[str] = mapped_column(String(32), nullable=False)
+    correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
