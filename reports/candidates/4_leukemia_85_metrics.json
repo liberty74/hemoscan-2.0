@@ -1,0 +1,156 @@
+{
+  "created_at_utc": "2026-10-06T16:30:05.966235+00:00",
+  "architecture": "mobilenet_v3_small",
+  "device": "cpu",
+  "classes": [
+    "all",
+    "hem"
+  ],
+  "train_class_counts": {
+    "all": 5815,
+    "hem": 2871
+  },
+  "best_val_macro_f1": 0.6867340521114107,
+  "test": {
+    "accuracy": 0.8071570576540755,
+    "macro_f1": 0.7726347084946853,
+    "confusion_matrix": [
+      [
+        301,
+        31
+      ],
+      [
+        66,
+        105
+      ]
+    ],
+    "per_class": {
+      "all": {
+        "precision": 0.8201634877384196,
+        "recall": 0.9066265060240963,
+        "f1": 0.8612303290414879,
+        "support": 332
+      },
+      "hem": {
+        "precision": 0.7720588235294118,
+        "recall": 0.6140350877192983,
+        "f1": 0.6840390879478827,
+        "support": 171
+      }
+    },
+    "loss": 0.4675284633412957
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.00029815325108927063,
+      "train_loss": 0.44140294265440283,
+      "train_accuracy": 0.7954179138844117,
+      "train_macro_f1": 0.7950025178064332,
+      "val_loss": 0.7053997404873371,
+      "val_accuracy": 0.6827111984282908,
+      "val_macro_f1": 0.5485178477520909
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.00029265847744427303,
+      "train_loss": 0.3714883060139768,
+      "train_accuracy": 0.8373244301174303,
+      "train_macro_f1": 0.8371751532458119,
+      "val_loss": 0.8680863194167614,
+      "val_accuracy": 0.6886051080550099,
+      "val_macro_f1": 0.49432041657068804
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0002836509786282552,
+      "train_loss": 0.33642749329481053,
+      "train_accuracy": 0.857356665899148,
+      "train_macro_f1": 0.8572787114002876,
+      "val_loss": 0.5998326279222965,
+      "val_accuracy": 0.7072691552062869,
+      "val_macro_f1": 0.644414750216846
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0002713525491562421,
+      "train_loss": 0.30596982356270447,
+      "train_accuracy": 0.8709417453373244,
+      "train_macro_f1": 0.8707906792113265,
+      "val_loss": 0.7159453935455531,
+      "val_accuracy": 0.7161100196463654,
+      "val_macro_f1": 0.5803606705625439
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0002560660171779821,
+      "train_loss": 0.29261874654056397,
+      "train_accuracy": 0.8754317292194336,
+      "train_macro_f1": 0.8753839947590019,
+      "val_loss": 0.7128596245311201,
+      "val_accuracy": 0.6886051080550099,
+      "val_macro_f1": 0.5942045387384737
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.000238167787843871,
+      "train_loss": 0.27991834428051815,
+      "train_accuracy": 0.879230946350449,
+      "train_macro_f1": 0.8789806760796116,
+      "val_loss": 0.5632412224076688,
+      "val_accuracy": 0.730844793713163,
+      "val_macro_f1": 0.6867340521114107
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.00021809857496093204,
+      "train_loss": 0.2721110853530905,
+      "train_accuracy": 0.8864839972369329,
+      "train_macro_f1": 0.8863958141260406,
+      "val_loss": 0.6965370941907167,
+      "val_accuracy": 0.7033398821218074,
+      "val_macro_f1": 0.6699021203674674
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.00019635254915624216,
+      "train_loss": 0.26366788085878773,
+      "train_accuracy": 0.8890168086576099,
+      "train_macro_f1": 0.8889188054470446,
+      "val_loss": 0.8752735387533903,
+      "val_accuracy": 0.7367387033398821,
+      "val_macro_f1": 0.6270960334599929
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.00017346516975603468,
+      "train_loss": 0.2412251011632821,
+      "train_accuracy": 0.9013354823854478,
+      "train_macro_f1": 0.9012887464838459,
+      "val_loss": 0.848987152799964,
+      "val_accuracy": 0.674852652259332,
+      "val_macro_f1": 0.633213051405557
+    },
+    {
+      "epoch": 10,
+      "learning_rate": 0.00015000000000000001,
+      "train_loss": 0.2295219140839489,
+      "train_accuracy": 0.9087036610637808,
+      "train_macro_f1": 0.9086722838266829,
+      "val_loss": 1.0603124555200338,
+      "val_accuracy": 0.5540275049115914,
+      "val_macro_f1": 0.5509702040673565
+    },
+    {
+      "epoch": 11,
+      "learning_rate": 0.0001265348302439654,
+      "train_loss": 0.22428534433300443,
+      "train_accuracy": 0.9096246833985724,
+      "train_macro_f1": 0.9096008622409183,
+      "val_loss": 0.7252510639373213,
+      "val_accuracy": 0.730844793713163,
+      "val_macro_f1": 0.6602649361532127
+    }
+  ],
+  "clinical_note": "Research model only. This classifies C-NMC single-cell images and is not clinically validated to diagnose acute leukemia from a patient smear."
+}

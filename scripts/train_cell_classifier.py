@@ -104,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--select", choices=("last", "val"), default="last")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--init", type=Path, help="start from this checkpoint (same architecture and classes) instead of ImageNet")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue an interrupted run in --out (state.pt, or the weights in best.pt)")
     args = ap.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -146,6 +148,23 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     best = -1.0
     history = []
+    first_epoch = 1
+    if args.resume and (args.out / "state.pt").exists():
+        state = torch.load(args.out / "state.pt", map_location=device, weights_only=False)
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        history, best, first_epoch = state["history"], state["best"], state["epoch"] + 1
+        print(f"resumed from state.pt after epoch {state['epoch']}", flush=True)
+    elif args.resume and (args.out / "best.pt").exists():
+        # A run from before state.pt existed: weights and epoch only; the
+        # optimizer restarts and the cosine schedule is fast-forwarded.
+        old = torch.load(args.out / "best.pt", map_location=device, weights_only=False)
+        model.load_state_dict(old["model_state_dict"])
+        for _ in range(int(old["epoch"])):
+            scheduler.step()
+        first_epoch = int(old["epoch"]) + 1
+        print(f"resumed from best.pt weights after epoch {old['epoch']} (optimizer restarted)", flush=True)
 
     def save(epoch: int, val_f1: float | None):
         torch.save({
@@ -158,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
         }, args.out / "best.pt")
 
     print(f"classes {classes}\ntrain counts {dict(sorted((classes[k], v) for k, v in counts.items()))}", flush=True)
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(first_epoch, args.epochs + 1):
         _, _, loss = run(model, loaders["train"], device, optimizer, criterion)
         scheduler.step()
         t, p, _ = run(model, loaders["val"], device)
@@ -168,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.select == "last" or val_f1 > best:
             best = val_f1
             save(epoch, val_f1)
+        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                    "scheduler": scheduler.state_dict(), "epoch": epoch, "history": history, "best": best},
+                   args.out / "state.pt")
 
     ck = torch.load(args.out / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(ck["model_state_dict"])

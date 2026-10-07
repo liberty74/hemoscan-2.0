@@ -1,0 +1,17 @@
+{
+  "data": "data\\processed\\leukemia_classification_85",
+  "image_size": 128,
+  "epochs": 20,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "workers": 0,
+  "device": "cpu",
+  "threads": 8,
+  "augment": "standard",
+  "seed": 42,
+  "checkpoint_dir": "models\\checkpoints\\candidates\\4_leukemia_85",
+  "evaluation_dir": "reports\\evaluation\\candidates\\4_leukemia_85",
+  "overwrite": false
+}

@@ -1,0 +1,86 @@
+{
+ "label": "candidate_5_wbc_formula_v2",
+ "checkpoint": "models\\checkpoints\\candidates\\5_wbc_formula_v2\\best.pt",
+ "classes": [
+  "Basophil",
+  "Blast",
+  "Eosinophil",
+  "Erythroblast",
+  "ImmatureGranulocyte",
+  "Lymphocyte",
+  "Monocyte",
+  "Neutrophil",
+  "ReactiveLymphocyte"
+ ],
+ "test_set": "PBC (Acevedo et al. 2020), seven shared classes",
+ "cells": 14744,
+ "evaluated_at": "2026-10-07T11:14:14.646196+00:00",
+ "formula5_accuracy": 0.9183,
+ "formula5_macro_f1": 0.7653,
+ "per_class": {
+  "Basophil": {
+   "support": 1218,
+   "recall": 0.922,
+   "precision": 0.3898,
+   "most_confused_with": [
+    "Eosinophil",
+    71
+   ]
+  },
+  "Eosinophil": {
+   "support": 3117,
+   "recall": 0.9814,
+   "precision": 0.9256,
+   "most_confused_with": [
+    "Basophil",
+    56
+   ]
+  },
+  "Lymphocyte": {
+   "support": 1214,
+   "recall": 0.8839,
+   "precision": 0.6765,
+   "most_confused_with": [
+    "Basophil",
+    59
+   ]
+  },
+  "Monocyte": {
+   "support": 1420,
+   "recall": 0.6958,
+   "precision": 0.6565,
+   "most_confused_with": [
+    "Basophil",
+    224
+   ]
+  },
+  "Neutrophil": {
+   "support": 3329,
+   "recall": 0.9655,
+   "precision": 0.8151,
+   "most_confused_with": [
+    "Basophil",
+    54
+   ]
+  },
+  "ImmatureGranulocyte": {
+   "support": 2895,
+   "recall": 0.1693,
+   "precision": 0.978,
+   "most_confused_with": [
+    "Basophil",
+    1323
+   ]
+  },
+  "Erythroblast": {
+   "support": 1551,
+   "recall": 0.3385,
+   "precision": 0.9962,
+   "most_confused_with": [
+    "Lymphocyte",
+    463
+   ]
+  }
+ },
+ "note": "No patient IDs in PBC; no intervals claimed. Blast and ReactiveLymphocyte are absent from PBC and cannot be tested here."
+}

@@ -1,0 +1,17 @@
+{
+  "data": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\leukemia_classification",
+  "image_size": 128,
+  "epochs": 25,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "patience": 6,
+  "workers": 0,
+  "device": "cpu",
+  "threads": 8,
+  "augment": "strong",
+  "seed": 42,
+  "checkpoint_dir": "models\\checkpoints\\candidates\\4_leukemia_subject_split",
+  "evaluation_dir": "reports\\evaluation\\candidates\\4_leukemia_subject_split",
+  "overwrite": false
+}
