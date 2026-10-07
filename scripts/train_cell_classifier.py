@@ -13,7 +13,8 @@ Folders can be regrouped without copying files:
   --classes Basophil,Eosinophil,Lymphocyte,Monocyte,Neutrophil   only these folders
   --group blast=Blast --rest other                                blast against everything else
 --augment strong adds blur, scale and stronger stain jitter, for cells from
-other microscopes and stains.
+other microscopes and stains; --augment shape does the same without
+stretching either axis (red-cell shapes).
 
 The checkpoint describes itself (architecture, class names, image size,
 normalisation, data folder) exactly like the registered ones, so
@@ -116,7 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--group", action="append", default=[], metavar="NAME=FOLDER[,FOLDER]",
                     help="one class made of these folders; repeatable")
     ap.add_argument("--rest", metavar="NAME", help="one class made of every folder not named in --group")
-    ap.add_argument("--augment", choices=("standard", "strong"), default="standard")
+    ap.add_argument("--augment", choices=("standard", "strong", "shape"), default="standard")
+    ap.add_argument("--workers", type=int, default=0, help="data-loading processes (decoding and augmentation)")
     args = ap.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -137,9 +139,17 @@ def main(argv: list[str] | None = None) -> int:
         layout = {c: [c] for c in folders}
     classes = list(layout)
     size = args.image_size
-    strong = args.augment == "strong"
+    strong = args.augment in ("strong", "shape")
+    # "shape": stain and blur as strong, but never stretch one axis — for red-cell
+    # shapes the aspect ratio is the answer (oval against round).
+    if args.augment == "shape":
+        scale, ratio = (0.85, 1.0), (1.0, 1.0)
+    elif strong:
+        scale, ratio = (0.7, 1.0), (0.9, 1.1)
+    else:
+        scale, ratio = (0.85, 1.0), (0.95, 1.05)
     train_tf = transforms.Compose([
-        transforms.RandomResizedCrop(size, scale=(0.7, 1.0) if strong else (0.85, 1.0), ratio=(0.9, 1.1) if strong else (0.95, 1.05)),
+        transforms.RandomResizedCrop(size, scale=scale, ratio=ratio),
         transforms.RandomHorizontalFlip(), transforms.RandomVerticalFlip(),
         transforms.RandomApply([transforms.RandomRotation(90)], p=0.5),
         transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.25, hue=0.05) if strong
@@ -153,11 +163,12 @@ def main(argv: list[str] | None = None) -> int:
     test = Cells(args.data / "test", layout, eval_tf)
     counts = Counter(label for _, label in train.items)
     weights = [1.0 / counts[label] for _, label in train.items]
+    extra = {"num_workers": args.workers, "persistent_workers": args.workers > 0}
     loaders = {
         "train": DataLoader(train, batch_size=args.batch_size,
-                            sampler=WeightedRandomSampler(weights, len(weights), replacement=True)),
-        "val": DataLoader(val, batch_size=64),
-        "test": DataLoader(test, batch_size=64),
+                            sampler=WeightedRandomSampler(weights, len(weights), replacement=True), **extra),
+        "val": DataLoader(val, batch_size=64, **extra),
+        "test": DataLoader(test, batch_size=64, **extra),
     }
     model = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
     model.classifier[3] = nn.Linear(model.classifier[3].in_features, len(classes))

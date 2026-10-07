@@ -1,0 +1,95 @@
+{
+ "created_at_utc": "2026-10-07T17:03:40.950506+00:00",
+ "test_slides": [
+  "2",
+  "3",
+  "11",
+  "17",
+  "20"
+ ],
+ "cells": {
+  "rounded": 1500,
+  "ovalocyte": 1500,
+  "borderline_ovalocyte": 1500,
+  "teardrop": 1500,
+  "fragmented": 1500,
+  "burr": 1465,
+  "angled": 1500,
+  "two_overlapping": 1500,
+  "three_overlapping": 1500
+ },
+ "models": {
+  "#2 PyTorch": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
+  "#10 Keras": "models/checkpoints_keras/10_oval_mobilenetv3_large/best.keras",
+  "#1 PyTorch": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+  "#9 Keras": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras"
+ },
+ "results": {
+  "oval": {
+   "#2 PyTorch": {
+    "sensitivity_oval": 0.4053,
+    "specificity_rounded": 0.9393,
+    "balanced_accuracy": 0.6723,
+    "balanced_accuracy_ci95": [
+     0.6586,
+     0.685
+    ],
+    "called_oval": {
+     "rounded": 0.0607,
+     "ovalocyte": 0.4053,
+     "borderline_ovalocyte": 0.186,
+     "teardrop": 0.5747,
+     "fragmented": 0.26,
+     "burr": 0.2328,
+     "angled": 0.448,
+     "two_overlapping": 0.59,
+     "three_overlapping": 0.7147
+    }
+   },
+   "#10 Keras": {
+    "sensitivity_oval": 0.0633,
+    "specificity_rounded": 0.9653,
+    "balanced_accuracy": 0.5143,
+    "balanced_accuracy_ci95": [
+     0.5068,
+     0.5217
+    ],
+    "called_oval": {
+     "rounded": 0.0347,
+     "ovalocyte": 0.0633,
+     "borderline_ovalocyte": 0.0567,
+     "teardrop": 0.0247,
+     "fragmented": 0.0067,
+     "burr": 0.056,
+     "angled": 0.0473,
+     "two_overlapping": 0.0313,
+     "three_overlapping": 0.058
+    }
+   }
+  },
+  "sickle": {
+   "#1 PyTorch": {
+    "rounded": 0.0,
+    "ovalocyte": 0.0173,
+    "borderline_ovalocyte": 0.0,
+    "teardrop": 0.1327,
+    "fragmented": 0.1233,
+    "burr": 0.0485,
+    "angled": 0.0807,
+    "two_overlapping": 0.046,
+    "three_overlapping": 0.1207
+   },
+   "#9 Keras": {
+    "rounded": 0.0,
+    "ovalocyte": 0.0073,
+    "borderline_ovalocyte": 0.0,
+    "teardrop": 0.0847,
+    "fragmented": 0.1887,
+    "burr": 0.0628,
+    "angled": 0.046,
+    "two_overlapping": 0.0253,
+    "three_overlapping": 0.0873
+   }
+  }
+ }
+}
