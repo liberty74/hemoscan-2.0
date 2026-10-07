@@ -1,0 +1,43 @@
+{
+ "label": "candidate_4_finetune_from_registered",
+ "stack": "pytorch",
+ "checkpoint": "models\\checkpoints\\candidates\\4_leukemia_finetune\\best.pt",
+ "test_folder": "data/raw/c_nmc_prelim_test",
+ "subjects": 27,
+ "excluded_subjects": [
+  "55"
+ ],
+ "evaluated_at": "2026-10-07T11:23:07.433158+00:00",
+ "threshold": 0.5,
+ "cells": 1820,
+ "accuracy": 0.6835164835164835,
+ "sensitivity_all": 0.8088737201365188,
+ "specificity_hem": 0.4567901234567901,
+ "balanced_accuracy": 0.6328319217966545,
+ "macro_f1": 0.6369198031653145,
+ "auc": 0.7153870665318333,
+ "confusion": {
+  "tp": 948,
+  "fn": 224,
+  "fp": 352,
+  "tn": 296
+ },
+ "patient_bootstrap_95ci": {
+  "balanced_accuracy": [
+   0.536494988652993,
+   0.7043278159034638
+  ],
+  "auc": [
+   0.5786510860048261,
+   0.8205615312827389
+  ],
+  "sensitivity_all": [
+   0.7117663713739795,
+   0.8879609858845571
+  ],
+  "specificity_hem": [
+   0.29845590499309,
+   0.5727009711356893
+  ]
+ }
+}
