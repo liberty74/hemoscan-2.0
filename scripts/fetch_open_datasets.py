@@ -2,9 +2,13 @@
 
     python scripts/fetch_open_datasets.py pbc     # Barcelona PBC, 281 MB -> data/raw/pbc
     python scripts/fetch_open_datasets.py ku      # KU-Optofil PBC, 565 MB -> data/raw/ku_optofil
+    python scripts/fetch_open_datasets.py elsafty # Elsafty RBC shapes, 3.8 GB archive kept in data/interim
+    python scripts/fetch_open_datasets.py zenodo_smear  # Blood Smear Cell Dataset, 370 MB archive kept in data/interim
 
 Each archive is checked against the checksum its publisher lists and deleted
-after extraction. C-NMC has its own fetcher: scripts/fetch_cnmc_hf.py.
+after extraction, except the two read straight from their zip by
+scripts/prepare_rbc_shapes_elsafty.py, scripts/evaluate_detector_external.py and
+scripts/build_product_crops.py --zenodo. C-NMC has its own fetcher: scripts/fetch_cnmc_hf.py.
 """
 
 from __future__ import annotations
@@ -42,6 +46,22 @@ SOURCES = {
         "extra": {"metadata_with_patient_level_splits.csv":
                   "https://zenodo.org/records/17333317/files/metadata_with_patient_level_splits.csv?download=1"},
     },
+    "elsafty": {
+        "url": "https://ndownloader.figshare.com/files/45776637",
+        "algorithm": "md5",
+        "checksum": "88c9f7c37bc4afd3a92e4ec4a99a8b85",
+        "archive": ROOT / "data" / "interim" / "elsafty_classification.zip",
+        "citation": "Elsafty A., Soliman A., Ahmed Y. Scientific Data 11, 722 (2024); figshare 10.6084/m9.figshare.c.7220115, CC BY 4.0",
+        "user_agent": "hemoscan-fetch/1.0",
+    },
+    "zenodo_smear": {
+        "url": "https://zenodo.org/api/records/15676241/files/dataset.zip/content",
+        "algorithm": "md5",
+        "checksum": "3fff762999c5fe80a73299efe7ddea41",
+        "archive": ROOT / "data" / "interim" / "blood_smear_cell_zenodo.zip",
+        "citation": "Chen R., Blood Smear Cell Dataset, Zenodo 15676241 (2025), CC BY 4.0",
+        "user_agent": "hemoscan-fetch/1.0",
+    },
 }
 
 
@@ -61,6 +81,15 @@ def _download(url: str, target: Path, user_agent: str, attempts: int = 4) -> Non
 
 def fetch(name: str) -> int:
     src = SOURCES[name]
+    if "archive" in src:                 # kept as a zip; the preparation scripts read it directly
+        archive: Path = src["archive"]
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        _download(src["url"], archive, src["user_agent"])
+        digest = hashlib.new(src["algorithm"], archive.read_bytes()).hexdigest()
+        if digest != src["checksum"]:
+            archive.unlink()
+            raise SystemExit(f"{name}: {src['algorithm']} mismatch ({digest}), archive deleted")
+        return 1
     out: Path = src["out"]
     out.mkdir(parents=True, exist_ok=True)
     archive = ROOT / "data" / "interim" / f"{name}.zip"
@@ -94,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("dataset", choices=sorted(SOURCES))
     args = parser.parse_args(argv)
     n = fetch(args.dataset)
-    print(f"{args.dataset}: {n} files -> {SOURCES[args.dataset]['out']}")
+    print(f"{args.dataset}: {n} files -> {SOURCES[args.dataset].get('out') or SOURCES[args.dataset]['archive']}")
     return 0
 
 
