@@ -1,0 +1,19 @@
+{
+ "created_at_utc": "2026-10-08T18:57:36.382872+00:00",
+ "source": "PBC platelet class (healthy donors), Acevedo et al. 2020, CC BY 4.0",
+ "pictures": 500,
+ "platelet_found": 49,
+ "no_platelet_found": 451,
+ "pytorch_6": {
+  "threshold": 0.0039094636682421,
+  "outlier_rate": 1.0,
+  "median_mse": 0.015291526913642883,
+  "p95_mse": 0.02143560163676738
+ },
+ "keras_14": {
+  "threshold": 0.0062902491306886105,
+  "outlier_rate": 1.0,
+  "median_mse": 0.024676566943526268,
+  "p95_mse": 0.03137291446328163
+ }
+}
