@@ -44,9 +44,9 @@ const ROLES = [
     output: "P(Anemic), доля патчей",
   },
   {
-    role: "ALL-like сигнал WBC",
+    role: "Бласт-подобная клетка WBC (ALL-like сигнал)",
     pt: "№4 · MobileNetV3-Small",
-    keras: "№12 · DenseNet121",
+    keras: "№12 · MobileNetV3-Large",
     output: "P(ALL-like), review / red gate",
   },
   {
