@@ -43,6 +43,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--external", type=Path, action="append", default=[])
     ap.add_argument("--note", default="Patient- or slide-held-out test, product-path crops. Research model.")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--trust-run", type=Path,
+                    help="also write <dir>/evaluation.json and test_predictions.csv for scripts/build_trust_calibration.py")
+    ap.add_argument("--model-number", type=int, help="registry slot, needed with --trust-run")
     args = ap.parse_args(argv)
 
     folders = sorted(p.name for p in args.test.iterdir() if p.is_dir())
@@ -98,8 +101,36 @@ def main(argv: list[str] | None = None) -> int:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.trust_run:
+        write_trust_run(args.trust_run, args.model_number, args.checkpoint.resolve(), classes, paths, y,
+                        probs[:, model_order])
     print(json.dumps(test))
     return 0
+
+
+def write_trust_run(run: Path, number: int | None, checkpoint: Path, classes: list[str], paths: list[Path],
+                    y: np.ndarray, probs: np.ndarray) -> None:
+    """The per-picture test probabilities the Trust Layer calibrates on, tied to the checkpoint by SHA-256."""
+    import csv
+
+    if number is None:
+        raise SystemExit("--trust-run needs --model-number")
+    run.mkdir(parents=True, exist_ok=True)
+    (run / "evaluation.json").write_text(json.dumps({
+        "model_number": number, "class_names": classes,
+        "checkpoint": {"path": checkpoint.relative_to(ROOT).as_posix(),
+                       "sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()},
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "test_pictures": len(paths), "note": "product-path crops; written by scripts/make_registry_evaluation.py",
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    with (run / "test_predictions.csv").open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["path", "true_index", "true_class", "predicted_index", "predicted_class", "confidence",
+                         *[f"p_{c}" for c in classes]])
+        for path, t, row in zip(paths, y, probs):
+            k = int(row.argmax())
+            writer.writerow([path.resolve().relative_to(ROOT).as_posix(), int(t), classes[int(t)], k, classes[k],
+                             float(row[k]), *[float(v) for v in row]])
 
 
 if __name__ == "__main__":

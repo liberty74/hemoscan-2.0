@@ -23,8 +23,8 @@
       "unit": "клетка WBC",
       "model_number": 13,
       "model_id": "keras_13_wbc_formula_mobilenetv3_large",
-      "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
-      "predictions_sha256": "ec643180f50914b7ba4c802fef1ee48a6f721925985eda01272827171f24e26c",
+      "checkpoint_sha256": "a349c4ea1798d74d23dcd067d0218ce3fc46490d380f8d6b906c3b0691425db1",
+      "predictions_sha256": "536b0cdfa3592ea28ce08184ee79884c986759d83fb7f86910727557ea40588b",
       "classes": [
         "Basophil",
         "Eosinophil",
@@ -33,14 +33,14 @@
         "Neutrophil"
       ],
       "n_total": 4898,
-      "accuracy": 0.9759,
+      "accuracy": 0.9924,
       "reliability": {
         "n": 2449,
-        "accuracy": 0.9755,
-        "ece": 0.0072,
-        "mce": 0.1793,
-        "brier": 0.0371,
-        "nll": 0.0806,
+        "accuracy": 0.9914,
+        "ece": 0.0057,
+        "mce": 0.5067,
+        "brier": 0.0147,
+        "nll": 0.0411,
         "bins": [
           {
             "lower": 0.0,
@@ -66,69 +66,69 @@
           {
             "lower": 0.3,
             "upper": 0.4,
-            "count": 3,
-            "mean_confidence": 0.3728,
-            "accuracy": 0.3333
+            "count": 1,
+            "mean_confidence": 0.3012,
+            "accuracy": 0.0
           },
           {
             "lower": 0.4,
             "upper": 0.5,
-            "count": 13,
-            "mean_confidence": 0.4641,
-            "accuracy": 0.3077
+            "count": 1,
+            "mean_confidence": 0.4933,
+            "accuracy": 1.0
           },
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 24,
-            "mean_confidence": 0.5573,
-            "accuracy": 0.6667
+            "count": 4,
+            "mean_confidence": 0.5319,
+            "accuracy": 0.5
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 25,
-            "mean_confidence": 0.6445,
-            "accuracy": 0.64
+            "count": 6,
+            "mean_confidence": 0.6657,
+            "accuracy": 0.8333
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 24,
-            "mean_confidence": 0.7626,
-            "accuracy": 0.5833
+            "count": 8,
+            "mean_confidence": 0.7559,
+            "accuracy": 0.625
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "count": 39,
-            "mean_confidence": 0.8557,
-            "accuracy": 0.7692
+            "count": 12,
+            "mean_confidence": 0.8499,
+            "accuracy": 0.9167
           },
           {
             "lower": 0.9,
             "upper": 1.0,
-            "count": 2321,
-            "mean_confidence": 0.9966,
-            "accuracy": 0.9944
+            "count": 2417,
+            "mean_confidence": 0.9988,
+            "accuracy": 0.9946
           }
         ]
       },
       "temperature": {
-        "value": 1.2645,
-        "ece_after": 0.0055,
-        "nll_after": 0.0776,
+        "value": 1.1348,
+        "ece_after": 0.0043,
+        "nll_after": 0.0383,
         "note": "Измерено, но не применяется к выходам в продукте."
       },
       "conformal": {
         "0.05": {
           "alpha": 0.05,
           "qhat": {
-            "Basophil": 0.10968655347824097,
-            "Eosinophil": 0.03460043668746948,
-            "Lymphocyte": 0.18013781309127808,
-            "Monocyte": 0.24663275480270386,
-            "Neutrophil": 0.10477924346923828
+            "Basophil": 0.0033324360847473145,
+            "Eosinophil": 1.3947486877441406e-05,
+            "Lymphocyte": 0.008679091930389404,
+            "Monocyte": 0.5923924148082733,
+            "Neutrophil": 0.0016140937805175781
           },
           "n_calibration": 2449,
           "n_calibration_per_class": {
@@ -142,36 +142,36 @@
             "Basophil"
           ],
           "n_evaluation": 2449,
-          "coverage": 0.9755,
-          "mean_set_size": 1.0,
-          "singleton_rate": 1.0,
+          "coverage": 0.9914,
+          "mean_set_size": 1.0004,
+          "singleton_rate": 0.9996,
           "class_coverage": {
-            "Basophil": 1.0,
-            "Eosinophil": 0.9615,
-            "Lymphocyte": 0.9783,
+            "Basophil": 0.9655,
+            "Eosinophil": 0.9808,
+            "Lymphocyte": 0.985,
             "Monocyte": 0.9868,
-            "Neutrophil": 0.9734
+            "Neutrophil": 0.995
           },
           "set_size_counts": {
-            "1": 2449,
-            "2": 0,
+            "1": 2448,
+            "2": 1,
             "3": 0,
             "4": 0,
             "5": 0
           },
-          "repeated_split_coverage_mean": 0.976,
-          "repeated_split_coverage_p05": 0.9718,
-          "repeated_split_worst_class_mean": 0.971,
+          "repeated_split_coverage_mean": 0.9923,
+          "repeated_split_coverage_p05": 0.9902,
+          "repeated_split_worst_class_mean": 0.9629,
           "repeated_splits": 200
         },
         "0.10": {
           "alpha": 0.1,
           "qhat": {
-            "Basophil": 0.032189905643463135,
-            "Eosinophil": 0.005986988544464111,
-            "Lymphocyte": 0.030625522136688232,
-            "Monocyte": 0.08921951055526733,
-            "Neutrophil": 0.01675868034362793
+            "Basophil": 0.0006563067436218262,
+            "Eosinophil": 1.1920928955078125e-07,
+            "Lymphocyte": 0.001216113567352295,
+            "Monocyte": 0.02907395362854004,
+            "Neutrophil": 0.00029343366622924805
           },
           "n_calibration": 2449,
           "n_calibration_per_class": {
@@ -183,15 +183,15 @@
           },
           "pooled_classes": [],
           "n_evaluation": 2449,
-          "coverage": 0.9755,
+          "coverage": 0.9914,
           "mean_set_size": 1.0,
           "singleton_rate": 1.0,
           "class_coverage": {
-            "Basophil": 1.0,
-            "Eosinophil": 0.9615,
-            "Lymphocyte": 0.9783,
+            "Basophil": 0.9655,
+            "Eosinophil": 0.9808,
+            "Lymphocyte": 0.985,
             "Monocyte": 0.9868,
-            "Neutrophil": 0.9734
+            "Neutrophil": 0.995
           },
           "set_size_counts": {
             "1": 2449,
@@ -200,9 +200,9 @@
             "4": 0,
             "5": 0
           },
-          "repeated_split_coverage_mean": 0.976,
-          "repeated_split_coverage_p05": 0.9718,
-          "repeated_split_worst_class_mean": 0.971,
+          "repeated_split_coverage_mean": 0.9923,
+          "repeated_split_coverage_p05": 0.9902,
+          "repeated_split_worst_class_mean": 0.9629,
           "repeated_splits": 200
         }
       }
@@ -692,21 +692,21 @@
       "unit": "клетка RBC",
       "model_number": 10,
       "model_id": "keras_10_oval_mobilenetv3_large",
-      "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
-      "predictions_sha256": "b537095ed66688422f17041bc27fccdd1399c39701c2794052de99ad9c750c4c",
+      "checkpoint_sha256": "ffab855e8b4274827398f883a3579283f5c3c187b3af9c3c3909e0a0ef656c4d",
+      "predictions_sha256": "0b982c1e9af45f9fe4d066ae0f53f1a2151c86d0d246edebd595810a539b8c15",
       "classes": [
         "normal",
         "oval"
       ],
-      "n_total": 332,
-      "accuracy": 1.0,
+      "n_total": 11965,
+      "accuracy": 0.9732,
       "reliability": {
-        "n": 166,
-        "accuracy": 1.0,
-        "ece": 0.0,
-        "mce": 0.0,
-        "brier": 0.0,
-        "nll": 0.0,
+        "n": 5983,
+        "accuracy": 0.9731,
+        "ece": 0.0087,
+        "mce": 0.1066,
+        "brier": 0.0409,
+        "nll": 0.0762,
         "bins": [
           {
             "lower": 0.0,
@@ -746,103 +746,103 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 0,
-            "mean_confidence": 0.0,
-            "accuracy": 0.0
+            "count": 61,
+            "mean_confidence": 0.5484,
+            "accuracy": 0.5738
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 0,
-            "mean_confidence": 0.0,
-            "accuracy": 0.0
+            "count": 77,
+            "mean_confidence": 0.6478,
+            "accuracy": 0.6364
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 0,
-            "mean_confidence": 0.0,
-            "accuracy": 0.0
+            "count": 84,
+            "mean_confidence": 0.7495,
+            "accuracy": 0.6429
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "count": 0,
-            "mean_confidence": 0.0,
-            "accuracy": 0.0
+            "count": 127,
+            "mean_confidence": 0.8555,
+            "accuracy": 0.7874
           },
           {
             "lower": 0.9,
             "upper": 1.0,
-            "count": 166,
-            "mean_confidence": 1.0,
-            "accuracy": 1.0
+            "count": 5634,
+            "mean_confidence": 0.9969,
+            "accuracy": 0.9911
           }
         ]
       },
       "temperature": {
-        "value": null,
-        "ece_after": null,
-        "nll_after": null,
-        "note": "Не оценивается: на калибровочной половине нет ни одной ошибки."
+        "value": 1.4009,
+        "ece_after": 0.0022,
+        "nll_after": 0.0701,
+        "note": "Измерено, но не применяется к выходам в продукте."
       },
       "conformal": {
         "0.05": {
           "alpha": 0.05,
           "qhat": {
-            "normal": 0.00013577938079833984,
-            "oval": 2.086162567138672e-05
+            "normal": 0.15657007694244385,
+            "oval": 0.646729439496994
           },
-          "n_calibration": 166,
+          "n_calibration": 5982,
           "n_calibration_per_class": {
-            "normal": 81,
-            "oval": 85
+            "normal": 5224,
+            "oval": 758
           },
           "pooled_classes": [],
-          "n_evaluation": 166,
-          "coverage": 1.0,
-          "mean_set_size": 1.0,
-          "singleton_rate": 1.0,
+          "n_evaluation": 5983,
+          "coverage": 0.9749,
+          "mean_set_size": 1.0095,
+          "singleton_rate": 0.9905,
           "class_coverage": {
-            "normal": 1.0,
-            "oval": 1.0
+            "normal": 0.9794,
+            "oval": 0.9434
           },
           "set_size_counts": {
-            "1": 166,
-            "2": 0
+            "1": 5926,
+            "2": 57
           },
-          "repeated_split_coverage_mean": 1.0,
-          "repeated_split_coverage_p05": 1.0,
-          "repeated_split_worst_class_mean": 1.0,
+          "repeated_split_coverage_mean": 0.9748,
+          "repeated_split_coverage_p05": 0.9716,
+          "repeated_split_worst_class_mean": 0.9504,
           "repeated_splits": 200
         },
         "0.10": {
           "alpha": 0.1,
           "qhat": {
-            "normal": 3.2901763916015625e-05,
-            "oval": 1.0967254638671875e-05
+            "normal": 0.017839789390563965,
+            "oval": 0.11216646432876587
           },
-          "n_calibration": 166,
+          "n_calibration": 5982,
           "n_calibration_per_class": {
-            "normal": 81,
-            "oval": 85
+            "normal": 5224,
+            "oval": 758
           },
           "pooled_classes": [],
-          "n_evaluation": 166,
-          "coverage": 1.0,
+          "n_evaluation": 5983,
+          "coverage": 0.9731,
           "mean_set_size": 1.0,
           "singleton_rate": 1.0,
           "class_coverage": {
-            "normal": 1.0,
-            "oval": 1.0
+            "normal": 0.9794,
+            "oval": 0.9286
           },
           "set_size_counts": {
-            "1": 166,
+            "1": 5983,
             "2": 0
           },
-          "repeated_split_coverage_mean": 1.0,
-          "repeated_split_coverage_p05": 1.0,
-          "repeated_split_worst_class_mean": 1.0,
+          "repeated_split_coverage_mean": 0.973,
+          "repeated_split_coverage_p05": 0.9708,
+          "repeated_split_worst_class_mean": 0.9357,
           "repeated_splits": 200
         }
       }

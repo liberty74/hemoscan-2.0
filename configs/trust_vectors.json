@@ -4,11 +4,181 @@
     "wbc_formula": [
       {
         "scores": {
-          "Basophil": 9.192656580125913e-05,
-          "Eosinophil": 3.08880089505692e-07,
-          "Lymphocyte": 0.9999063014984131,
-          "Monocyte": 2.899898809971546e-08,
-          "Neutrophil": 1.3648275398736587e-06
+          "Basophil": 1.7312613473895178e-13,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 3.834016031089085e-14,
+          "Monocyte": 2.0971089719368924e-13,
+          "Neutrophil": 2.549620670838637e-13
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 5.557029836289473e-10,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 1.0953194601315275e-10,
+          "Monocyte": 5.157660964982824e-09,
+          "Neutrophil": 2.403247378879314e-09
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 1.6159066272558587e-12,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 1.068413803609336e-12,
+          "Monocyte": 1.0066035461761547e-12,
+          "Neutrophil": 3.2033941471665273e-12
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 1.0578702218533742e-18,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 3.825612622347895e-19,
+          "Monocyte": 7.537824469581482e-19,
+          "Neutrophil": 4.4503335421482095e-19
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 5.543116162525303e-19,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 3.2664049725172775e-21,
+          "Monocyte": 3.315049089428434e-20,
+          "Neutrophil": 1.8270117519630584e-20
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 2.5745638509988567e-08,
+          "Eosinophil": 0.9999997615814209,
+          "Lymphocyte": 6.515826989073048e-09,
+          "Monocyte": 6.712043187917516e-08,
+          "Neutrophil": 4.720927648804718e-08
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 8.039694282564222e-18,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 3.357686631090363e-19,
+          "Monocyte": 2.7083917262547467e-19,
+          "Neutrophil": 5.981776865602227e-18
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 3.8924025114184246e-10,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 6.470420033100055e-11,
+          "Monocyte": 9.729870242836114e-10,
+          "Neutrophil": 3.3930247500535415e-11
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 5.3716942325461245e-14,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 1.1606095418222311e-14,
+          "Monocyte": 1.773744047689832e-13,
+          "Neutrophil": 1.8799718387390273e-14
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 1.0488751360504533e-11,
+          "Eosinophil": 1.0,
+          "Lymphocyte": 2.1183698892257574e-11,
+          "Monocyte": 7.196898632599869e-11,
+          "Neutrophil": 4.9684748502920595e-12
+        },
+        "expected": {
+          "0.05": [
+            "Eosinophil"
+          ],
+          "0.10": [
+            "Eosinophil"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "Basophil": 6.436113153540646e-07,
+          "Eosinophil": 3.859257446947595e-07,
+          "Lymphocyte": 0.9999840259552002,
+          "Monocyte": 1.4316780834633391e-05,
+          "Neutrophil": 6.700800554426678e-07
         },
         "expected": {
           "0.05": [
@@ -21,28 +191,11 @@
       },
       {
         "scores": {
-          "Basophil": 0.011827641166746616,
-          "Eosinophil": 1.9085703115706565e-06,
-          "Lymphocyte": 0.9692636132240295,
-          "Monocyte": 0.018902763724327087,
-          "Neutrophil": 4.024760073662037e-06
-        },
-        "expected": {
-          "0.05": [
-            "Lymphocyte"
-          ],
-          "0.10": [
-            "Lymphocyte"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.0026501824613660574,
-          "Eosinophil": 0.009784378111362457,
-          "Lymphocyte": 0.0004629585600923747,
-          "Monocyte": 0.003237127559259534,
-          "Neutrophil": 0.9838653206825256
+          "Basophil": 2.6250759788126743e-07,
+          "Eosinophil": 2.5840936359600164e-06,
+          "Lymphocyte": 3.041062427655561e-06,
+          "Monocyte": 5.083765941549245e-08,
+          "Neutrophil": 0.9999940395355225
         },
         "expected": {
           "0.05": [
@@ -55,11 +208,11 @@
       },
       {
         "scores": {
-          "Basophil": 9.278194738726597e-06,
-          "Eosinophil": 0.10221272706985474,
-          "Lymphocyte": 1.7214924810105003e-05,
-          "Monocyte": 2.585384208941832e-06,
-          "Neutrophil": 0.8977581262588501
+          "Basophil": 2.669953858003282e-07,
+          "Eosinophil": 1.889529102072629e-07,
+          "Lymphocyte": 9.377829883305822e-06,
+          "Monocyte": 2.5285016747034206e-08,
+          "Neutrophil": 0.9999901056289673
         },
         "expected": {
           "0.05": [
@@ -72,198 +225,11 @@
       },
       {
         "scores": {
-          "Basophil": 0.0035947072319686413,
-          "Eosinophil": 0.09024918079376221,
-          "Lymphocyte": 0.006417241878807545,
-          "Monocyte": 0.0045797452330589294,
-          "Neutrophil": 0.895159125328064
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.031543318182229996,
-          "Eosinophil": 0.006759505718946457,
-          "Lymphocyte": 0.05420500785112381,
-          "Monocyte": 0.010306838899850845,
-          "Neutrophil": 0.8971853852272034
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.0025535456370562315,
-          "Eosinophil": 0.0027883306611329317,
-          "Lymphocyte": 0.006372646428644657,
-          "Monocyte": 0.0050542899407446384,
-          "Neutrophil": 0.9832311868667603
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.05371503904461861,
-          "Eosinophil": 0.004340574610978365,
-          "Lymphocyte": 0.004825947806239128,
-          "Monocyte": 0.047816116362810135,
-          "Neutrophil": 0.8893023729324341
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.04676082730293274,
-          "Eosinophil": 0.023646946996450424,
-          "Lymphocyte": 0.0012630479177460074,
-          "Monocyte": 0.03472672402858734,
-          "Neutrophil": 0.8936024308204651
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 7.246926543302834e-06,
-          "Eosinophil": 4.3728825403377414e-05,
-          "Lymphocyte": 2.5723047656356357e-06,
-          "Monocyte": 6.486417873929895e-07,
-          "Neutrophil": 0.9999457597732544
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.006358282640576363,
-          "Eosinophil": 0.004980325233191252,
-          "Lymphocyte": 0.0004583104746416211,
-          "Monocyte": 0.004270964302122593,
-          "Neutrophil": 0.9839321374893188
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.0043010707013309,
-          "Eosinophil": 0.003693298203870654,
-          "Lymphocyte": 0.00043199292849749327,
-          "Monocyte": 0.00798706989735365,
-          "Neutrophil": 0.9835866093635559
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.01139743160456419,
-          "Eosinophil": 0.012465176172554493,
-          "Lymphocyte": 0.013449352234601974,
-          "Monocyte": 0.7517195343971252,
-          "Neutrophil": 0.21096853911876678
-        },
-        "expected": {
-          "0.05": [
-            "Monocyte"
-          ],
-          "0.10": [
-            "Monocyte"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 1.0079508683702443e-05,
-          "Eosinophil": 8.558361150790006e-05,
-          "Lymphocyte": 8.820483344607055e-06,
-          "Monocyte": 4.647778405342251e-05,
-          "Neutrophil": 0.9998489618301392
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 0.0005557294352911413,
-          "Eosinophil": 0.009144267998635769,
-          "Lymphocyte": 0.0008336991304531693,
-          "Monocyte": 0.006323990877717733,
-          "Neutrophil": 0.9831423759460449
-        },
-        "expected": {
-          "0.05": [
-            "Neutrophil"
-          ],
-          "0.10": [
-            "Neutrophil"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "Basophil": 7.908679981483147e-05,
-          "Eosinophil": 0.00042660970939323306,
-          "Lymphocyte": 1.9905348381143995e-05,
-          "Monocyte": 0.00021725807164330035,
-          "Neutrophil": 0.9992571473121643
+          "Basophil": 1.1464744176237218e-07,
+          "Eosinophil": 2.5118808366642043e-08,
+          "Lymphocyte": 9.269304428016767e-06,
+          "Monocyte": 2.969777312955557e-09,
+          "Neutrophil": 0.9999905824661255
         },
         "expected": {
           "0.05": [
@@ -987,8 +953,8 @@
     "oval": [
       {
         "scores": {
-          "normal": 0.9999642372131348,
-          "oval": 3.5808330721920356e-05
+          "normal": 0.8323801159858704,
+          "oval": 0.16761983931064606
         },
         "expected": {
           "0.05": [
@@ -1001,8 +967,8 @@
       },
       {
         "scores": {
-          "normal": 0.9999992847442627,
-          "oval": 7.221893838504911e-07
+          "normal": 0.9826998710632324,
+          "oval": 0.017300192266702652
         },
         "expected": {
           "0.05": [
@@ -1015,8 +981,22 @@
       },
       {
         "scores": {
-          "normal": 1.0,
-          "oval": 5.768690058971515e-08
+          "normal": 0.15435977280139923,
+          "oval": 0.845640242099762
+        },
+        "expected": {
+          "0.05": [
+            "oval"
+          ],
+          "0.10": [
+            "oval"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.998401939868927,
+          "oval": 0.0015980614116415381
         },
         "expected": {
           "0.05": [
@@ -1029,8 +1009,8 @@
       },
       {
         "scores": {
-          "normal": 0.9999638795852661,
-          "oval": 3.614972229115665e-05
+          "normal": 0.8418498635292053,
+          "oval": 0.15815018117427826
         },
         "expected": {
           "0.05": [
@@ -1043,8 +1023,79 @@
       },
       {
         "scores": {
-          "normal": 1.0634242244123016e-05,
-          "oval": 0.99998939037323
+          "normal": 0.8414900302886963,
+          "oval": 0.15850992500782013
+        },
+        "expected": {
+          "0.05": [
+            "normal"
+          ],
+          "0.10": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.9825637936592102,
+          "oval": 0.01743619330227375
+        },
+        "expected": {
+          "0.05": [
+            "normal"
+          ],
+          "0.10": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.9820055961608887,
+          "oval": 0.017994405701756477
+        },
+        "expected": {
+          "0.05": [
+            "normal"
+          ],
+          "0.10": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.8404772877693176,
+          "oval": 0.15952271223068237
+        },
+        "expected": {
+          "0.05": [
+            "normal"
+          ],
+          "0.10": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.6441456079483032,
+          "oval": 0.3558543920516968
+        },
+        "expected": {
+          "0.05": [
+            "normal",
+            "oval"
+          ],
+          "0.10": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "scores": {
+          "normal": 0.11245518922805786,
+          "oval": 0.8875447511672974
         },
         "expected": {
           "0.05": [
@@ -1057,99 +1108,71 @@
       },
       {
         "scores": {
-          "normal": 1.3029711226408836e-05,
-          "oval": 0.999987006187439
+          "normal": 0.9818493723869324,
+          "oval": 0.018150627613067627
         },
         "expected": {
           "0.05": [
-            "oval"
+            "normal"
           ],
           "0.10": [
-            "oval"
+            "normal"
           ]
         }
       },
       {
         "scores": {
-          "normal": 4.041020474687684e-06,
-          "oval": 0.9999959468841553
+          "normal": 0.8451470136642456,
+          "oval": 0.15485304594039917
         },
         "expected": {
           "0.05": [
-            "oval"
+            "normal"
           ],
           "0.10": [
-            "oval"
+            "normal"
           ]
         }
       },
       {
         "scores": {
-          "normal": 1.8466791971150087e-06,
-          "oval": 0.9999982118606567
+          "normal": 0.9999998807907104,
+          "oval": 7.746085373128153e-08
         },
         "expected": {
           "0.05": [
-            "oval"
+            "normal"
           ],
           "0.10": [
-            "oval"
+            "normal"
           ]
         }
       },
       {
         "scores": {
-          "normal": 1.746840644045733e-05,
-          "oval": 0.999982476234436
+          "normal": 0.9824846386909485,
+          "oval": 0.01751541532576084
         },
         "expected": {
           "0.05": [
-            "oval"
+            "normal"
           ],
           "0.10": [
-            "oval"
+            "normal"
           ]
         }
       },
       {
         "scores": {
-          "normal": 1.0573174222372472e-05,
-          "oval": 0.99998939037323
+          "normal": 0.8438306450843811,
+          "oval": 0.15616942942142487
         },
         "expected": {
           "0.05": [
-            "oval"
+            "normal"
           ],
           "0.10": [
-            "oval"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "normal": 1.8450507923262194e-05,
-          "oval": 0.9999815225601196
-        },
-        "expected": {
-          "0.05": [
-            "oval"
-          ],
-          "0.10": [
-            "oval"
-          ]
-        }
-      },
-      {
-        "scores": {
-          "normal": 3.9970655052457005e-06,
-          "oval": 0.9999959468841553
-        },
-        "expected": {
-          "0.05": [
-            "oval"
-          ],
-          "0.10": [
-            "oval"
+            "normal"
           ]
         }
       }

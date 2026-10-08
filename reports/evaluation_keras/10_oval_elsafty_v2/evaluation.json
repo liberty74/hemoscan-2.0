@@ -1,0 +1,14 @@
+{
+ "model_number": 10,
+ "class_names": [
+  "normal",
+  "oval"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints_keras/10_oval_mobilenetv3_large/best.keras",
+  "sha256": "ffab855e8b4274827398f883a3579283f5c3c187b3af9c3c3909e0a0ef656c4d"
+ },
+ "created_at_utc": "2026-10-08T17:06:21.808416+00:00",
+ "test_pictures": 11965,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}
