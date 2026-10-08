@@ -421,15 +421,15 @@
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/13_wbc_formula_mobilenetv3_large/evaluation.json",
+      "evaluation_path": "reports/registry_evaluations/keras_13_formula_crops.json",
       "metrics_selector": "keras_classification",
-      "training_dataset": "Five-class WBC formula dataset",
-      "training_dataset_path": "data/processed/wbc_formula",
-      "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split), five classes",
+      "training_dataset_path": "data/processed/wbc_crops/ku",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
       "classes": [
         "Basophil",
         "Eosinophil",
@@ -446,8 +446,10 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain closed-set member; not a clinical CBC differential."
-      ]
+        "Backbone reused from v1.0.0 (MobileNetV3-Large), new head; closed set of five mature classes.",
+        "Trained on KU-Optofil crops only; percentages are not a clinical differential."
+      ],
+      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.964 vs 0.593 and KU test 0.977 vs 0.501 for v1.0.0"
     },
     {
       "model_id": "keras_14_platelet_autoencoder",

@@ -1,0 +1,129 @@
+{
+ "retired_at_utc": "2026-10-08T17:02:38.011418+00:00",
+ "registry_entry": {
+  "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+  "model_number": 13,
+  "clinical_role": "Twin Brain closed-set five-class WBC formula signal",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+  "checkpoint_hash": "sha256:07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+  "checkpoint_size_bytes": 25253788,
+  "training_dataset": "Five-class WBC formula dataset",
+  "training_dataset_path": "data/processed/wbc_formula",
+  "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+  "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
+  "dataset_manifest_sha256": "22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+  "classes": [
+   "Basophil",
+   "Eosinophil",
+   "Lymphocyte",
+   "Monocyte",
+   "Neutrophil"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "minimum_class_confidence": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.9759085340955492,
+   "balanced_accuracy": 0.9829727940458606,
+   "macro_precision": 0.8785839519557601,
+   "macro_recall": 0.9829727940458606,
+   "macro_f1": 0.9203020602122762,
+   "confusion_matrix": [
+    [
+     46,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     138,
+     0,
+     2,
+     0
+    ],
+    [
+     8,
+     0,
+     1126,
+     20,
+     1
+    ],
+    [
+     0,
+     0,
+     4,
+     280,
+     2
+    ],
+    [
+     20,
+     3,
+     14,
+     44,
+     3190
+    ]
+   ],
+   "per_class": {
+    "Basophil": {
+     "precision": 0.6216216216216216,
+     "recall": 1.0,
+     "f1": 0.7666666666666667,
+     "support": 46
+    },
+    "Eosinophil": {
+     "precision": 0.9787234042553191,
+     "recall": 0.9857142857142858,
+     "f1": 0.9822064056939502,
+     "support": 140
+    },
+    "Lymphocyte": {
+     "precision": 0.9842657342657343,
+     "recall": 0.9748917748917749,
+     "f1": 0.9795563288386255,
+     "support": 1155
+    },
+    "Monocyte": {
+     "precision": 0.8092485549132948,
+     "recall": 0.9790209790209791,
+     "f1": 0.8860759493670888,
+     "support": 286
+    },
+    "Neutrophil": {
+     "precision": 0.9990604447228312,
+     "recall": 0.9752369306022624,
+     "f1": 0.9870049504950495,
+     "support": 3271
+    }
+   },
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/13_wbc_formula_mobilenetv3_large/evaluation.json",
+  "metrics_source_sha256": "a3a4584e8038bd25901ac726201f1d036da3d51fd66499854334e3b732e35811",
+  "metadata_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/metadata.json",
+  "metadata_sha256": "a3a4584e8038bd25901ac726201f1d036da3d51fd66499854334e3b732e35811",
+  "training_date": "2026-07-14T14:09:25.502131+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain closed-set member; not a clinical CBC differential."
+  ]
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/13_formula_crops/best.keras",
+ "reason": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.964 vs 0.593 and KU test 0.977 vs 0.501 for v1.0.0"
+}

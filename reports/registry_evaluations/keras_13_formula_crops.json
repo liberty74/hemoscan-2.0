@@ -1,0 +1,112 @@
+{
+ "created_at_utc": "2026-10-08T17:02:36.258423+00:00",
+ "checkpoint": "models/checkpoints_keras/candidates/13_formula_crops/best.keras",
+ "classes": [
+  "Basophil",
+  "Eosinophil",
+  "Lymphocyte",
+  "Monocyte",
+  "Neutrophil"
+ ],
+ "class_folders": {
+  "Basophil": [
+   "Basophil"
+  ],
+  "Eosinophil": [
+   "Eosinophil"
+  ],
+  "Lymphocyte": [
+   "Lymphocyte"
+  ],
+  "Monocyte": [
+   "Monocyte"
+  ],
+  "Neutrophil": [
+   "Neutrophil"
+  ]
+ },
+ "test_folder": "data/processed/wbc_crops/ku/test",
+ "test": {
+  "classification": {
+   "accuracy": 0.9924,
+   "balanced_accuracy": 0.9842,
+   "macro_f1": 0.9774,
+   "confusion_matrix": [
+    [
+     45,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     138,
+     1,
+     0,
+     1
+    ],
+    [
+     2,
+     0,
+     1142,
+     11,
+     0
+    ],
+    [
+     0,
+     0,
+     5,
+     278,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     5,
+     3258
+    ]
+   ],
+   "per_class": [
+    {
+     "precision": 0.9375,
+     "recall": 0.9783,
+     "f1": 0.9574,
+     "support": 46
+    },
+    {
+     "precision": 0.9857,
+     "recall": 0.9857,
+     "f1": 0.9857,
+     "support": 140
+    },
+    {
+     "precision": 0.9905,
+     "recall": 0.9887,
+     "f1": 0.9896,
+     "support": 1155
+    },
+    {
+     "precision": 0.9424,
+     "recall": 0.972,
+     "f1": 0.957,
+     "support": 286
+    },
+    {
+     "precision": 0.9988,
+     "recall": 0.996,
+     "f1": 0.9974,
+     "support": 3271
+    }
+   ]
+  }
+ },
+ "external_evaluations": [
+  {
+   "path": "reports/evaluation_crops/formula_keras_candidate.json",
+   "sha256": "5b9a6cbfe964110bf4b4ffcd0be2f5c69cf15d14037c98b82a739d1983748570"
+  }
+ ],
+ "clinical_note": "Patient- or slide-held-out test, product-path crops. Research model."
+}
