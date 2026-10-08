@@ -104,7 +104,11 @@
         "Borderline ovalocytes are called oval about 60 % of the time; they were left out of training.",
         "Input is the red-cell crop at 64 px; the detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
       ],
-      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.966 (0.960-0.972) vs 0.672 for v1.0.0 on the same 5 held-out slides"
+      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.966 (0.960-0.972) vs 0.672 for v1.0.0 on the same 5 held-out slides",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_2_oval_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_3_anemia_mobilenetv3_small",
@@ -142,27 +146,27 @@
     {
       "model_id": "pt_4_leukemia_mobilenetv3_small",
       "model_number": 4,
-      "clinical_role": "ALL-like WBC triage signal",
+      "clinical_role": "Blast-like WBC triage signal (any lineage)",
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/4 leukemia_mobilenetv3/training_config.json",
-      "evaluation_path": "reports/evaluation/leukemia_mobilenetv3/metrics.json",
+      "evaluation_path": "reports/registry_evaluations/pt_4_blast_crops_v2.json",
       "metrics_selector": "pytorch_classification",
-      "training_dataset": "C-NMC leukemia classification",
-      "training_dataset_path": "data/processed/leukemia_classification",
-      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+      "training_dataset_path": "data/processed/wbc_crops",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
       "classes": [
         "all",
         "hem"
       ],
       "positive_class": "all",
       "input_size": [
-        128,
-        128
+        64,
+        64
       ],
       "thresholds": {
         "review_probability": 0.5,
@@ -171,8 +175,16 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
-      ]
+        "Class 'all' means a blast-like cell of any lineage (lymphoblast or myeloblast), not only C-NMC ALL cells.",
+        "Blasts come from one laboratory (KU-Optofil, 86 test blasts): sensitivity on other microscopes is not measured.",
+        "On unseen KU patients it flags 7.4 % of lymphocytes and 12.9 % of monocytes (about 3 false cells per 100 in KU proportions).",
+        "Input is the white-cell crop reduced to 64 px (resolution normalised)."
+      ],
+      "release_gate": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): this model passed the amended gate (blasts 86.1 %, PBC 0.0 per 100, Zenodo 0.6 %); its Keras twin #12 missed 85 % by one cell; pair: blasts 87.2 %, PBC 0.17 per 100, Zenodo 1.2 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_4_leukemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_5_wbc_formula_mobilenetv3_small",
@@ -210,7 +222,11 @@
         "Another laboratory's lymphocytes (PBC) are recognised only 45 % of the time; calibrate on own smears before use.",
         "Trained on KU-Optofil crops only; percentages are not a clinical differential."
       ],
-      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.856 vs 0.620 and KU test 0.988 vs 0.377 for v1.0.0"
+      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.856 vs 0.620 and KU test 0.988 vs 0.377 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_5_wbc_formula_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_6_platelet_autoencoder",
@@ -344,7 +360,11 @@
         "Borderline ovalocytes are called oval about half of the time; they were left out of training.",
         "The detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
       ],
-      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.967 (0.961-0.974) vs 0.514 for v1.0.0 on the same 5 held-out slides"
+      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.967 (0.961-0.974) vs 0.514 for v1.0.0 on the same 5 held-out slides",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_10_oval_mobilenetv3_large-1.0.0"
+      }
     },
     {
       "model_id": "keras_11_anemia_mobilenetv3_small",
@@ -382,19 +402,19 @@
     {
       "model_id": "keras_12_leukemia_densenet121",
       "model_number": 12,
-      "clinical_role": "Twin Brain ALL-like WBC triage signal",
+      "clinical_role": "Blast-like WBC triage signal (any lineage)",
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/12_leukemia_densenet121/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/12_leukemia_densenet121/evaluation.json",
+      "evaluation_path": "reports/registry_evaluations/keras_12_blast_crops.json",
       "metrics_selector": "keras_classification",
-      "training_dataset": "C-NMC leukemia classification",
-      "training_dataset_path": "data/processed/leukemia_classification",
-      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+      "training_dataset_path": "data/processed/wbc_crops",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
       "classes": [
         "all",
         "hem"
@@ -411,8 +431,16 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
-      ]
+        "Did not pass the per-model gate: blasts 84.9 % against 85 %; released by the product owner's decision together with #4.",
+        "Class 'all' means a blast-like cell of any lineage, not only C-NMC ALL cells.",
+        "Resolution normalised inside the model (128 -> 64 -> 128 px); blasts from one laboratory only."
+      ],
+      "release_gate": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): blasts 84.9 % (73/86), one cell below the 85 % gate; PBC 0.17 per 100, Zenodo 0.6 %; released as a pair with #4 (pair: blasts 87.2 %, Zenodo 1.2 %)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_12_leukemia_densenet121-1.0.0"
+      },
+      "architecture": "MobileNetV3-Large (основа №13)"
     },
     {
       "model_id": "keras_13_wbc_formula_mobilenetv3_large",
@@ -449,7 +477,11 @@
         "Backbone reused from v1.0.0 (MobileNetV3-Large), new head; closed set of five mature classes.",
         "Trained on KU-Optofil crops only; percentages are not a clinical differential."
       ],
-      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.964 vs 0.593 and KU test 0.977 vs 0.501 for v1.0.0"
+      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.964 vs 0.593 and KU test 0.977 vs 0.501 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_13_wbc_formula_mobilenetv3_large-1.0.0"
+      }
     },
     {
       "model_id": "keras_14_platelet_autoencoder",

@@ -1,0 +1,121 @@
+{
+ "created_at_utc": "2026-10-08T14:34:49.515275+00:00",
+ "data": "data\\processed\\wbc_crops\\ku",
+ "classes": [
+  "blast",
+  "other"
+ ],
+ "class_folders": {
+  "blast": [
+   "Blast"
+  ],
+  "other": [
+   "Basophil",
+   "Eosinophil",
+   "Erythroblast",
+   "ImmatureGranulocyte",
+   "Lymphocyte",
+   "Monocyte",
+   "Neutrophil",
+   "ReactiveLymphocyte"
+  ]
+ },
+ "augment": "strong",
+ "train_counts": {
+  "blast": 728,
+  "other": 10509
+ },
+ "selection": "last",
+ "epoch_kept": 12,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.28214577272195707,
+   "val_macro_f1_present_classes": 0.9777310924369748
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.21735438547859137,
+   "val_macro_f1_present_classes": 0.9912935323383085
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.19182454659180206,
+   "val_macro_f1_present_classes": 0.9883575883575884
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.18503026704473252,
+   "val_macro_f1_present_classes": 0.9962871287128713
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.18007669295184314,
+   "val_macro_f1_present_classes": 0.9964941224994844
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.16409970496103846,
+   "val_macro_f1_present_classes": 0.9962871287128713
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.16176679205488076,
+   "val_macro_f1_present_classes": 0.9964941224994844
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.15542616426352074,
+   "val_macro_f1_present_classes": 0.9969078540507113
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.15140103999609975,
+   "val_macro_f1_present_classes": 0.9973212445909747
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.14741501880978997,
+   "val_macro_f1_present_classes": 0.9973212445909747
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.14628444004549898,
+   "val_macro_f1_present_classes": 0.9975278121137207
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.14478076532991094,
+   "val_macro_f1_present_classes": 0.9979406919275123
+  }
+ ],
+ "test": {
+  "accuracy": 0.9935408103347034,
+  "macro_f1_present_classes": 0.9071958615002942,
+  "per_class": {
+   "blast": {
+    "precision": 0.7789,
+    "recall": 0.8605,
+    "f1": 0.8177,
+    "support": 86
+   },
+   "other": {
+    "precision": 0.9976,
+    "recall": 0.9958,
+    "f1": 0.9967,
+    "support": 5023
+   }
+  },
+  "confusion": [
+   [
+    74,
+    12
+   ],
+   [
+    21,
+    5002
+   ]
+  ]
+ },
+ "note": "Research model. Patient-level split; test patients never seen in training."
+}

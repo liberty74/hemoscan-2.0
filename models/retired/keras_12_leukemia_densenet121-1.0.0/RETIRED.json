@@ -1,0 +1,91 @@
+{
+ "retired_at_utc": "2026-10-08T18:31:31.076054+00:00",
+ "registry_entry": {
+  "model_id": "keras_12_leukemia_densenet121",
+  "model_number": 12,
+  "clinical_role": "Twin Brain ALL-like WBC triage signal",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+  "checkpoint_hash": "sha256:7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+  "checkpoint_size_bytes": 33557920,
+  "training_dataset": "C-NMC leukemia classification",
+  "training_dataset_path": "data/processed/leukemia_classification",
+  "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+  "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+  "classes": [
+   "all",
+   "hem"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "review_probability": 0.5,
+   "red_probability": 0.5,
+   "formula_gate_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.7417218543046358,
+   "balanced_accuracy": 0.7530546174641128,
+   "macro_precision": 0.7236479960494688,
+   "macro_recall": 0.7530546174641128,
+   "macro_f1": 0.7261567077423855,
+   "confusion_matrix": [
+    [
+     518,
+     200
+    ],
+    [
+     73,
+     266
+    ]
+   ],
+   "per_class": {
+    "all": {
+     "precision": 0.8764805414551607,
+     "recall": 0.7214484679665738,
+     "f1": 0.7914438502673797,
+     "support": 718
+    },
+    "hem": {
+     "precision": 0.5708154506437768,
+     "recall": 0.7846607669616519,
+     "f1": 0.6608695652173913,
+     "support": 339
+    }
+   },
+   "positive_class": "all",
+   "true_positive": 518,
+   "false_negative": 200,
+   "false_positive": 73,
+   "true_negative": 266,
+   "sensitivity": 0.7214484679665738,
+   "specificity": 0.7846607669616519,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/12_leukemia_densenet121/evaluation.json",
+  "metrics_source_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
+  "metadata_path": "models/checkpoints_keras/12_leukemia_densenet121/metadata.json",
+  "metadata_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
+  "training_date": "2026-07-14T13:43:59.461717+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+  ],
+  "positive_class": "all"
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/12_blast_crops/best.keras",
+ "reason": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): blasts 84.9 % (73/86), one cell below the 85 % gate; PBC 0.17 per 100, Zenodo 0.6 %; released as a pair with #4 (pair: blasts 87.2 %, Zenodo 1.2 %)"
+}

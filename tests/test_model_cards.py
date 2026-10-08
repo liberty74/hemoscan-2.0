@@ -44,8 +44,12 @@ def test_card_identity_matches_the_registered_checkpoint():
 
 def test_known_audit_findings_stay_on_the_cards():
     audit = {m["number"]: {a["id"] for a in m["audit"]} for r in _cards()["roles"] for m in r["members"]}
-    assert "D01" in audit[4] and "D01" in audit[12]      # C-NMC leakage
-    assert "D02" in audit[2] and "D02" in audit[10]      # oval source confound
+    # D01 (C-NMC leakage) described v1.0.0 of #4/#12, now in models/retired.
+    assert "D05" in audit[4] and "D05" in audit[12]      # v1 flagged healthy cells; fixed in v2
+    assert "D07" in audit[12]                            # released below its gate by the owner's decision
+    assert "D02" in audit[2] and "D02" in audit[10]      # oval source confound (fixed in v2, stays on record)
+    assert "D04" in audit[1] and "D04" in audit[9]       # sickle source confound, not fixed
+    assert "D06" in audit[5] and "D06" in audit[13]      # formula trained on whole pictures, fed crops
     assert "D03" in audit[3] and "D03" in audit[11]      # anemia patches, no Hb endpoint
 
 

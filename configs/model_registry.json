@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-08T17:02:36.258423+00:00",
+  "inventory_as_of_utc": "2026-10-08T18:31:30.369830+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "941b347d0df1605502572e41d7f2d6c69ea051ac9c873c952bb9f0f63ab0eb58",
+  "source_catalog_sha256": "3269ffea3ab92392fdfabad76be8d70a613fa243e663b42508faaaf121895b44",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -353,29 +353,29 @@
     {
       "model_id": "pt_4_leukemia_mobilenetv3_small",
       "model_number": 4,
-      "clinical_role": "ALL-like WBC triage signal",
+      "clinical_role": "Blast-like WBC triage signal (any lineage)",
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
-      "checkpoint_hash": "sha256:f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
-      "checkpoint_size_bytes": 6203241,
-      "training_dataset": "C-NMC leukemia classification",
-      "training_dataset_path": "data/processed/leukemia_classification",
-      "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
-      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "checkpoint_sha256": "011a81ed55679da2112ea1a81909d8994196ac42dba5fce969f1d7485eeb8764",
+      "checkpoint_hash": "sha256:011a81ed55679da2112ea1a81909d8994196ac42dba5fce969f1d7485eeb8764",
+      "checkpoint_size_bytes": 6200297,
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+      "training_dataset_path": "data/processed/wbc_crops",
+      "dataset_version": "manifest-sha256:212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
+      "dataset_manifest_sha256": "212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
       "classes": [
         "all",
         "hem"
       ],
       "input_size": [
-        128,
-        128
+        64,
+        64
       ],
       "thresholds": {
         "review_probability": 0.5,
@@ -384,56 +384,63 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.9006622516556292,
-        "macro_f1": 0.8834696712455625,
-        "loss": 0.26442398832124825,
+        "accuracy": 0.9724,
+        "balanced_accuracy": 0.9174,
+        "macro_f1": 0.749,
         "confusion_matrix": [
           [
-            679,
-            39
+            74,
+            12
           ],
           [
-            66,
-            273
+            129,
+            4894
           ]
         ],
-        "per_class": {
-          "all": {
-            "precision": 0.9114093959731544,
-            "recall": 0.9456824512534819,
-            "f1": 0.9282296650717703,
-            "support": 718
+        "per_class": [
+          {
+            "precision": 0.3645,
+            "recall": 0.8605,
+            "f1": 0.5121,
+            "support": 86
           },
-          "hem": {
-            "precision": 0.875,
-            "recall": 0.8053097345132744,
-            "f1": 0.8387096774193548,
-            "support": 339
+          {
+            "precision": 0.9976,
+            "recall": 0.9743,
+            "f1": 0.9858,
+            "support": 5023
           }
-        },
-        "best_validation_macro_f1": 0.8750613273782335,
+        ],
         "positive_class": "all",
-        "true_positive": 679,
-        "false_negative": 39,
-        "false_positive": 66,
-        "true_negative": 273,
-        "sensitivity": 0.9456824512534819,
-        "specificity": 0.8053097345132744,
+        "true_positive": 74,
+        "false_negative": 12,
+        "false_positive": 129,
+        "true_negative": 4894,
+        "sensitivity": 0.8604651162790697,
+        "specificity": 0.9743181365717699,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation/leukemia_mobilenetv3/metrics.json",
-      "metrics_source_sha256": "d71b4a679fc4f8866b3af83238f1841a67154788536ac556ddb0fe679ed58f02",
+      "metrics_source_path": "reports/registry_evaluations/pt_4_blast_crops_v2.json",
+      "metrics_source_sha256": "3e0b5ed865266c3a0a14ba22faefe46a9506251dd021ee0bf48dfccb16e70e8e",
       "metadata_path": "models/checkpoints/4 leukemia_mobilenetv3/training_config.json",
-      "metadata_sha256": "5af3c3a080422cb9de2006abfebdebbee0652b95a7bfb3914b0cd9465eeb5717",
-      "training_date": "2026-07-13T16:42:52.162160+00:00",
+      "metadata_sha256": "98e1f9ad9982de31f18651a9f77a6b7d42065bac77108ee8f253119f92dda5a0",
+      "training_date": "2026-10-08T18:30:36.469237+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+        "Class 'all' means a blast-like cell of any lineage (lymphoblast or myeloblast), not only C-NMC ALL cells.",
+        "Blasts come from one laboratory (KU-Optofil, 86 test blasts): sensitivity on other microscopes is not measured.",
+        "On unseen KU patients it flags 7.4 % of lymphocytes and 12.9 % of monocytes (about 3 false cells per 100 in KU proportions).",
+        "Input is the white-cell crop reduced to 64 px (resolution normalised)."
       ],
-      "positive_class": "all"
+      "positive_class": "all",
+      "release_gate": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): this model passed the amended gate (blasts 86.1 %, PBC 0.0 per 100, Zenodo 0.6 %); its Keras twin #12 missed 85 % by one cell; pair: blasts 87.2 %, PBC 0.17 per 100, Zenodo 1.2 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_4_leukemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_5_wbc_formula_mobilenetv3_small",
@@ -952,22 +959,22 @@
     {
       "model_id": "keras_12_leukemia_densenet121",
       "model_number": 12,
-      "clinical_role": "Twin Brain ALL-like WBC triage signal",
+      "clinical_role": "Blast-like WBC triage signal (any lineage)",
       "framework": "tensorflow_keras",
       "stack": "keras",
       "brain_id": "keras_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
-      "checkpoint_hash": "sha256:7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
-      "checkpoint_size_bytes": 33557920,
-      "training_dataset": "C-NMC leukemia classification",
-      "training_dataset_path": "data/processed/leukemia_classification",
-      "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
-      "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+      "checkpoint_sha256": "9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60",
+      "checkpoint_hash": "sha256:9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60",
+      "checkpoint_size_bytes": 32473573,
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+      "training_dataset_path": "data/processed/wbc_crops",
+      "dataset_version": "manifest-sha256:212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
+      "dataset_manifest_sha256": "212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
       "classes": [
         "all",
         "hem"
@@ -983,57 +990,63 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.7417218543046358,
-        "balanced_accuracy": 0.7530546174641128,
-        "macro_precision": 0.7236479960494688,
-        "macro_recall": 0.7530546174641128,
-        "macro_f1": 0.7261567077423855,
+        "accuracy": 0.982,
+        "balanced_accuracy": 0.9166,
+        "macro_f1": 0.8021,
         "confusion_matrix": [
           [
-            518,
-            200
+            73,
+            13
           ],
           [
-            73,
-            266
+            79,
+            4944
           ]
         ],
-        "per_class": {
-          "all": {
-            "precision": 0.8764805414551607,
-            "recall": 0.7214484679665738,
-            "f1": 0.7914438502673797,
-            "support": 718
+        "per_class": [
+          {
+            "precision": 0.4803,
+            "recall": 0.8488,
+            "f1": 0.6134,
+            "support": 86
           },
-          "hem": {
-            "precision": 0.5708154506437768,
-            "recall": 0.7846607669616519,
-            "f1": 0.6608695652173913,
-            "support": 339
+          {
+            "precision": 0.9974,
+            "recall": 0.9843,
+            "f1": 0.9908,
+            "support": 5023
           }
-        },
+        ],
         "positive_class": "all",
-        "true_positive": 518,
-        "false_negative": 200,
-        "false_positive": 73,
-        "true_negative": 266,
-        "sensitivity": 0.7214484679665738,
-        "specificity": 0.7846607669616519,
+        "true_positive": 73,
+        "false_negative": 13,
+        "false_positive": 79,
+        "true_negative": 4944,
+        "sensitivity": 0.8488372093023255,
+        "specificity": 0.9842723472028668,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation_keras/12_leukemia_densenet121/evaluation.json",
-      "metrics_source_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
+      "metrics_source_path": "reports/registry_evaluations/keras_12_blast_crops.json",
+      "metrics_source_sha256": "1fcbfdee3b62c7e0832e550dd23d699d1be440dca89adf5f2a85752aaead0be6",
       "metadata_path": "models/checkpoints_keras/12_leukemia_densenet121/metadata.json",
-      "metadata_sha256": "3199d556821316a482240a7a8fbfe6d7b4e8d6a088264f4aeba91fde1564e109",
-      "training_date": "2026-07-14T13:43:59.461717+00:00",
-      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "metadata_sha256": "57d3abcf488e7fff95d2d14fe3181eb7962cadd9ea84977e549cff220dd26f23",
+      "training_date": "2026-10-08T18:31:30.369830+00:00",
+      "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+        "Did not pass the per-model gate: blasts 84.9 % against 85 %; released by the product owner's decision together with #4.",
+        "Class 'all' means a blast-like cell of any lineage, not only C-NMC ALL cells.",
+        "Resolution normalised inside the model (128 -> 64 -> 128 px); blasts from one laboratory only."
       ],
-      "positive_class": "all"
+      "positive_class": "all",
+      "release_gate": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): blasts 84.9 % (73/86), one cell below the 85 % gate; PBC 0.17 per 100, Zenodo 0.6 %; released as a pair with #4 (pair: blasts 87.2 %, Zenodo 1.2 %)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_12_leukemia_densenet121-1.0.0"
+      },
+      "architecture": "MobileNetV3-Large (основа №13)"
     },
     {
       "model_id": "keras_13_wbc_formula_mobilenetv3_large",
@@ -1255,5 +1268,5 @@
       ]
     }
   ],
-  "registry_sha256": "e506adcf9617a477c9cd479ad92a46931302252f6ef275e8c5f023587a9cd18c"
+  "registry_sha256": "e928d879b5989093d6cfe3a4b08c05c1593f989a7dd87693746b79c800fb0ea9"
 }

@@ -1,0 +1,383 @@
+{
+ "created_at_utc": "2026-10-08T18:28:01.071132+00:00",
+ "pytorch": "models/checkpoints/candidates/4_blast_crops_v2/best.pt",
+ "keras": "models/checkpoints_keras/candidates/12_blast_crops/best.keras",
+ "results": {
+  "pytorch": {
+   "ku_test": {
+    "Blast": {
+     "n": 86,
+     "flagged": 0.8605
+    },
+    "Neutrophil": {
+     "n": 3271,
+     "flagged": 0.0003
+    },
+    "Lymphocyte": {
+     "n": 1155,
+     "flagged": 0.0736
+    },
+    "Monocyte": {
+     "n": 286,
+     "flagged": 0.1294
+    },
+    "Eosinophil": {
+     "n": 140,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 46,
+     "flagged": 0.0
+    },
+    "ReactiveLymphocyte": {
+     "n": 74,
+     "flagged": 0.0405
+    },
+    "ImmatureGranulocyte": {
+     "n": 35,
+     "flagged": 0.0857
+    },
+    "Erythroblast": {
+     "n": 16,
+     "flagged": 0.0
+    }
+   },
+   "pbc": {
+    "Neutrophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 600,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Eosinophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 598,
+     "flagged": 0.0
+    },
+    "ImmatureGranulocyte": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Erythroblast": {
+     "n": 597,
+     "flagged": 0.0
+    }
+   },
+   "zenodo": {
+    "Granulocyte": {
+     "n": 209,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 83,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 50,
+     "flagged": 0.04
+    }
+   },
+   "zenodo_all_white_cells": {
+    "n": 342,
+    "flagged": 0.0058,
+    "ci95": [
+     0.0016,
+     0.0211
+    ]
+   },
+   "healthy_smear_100_wbc_pbc": 0.0,
+   "smear_100_wbc_ku_proportions": 3.0
+  },
+  "keras": {
+   "ku_test": {
+    "Blast": {
+     "n": 86,
+     "flagged": 0.8488
+    },
+    "Neutrophil": {
+     "n": 3271,
+     "flagged": 0.0003
+    },
+    "Lymphocyte": {
+     "n": 1155,
+     "flagged": 0.0364
+    },
+    "Monocyte": {
+     "n": 286,
+     "flagged": 0.0944
+    },
+    "Eosinophil": {
+     "n": 140,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 46,
+     "flagged": 0.0
+    },
+    "ReactiveLymphocyte": {
+     "n": 74,
+     "flagged": 0.0541
+    },
+    "ImmatureGranulocyte": {
+     "n": 35,
+     "flagged": 0.1429
+    },
+    "Erythroblast": {
+     "n": 16,
+     "flagged": 0.0
+    }
+   },
+   "pbc": {
+    "Neutrophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 600,
+     "flagged": 0.005
+    },
+    "Monocyte": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Eosinophil": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Basophil": {
+     "n": 598,
+     "flagged": 0.0
+    },
+    "ImmatureGranulocyte": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Erythroblast": {
+     "n": 597,
+     "flagged": 0.0034
+    }
+   },
+   "zenodo": {
+    "Granulocyte": {
+     "n": 209,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 83,
+     "flagged": 0.012
+    },
+    "Lymphocyte": {
+     "n": 50,
+     "flagged": 0.02
+    }
+   },
+   "zenodo_all_white_cells": {
+    "n": 342,
+    "flagged": 0.0058,
+    "ci95": [
+     0.0016,
+     0.0211
+    ]
+   },
+   "healthy_smear_100_wbc_pbc": 0.17,
+   "smear_100_wbc_ku_proportions": 1.68
+  },
+  "either": {
+   "ku_test": {
+    "Blast": {
+     "n": 86,
+     "flagged": 0.8721
+    },
+    "Neutrophil": {
+     "n": 3271,
+     "flagged": 0.0003
+    },
+    "Lymphocyte": {
+     "n": 1155,
+     "flagged": 0.0892
+    },
+    "Monocyte": {
+     "n": 286,
+     "flagged": 0.1538
+    },
+    "Eosinophil": {
+     "n": 140,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 46,
+     "flagged": 0.0
+    },
+    "ReactiveLymphocyte": {
+     "n": 74,
+     "flagged": 0.0676
+    },
+    "ImmatureGranulocyte": {
+     "n": 35,
+     "flagged": 0.2
+    },
+    "Erythroblast": {
+     "n": 16,
+     "flagged": 0.0
+    }
+   },
+   "pbc": {
+    "Neutrophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 600,
+     "flagged": 0.005
+    },
+    "Monocyte": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Eosinophil": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Basophil": {
+     "n": 598,
+     "flagged": 0.0
+    },
+    "ImmatureGranulocyte": {
+     "n": 599,
+     "flagged": 0.0017
+    },
+    "Erythroblast": {
+     "n": 597,
+     "flagged": 0.0034
+    }
+   },
+   "zenodo": {
+    "Granulocyte": {
+     "n": 209,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 83,
+     "flagged": 0.012
+    },
+    "Lymphocyte": {
+     "n": 50,
+     "flagged": 0.06
+    }
+   },
+   "zenodo_all_white_cells": {
+    "n": 342,
+    "flagged": 0.0117,
+    "ci95": [
+     0.0046,
+     0.0297
+    ]
+   },
+   "healthy_smear_100_wbc_pbc": 0.17,
+   "smear_100_wbc_ku_proportions": 3.62
+  },
+  "both": {
+   "ku_test": {
+    "Blast": {
+     "n": 86,
+     "flagged": 0.8372
+    },
+    "Neutrophil": {
+     "n": 3271,
+     "flagged": 0.0003
+    },
+    "Lymphocyte": {
+     "n": 1155,
+     "flagged": 0.0208
+    },
+    "Monocyte": {
+     "n": 286,
+     "flagged": 0.0699
+    },
+    "Eosinophil": {
+     "n": 140,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 46,
+     "flagged": 0.0
+    },
+    "ReactiveLymphocyte": {
+     "n": 74,
+     "flagged": 0.027
+    },
+    "ImmatureGranulocyte": {
+     "n": 35,
+     "flagged": 0.0286
+    },
+    "Erythroblast": {
+     "n": 16,
+     "flagged": 0.0
+    }
+   },
+   "pbc": {
+    "Neutrophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 600,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Eosinophil": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Basophil": {
+     "n": 598,
+     "flagged": 0.0
+    },
+    "ImmatureGranulocyte": {
+     "n": 599,
+     "flagged": 0.0
+    },
+    "Erythroblast": {
+     "n": 597,
+     "flagged": 0.0
+    }
+   },
+   "zenodo": {
+    "Granulocyte": {
+     "n": 209,
+     "flagged": 0.0
+    },
+    "Monocyte": {
+     "n": 83,
+     "flagged": 0.0
+    },
+    "Lymphocyte": {
+     "n": 50,
+     "flagged": 0.0
+    }
+   },
+   "zenodo_all_white_cells": {
+    "n": 342,
+    "flagged": 0.0,
+    "ci95": [
+     0.0,
+     0.0111
+    ]
+   },
+   "healthy_smear_100_wbc_pbc": 0.0,
+   "smear_100_wbc_ku_proportions": 1.06
+  }
+ }
+}

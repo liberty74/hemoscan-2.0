@@ -67,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
             paths += files
             y += [index] * len(files)
     names, probs = predict(args.kind, args.checkpoint.resolve(), paths)
-    model_order = [names.index(c) for c in layout]          # model output index for each layout class
+    rename = dict(r.split("=", 1) for r in args.rename)
+    # model output index for each layout class (a released model already carries the renamed classes)
+    model_order = [names.index(c) if c in names else names.index(rename[c]) for c in layout]
     pred = probs[:, model_order].argmax(1)
     y = np.array(y)
     k = len(layout)
@@ -84,7 +86,6 @@ def main(argv: list[str] | None = None) -> int:
                           "f1": round(float(f1), 4), "support": int(support)})
         recalls.append(recall)
         f1s.append(f1)
-    rename = dict(r.split("=", 1) for r in args.rename)
     classes = [rename.get(c, c) for c in layout]
     test = {"accuracy": round(float(np.trace(cm) / cm.sum()), 4), "balanced_accuracy": round(float(np.mean(recalls)), 4),
             "macro_f1": round(float(np.mean(f1s)), 4), "confusion_matrix": cm.tolist(), "per_class": per_class}

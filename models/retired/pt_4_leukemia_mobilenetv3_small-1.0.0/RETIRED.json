@@ -1,0 +1,90 @@
+{
+ "retired_at_utc": "2026-10-08T18:30:37.146241+00:00",
+ "registry_entry": {
+  "model_id": "pt_4_leukemia_mobilenetv3_small",
+  "model_number": 4,
+  "clinical_role": "ALL-like WBC triage signal",
+  "framework": "pytorch_torchvision",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+  "checkpoint_hash": "sha256:f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+  "checkpoint_size_bytes": 6203241,
+  "training_dataset": "C-NMC leukemia classification",
+  "training_dataset_path": "data/processed/leukemia_classification",
+  "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+  "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+  "classes": [
+   "all",
+   "hem"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "review_probability": 0.5,
+   "red_probability": 0.5,
+   "formula_gate_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.9006622516556292,
+   "macro_f1": 0.8834696712455625,
+   "loss": 0.26442398832124825,
+   "confusion_matrix": [
+    [
+     679,
+     39
+    ],
+    [
+     66,
+     273
+    ]
+   ],
+   "per_class": {
+    "all": {
+     "precision": 0.9114093959731544,
+     "recall": 0.9456824512534819,
+     "f1": 0.9282296650717703,
+     "support": 718
+    },
+    "hem": {
+     "precision": 0.875,
+     "recall": 0.8053097345132744,
+     "f1": 0.8387096774193548,
+     "support": 339
+    }
+   },
+   "best_validation_macro_f1": 0.8750613273782335,
+   "positive_class": "all",
+   "true_positive": 679,
+   "false_negative": 39,
+   "false_positive": 66,
+   "true_negative": 273,
+   "sensitivity": 0.9456824512534819,
+   "specificity": 0.8053097345132744,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation/leukemia_mobilenetv3/metrics.json",
+  "metrics_source_sha256": "d71b4a679fc4f8866b3af83238f1841a67154788536ac556ddb0fe679ed58f02",
+  "metadata_path": "models/checkpoints/4 leukemia_mobilenetv3/training_config.json",
+  "metadata_sha256": "5af3c3a080422cb9de2006abfebdebbee0652b95a7bfb3914b0cd9465eeb5717",
+  "training_date": "2026-07-13T16:42:52.162160+00:00",
+  "training_date_source": "evaluation.created_at_utc",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+  ],
+  "positive_class": "all"
+ },
+ "replaced_by": "models/checkpoints/candidates/4_blast_crops_v2/best.pt",
+ "reason": "Product owner's decision (RETRAINING_GATES.md, 2026-10-08): this model passed the amended gate (blasts 86.1 %, PBC 0.0 per 100, Zenodo 0.6 %); its Keras twin #12 missed 85 % by one cell; pair: blasts 87.2 %, PBC 0.17 per 100, Zenodo 1.2 %"
+}

@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "e506adcf9617a477c9cd479ad92a46931302252f6ef275e8c5f023587a9cd18c",
+ "registry_sha256": "e928d879b5989093d6cfe3a4b08c05c1593f989a7dd87693746b79c800fb0ea9",
  "models_total": 14,
  "roles": [
   {
@@ -395,8 +395,8 @@
   },
   {
    "key": "leukemia",
-   "label": "ALL-like сигнал",
-   "question": "Похож ли лейкоцит на бласт при остром лимфобластном лейкозе.",
+   "label": "Бласт-подобная клетка (ALL-like сигнал)",
+   "question": "Похожа ли клетка на бласт — незрелую клетку, которой в крови в норме нет (лимфобласт или миелобласт).",
    "not_this": "Не подтверждает и не исключает лейкоз у пациента.",
    "members": [
     {
@@ -405,48 +405,47 @@
      "stack": "PyTorch",
      "architecture": "MobileNetV3-Small",
      "framework": "pytorch_torchvision",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "all",
       "hem"
      ],
-     "dataset": "C-NMC leukemia classification",
-     "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+     "dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+     "checkpoint_sha256": "011a81ed55679da2112ea1a81909d8994196ac42dba5fce969f1d7485eeb8764",
      "checkpoint_mb": 6.2,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 0.9007,
-      "balanced_accuracy": null,
-      "macro_f1": 0.8835,
+      "accuracy": 0.9724,
+      "balanced_accuracy": 0.9174,
+      "macro_f1": 0.749,
       "confusion_matrix": [
        [
-        679,
-        39
+        74,
+        12
        ],
        [
-        66,
-        273
+        129,
+        4894
        ]
       ],
-      "n_test": 1057
+      "n_test": 5109
      },
      "limitations": [
-      "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+      "Class 'all' means a blast-like cell of any lineage (lymphoblast or myeloblast), not only C-NMC ALL cells.",
+      "Blasts come from one laboratory (KU-Optofil, 86 test blasts): sensitivity on other microscopes is not measured.",
+      "On unseen KU patients it flags 7.4 % of lymphocytes and 12.9 % of monocytes (about 3 false cells per 100 in KU proportions).",
+      "Input is the white-cell crop reduced to 64 px (resolution normalised)."
      ],
      "audit": [
       {
-       "id": "D01",
-       "text": "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."
-      },
-      {
        "id": "D05",
-       "text": "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 58–85 % клеток: здоровый мазок из 100 лейкоцитов почти всегда получает Red."
+       "text": "Исправлено в версии 2.0.0: версия 1.0.0 (C-NMC) давала ALL-подобный сигнал на 58–85 % здоровых клеток другой лаборатории, и здоровый мазок почти всегда получал Red. Новая обучена на вырезках как в продукте: бласты против всех остальных лейкоцитов. Версия 1.0.0 лежит в models/retired."
       }
      ],
      "external": [
-      "Незнакомые пациенты (C-NMC, предварительный тест, 27 пациентов, 1820 клеток): сбалансированная точность 0,679 (95 % по пациентам 0,58–0,74), AUC 0,789, чувствительность к ALL 0,940, специфичность 0,418.",
-      "Путь как в продукте (детектор → вырезка): бласты KU-Optofil отмечены в 90,7 %, здоровые клетки PBC — в 58–85 % по типам; здоровый мазок из 100 лейкоцитов: в среднем 68 ALL-подобных клеток, Red в 100,0 %."
+      "Вырезки как в продукте. Бласты новых пациентов KU-Optofil найдены в 86,1 % (n = 86); здоровый мазок PBC — 0,00 ложных клеток на 100; третья лаборатория (Zenodo) — 0,6 % лейкоцитов отмечено.",
+      "Пара №4 + №12, как в продукте (Red, если отметил любой стек): бласты 87,2 %, здоровый мазок PBC 0,17 ложных на 100, мазок с пропорциями KU 3,6 на 100, Zenodo 1,2 %."
      ],
      "clinical_validation": "не установлена"
     },
@@ -454,56 +453,59 @@
      "number": 12,
      "model_id": "keras_12_leukemia_densenet121",
      "stack": "Keras",
-     "architecture": "DenseNet-121",
+     "architecture": "MobileNetV3-Large (основа №13)",
      "framework": "tensorflow_keras",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "all",
       "hem"
      ],
-     "dataset": "C-NMC leukemia classification",
-     "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
-     "checkpoint_mb": 33.6,
+     "dataset": "KU-Optofil white cells cut by detector #0 (patient split; blasts against all other cells) + PBC cells outside the external sample as negatives",
+     "checkpoint_sha256": "9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60",
+     "checkpoint_mb": 32.5,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 0.7417,
-      "balanced_accuracy": 0.7531,
-      "macro_f1": 0.7262,
+      "accuracy": 0.982,
+      "balanced_accuracy": 0.9166,
+      "macro_f1": 0.8021,
       "confusion_matrix": [
        [
-        518,
-        200
+        73,
+        13
        ],
        [
-        73,
-        266
+        79,
+        4944
        ]
       ],
-      "n_test": 1057
+      "n_test": 5109
      },
      "limitations": [
-      "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+      "Did not pass the per-model gate: blasts 84.9 % against 85 %; released by the product owner's decision together with #4.",
+      "Class 'all' means a blast-like cell of any lineage, not only C-NMC ALL cells.",
+      "Resolution normalised inside the model (128 -> 64 -> 128 px); blasts from one laboratory only."
      ],
      "audit": [
       {
-       "id": "D01",
-       "text": "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."
+       "id": "D05",
+       "text": "Исправлено в версии 2.0.0: версия 1.0.0 давала ALL-подобный сигнал на 59–82 % здоровых клеток другой лаборатории. Версия 1.0.0 лежит в models/retired."
       },
       {
-       "id": "D05",
-       "text": "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 59–82 % клеток: здоровый мазок из 100 лейкоцитов почти всегда получает Red."
+       "id": "D07",
+       "text": "Выпущена решением владельца продукта: эта модель нашла 84,9 % бластов при пороге 85 % (не хватило одной клетки из 86). В паре с №4 бластов найдено 87,2 %."
       }
      ],
      "external": [
-      "Незнакомые пациенты (C-NMC, предварительный тест, 27 пациентов, 1820 клеток): сбалансированная точность 0,581 (95 % по пациентам 0,48–0,65), AUC 0,607, чувствительность к ALL 0,730, специфичность 0,432."
+      "Вырезки как в продукте. Бласты новых пациентов KU-Optofil найдены в 84,9 % (n = 86); здоровый мазок PBC — 0,17 ложных клеток на 100; третья лаборатория (Zenodo) — 0,6 % лейкоцитов отмечено.",
+      "Пара №4 + №12, как в продукте (Red, если отметил любой стек): бласты 87,2 %, здоровый мазок PBC 0,17 ложных на 100, мазок с пропорциями KU 3,6 на 100, Zenodo 1,2 %."
      ],
      "clinical_validation": "не установлена",
      "calibration": {
-      "ece": 0.0383,
-      "coverage": 0.9514,
-      "singleton_rate": 0.3819,
-      "n": 1057
+      "ece": 0.0113,
+      "coverage": 0.984,
+      "singleton_rate": 0.9041,
+      "n": 5109
      }
     }
    ]

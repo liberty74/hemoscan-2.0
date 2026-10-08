@@ -64,7 +64,7 @@ N_BINS = 10
 # expert_role in the Case Bundle -> evaluation run of the Keras brain.
 MODELS = [
     ("wbc_formula", "13_formula_crops_v2", "Лейкоцитарная формула", "клетка WBC"),
-    ("leukemia", "12_leukemia_densenet121", "ALL-like сигнал", "клетка WBC"),
+    ("leukemia", "12_blast_crops_v2", "ALL-like сигнал", "клетка WBC"),
     ("anemia", "11_anemia_keras", "Анемический паттерн", "патч мазка"),
     ("sickle", "9_sickle_mobilenetv3_large", "Серповидные эритроциты", "клетка RBC"),
     ("oval", "10_oval_elsafty_v2", "Овальные эритроциты", "клетка RBC"),

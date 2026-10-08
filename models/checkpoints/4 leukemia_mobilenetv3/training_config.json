@@ -1,15 +1,52 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\leukemia_classification",
-  "image_size": 128,
-  "epochs": 20,
-  "batch_size": 32,
-  "learning_rate": 0.0003,
-  "weight_decay": 0.0001,
-  "patience": 5,
-  "workers": 0,
-  "device": "cuda:0",
-  "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\leukemia_mobilenetv3",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\leukemia_mobilenetv3",
-  "overwrite": true
+  "task": "blast-like cell (any lineage) against every other white cell, product-path crops",
+  "architecture": "mobilenet_v3_small",
+  "class_names_trained": [
+    "blast",
+    "other"
+  ],
+  "class_names_released": [
+    "all",
+    "hem"
+  ],
+  "class_meaning": {
+    "all": "blast-like cell (lymphoblast or myeloblast)",
+    "hem": "any other white cell"
+  },
+  "class_folders": {
+    "blast": [
+      "Blast"
+    ],
+    "other": [
+      "Basophil",
+      "Eosinophil",
+      "Erythroblast",
+      "ImmatureGranulocyte",
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil",
+      "ReactiveLymphocyte"
+    ]
+  },
+  "image_size": 64,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augment": "strong",
+  "epochs": 12,
+  "selection": "last",
+  "initialised_from": "imagenet",
+  "data": "data/processed/wbc_crops/ku (KU-Optofil, CC BY 4.0, patient split) + data/processed/wbc_crops/pbc/dev (PBC cells outside the external sample, negatives only)",
+  "dataset_manifest": "reports/dataset_manifests/wbc_crops.json",
+  "command": "python scripts/train_cell_classifier.py --data data/processed/wbc_crops/ku --extra-train data/processed/wbc_crops/pbc/dev --out models/checkpoints/candidates/4_blast_crops_v2 --group blast=Blast --rest other --augment strong --image-size 64 --epochs 12",
+  "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md: passed the amended gate; released together with #12 by the product owner's decision"
 }

@@ -381,6 +381,10 @@ def build_model_entry(
     }
     if positive_class:
         entry["positive_class"] = str(positive_class)
+    # Set when a slot was retrained and swapped (scripts/swap_registered_model.py).
+    for optional in ("architecture", "release_gate", "replaces"):
+        if optional in spec:
+            entry[optional] = spec[optional]
     return entry, artifact_mtime_utc(artifact_path)
 
 

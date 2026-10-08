@@ -212,21 +212,21 @@
       "unit": "клетка WBC",
       "model_number": 12,
       "model_id": "keras_12_leukemia_densenet121",
-      "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
-      "predictions_sha256": "b1da7461d29254e6b548065cc05dba2a4800cdb339bdeb18fde36e21c702f46f",
+      "checkpoint_sha256": "9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60",
+      "predictions_sha256": "de452071c0d26795857761c6c9e9bd32693a865b0b6783e4f381775adff2f7a0",
       "classes": [
         "all",
         "hem"
       ],
-      "n_total": 1057,
-      "accuracy": 0.7417,
+      "n_total": 5109,
+      "accuracy": 0.982,
       "reliability": {
-        "n": 529,
-        "accuracy": 0.7429,
-        "ece": 0.0383,
-        "mce": 0.0622,
-        "brier": 0.3535,
-        "nll": 0.5277,
+        "n": 2555,
+        "accuracy": 0.98,
+        "ece": 0.0113,
+        "mce": 0.1537,
+        "brier": 0.0351,
+        "nll": 0.0738,
         "bins": [
           {
             "lower": 0.0,
@@ -266,103 +266,103 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 95,
-            "mean_confidence": 0.5504,
-            "accuracy": 0.5895
+            "count": 31,
+            "mean_confidence": 0.5551,
+            "accuracy": 0.6452
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 85,
-            "mean_confidence": 0.6448,
-            "accuracy": 0.6235
+            "count": 38,
+            "mean_confidence": 0.6495,
+            "accuracy": 0.7105
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 109,
-            "mean_confidence": 0.7529,
-            "accuracy": 0.7156
+            "count": 66,
+            "mean_confidence": 0.7554,
+            "accuracy": 0.9091
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "count": 118,
-            "mean_confidence": 0.8503,
-            "accuracy": 0.7881
+            "count": 113,
+            "mean_confidence": 0.8537,
+            "accuracy": 0.9381
           },
           {
             "lower": 0.9,
             "upper": 1.0,
-            "count": 122,
-            "mean_confidence": 0.9537,
-            "accuracy": 0.9262
+            "count": 2307,
+            "mean_confidence": 0.9948,
+            "accuracy": 0.9931
           }
         ]
       },
       "temperature": {
-        "value": 1.3361,
-        "ece_after": 0.0428,
-        "nll_after": 0.5231,
+        "value": 0.9895,
+        "ece_after": 0.0111,
+        "nll_after": 0.0739,
         "note": "Измерено, но не применяется к выходам в продукте."
       },
       "conformal": {
         "0.05": {
           "alpha": 0.05,
           "qhat": {
-            "all": 0.8529863804578781,
-            "hem": 0.8261596411466599
+            "all": 0.920179046690464,
+            "hem": 0.21704834699630737
           },
-          "n_calibration": 528,
+          "n_calibration": 2554,
           "n_calibration_per_class": {
-            "all": 354,
-            "hem": 174
+            "all": 44,
+            "hem": 2510
           },
           "pooled_classes": [],
-          "n_evaluation": 529,
-          "coverage": 0.9679,
-          "mean_set_size": 1.6181,
-          "singleton_rate": 0.3819,
+          "n_evaluation": 2555,
+          "coverage": 0.9812,
+          "mean_set_size": 1.0959,
+          "singleton_rate": 0.9041,
           "class_coverage": {
-            "all": 0.9725,
-            "hem": 0.9576
+            "all": 0.881,
+            "hem": 0.9829
           },
           "set_size_counts": {
-            "1": 202,
-            "2": 327
+            "1": 2310,
+            "2": 245
           },
-          "repeated_split_coverage_mean": 0.9514,
-          "repeated_split_coverage_p05": 0.9319,
-          "repeated_split_worst_class_mean": 0.9408,
+          "repeated_split_coverage_mean": 0.984,
+          "repeated_split_coverage_p05": 0.9812,
+          "repeated_split_worst_class_mean": 0.9546,
           "repeated_splits": 200
         },
         "0.10": {
           "alpha": 0.1,
           "qhat": {
-            "all": 0.770588681101799,
-            "hem": 0.7262374460697174
+            "all": 0.749673992395401,
+            "hem": 0.09318315982818604
           },
-          "n_calibration": 528,
+          "n_calibration": 2554,
           "n_calibration_per_class": {
-            "all": 354,
-            "hem": 174
+            "all": 44,
+            "hem": 2510
           },
           "pooled_classes": [],
-          "n_evaluation": 529,
-          "coverage": 0.9017,
-          "mean_set_size": 1.4178,
-          "singleton_rate": 0.5822,
+          "n_evaluation": 2555,
+          "coverage": 0.9812,
+          "mean_set_size": 1.0282,
+          "singleton_rate": 0.9718,
           "class_coverage": {
-            "all": 0.9121,
-            "hem": 0.8788
+            "all": 0.881,
+            "hem": 0.9829
           },
           "set_size_counts": {
-            "1": 308,
-            "2": 221
+            "1": 2483,
+            "2": 72
           },
-          "repeated_split_coverage_mean": 0.9009,
-          "repeated_split_coverage_p05": 0.8733,
-          "repeated_split_worst_class_mean": 0.8845,
+          "repeated_split_coverage_mean": 0.9831,
+          "repeated_split_coverage_p05": 0.9804,
+          "repeated_split_worst_class_mean": 0.9067,
           "repeated_splits": 200
         }
       }

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 12,
+  "run_name": "12_leukemia_densenet121",
+  "architecture": {
+    "architecture": "densenet121",
+    "initial_weights": "imagenet",
+    "trainable_policy": "last 24 backbone layers eligible; BatchNormalization frozen",
+    "backbone_layer_count": 428,
+    "trainable_parameter_count": 481282,
+    "non_trainable_parameter_count": 6558272,
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "Rescaling(1/255)+ImageNet RGB mean/std"
+    }
+  },
+  "class_names": [
+    "all",
+    "hem"
+  ],
+  "class_to_index": {
+    "all": 0,
+    "hem": 1
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\leukemia_classification",
+  "dataset_manifest": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\leukemia_classification\\dataset_manifest.json",
+  "dataset_manifest_sha256": "0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+  "split_class_counts": {
+    "train": {
+      "all": 5744,
+      "hem": 2701
+    },
+    "val": {
+      "all": 718,
+      "hem": 337
+    },
+    "test": {
+      "all": 718,
+      "hem": 339
+    }
+  },
+  "training_class_weights": {
+    "all": 0.7351149025069638,
+    "hem": 1.5633098852276934
+  },
+  "runtime": {
+    "tensorflow_version": "2.19.1",
+    "keras_version": "3.15.0",
+    "physical_gpus": [],
+    "selected_gpu": null,
+    "mixed_precision_policy": "float32",
+    "deterministic_ops": true
+  },
+  "training": {
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "best_epoch_by_val_loss": 19,
+    "batch_size": 16,
+    "learning_rate": 7e-05,
+    "patience": 5,
+    "fine_tune_layers": 24,
+    "dropout": 0.4,
+    "seed": 42,
+    "cache_mode": "disk",
+    "cache_references": {
+      "train": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\12_leukemia_densenet121\\train_711ef9dd313ff860.cache",
+      "val": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\12_leukemia_densenet121\\val_672c6a888df6d330.cache",
+      "test": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\12_leukemia_densenet121\\test_ed4f977971ffd649.cache"
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\12_leukemia_densenet121\\best.keras",
+    "sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+    "selection_metric": "val_loss",
+    "selection_mode": "min"
+  },
+  "test": {
+    "keras_evaluate": {
+      "accuracy": 0.7417218685150146,
+      "loss": 0.5399810671806335
+    },
+    "classification": {
+      "accuracy": 0.7417218543046358,
+      "balanced_accuracy": 0.7530546174641128,
+      "macro_precision": 0.7236479960494688,
+      "macro_recall": 0.7530546174641128,
+      "macro_f1": 0.7261567077423855,
+      "per_class": {
+        "all": {
+          "precision": 0.8764805414551607,
+          "recall": 0.7214484679665738,
+          "f1": 0.7914438502673797,
+          "support": 718
+        },
+        "hem": {
+          "precision": 0.5708154506437768,
+          "recall": 0.7846607669616519,
+          "f1": 0.6608695652173913,
+          "support": 339
+        }
+      },
+      "confusion_matrix": [
+        [
+          518,
+          200
+        ],
+        [
+          73,
+          266
+        ]
+      ]
+    }
+  },
+  "clinical_note": "Research-only C-NMC classifier. Output index 0 is P(ALL-like) and index 1 is P(hem); neither output confirms or excludes leukemia."
+}

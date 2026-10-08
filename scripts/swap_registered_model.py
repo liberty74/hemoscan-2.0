@@ -96,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limitation", action="append", default=[])
     ap.add_argument("--rename-class", action="append", default=[], metavar="FROM=TO")
     ap.add_argument("--input-size", type=int)
+    ap.add_argument("--architecture", help="when it differs from what the model_id says (e.g. a new backbone in an old slot)")
     args = ap.parse_args(argv)
 
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
@@ -137,7 +138,10 @@ def main(argv: list[str] | None = None) -> int:
         "dataset_manifest_path": rel(manifest),
         "limitations": args.limitation or spec.get("limitations", []),
         "release_gate": args.gate,
+        "replaces": {"version": entry["version"], "retired_copy": rel(retired)},
     })
+    if args.architecture:
+        spec["architecture"] = args.architecture
     if args.clinical_role:
         spec["clinical_role"] = args.clinical_role
     if args.input_size:
@@ -166,8 +170,10 @@ def main(argv: list[str] | None = None) -> int:
         "training_date_source": "evaluation.created_at_utc",
         "limitations": spec["limitations"],
         "release_gate": args.gate,
-        "replaces": {"version": entry["version"], "retired_copy": rel(retired)},
+        "replaces": spec["replaces"],
     })
+    if args.architecture:
+        entry["architecture"] = args.architecture
     SOURCES.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     registry["source_catalog_sha256"] = sha256_file(SOURCES)
     registry["inventory_as_of_utc"] = max(registry.get("inventory_as_of_utc", ""), entry["training_date"])

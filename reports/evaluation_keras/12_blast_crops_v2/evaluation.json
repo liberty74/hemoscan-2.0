@@ -1,0 +1,14 @@
+{
+ "model_number": 12,
+ "class_names": [
+  "all",
+  "hem"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
+  "sha256": "9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60"
+ },
+ "created_at_utc": "2026-10-08T18:33:03.371765+00:00",
+ "test_pictures": 5109,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

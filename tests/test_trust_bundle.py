@@ -49,11 +49,21 @@ def test_only_completed_keras_assessments_get_a_set():
     assert [s["role"] for s in rbc] == ["sickle", "oval"]
 
 
+def _ambiguous_all_probability() -> float:
+    """A P(all) the current calibration puts in both classes' sets (the band
+    moves when the model is retrained, so the test asks the calibration)."""
+    for k in range(1, 1000):
+        p = k / 1000
+        if len(conformal_set(CAL, "leukemia", {"all": p, "hem": 1 - p}, ALPHA)["labels"]) == 2:
+            return p
+    pytest.fail("the leukemia calibration has no ambiguous band")
+
+
 def test_summary_counts_cells_and_anemia_patches():
     bundle = {
         "cells_analysis": [
-            # 0.69 / 0.31 is inside both leukemia thresholds -> {all, hem}
-            {"expert_assessments": [_assessment("keras_brain", "leukemia", {"all": 0.69})]},
+            # a probability inside both leukemia thresholds -> {all, hem}
+            {"expert_assessments": [_assessment("keras_brain", "leukemia", {"all": _ambiguous_all_probability()})]},
             # a confident call
             {"expert_assessments": [_assessment("keras_brain", "leukemia", {"all": 0.999})]},
             {"expert_assessments": [_assessment("pytorch_brain", "leukemia", {"all": 0.5})]},
