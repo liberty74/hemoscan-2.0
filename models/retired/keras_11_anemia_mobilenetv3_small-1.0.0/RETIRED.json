@@ -1,0 +1,89 @@
+{
+ "retired_at_utc": "2026-10-08T19:43:28.168900+00:00",
+ "registry_entry": {
+  "model_id": "keras_11_anemia_mobilenetv3_small",
+  "model_number": 11,
+  "clinical_role": "Twin Brain anemic image-pattern signal",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/11_anemia_keras/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+  "checkpoint_hash": "sha256:f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+  "checkpoint_size_bytes": 6692084,
+  "training_dataset": "AneRBC-II RGB Segmented",
+  "training_dataset_path": "data/processed/anemia_classification",
+  "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+  "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+  "classes": [
+   "Anemic",
+   "Healthy"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "anemic_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.6825,
+   "balanced_accuracy": 0.6825,
+   "macro_precision": 0.6938196032155763,
+   "macro_recall": 0.6825,
+   "macro_f1": 0.677795591888511,
+   "confusion_matrix": [
+    [
+     337,
+     263
+    ],
+    [
+     118,
+     482
+    ]
+   ],
+   "per_class": {
+    "Anemic": {
+     "precision": 0.7406593406593407,
+     "recall": 0.5616666666666666,
+     "f1": 0.6388625592417062,
+     "support": 600
+    },
+    "Healthy": {
+     "precision": 0.6469798657718121,
+     "recall": 0.8033333333333333,
+     "f1": 0.7167286245353159,
+     "support": 600
+    }
+   },
+   "positive_class": "Anemic",
+   "true_positive": 337,
+   "false_negative": 263,
+   "false_positive": 118,
+   "true_negative": 482,
+   "sensitivity": 0.5616666666666666,
+   "specificity": 0.8033333333333333,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/11_anemia_keras/evaluation.json",
+  "metrics_source_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
+  "metadata_path": "models/checkpoints_keras/11_anemia_keras/metadata.json",
+  "metadata_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
+  "training_date": "2026-07-14T14:28:16.854129+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain image-pattern member; does not diagnose anaemia."
+  ],
+  "positive_class": "Anemic"
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/11_anemia_tiles/best.keras",
+ "reason": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.945 (0.911-0.972) vs 0.739; tile balanced accuracy 0.818 vs 0.598 for v1.0.0"
+}

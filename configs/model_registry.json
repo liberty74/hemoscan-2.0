@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-08T18:31:30.369830+00:00",
+  "inventory_as_of_utc": "2026-10-08T19:43:07.368272+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "3269ffea3ab92392fdfabad76be8d70a613fa243e663b42508faaaf121895b44",
+  "source_catalog_sha256": "7fe7dcffba4e36d53f5e431a50094c438b0fed141926dbc70313a91e883e2477",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -880,17 +880,17 @@
       "stack": "keras",
       "brain_id": "keras_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints_keras/11_anemia_keras/best.keras",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
-      "checkpoint_hash": "sha256:f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
-      "checkpoint_size_bytes": 6692084,
-      "training_dataset": "AneRBC-II RGB Segmented",
-      "training_dataset_path": "data/processed/anemia_classification",
-      "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
-      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "checkpoint_sha256": "19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4",
+      "checkpoint_hash": "sha256:19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4",
+      "checkpoint_size_bytes": 10348574,
+      "training_dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+      "training_dataset_path": "data/processed/anemia_tiles",
+      "dataset_version": "manifest-sha256:238d3da7b45ffbcf93a07f5863ca96f83214b02d67be7cb4d26af144ae19bb1e",
+      "dataset_manifest_path": "reports/dataset_manifests/anemia_tiles.json",
+      "dataset_manifest_sha256": "238d3da7b45ffbcf93a07f5863ca96f83214b02d67be7cb4d26af144ae19bb1e",
       "classes": [
         "Anemic",
         "Healthy"
@@ -904,57 +904,62 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.6825,
-        "balanced_accuracy": 0.6825,
-        "macro_precision": 0.6938196032155763,
-        "macro_recall": 0.6825,
-        "macro_f1": 0.677795591888511,
+        "accuracy": 0.818,
+        "balanced_accuracy": 0.818,
+        "macro_f1": 0.8167,
         "confusion_matrix": [
           [
-            337,
-            263
+            1101,
+            399
           ],
           [
-            118,
-            482
+            147,
+            1353
           ]
         ],
-        "per_class": {
-          "Anemic": {
-            "precision": 0.7406593406593407,
-            "recall": 0.5616666666666666,
-            "f1": 0.6388625592417062,
-            "support": 600
+        "per_class": [
+          {
+            "precision": 0.8822,
+            "recall": 0.734,
+            "f1": 0.8013,
+            "support": 1500
           },
-          "Healthy": {
-            "precision": 0.6469798657718121,
-            "recall": 0.8033333333333333,
-            "f1": 0.7167286245353159,
-            "support": 600
+          {
+            "precision": 0.7723,
+            "recall": 0.902,
+            "f1": 0.8321,
+            "support": 1500
           }
-        },
+        ],
         "positive_class": "Anemic",
-        "true_positive": 337,
-        "false_negative": 263,
-        "false_positive": 118,
-        "true_negative": 482,
-        "sensitivity": 0.5616666666666666,
-        "specificity": 0.8033333333333333,
+        "true_positive": 1101,
+        "false_negative": 399,
+        "false_positive": 147,
+        "true_negative": 1353,
+        "sensitivity": 0.734,
+        "specificity": 0.902,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation_keras/11_anemia_keras/evaluation.json",
-      "metrics_source_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
+      "metrics_source_path": "reports/registry_evaluations/keras_11_anemia_tiles.json",
+      "metrics_source_sha256": "ade5d8ad95b9628a0bd3b4eec8f1cbef110767b86084e714bc23d40c733872e9",
       "metadata_path": "models/checkpoints_keras/11_anemia_keras/metadata.json",
-      "metadata_sha256": "df93cef2d8321c4c2e060f756c1aad55df13686ef61370133d29ee7e004c5d4a",
-      "training_date": "2026-07-14T14:28:16.854129+00:00",
-      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "metadata_sha256": "3be3d198b3a83202e92aacb5330953af91e1998853c64d15c3fcc150f96eb23e",
+      "training_date": "2026-10-08T19:43:07.368272+00:00",
+      "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Twin Brain image-pattern member; does not diagnose anaemia."
+        "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin only -0.14 (Hb itself separates the AneRBC labels with AUC 0.61).",
+        "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+        "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
       ],
-      "positive_class": "Anemic"
+      "positive_class": "Anemic",
+      "release_gate": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.945 (0.911-0.972) vs 0.739; tile balanced accuracy 0.818 vs 0.598 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_11_anemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "keras_12_leukemia_densenet121",
@@ -1268,5 +1273,5 @@
       ]
     }
   ],
-  "registry_sha256": "626aa881f13eaee50ae3e8f85a5ce90ad4232940a6ebb978a68ab119be399908"
+  "registry_sha256": "614ed2d76136a4e4ca78d55aeb6d224d9dad1afdbfbec68366d0c31feaea47e2"
 }

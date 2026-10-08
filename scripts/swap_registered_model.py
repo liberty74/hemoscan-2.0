@@ -107,6 +107,13 @@ def main(argv: list[str] | None = None) -> int:
     target_meta = ROOT / spec["metadata_path"]
     mapping = dict(item.split("=", 1) for item in args.rename_class)
 
+    # Check every input before any file is touched: a failure after the copy
+    # would leave the slot and the registry disagreeing.
+    for required in (args.checkpoint, args.metadata, args.evaluation, args.dataset_manifest):
+        if not required.is_file():
+            raise SystemExit(f"missing input: {required}")
+    select_metrics({**spec, "evaluation_path": rel(args.evaluation.resolve())}, evaluation_path=args.evaluation.resolve())
+
     retired = ROOT / "models" / "retired" / f"{spec['model_id']}-{spec['version']}"
     if retired.exists():
         raise SystemExit(f"{rel(retired)} already exists: this slot was already swapped from that version")

@@ -1,0 +1,58 @@
+{
+ "created_at_utc": "2026-10-08T19:40:33.485429+00:00",
+ "models": {
+  "#3 PyTorch": "models/checkpoints/3anemia_mobilenetv3/best.pt",
+  "#11 Keras": "models/checkpoints_keras/11_anemia_keras/best.keras",
+  "кандидат 11_anemia_tiles": "models/checkpoints_keras/candidates/11_anemia_tiles/best.keras"
+ },
+ "results": {
+  "#3 PyTorch": {
+   "tiles": 3000,
+   "people": 150,
+   "tile_balanced_accuracy": 0.5463,
+   "person_auc": 0.6585,
+   "person_auc_ci95": [
+    0.5773,
+    0.7375
+   ],
+   "spearman_with_hgb": 0.0289,
+   "spearman_ci95": [
+    -0.1326,
+    0.1936
+   ],
+   "person_balanced_accuracy_at_0_5": 0.5333
+  },
+  "#11 Keras": {
+   "tiles": 3000,
+   "people": 150,
+   "tile_balanced_accuracy": 0.5983,
+   "person_auc": 0.7385,
+   "person_auc_ci95": [
+    0.6537,
+    0.8152
+   ],
+   "spearman_with_hgb": -0.2115,
+   "spearman_ci95": [
+    -0.3369,
+    -0.0689
+   ],
+   "person_balanced_accuracy_at_0_5": 0.6333
+  },
+  "кандидат 11_anemia_tiles": {
+   "tiles": 3000,
+   "people": 150,
+   "tile_balanced_accuracy": 0.818,
+   "person_auc": 0.9454,
+   "person_auc_ci95": [
+    0.9108,
+    0.9721
+   ],
+   "spearman_with_hgb": -0.1434,
+   "spearman_ci95": [
+    -0.3015,
+    0.0122
+   ],
+   "person_balanced_accuracy_at_0_5": 0.8333
+  }
+ }
+}

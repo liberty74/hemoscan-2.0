@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     paths, y = [], []
     for index, members in enumerate(layout.values()):
         for folder in members:
-            files = sorted((args.test / folder).glob("*.jpg"))
+            files = sorted(p for p in (args.test / folder).iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
             paths += files
             y += [index] * len(files)
     names, probs = predict(args.kind, args.checkpoint.resolve(), paths)

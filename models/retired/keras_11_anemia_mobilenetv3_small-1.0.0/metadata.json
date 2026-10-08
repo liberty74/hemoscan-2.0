@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 11,
+  "run_name": "11_anemia_keras",
+  "architecture": {
+    "architecture": "mobilenet_v3_small",
+    "initial_weights": "imagenet",
+    "trainable_policy": "last 18 backbone layers eligible; BatchNormalization frozen",
+    "backbone_layer_count": 158,
+    "trainable_parameter_count": 292754,
+    "non_trainable_parameter_count": 647520,
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_small include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "Anemic",
+    "Healthy"
+  ],
+  "class_to_index": {
+    "Anemic": 0,
+    "Healthy": 1
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "binary_crossentropy",
+    "label_encoding": "one_hot"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\anemia_classification",
+  "dataset_manifest": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\anemia_classification\\dataset_manifest.json",
+  "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+  "split_class_counts": {
+    "train": {
+      "Anemic": 4800,
+      "Healthy": 4800
+    },
+    "val": {
+      "Anemic": 600,
+      "Healthy": 600
+    },
+    "test": {
+      "Anemic": 600,
+      "Healthy": 600
+    }
+  },
+  "training_class_weights": {
+    "Anemic": 1.0,
+    "Healthy": 1.0
+  },
+  "runtime": {
+    "tensorflow_version": "2.19.0",
+    "keras_version": "3.15.0",
+    "physical_gpus": [],
+    "selected_gpu": null,
+    "mixed_precision_policy": "float32",
+    "deterministic_ops": true
+  },
+  "training": {
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "best_epoch_by_val_loss": 20,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "patience": 5,
+    "fine_tune_layers": 18,
+    "dropout": 0.3,
+    "seed": 42,
+    "cache_mode": "disk",
+    "cache_references": {
+      "train": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\11_anemia_keras\\train_5fe150526c07cffe.cache",
+      "val": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\11_anemia_keras\\val_48896b00eecd221c.cache",
+      "test": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\11_anemia_keras\\test_f7be2fa70b3118f5.cache"
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\11_anemia_keras\\best.keras",
+    "sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+    "selection_metric": "val_loss",
+    "selection_mode": "min"
+  },
+  "test": {
+    "keras_evaluate": {
+      "accuracy": 0.6825000047683716,
+      "loss": 0.5730699300765991
+    },
+    "classification": {
+      "accuracy": 0.6825,
+      "balanced_accuracy": 0.6825,
+      "macro_precision": 0.6938196032155763,
+      "macro_recall": 0.6825,
+      "macro_f1": 0.677795591888511,
+      "per_class": {
+        "Anemic": {
+          "precision": 0.7406593406593407,
+          "recall": 0.5616666666666666,
+          "f1": 0.6388625592417062,
+          "support": 600
+        },
+        "Healthy": {
+          "precision": 0.6469798657718121,
+          "recall": 0.8033333333333333,
+          "f1": 0.7167286245353159,
+          "support": 600
+        }
+      },
+      "confusion_matrix": [
+        [
+          337,
+          263
+        ],
+        [
+          118,
+          482
+        ]
+      ]
+    }
+  },
+  "clinical_note": "Research-only binary AneRBC patch classifier. Output index 0 is Anemic and index 1 is Healthy; morphology alone does not establish a clinical anemia diagnosis or severity."
+}

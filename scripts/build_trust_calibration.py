@@ -65,7 +65,7 @@ N_BINS = 10
 MODELS = [
     ("wbc_formula", "13_formula_crops_v2", "Лейкоцитарная формула", "клетка WBC"),
     ("leukemia", "12_blast_crops_v2", "ALL-like сигнал", "клетка WBC"),
-    ("anemia", "11_anemia_keras", "Анемический паттерн", "патч мазка"),
+    ("anemia", "11_anemia_tiles_v2", "Анемический паттерн", "патч мазка"),
     ("sickle", "9_sickle_mobilenetv3_large", "Серповидные эритроциты", "клетка RBC"),
     ("oval", "10_oval_elsafty_v2", "Овальные эритроциты", "клетка RBC"),
 ]

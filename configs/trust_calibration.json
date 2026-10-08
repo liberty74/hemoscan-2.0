@@ -372,21 +372,21 @@
       "unit": "патч мазка",
       "model_number": 11,
       "model_id": "keras_11_anemia_mobilenetv3_small",
-      "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
-      "predictions_sha256": "7b23d69ac16e68d18af3ec57d1804008120814bb980c17a03e41205163db7e21",
+      "checkpoint_sha256": "19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4",
+      "predictions_sha256": "167cc65931cb4d48a214129de77393a3abe0ce40f7e6b27a3a32748cb9f7c61a",
       "classes": [
         "Anemic",
         "Healthy"
       ],
-      "n_total": 1200,
-      "accuracy": 0.6825,
+      "n_total": 3000,
+      "accuracy": 0.818,
       "reliability": {
-        "n": 600,
-        "accuracy": 0.6783,
-        "ece": 0.1076,
-        "mce": 0.161,
-        "brier": 0.4331,
-        "nll": 0.6433,
+        "n": 1500,
+        "accuracy": 0.8147,
+        "ece": 0.0243,
+        "mce": 0.0723,
+        "brier": 0.238,
+        "nll": 0.3644,
         "bins": [
           {
             "lower": 0.0,
@@ -426,103 +426,103 @@
           {
             "lower": 0.5,
             "upper": 0.6,
-            "count": 88,
-            "mean_confidence": 0.5446,
-            "accuracy": 0.5227
+            "count": 274,
+            "mean_confidence": 0.5504,
+            "accuracy": 0.5036
           },
           {
             "lower": 0.6,
             "upper": 0.7,
-            "count": 79,
-            "mean_confidence": 0.6564,
-            "accuracy": 0.557
+            "count": 201,
+            "mean_confidence": 0.6484,
+            "accuracy": 0.6667
           },
           {
             "lower": 0.7,
             "upper": 0.8,
-            "count": 130,
-            "mean_confidence": 0.7533,
-            "accuracy": 0.5923
+            "count": 133,
+            "mean_confidence": 0.7472,
+            "accuracy": 0.8195
           },
           {
             "lower": 0.8,
             "upper": 0.9,
-            "count": 143,
-            "mean_confidence": 0.8462,
-            "accuracy": 0.7133
+            "count": 168,
+            "mean_confidence": 0.8551,
+            "accuracy": 0.8393
           },
           {
             "lower": 0.9,
             "upper": 1.0,
-            "count": 160,
-            "mean_confidence": 0.9555,
-            "accuracy": 0.8625
+            "count": 724,
+            "mean_confidence": 0.9774,
+            "accuracy": 0.9669
           }
         ]
       },
       "temperature": {
-        "value": 1.7684,
-        "ece_after": 0.0224,
-        "nll_after": 0.5898,
+        "value": 1.0693,
+        "ece_after": 0.0237,
+        "nll_after": 0.3642,
         "note": "Измерено, но не применяется к выходам в продукте."
       },
       "conformal": {
         "0.05": {
           "alpha": 0.05,
           "qhat": {
-            "Anemic": 0.9034208133816719,
-            "Healthy": 0.7807608395814896
+            "Anemic": 0.8335749804973602,
+            "Healthy": 0.6184001266956329
           },
-          "n_calibration": 600,
+          "n_calibration": 1500,
           "n_calibration_per_class": {
-            "Anemic": 291,
-            "Healthy": 309
+            "Anemic": 732,
+            "Healthy": 768
           },
           "pooled_classes": [],
-          "n_evaluation": 600,
-          "coverage": 0.9567,
-          "mean_set_size": 1.6383,
-          "singleton_rate": 0.3617,
+          "n_evaluation": 1500,
+          "coverage": 0.962,
+          "mean_set_size": 1.3713,
+          "singleton_rate": 0.6287,
           "class_coverage": {
-            "Anemic": 0.945,
-            "Healthy": 0.9691
+            "Anemic": 0.9453,
+            "Healthy": 0.9795
           },
           "set_size_counts": {
-            "1": 217,
-            "2": 383
+            "1": 943,
+            "2": 557
           },
-          "repeated_split_coverage_mean": 0.9512,
-          "repeated_split_coverage_p05": 0.9317,
-          "repeated_split_worst_class_mean": 0.9415,
+          "repeated_split_coverage_mean": 0.9516,
+          "repeated_split_coverage_p05": 0.9373,
+          "repeated_split_worst_class_mean": 0.9459,
           "repeated_splits": 200
         },
         "0.10": {
           "alpha": 0.1,
           "qhat": {
-            "Anemic": 0.8356416374444962,
-            "Healthy": 0.631485253572464
+            "Anemic": 0.6659043431282043,
+            "Healthy": 0.5221534073352814
           },
-          "n_calibration": 600,
+          "n_calibration": 1500,
           "n_calibration_per_class": {
-            "Anemic": 291,
-            "Healthy": 309
+            "Anemic": 732,
+            "Healthy": 768
           },
           "pooled_classes": [],
-          "n_evaluation": 600,
-          "coverage": 0.8883,
-          "mean_set_size": 1.4667,
-          "singleton_rate": 0.5333,
+          "n_evaluation": 1500,
+          "coverage": 0.9107,
+          "mean_set_size": 1.2033,
+          "singleton_rate": 0.7967,
           "class_coverage": {
-            "Anemic": 0.8706,
-            "Healthy": 0.9072
+            "Anemic": 0.8906,
+            "Healthy": 0.9317
           },
           "set_size_counts": {
-            "1": 320,
-            "2": 280
+            "1": 1195,
+            "2": 305
           },
-          "repeated_split_coverage_mean": 0.9012,
-          "repeated_split_coverage_p05": 0.8733,
-          "repeated_split_worst_class_mean": 0.8879,
+          "repeated_split_coverage_mean": 0.9036,
+          "repeated_split_coverage_p05": 0.8887,
+          "repeated_split_worst_class_mean": 0.896,
           "repeated_splits": 200
         }
       }

@@ -373,15 +373,15 @@
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/11_anemia_keras/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/11_anemia_keras/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/11_anemia_keras/evaluation.json",
+      "evaluation_path": "reports/registry_evaluations/keras_11_anemia_tiles.json",
       "metrics_selector": "keras_classification",
-      "training_dataset": "AneRBC-II RGB Segmented",
-      "training_dataset_path": "data/processed/anemia_classification",
-      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+      "training_dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+      "training_dataset_path": "data/processed/anemia_tiles",
+      "dataset_manifest_path": "reports/dataset_manifests/anemia_tiles.json",
       "classes": [
         "Anemic",
         "Healthy"
@@ -396,8 +396,15 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain image-pattern member; does not diagnose anaemia."
-      ]
+        "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin only -0.14 (Hb itself separates the AneRBC labels with AUC 0.61).",
+        "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+        "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
+      ],
+      "release_gate": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.945 (0.911-0.972) vs 0.739; tile balanced accuracy 0.818 vs 0.598 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_11_anemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "keras_12_leukemia_densenet121",

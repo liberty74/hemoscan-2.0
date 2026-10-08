@@ -1,0 +1,14 @@
+{
+ "model_number": 11,
+ "class_names": [
+  "Anemic",
+  "Healthy"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints_keras/candidates/11_anemia_tiles/best.keras",
+  "sha256": "19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4"
+ },
+ "created_at_utc": "2026-10-08T19:43:07.407418+00:00",
+ "test_pictures": 3000,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

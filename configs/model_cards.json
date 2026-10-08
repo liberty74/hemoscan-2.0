@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "626aa881f13eaee50ae3e8f85a5ce90ad4232940a6ebb978a68ab119be399908",
+ "registry_sha256": "614ed2d76136a4e4ca78d55aeb6d224d9dad1afdbfbec68366d0c31feaea47e2",
  "models_total": 14,
  "roles": [
   {
@@ -347,34 +347,36 @@
      "stack": "Keras",
      "architecture": "MobileNetV3-Small",
      "framework": "tensorflow_keras",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "Anemic",
       "Healthy"
      ],
-     "dataset": "AneRBC-II RGB Segmented",
-     "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
-     "checkpoint_mb": 6.7,
+     "dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+     "checkpoint_sha256": "19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4",
+     "checkpoint_mb": 10.3,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 0.6825,
-      "balanced_accuracy": 0.6825,
-      "macro_f1": 0.6778,
+      "accuracy": 0.818,
+      "balanced_accuracy": 0.818,
+      "macro_f1": 0.8167,
       "confusion_matrix": [
        [
-        337,
-        263
+        1101,
+        399
        ],
        [
-        118,
-        482
+        147,
+        1353
        ]
       ],
-      "n_test": 1200
+      "n_test": 3000
      },
      "limitations": [
-      "Twin Brain image-pattern member; does not diagnose anaemia."
+      "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin only -0.14 (Hb itself separates the AneRBC labels with AUC 0.61).",
+      "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+      "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
      ],
      "audit": [
       {
@@ -385,10 +387,10 @@
      "external": [],
      "clinical_validation": "не установлена",
      "calibration": {
-      "ece": 0.1076,
-      "coverage": 0.9512,
-      "singleton_rate": 0.3617,
-      "n": 1200
+      "ece": 0.0243,
+      "coverage": 0.9516,
+      "singleton_rate": 0.6287,
+      "n": 3000
      }
     }
    ]
