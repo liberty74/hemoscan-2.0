@@ -1,0 +1,61 @@
+{
+ "created_at_utc": "2026-10-08T16:59:26.557060+00:00",
+ "checkpoint": "models/checkpoints_keras/candidates/10_oval_elsafty/best.keras",
+ "classes": [
+  "normal",
+  "oval"
+ ],
+ "class_folders": {
+  "normal": [
+   "rounded",
+   "teardrop",
+   "fragmented",
+   "burr",
+   "angled",
+   "two_overlapping",
+   "three_overlapping"
+  ],
+  "oval": [
+   "ovalocyte"
+  ]
+ },
+ "test_folder": "data/processed/rbc_elsafty/test",
+ "test": {
+  "classification": {
+   "accuracy": 0.9732,
+   "balanced_accuracy": 0.9572,
+   "macro_f1": 0.941,
+   "confusion_matrix": [
+    [
+     10240,
+     225
+    ],
+    [
+     96,
+     1404
+    ]
+   ],
+   "per_class": [
+    {
+     "precision": 0.9907,
+     "recall": 0.9785,
+     "f1": 0.9846,
+     "support": 10465
+    },
+    {
+     "precision": 0.8619,
+     "recall": 0.936,
+     "f1": 0.8974,
+     "support": 1500
+    }
+   ]
+  }
+ },
+ "external_evaluations": [
+  {
+   "path": "reports/evaluation_rbc/oval_keras_candidate.json",
+   "sha256": "11e92b89712390b880972d393e8d9d2d124f4789cd3c1373f3d0e5532afe8cc0"
+  }
+ ],
+ "clinical_note": "Patient- or slide-held-out test, product-path crops. Research model."
+}

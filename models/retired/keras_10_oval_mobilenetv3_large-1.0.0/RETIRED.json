@@ -1,0 +1,89 @@
+{
+ "retired_at_utc": "2026-10-08T16:59:28.396418+00:00",
+ "registry_entry": {
+  "model_id": "keras_10_oval_mobilenetv3_large",
+  "model_number": 10,
+  "clinical_role": "Twin Brain oval-like RBC morphology signal",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+  "checkpoint_hash": "sha256:05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+  "checkpoint_size_bytes": 21520686,
+  "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+  "training_dataset_path": "data/processed/rbc_normal_oval_classification",
+  "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+  "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+  "classes": [
+   "normal",
+   "oval"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "oval_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 1.0,
+   "balanced_accuracy": 1.0,
+   "macro_precision": 1.0,
+   "macro_recall": 1.0,
+   "macro_f1": 1.0,
+   "confusion_matrix": [
+    [
+     166,
+     0
+    ],
+    [
+     0,
+     166
+    ]
+   ],
+   "per_class": {
+    "normal": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 166
+    },
+    "oval": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 166
+    }
+   },
+   "positive_class": "oval",
+   "true_positive": 166,
+   "false_negative": 0,
+   "false_positive": 0,
+   "true_negative": 166,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/10_oval_mobilenetv3_large/evaluation.json",
+  "metrics_source_sha256": "0a7ac05304ff401cf62611c1d713cb55294fa3813ec6bdf11d103800d3adb59c",
+  "metadata_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/metadata.json",
+  "metadata_sha256": "0a7ac05304ff401cf62611c1d713cb55294fa3813ec6bdf11d103800d3adb59c",
+  "training_date": "2026-07-14T13:17:06.182417+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain morphology member; domain separation may inflate internal metrics."
+  ],
+  "positive_class": "oval"
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/10_oval_elsafty/best.keras",
+ "reason": "RETRAINING_GATES.md: balanced accuracy 0.967 (0.961-0.974) vs 0.514 for v1.0.0 on the same 5 held-out slides"
+}

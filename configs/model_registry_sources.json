@@ -317,15 +317,15 @@
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/10_oval_mobilenetv3_large/evaluation.json",
+      "evaluation_path": "reports/registry_evaluations/keras_10_oval_elsafty.json",
       "metrics_selector": "keras_classification",
-      "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
-      "training_dataset_path": "data/processed/rbc_normal_oval_classification",
-      "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
+      "training_dataset": "Elsafty RBCs (25 slides, CC BY 4.0): oval against every other shape, split by slide",
+      "training_dataset_path": "data/processed/rbc_elsafty",
+      "dataset_manifest_path": "reports/dataset_manifests/rbc_elsafty.json",
       "classes": [
         "normal",
         "oval"
@@ -340,8 +340,11 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain morphology member; domain separation may inflate internal metrics."
-      ]
+        "Backbone reused from v1.0.0 (MobileNetV3-Large), new head; trained on one public dataset (Elsafty, 25 slides).",
+        "Borderline ovalocytes are called oval about half of the time; they were left out of training.",
+        "The detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
+      ],
+      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.967 (0.961-0.974) vs 0.514 for v1.0.0 on the same 5 held-out slides"
     },
     {
       "model_id": "keras_11_anemia_mobilenetv3_small",
