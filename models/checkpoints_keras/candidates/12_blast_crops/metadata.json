@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 12,
+  "run_name": "12_blast_crops",
+  "architecture": {
+    "architecture": "mobilenet_v3_large",
+    "initial_weights": "backbone of models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras",
+    "trainable_policy": "last 60 backbone layers eligible; BatchNormalization frozen",
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_large include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "blast",
+    "other"
+  ],
+  "class_to_index": {
+    "blast": 0,
+    "other": 1
+  },
+  "class_folders": {
+    "blast": [
+      "Blast"
+    ],
+    "other": [
+      "Basophil",
+      "Eosinophil",
+      "Erythroblast",
+      "ImmatureGranulocyte",
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil",
+      "ReactiveLymphocyte"
+    ]
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\wbc_crops\\ku",
+  "train_counts": {
+    "blast": 728,
+    "other": 14702
+  },
+  "epochs": 6,
+  "max_per_folder": 0,
+  "effective_resolution": 64,
+  "extra_training_data": [
+    "data\\processed\\wbc_crops\\pbc\\dev"
+  ],
+  "selection": "last epoch of a fixed cosine schedule",
+  "created_at_utc": "2026-10-08T18:07:48.420922+00:00"
+}

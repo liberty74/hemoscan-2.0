@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 11,
+  "run_name": "11_anemia_tiles",
+  "architecture": {
+    "architecture": "mobilenet_v3_small",
+    "initial_weights": "backbone of models/checkpoints_keras/11_anemia_keras/best.keras",
+    "trainable_policy": "last 60 backbone layers eligible; BatchNormalization frozen",
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_small include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "Anemic",
+    "Healthy"
+  ],
+  "class_to_index": {
+    "Anemic": 0,
+    "Healthy": 1
+  },
+  "class_folders": {
+    "Anemic": [
+      "Anemic"
+    ],
+    "Healthy": [
+      "Healthy"
+    ]
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\anemia_tiles",
+  "train_counts": {
+    "Anemic": 7000,
+    "Healthy": 7000
+  },
+  "epochs": 6,
+  "max_per_folder": 0,
+  "effective_resolution": 128,
+  "extra_training_data": [],
+  "selection": "last epoch of a fixed cosine schedule",
+  "created_at_utc": "2026-10-08T19:37:36.995985+00:00",
+  "checkpoint": {
+    "path": "models/checkpoints_keras/candidates/11_anemia_tiles/best.keras",
+    "sha256": "19fcbd718dee568e4f88762d6fe91b92f05d22acaaa16ad5df48ebaa697398d4"
+  }
+}
