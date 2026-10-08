@@ -854,7 +854,7 @@
       "metrics_source_path": "reports/registry_evaluations/keras_10_oval_elsafty.json",
       "metrics_source_sha256": "b85221b8f5344d41a8fa3c61b7da4843a666753dc82a169b7a3e29a6c1f82f0d",
       "metadata_path": "models/checkpoints_keras/10_oval_mobilenetv3_large/metadata.json",
-      "metadata_sha256": "a9b9559511db96f32c62f0d3240e8f36f231836b9aafed6336737f76a12e7f9b",
+      "metadata_sha256": "dc8dbfcc451c08d21b9f62804d991fdb26e8e01755edca8b804d380e62cbd428",
       "training_date": "2026-10-08T16:59:26.557060+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
@@ -1029,7 +1029,7 @@
       "metrics_source_path": "reports/registry_evaluations/keras_12_blast_crops.json",
       "metrics_source_sha256": "1fcbfdee3b62c7e0832e550dd23d699d1be440dca89adf5f2a85752aaead0be6",
       "metadata_path": "models/checkpoints_keras/12_leukemia_densenet121/metadata.json",
-      "metadata_sha256": "57d3abcf488e7fff95d2d14fe3181eb7962cadd9ea84977e549cff220dd26f23",
+      "metadata_sha256": "98147ab77a138688c65714f0aa20b5f3c2f7b00b1b15ae30d6b9ef09550bc5ac",
       "training_date": "2026-10-08T18:31:30.369830+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
@@ -1160,7 +1160,7 @@
       "metrics_source_path": "reports/registry_evaluations/keras_13_formula_crops.json",
       "metrics_source_sha256": "f13f6aa3ce2f063fad1ab6485be034ab71e37a5a60b12dc235399a7d41390580",
       "metadata_path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/metadata.json",
-      "metadata_sha256": "8888e051943630c07001dbeb5e950db3855da740a11954a412578ccc9c51a402",
+      "metadata_sha256": "b13912c17c859708d355e75ed4f2f881927adf01e7e89ebde2796c54fb6d07ee",
       "training_date": "2026-10-08T17:02:36.258423+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
@@ -1268,5 +1268,5 @@
       ]
     }
   ],
-  "registry_sha256": "e928d879b5989093d6cfe3a4b08c05c1593f989a7dd87693746b79c800fb0ea9"
+  "registry_sha256": "626aa881f13eaee50ae3e8f85a5ce90ad4232940a6ebb978a68ab119be399908"
 }

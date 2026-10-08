@@ -237,13 +237,20 @@ class TestReportRendering:
 
     def test_the_report_carries_the_trust_layer(self):
         """Ambiguous Keras calls are counted, and the status is said to be unchanged."""
+        from hemoscan.trust.bundle import conformal_set, load_calibration
+
+        # A P(all) inside both leukemia thresholds under the current calibration
+        # (the band moves whenever #12 is retrained, so it is asked, not fixed).
+        calibration = load_calibration()
+        p = next(k / 1000 for k in range(1, 1000) if len(conformal_set(
+            calibration, "leukemia", {"all": k / 1000, "hem": 1 - k / 1000}, calibration["default_alpha"])["labels"]) == 2)
         bundle = self._bundle()
         bundle["cells_analysis"][0]["expert_assessments"].append(
             {
                 "brain_id": "keras_brain",
                 "expert_role": "leukemia",
                 "state": "completed",
-                "scores": {"all": 0.69, "hem": 0.31},
+                "scores": {"all": p, "hem": 1 - p},
             }
         )
         html = exporting.build_html_report(bundle, fetch_artifact=lambda _path: None)

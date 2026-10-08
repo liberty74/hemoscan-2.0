@@ -127,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
             rename_pytorch_classes(target, mapping)
         if target_meta.name == "metadata.json":
             rename_keras_metadata(target_meta, mapping)
+    if target_meta.name == "metadata.json":
+        # The Keras supervisor checks the archive against metadata.checkpoint.sha256.
+        meta = json.loads(target_meta.read_text(encoding="utf-8"))
+        meta["checkpoint"] = {"path": rel(target), "sha256": sha256_artifact(target)}
+        target_meta.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     evaluation = args.evaluation.resolve()
     manifest = args.dataset_manifest.resolve()

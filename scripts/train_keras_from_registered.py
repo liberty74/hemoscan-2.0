@@ -202,6 +202,10 @@ def main(argv: list[str] | None = None) -> int:
         "selection": "last epoch of a fixed cosine schedule",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
+    import hashlib
+
+    metadata["checkpoint"] = {"path": (args.out / "best.keras").as_posix(),
+                              "sha256": hashlib.sha256((args.out / "best.keras").read_bytes()).hexdigest()}
     (args.out / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     report = {"created_at_utc": metadata["created_at_utc"], "classes": classes,
               "history": {k: [float(v) for v in vals] for k, vals in history.history.items()},

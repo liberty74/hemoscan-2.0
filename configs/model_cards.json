@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "e928d879b5989093d6cfe3a4b08c05c1593f989a7dd87693746b79c800fb0ea9",
+ "registry_sha256": "626aa881f13eaee50ae3e8f85a5ce90ad4232940a6ebb978a68ab119be399908",
  "models_total": 14,
  "roles": [
   {

@@ -62,5 +62,9 @@
   "class_renamed_from": {
     "blast": "all",
     "other": "hem"
+  },
+  "checkpoint": {
+    "path": "models/checkpoints_keras/12_leukemia_densenet121/best.keras",
+    "sha256": "9d2269c61ed940e83fa7a218d7852e0e090b994ca8823638724b27409e94fb60"
   }
 }

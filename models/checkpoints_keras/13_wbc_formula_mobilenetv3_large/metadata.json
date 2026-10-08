@@ -65,5 +65,9 @@
   "epochs": 6,
   "max_per_folder": 0,
   "selection": "last epoch of a fixed cosine schedule",
-  "created_at_utc": "2026-10-08T16:47:15.125720+00:00"
+  "created_at_utc": "2026-10-08T16:47:15.125720+00:00",
+  "checkpoint": {
+    "path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras",
+    "sha256": "a349c4ea1798d74d23dcd067d0218ce3fc46490d380f8d6b906c3b0691425db1"
+  }
 }
