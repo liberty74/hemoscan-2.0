@@ -1,0 +1,75 @@
+{
+ "created_at_utc": "2026-10-08T17:22:19.234437+00:00",
+ "source": "Chen R., Blood Smear Cell Dataset, Zenodo 15676241, CC BY 4.0",
+ "fields": 615,
+ "class_mapping": "RBC+Schistocyte->RBC, PLT->Platelets, GRAN+MONO+LYM->WBC",
+ "detector_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+ "overall": {
+  "map50": 0.5501,
+  "map50_95": 0.2093,
+  "precision": 0.7248,
+  "recall": 0.4456
+ },
+ "per_class": {
+  "RBC": {
+   "precision": 0.9087,
+   "recall": 0.5151,
+   "map50": 0.734,
+   "map50_95": 0.1699
+  },
+  "WBC": {
+   "precision": 0.81,
+   "recall": 0.6605,
+   "map50": 0.7606,
+   "map50_95": 0.4264
+  },
+  "Platelets": {
+   "precision": 0.4558,
+   "recall": 0.1613,
+   "map50": 0.1557,
+   "map50_95": 0.0315
+  }
+ },
+ "white_cells": {
+  "fields": 615,
+  "fields_with_white_cells": 242,
+  "true_white_cells": 342,
+  "detected_white_cells_conf_0_25": 159,
+  "fields_where_count_matches": 0.3182,
+  "false_white_cells_on_fields_without_any": 8
+ },
+ "scale_x2": {
+  "overall": {
+   "map50": 0.8132,
+   "map50_95": 0.3841,
+   "precision": 0.6593,
+   "recall": 0.7439
+  },
+  "per_class": {
+   "RBC": {
+    "precision": 0.9328,
+    "recall": 0.8369,
+    "map50": 0.9188,
+    "map50_95": 0.3906
+   },
+   "WBC": {
+    "precision": 0.2983,
+    "recall": 0.962,
+    "map50": 0.93,
+    "map50_95": 0.5859
+   },
+   "Platelets": {
+    "precision": 0.7469,
+    "recall": 0.4328,
+    "map50": 0.5907,
+    "map50_95": 0.1757
+   }
+  }
+ },
+ "bccd_validation_for_comparison": {
+  "precision": 0.8542,
+  "recall": 0.8657,
+  "map50": 0.9114,
+  "map50_95": 0.6337
+ }
+}

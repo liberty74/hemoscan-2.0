@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+ "registry_sha256": "e506adcf9617a477c9cd479ad92a46931302252f6ef275e8c5f023587a9cd18c",
  "models_total": 14,
  "roles": [
   {
@@ -39,10 +39,12 @@
      "audit": [
       {
        "id": "R01",
-       "text": "Независимого теста нет: метрики на валидационной части BCCD (364 снимка). Сборка реестра из исходников сейчас не воспроизводится."
+       "text": "Сборка реестра из исходников сейчас не воспроизводится: исходные данные BCCD не на этом компьютере. Независимая проверка на другой лаборатории — ниже."
       }
      ],
-     "external": [],
+     "external": [
+      "Другая лаборатория (Zenodo 15676241, 615 полей): mAP50 0,550, recall 0,446. Если увеличить кадр в 2 раза: mAP50 0,813, recall 0,744 — детектору нужен масштаб кадра из калибровки камеры."
+     ],
      "clinical_validation": "не установлена"
     },
     {
@@ -67,12 +69,7 @@
      "limitations": [
       "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
      ],
-     "audit": [
-      {
-       "id": "—",
-       "text": "Экспорт детектора №0 в TensorFlow, а не независимая модель; проверен только smoke-тестом."
-      }
-     ],
+     "audit": [],
      "external": [],
      "clinical_validation": "не установлена"
     }
@@ -119,8 +116,15 @@
      "limitations": [
       "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
      ],
-     "audit": [],
-     "external": [],
+     "audit": [
+      {
+       "id": "D04",
+       "text": "Как было у овальных (D02): нормальные клетки взяты из BCCD, серповидные — из другого набора, поэтому высокие метрики могут отражать источник снимка. Замены нет: открытого набора с обоими классами из одной лаборатории, который можно использовать, не найдено."
+      }
+     ],
+     "external": [
+      "Мазки Elsafty (серповидных клеток нет, любой флаг ложный): круглые 0,0 %, каплевидные 13,3 %, фрагменты 12,3 %, наложенные 12,1 %."
+     ],
      "clinical_validation": "не установлена"
     },
     {
@@ -158,8 +162,15 @@
      "limitations": [
       "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
      ],
-     "audit": [],
-     "external": [],
+     "audit": [
+      {
+       "id": "D04",
+       "text": "Как было у овальных (D02): нормальные клетки взяты из BCCD, серповидные — из другого набора, поэтому высокие метрики могут отражать источник снимка. Замены нет: открытого набора с обоими классами из одной лаборатории, который можно использовать, не найдено."
+      }
+     ],
+     "external": [
+      "Мазки Elsafty (серповидных клеток нет, любой флаг ложный): круглые 0,0 %, каплевидные 8,5 %, фрагменты 18,9 %, наложенные 8,7 %."
+     ],
      "clinical_validation": "не установлена",
      "calibration": {
       "ece": 0.006,
@@ -182,42 +193,46 @@
      "stack": "PyTorch",
      "architecture": "MobileNetV3-Small",
      "framework": "pytorch_torchvision",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "normal",
       "oval"
      ],
-     "dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
-     "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+     "dataset": "Elsafty RBCs (25 slides, CC BY 4.0): oval against every other shape, split by slide",
+     "checkpoint_sha256": "a0642d07f891e9d8b2dd81de094b3793f0cabdc01921fb77ba1087177aecf964",
      "checkpoint_mb": 6.2,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 1.0,
-      "balanced_accuracy": null,
-      "macro_f1": 1.0,
+      "accuracy": 0.9786,
+      "balanced_accuracy": 0.9589,
+      "macro_f1": 0.952,
       "confusion_matrix": [
        [
-        166,
-        0
+        10310,
+        155
        ],
        [
-        0,
-        166
+        101,
+        1399
        ]
       ],
-      "n_test": 332
+      "n_test": 11965
      },
      "limitations": [
-      "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+      "Trained and tested on one public dataset (Elsafty, 25 slides); calibrate on own camera before clinical use.",
+      "Borderline ovalocytes are called oval about 60 % of the time; they were left out of training.",
+      "Input is the red-cell crop at 64 px; the detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
      ],
      "audit": [
       {
        "id": "D02",
-       "text": "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму."
+       "text": "Исправлено в версии 2.0.0: модель обучена на мазках Elsafty, где норма и овальные клетки из одних и тех же мазков, и проверена на мазках, которых не было в обучении. Версия 1.0.0 (F1 = 1,0 по источнику снимка) лежит в models/retired."
       }
      ],
-     "external": [],
+     "external": [
+      "Мазки Elsafty, которых не было в обучении (2, 3, 11, 17, 20): круглые против овалоцитов — сбалансированная точность 0,966 (0,96–0,97); овалоцитов найдено 93,3 %; овальными названы каплевидные 1,1 %, пограничные овалоциты 59,7 %."
+     ],
      "clinical_validation": "не установлена"
     },
     {
@@ -226,48 +241,52 @@
      "stack": "Keras",
      "architecture": "MobileNetV3-Large",
      "framework": "tensorflow_keras",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "normal",
       "oval"
      ],
-     "dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
-     "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
-     "checkpoint_mb": 21.5,
+     "dataset": "Elsafty RBCs (25 slides, CC BY 4.0): oval against every other shape, split by slide",
+     "checkpoint_sha256": "ffab855e8b4274827398f883a3579283f5c3c187b3af9c3c3909e0a0ef656c4d",
+     "checkpoint_mb": 32.5,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 1.0,
-      "balanced_accuracy": 1.0,
-      "macro_f1": 1.0,
+      "accuracy": 0.9732,
+      "balanced_accuracy": 0.9572,
+      "macro_f1": 0.941,
       "confusion_matrix": [
        [
-        166,
-        0
+        10240,
+        225
        ],
        [
-        0,
-        166
+        96,
+        1404
        ]
       ],
-      "n_test": 332
+      "n_test": 11965
      },
      "limitations": [
-      "Twin Brain morphology member; domain separation may inflate internal metrics."
+      "Backbone reused from v1.0.0 (MobileNetV3-Large), new head; trained on one public dataset (Elsafty, 25 slides).",
+      "Borderline ovalocytes are called oval about half of the time; they were left out of training.",
+      "The detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
      ],
      "audit": [
       {
        "id": "D02",
-       "text": "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму."
+       "text": "Исправлено в версии 2.0.0: модель обучена на мазках Elsafty, где норма и овальные клетки из одних и тех же мазков, и проверена на мазках, которых не было в обучении. Версия 1.0.0 находила 6 % овалоцитов и лежит в models/retired."
       }
      ],
-     "external": [],
+     "external": [
+      "Мазки Elsafty, которых не было в обучении (2, 3, 11, 17, 20): круглые против овалоцитов — сбалансированная точность 0,967 (0,96–0,97); овалоцитов найдено 93,6 %; овальными названы каплевидные 0,9 %, пограничные овалоциты 47,4 %."
+     ],
      "clinical_validation": "не установлена",
      "calibration": {
-      "ece": 0.0,
-      "coverage": 1.0,
-      "singleton_rate": 1.0,
-      "n": 332
+      "ece": 0.0087,
+      "coverage": 0.9748,
+      "singleton_rate": 0.9905,
+      "n": 11965
      }
     }
    ]
@@ -419,10 +438,15 @@
       {
        "id": "D01",
        "text": "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."
+      },
+      {
+       "id": "D05",
+       "text": "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 58–85 % клеток: здоровый мазок из 100 лейкоцитов почти всегда получает Red."
       }
      ],
      "external": [
-      "Незнакомые пациенты (C-NMC, предварительный тест, 27 пациентов, 1820 клеток): сбалансированная точность 0,679 (95 % по пациентам 0,58–0,74), AUC 0,789, чувствительность к ALL 0,940, специфичность 0,418."
+      "Незнакомые пациенты (C-NMC, предварительный тест, 27 пациентов, 1820 клеток): сбалансированная точность 0,679 (95 % по пациентам 0,58–0,74), AUC 0,789, чувствительность к ALL 0,940, специфичность 0,418.",
+      "Путь как в продукте (детектор → вырезка): бласты KU-Optofil отмечены в 90,7 %, здоровые клетки PBC — в 58–85 % по типам; здоровый мазок из 100 лейкоцитов: в среднем 68 ALL-подобных клеток, Red в 100,0 %."
      ],
      "clinical_validation": "не установлена"
     },
@@ -465,6 +489,10 @@
       {
        "id": "D01",
        "text": "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."
+      },
+      {
+       "id": "D05",
+       "text": "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 59–82 % клеток: здоровый мазок из 100 лейкоцитов почти всегда получает Red."
       }
      ],
      "external": [
@@ -492,7 +520,7 @@
      "stack": "PyTorch",
      "architecture": "MobileNetV3-Small",
      "framework": "pytorch_torchvision",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "Basophil",
       "Eosinophil",
@@ -500,86 +528,15 @@
       "Monocyte",
       "Neutrophil"
      ],
-     "dataset": "Five-class WBC formula dataset",
-     "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+     "dataset": "KU-Optofil white cells cut by detector #0 (patient split), five classes",
+     "checkpoint_sha256": "8deb0d77d0a11ba3ddfc984cdcf029c35921b25447e5122949402fa5acedb5b2",
      "checkpoint_mb": 6.2,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 0.9924,
-      "balanced_accuracy": 0.973,
-      "macro_f1": 0.9762,
-      "confusion_matrix": [
-       [
-        44,
-        1,
-        0,
-        1,
-        0
-       ],
-       [
-        0,
-        139,
-        0,
-        0,
-        1
-       ],
-       [
-        2,
-        0,
-        1148,
-        4,
-        1
-       ],
-       [
-        0,
-        0,
-        16,
-        264,
-        6
-       ],
-       [
-        0,
-        1,
-        2,
-        2,
-        3266
-       ]
-      ],
-      "n_test": 4898
-     },
-     "limitations": [
-      "Closed-set crop classification; percentages are not a validated clinical CBC differential."
-     ],
-     "audit": [],
-     "external": [
-      "Другая лаборатория (PBC, Барселона, 10298 клеток, которых модель не видела): macro-F1 0,928 (0,92–0,93 по клеткам), точность 0,944."
-     ],
-     "clinical_validation": "не установлена"
-    },
-    {
-     "number": 13,
-     "model_id": "keras_13_wbc_formula_mobilenetv3_large",
-     "stack": "Keras",
-     "architecture": "MobileNetV3-Large",
-     "framework": "tensorflow_keras",
-     "version": "1.0.0",
-     "classes": [
-      "Basophil",
-      "Eosinophil",
-      "Lymphocyte",
-      "Monocyte",
-      "Neutrophil"
-     ],
-     "dataset": "Five-class WBC formula dataset",
-     "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
-     "checkpoint_mb": 25.3,
-     "metrics": {
-      "kind": "classifier",
-      "split": "test",
-      "accuracy": 0.9759,
-      "balanced_accuracy": 0.983,
-      "macro_f1": 0.9203,
+      "accuracy": 0.9953,
+      "balanced_accuracy": 0.9913,
+      "macro_f1": 0.9876,
       "confusion_matrix": [
        [
         46,
@@ -590,47 +547,131 @@
        ],
        [
         0,
-        138,
+        140,
         0,
-        2,
+        0,
         0
        ],
        [
-        8,
+        2,
         0,
-        1126,
-        20,
-        1
+        1147,
+        6,
+        0
        ],
        [
         0,
         0,
-        4,
-        280,
-        2
+        7,
+        276,
+        3
        ],
        [
-        20,
+        0,
+        0,
         3,
-        14,
-        44,
-        3190
+        2,
+        3266
        ]
       ],
       "n_test": 4898
      },
      "limitations": [
-      "Twin Brain closed-set member; not a clinical CBC differential."
+      "Closed set of five mature classes; blasts and immature cells are not a class (the blast signal is a separate model).",
+      "Another laboratory's lymphocytes (PBC) are recognised only 45 % of the time; calibrate on own smears before use.",
+      "Trained on KU-Optofil crops only; percentages are not a clinical differential."
      ],
-     "audit": [],
+     "audit": [
+      {
+       "id": "D06",
+       "text": "Исправлено в версии 2.0.0: версия 1.0.0 училась на целых снимках клетки, а продукт подаёт вырезку детектора; на таких вырезках она не узнавала лимфоциты другой лаборатории (0 %). Новая обучена на вырезках как в продукте."
+      }
+     ],
      "external": [
-      "Другая лаборатория (PBC, Барселона, 10298 клеток, которых модель не видела): macro-F1 0,939 (0,93–0,94 по клеткам), точность 0,953."
+      "Вырезки как в продукте. Пациенты KU-Optofil, которых не было в обучении (4898 клеток): macro-F1 0,988 (0,98–0,99). Другая лаборатория (PBC, 2995 клеток): macro-F1 0,856 (0,84–0,87), лимфоциты найдены в 45,3 %."
+     ],
+     "clinical_validation": "не установлена"
+    },
+    {
+     "number": 13,
+     "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+     "stack": "Keras",
+     "architecture": "MobileNetV3-Large",
+     "framework": "tensorflow_keras",
+     "version": "2.0.0",
+     "classes": [
+      "Basophil",
+      "Eosinophil",
+      "Lymphocyte",
+      "Monocyte",
+      "Neutrophil"
+     ],
+     "dataset": "KU-Optofil white cells cut by detector #0 (patient split), five classes",
+     "checkpoint_sha256": "a349c4ea1798d74d23dcd067d0218ce3fc46490d380f8d6b906c3b0691425db1",
+     "checkpoint_mb": 32.5,
+     "metrics": {
+      "kind": "classifier",
+      "split": "test",
+      "accuracy": 0.9924,
+      "balanced_accuracy": 0.9842,
+      "macro_f1": 0.9774,
+      "confusion_matrix": [
+       [
+        45,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        138,
+        1,
+        0,
+        1
+       ],
+       [
+        2,
+        0,
+        1142,
+        11,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        278,
+        3
+       ],
+       [
+        1,
+        2,
+        5,
+        5,
+        3258
+       ]
+      ],
+      "n_test": 4898
+     },
+     "limitations": [
+      "Backbone reused from v1.0.0 (MobileNetV3-Large), new head; closed set of five mature classes.",
+      "Trained on KU-Optofil crops only; percentages are not a clinical differential."
+     ],
+     "audit": [
+      {
+       "id": "D06",
+       "text": "Исправлено в версии 2.0.0: версия 1.0.0 училась на целых снимках клетки, а продукт подаёт вырезку детектора; на таких вырезках она не узнавала лимфоциты другой лаборатории (0 %). Новая обучена на вырезках как в продукте."
+      }
+     ],
+     "external": [
+      "Вырезки как в продукте. Пациенты KU-Optofil, которых не было в обучении (4898 клеток): macro-F1 0,977 (0,97–0,99). Другая лаборатория (PBC, 2995 клеток): macro-F1 0,964 (0,96–0,97), лимфоциты найдены в 90,7 %."
      ],
      "clinical_validation": "не установлена",
      "calibration": {
-      "ece": 0.0072,
-      "coverage": 0.976,
-      "singleton_rate": 1.0,
+      "ece": 0.0057,
+      "coverage": 0.9923,
+      "singleton_rate": 0.9996,
       "n": 4898
      }
     }

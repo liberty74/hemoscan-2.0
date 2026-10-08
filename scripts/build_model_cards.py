@@ -51,14 +51,34 @@ ROLES = [
 
 # Open audit findings, quoted from the project's own audit. Keyed by model number.
 AUDIT = {
-    0: [("R01", "Независимого теста нет: метрики на валидационной части BCCD (364 снимка). Сборка реестра из исходников сейчас не воспроизводится.")],
-    8: [("—", "Экспорт детектора №0 в TensorFlow, а не независимая модель; проверен только smoke-тестом.")],
-    2: [("D02", "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму.")],
-    10: [("D02", "Нормальные и овальные клетки взяты из разных источников: F1 = 1,0 может отражать источник снимка, а не форму.")],
+    0: [("R01", "Сборка реестра из исходников сейчас не воспроизводится: исходные данные BCCD не на этом компьютере. "
+                "Независимая проверка на другой лаборатории — ниже.")],
+    1: [("D04", "Как было у овальных (D02): нормальные клетки взяты из BCCD, серповидные — из другого набора, поэтому "
+                "высокие метрики могут отражать источник снимка. Замены нет: открытого набора с обоими классами из одной "
+                "лаборатории, который можно использовать, не найдено.")],
+    9: [("D04", "Как было у овальных (D02): нормальные клетки взяты из BCCD, серповидные — из другого набора, поэтому "
+                "высокие метрики могут отражать источник снимка. Замены нет: открытого набора с обоими классами из одной "
+                "лаборатории, который можно использовать, не найдено.")],
+    2: [("D02", "Исправлено в версии 2.0.0: модель обучена на мазках Elsafty, где норма и овальные клетки из одних и тех же "
+                "мазков, и проверена на мазках, которых не было в обучении. Версия 1.0.0 (F1 = 1,0 по источнику снимка) "
+                "лежит в models/retired.")],
+    10: [("D02", "Исправлено в версии 2.0.0: модель обучена на мазках Elsafty, где норма и овальные клетки из одних и тех же "
+                 "мазков, и проверена на мазках, которых не было в обучении. Версия 1.0.0 находила 6 % овалоцитов и лежит в "
+                 "models/retired.")],
     3: [("D03", "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет.")],
     11: [("D03", "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет.")],
-    4: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке».")],
-    12: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке».")],
+    4: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."),
+        ("D05", "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку "
+                "лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 58–85 % клеток: "
+                "здоровый мазок из 100 лейкоцитов почти всегда получает Red.")],
+    12: [("D01", "Утечка подтверждена: в C-NMC клетки одних пациентов были и в обучении, и в тесте, а 72 номера пациентов — это 55 человек. Метрики выше завышены; честная оценка — в «Независимой проверке»."),
+         ("D05", "Модель обучена на лимфоидных клетках C-NMC, вырезанных на чёрном фоне, а продукт даёт ей каждую вырезку "
+                 "лейкоцита. На здоровых клетках другой лаборатории она даёт ALL-подобный сигнал на 59–82 % клеток: "
+                 "здоровый мазок из 100 лейкоцитов почти всегда получает Red.")],
+    5: [("D06", "Исправлено в версии 2.0.0: версия 1.0.0 училась на целых снимках клетки, а продукт подаёт вырезку детектора; "
+                "на таких вырезках она не узнавала лимфоциты другой лаборатории (0 %). Новая обучена на вырезках как в продукте.")],
+    13: [("D06", "Исправлено в версии 2.0.0: версия 1.0.0 училась на целых снимках клетки, а продукт подаёт вырезку детектора; "
+                 "на таких вырезках она не узнавала лимфоциты другой лаборатории (0 %). Новая обучена на вырезках как в продукте.")],
     6: [("—", "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет.")],
     14: [("—", "Порог выброса откалиброван на 38 эталонных кропах; примеров аномальных тромбоцитов в данных нет.")],
 }
@@ -69,13 +89,11 @@ ARCH = {
 }
 TRUST_ROLE = {9: "sickle", 10: "oval", 11: "anemia", 12: "leukemia", 13: "wbc_formula"}
 
-# Independent tests written by scripts/evaluate_leukemia_unseen.py and
-# scripts/evaluate_wbc_external.py; a card shows them only if the report exists.
+# Independent tests: every card shows a sentence only if its report exists.
+REPORTS = ROOT / "reports"
 EXTERNAL = {
-    4: ROOT / "reports" / "evaluation_unseen" / "registered_4_pytorch.json",
-    12: ROOT / "reports" / "evaluation_unseen" / "registered_12_keras.json",
-    5: ROOT / "reports" / "evaluation_external" / "registered_5_pytorch.json",
-    13: ROOT / "reports" / "evaluation_external" / "registered_13_keras.json",
+    4: REPORTS / "evaluation_unseen" / "registered_4_pytorch.json",
+    12: REPORTS / "evaluation_unseen" / "registered_12_keras.json",
 }
 
 
@@ -83,23 +101,58 @@ def _ru(v: float, d: int = 3) -> str:
     return f"{v:.{d}f}".replace(".", ",")
 
 
+def _load(path: Path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _pct(v: float) -> str:
+    return f"{100 * v:.1f}".replace(".", ",") + " %"
+
+
 def _external(number: int) -> list[str]:
+    out: list[str] = []
     path = EXTERNAL.get(number)
-    if not path or not path.exists():
-        return []
-    r = json.loads(path.read_text(encoding="utf-8"))
-    if "balanced_accuracy" in r:
+    if path and path.exists():
+        r = json.loads(path.read_text(encoding="utf-8"))
         ci = r["patient_bootstrap_95ci"]["balanced_accuracy"]
-        return [
+        out.append(
             f"Незнакомые пациенты (C-NMC, предварительный тест, {r['subjects']} пациентов, {r['cells']} клеток): "
             f"сбалансированная точность {_ru(r['balanced_accuracy'])} (95 % по пациентам {_ru(ci[0], 2)}–{_ru(ci[1], 2)}), "
-            f"AUC {_ru(r['auc'])}, чувствительность к ALL {_ru(r['sensitivity_all'])}, специфичность {_ru(r['specificity_hem'])}."
-        ]
-    ci = r["macro_f1_95ci_cells"]
-    return [
-        f"Другая лаборатория (PBC, Барселона, {r['cells']} клеток, которых модель не видела): macro-F1 {_ru(r['macro_f1'])} "
-        f"({_ru(ci[0], 2)}–{_ru(ci[1], 2)} по клеткам), точность {_ru(r['accuracy'])}."
-    ]
+            f"AUC {_ru(r['auc'])}, чувствительность к ALL {_ru(r['sensitivity_all'])}, специфичность {_ru(r['specificity_hem'])}.")
+    if number == 4 and (r := _load(REPORTS / "evaluation_external" / "leukemia_on_other_labs.json")):
+        h = r["healthy_smear_100_wbc"]
+        out.append(f"Путь как в продукте (детектор → вырезка): бласты KU-Optofil отмечены в {_pct(next(t['all_like_rate'] for t in r['table'] if t['cell'] == 'Blast'))}, "
+                   f"здоровые клетки PBC — в 58–85 % по типам; здоровый мазок из 100 лейкоцитов: в среднем "
+                   f"{_ru(h['expected_all_like_cells'], 0)} ALL-подобных клеток, Red в {_pct(h['probability_red'])}.")
+    if number in (5, 13):
+        label, key = ("formula_pt_candidate", "кандидат 5_formula_crops") if number == 5 else ("formula_keras_candidate", "кандидат 13_formula_crops")
+        if (r := _load(REPORTS / "evaluation_crops" / f"{label}.json")):
+            k, p = r["results"][key]["ku_test"], r["results"][key]["pbc"]
+            out.append(f"Вырезки как в продукте. Пациенты KU-Optofil, которых не было в обучении ({k['n']} клеток): macro-F1 "
+                       f"{_ru(k['macro_f1'])} ({_ru(k['macro_f1_ci95'][0], 2)}–{_ru(k['macro_f1_ci95'][1], 2)}). Другая лаборатория "
+                       f"(PBC, {p['n']} клеток): macro-F1 {_ru(p['macro_f1'])} ({_ru(p['macro_f1_ci95'][0], 2)}–{_ru(p['macro_f1_ci95'][1], 2)}), "
+                       f"лимфоциты найдены в {_pct(p['recall']['Lymphocyte'])}.")
+    if number in (2, 10):
+        label, key = ("oval_pt_candidate", "кандидат 2_oval_elsafty") if number == 2 else ("oval_keras_candidate", "кандидат 10_oval_elsafty")
+        if (r := _load(REPORTS / "evaluation_rbc" / f"{label}.json")):
+            o = r["results"]["oval"][key]
+            ci = o["balanced_accuracy_ci95"]
+            out.append(f"Мазки Elsafty, которых не было в обучении ({', '.join(r['test_slides'])}): круглые против овалоцитов — "
+                       f"сбалансированная точность {_ru(o['balanced_accuracy'])} ({_ru(ci[0], 2)}–{_ru(ci[1], 2)}); овалоцитов найдено "
+                       f"{_pct(o['sensitivity_oval'])}; овальными названы каплевидные {_pct(o['called_oval']['teardrop'])}, "
+                       f"пограничные овалоциты {_pct(o['called_oval']['borderline_ovalocyte'])}.")
+    if number in (1, 9) and (r := _load(REPORTS / "evaluation_rbc" / "rbc_shapes.json")):
+        s = r["results"]["sickle"]["#1 PyTorch" if number == 1 else "#9 Keras"]
+        out.append(f"Мазки Elsafty (серповидных клеток нет, любой флаг ложный): круглые {_pct(s['rounded'])}, "
+                   f"каплевидные {_pct(s['teardrop'])}, фрагменты {_pct(s['fragmented'])}, наложенные {_pct(s['three_overlapping'])}.")
+    if number == 0 and (r := _load(REPORTS / "evaluation_external" / "detector_zenodo.json")):
+        o = r["overall"]
+        text = (f"Другая лаборатория (Zenodo 15676241, {r['fields']} полей): mAP50 {_ru(o['map50'])}, recall {_ru(o['recall'])}.")
+        if "scale_x2" in r:
+            text += (f" Если увеличить кадр в 2 раза: mAP50 {_ru(r['scale_x2']['overall']['map50'])}, recall "
+                     f"{_ru(r['scale_x2']['overall']['recall'])} — детектору нужен масштаб кадра из калибровки камеры.")
+        out.append(text)
+    return out
 
 
 def _arch(model_id: str) -> str:
