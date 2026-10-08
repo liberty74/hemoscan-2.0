@@ -1,0 +1,38 @@
+{
+ "created_at_utc": "2026-10-08T19:16:57.463999+00:00",
+ "source": "AneRBC-I Original_images, Mendeley Data hms3sjzt7f v1, CC BY 4.0 (Shahzad et al., Database 2024)",
+ "tile": 128,
+ "per_person": 20,
+ "seed": 2026,
+ "split": "by person (one field per person), stratified by label, 70/15/15",
+ "same_as": "pipeline_supervisor.build_anemia_grid_patches (whole tiles only)",
+ "people": {
+  "train": {
+   "Anemic": 350,
+   "Healthy": 350
+  },
+  "val": {
+   "Anemic": 75,
+   "Healthy": 75
+  },
+  "test": {
+   "Anemic": 75,
+   "Healthy": 75
+  }
+ },
+ "tiles": {
+  "train": {
+   "Anemic": 7000,
+   "Healthy": 7000
+  },
+  "test": {
+   "Anemic": 1500,
+   "Healthy": 1500
+  },
+  "val": {
+   "Anemic": 1500,
+   "Healthy": 1500
+  }
+ },
+ "people_csv_sha256": "6db2dfbacc7a86a0e305768c5d8be367ee2f6deed54a684fb6fa92d2953251ec"
+}

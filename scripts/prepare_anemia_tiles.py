@@ -44,9 +44,10 @@ def blood_count(path: Path) -> dict[str, float | None]:
     values: dict[str, float | None] = {"HGB": None, "MCV": None, "MCH": None}
     if not path.exists():
         return values
+    aliases = {"HGB": "HGB", "HB": "HGB", "HEMOGLOBIN": "HGB", "HAEMOGLOBIN": "HGB", "MCV": "MCV", "MCH": "MCH"}
     for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
-        name = line.split(",")[0].strip().upper()
-        if name in values:
+        name = aliases.get(line.split(",")[0].strip().upper())
+        if name in values and values[name] is None:
             match = re.search(r"(\d+(?:\.\d+)?)", line.split(",")[1] if "," in line else "")
             values[name] = float(match.group(1)) if match else None
     return values
