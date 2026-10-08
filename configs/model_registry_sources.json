@@ -117,15 +117,15 @@
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/3anemia_mobilenetv3/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/3anemia_mobilenetv3/training_config.json",
-      "evaluation_path": "reports/evaluation/anemia_mobilenetv3/metrics.json",
+      "evaluation_path": "reports/registry_evaluations/pt_3_anemia_tiles.json",
       "metrics_selector": "pytorch_classification",
-      "training_dataset": "AneRBC-II RGB Segmented",
-      "training_dataset_path": "data/processed/anemia_classification",
-      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+      "training_dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+      "training_dataset_path": "data/processed/anemia_tiles",
+      "dataset_manifest_path": "reports/dataset_manifests/anemia_tiles.json",
       "classes": [
         "Anemic",
         "Healthy"
@@ -140,8 +140,15 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
-      ]
+        "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin -0.25 (-0.40 to -0.08); Hb itself separates the AneRBC labels with AUC 0.61.",
+        "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+        "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
+      ],
+      "release_gate": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.954 (0.921-0.980) vs 0.658; tile balanced accuracy 0.860 vs 0.546 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_3_anemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_4_leukemia_mobilenetv3_small",

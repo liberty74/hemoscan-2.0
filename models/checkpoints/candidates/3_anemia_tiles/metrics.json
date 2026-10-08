@@ -1,0 +1,104 @@
+{
+ "created_at_utc": "2026-10-08T20:30:39.989911+00:00",
+ "data": "data\\processed\\anemia_tiles",
+ "classes": [
+  "Anemic",
+  "Healthy"
+ ],
+ "class_folders": {
+  "Anemic": [
+   "Anemic"
+  ],
+  "Healthy": [
+   "Healthy"
+  ]
+ },
+ "augment": "standard",
+ "train_counts": {
+  "Anemic": 7000,
+  "Healthy": 7000
+ },
+ "selection": "last",
+ "epoch_kept": 10,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.4545652137635505,
+   "val_macro_f1_present_classes": 0.8425765814689637
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.38421407301131993,
+   "val_macro_f1_present_classes": 0.8479956763214598
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.3476339237058544,
+   "val_macro_f1_present_classes": 0.8364538183118102
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.3161372854012877,
+   "val_macro_f1_present_classes": 0.8600328549767784
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.3039777112197658,
+   "val_macro_f1_present_classes": 0.8573403417402068
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.29386667012487916,
+   "val_macro_f1_present_classes": 0.8826363160241775
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.28114114599685147,
+   "val_macro_f1_present_classes": 0.872050693314866
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.2681643749208755,
+   "val_macro_f1_present_classes": 0.8749221886699567
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.2614279956169869,
+   "val_macro_f1_present_classes": 0.8799340607225963
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.25501165593459724,
+   "val_macro_f1_present_classes": 0.8809234984765344
+  }
+ ],
+ "test": {
+  "accuracy": 0.86,
+  "macro_f1_present_classes": 0.8595274503429537,
+  "per_class": {
+   "Anemic": {
+    "precision": 0.8226,
+    "recall": 0.918,
+    "f1": 0.8677,
+    "support": 1500
+   },
+   "Healthy": {
+    "precision": 0.9072,
+    "recall": 0.802,
+    "f1": 0.8514,
+    "support": 1500
+   }
+  },
+  "confusion": [
+   [
+    1377,
+    123
+   ],
+   [
+    297,
+    1203
+   ]
+  ]
+ },
+ "note": "Research model. Patient-level split; test patients never seen in training."
+}

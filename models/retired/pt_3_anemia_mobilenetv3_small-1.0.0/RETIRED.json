@@ -1,0 +1,88 @@
+{
+ "retired_at_utc": "2026-10-08T20:33:12.576668+00:00",
+ "registry_entry": {
+  "model_id": "pt_3_anemia_mobilenetv3_small",
+  "model_number": 3,
+  "clinical_role": "Anemic image-pattern signal on selected RGB patches",
+  "framework": "pytorch_torchvision",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/3anemia_mobilenetv3/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+  "checkpoint_hash": "sha256:1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+  "checkpoint_size_bytes": 6203433,
+  "training_dataset": "AneRBC-II RGB Segmented",
+  "training_dataset_path": "data/processed/anemia_classification",
+  "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+  "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+  "classes": [
+   "Anemic",
+   "Healthy"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "anemic_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.8466666666666667,
+   "macro_f1": 0.844550830751901,
+   "loss": 0.32305924475193026,
+   "confusion_matrix": [
+    [
+     438,
+     162
+    ],
+    [
+     22,
+     578
+    ]
+   ],
+   "per_class": {
+    "Anemic": {
+     "precision": 0.9521739130434783,
+     "recall": 0.73,
+     "f1": 0.8264150943396226,
+     "support": 600
+    },
+    "Healthy": {
+     "precision": 0.7810810810810811,
+     "recall": 0.9633333333333334,
+     "f1": 0.8626865671641792,
+     "support": 600
+    }
+   },
+   "best_validation_macro_f1": 0.8757332855671489,
+   "positive_class": "Anemic",
+   "true_positive": 438,
+   "false_negative": 162,
+   "false_positive": 22,
+   "true_negative": 578,
+   "sensitivity": 0.73,
+   "specificity": 0.9633333333333334,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation/anemia_mobilenetv3/metrics.json",
+  "metrics_source_sha256": "e3e313a4d093f7422bf8b0acd983974648a130747353ca4511dd4d83eef8fbb7",
+  "metadata_path": "models/checkpoints/3anemia_mobilenetv3/training_config.json",
+  "metadata_sha256": "e329c85ce3dcdba7ac0d3eab41bbfc3cc9a59e9a63f1f4d1a04100946d5079e1",
+  "training_date": "2026-07-14T07:51:13.979086+00:00",
+  "training_date_source": "evaluation.created_at_utc",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+  ],
+  "positive_class": "Anemic"
+ },
+ "replaced_by": "models/checkpoints/candidates/3_anemia_tiles/best.pt",
+ "reason": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.954 (0.921-0.980) vs 0.658; tile balanced accuracy 0.860 vs 0.546 for v1.0.0"
+}

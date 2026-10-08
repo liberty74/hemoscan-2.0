@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "614ed2d76136a4e4ca78d55aeb6d224d9dad1afdbfbec68366d0c31feaea47e2",
+ "registry_sha256": "9429e127d19cd71f6388590f00eb7917ce58c105e4efe8e6cf6f48b49843e15a",
  "models_total": 14,
  "roles": [
   {
@@ -303,42 +303,46 @@
      "stack": "PyTorch",
      "architecture": "MobileNetV3-Small",
      "framework": "pytorch_torchvision",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "Anemic",
       "Healthy"
      ],
-     "dataset": "AneRBC-II RGB Segmented",
-     "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+     "dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+     "checkpoint_sha256": "7068ab2737a50e7a253f85d205849b61baef70125c45f081d6c8739cd7843213",
      "checkpoint_mb": 6.2,
      "metrics": {
       "kind": "classifier",
       "split": "test",
-      "accuracy": 0.8467,
-      "balanced_accuracy": null,
-      "macro_f1": 0.8446,
+      "accuracy": 0.86,
+      "balanced_accuracy": 0.86,
+      "macro_f1": 0.8595,
       "confusion_matrix": [
        [
-        438,
-        162
+        1377,
+        123
        ],
        [
-        22,
-        578
+        297,
+        1203
        ]
       ],
-      "n_test": 1200
+      "n_test": 3000
      },
      "limitations": [
-      "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+      "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin -0.25 (-0.40 to -0.08); Hb itself separates the AneRBC labels with AUC 0.61.",
+      "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+      "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
      ],
      "audit": [
       {
        "id": "D03",
-       "text": "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет."
+       "text": "Частично закрыто в версии 2.0.0: модель обучена на квадратах кадра, как их режет продукт, с делением по людям, и проверена против гемоглобина из анализа крови. Связь слабая (см. ниже); сам гемоглобин отделяет метки AneRBC лишь с AUC 0,61. Модель распознаёт «анемический вид» мазка, а не измеряет гемоглобин."
       }
      ],
-     "external": [],
+     "external": [
+      "Люди AneRBC-I, которых не было в обучении (150): AUC по людям 0,954 (0,92–0,98), сбалансированная точность по квадратам 0,860; связь с гемоглобином (Спирмен) -0,24 (-0,40…-0,08)."
+     ],
      "clinical_validation": "не установлена"
     },
     {
@@ -381,10 +385,12 @@
      "audit": [
       {
        "id": "D03",
-       "text": "Оценивается по фрагментам изображения; связи с гемоглобином и ОАК пока нет."
+       "text": "Частично закрыто в версии 2.0.0: модель обучена на квадратах кадра, как их режет продукт, с делением по людям, и проверена против гемоглобина из анализа крови. Связь слабая (см. ниже); сам гемоглобин отделяет метки AneRBC лишь с AUC 0,61. Модель распознаёт «анемический вид» мазка, а не измеряет гемоглобин."
       }
      ],
-     "external": [],
+     "external": [
+      "Люди AneRBC-I, которых не было в обучении (150): AUC по людям 0,945 (0,91–0,97), сбалансированная точность по квадратам 0,818; связь с гемоглобином (Спирмен) -0,14 (-0,30…0,01)."
+     ],
      "clinical_validation": "не установлена",
      "calibration": {
       "ece": 0.0243,

@@ -1,15 +1,29 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\anemia_classification",
+  "task": "anemic-looking smear tile (128 px of the raw field, as the product cuts it)",
+  "architecture": "mobilenet_v3_small",
+  "class_names": [
+    "Anemic",
+    "Healthy"
+  ],
   "image_size": 128,
-  "epochs": 15,
-  "batch_size": 32,
-  "learning_rate": 0.0003,
-  "weight_decay": 0.0001,
-  "patience": 4,
-  "workers": 0,
-  "device": "cuda:0",
-  "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\anemia_mobilenetv3",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\anemia_mobilenetv3",
-  "overwrite": true
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augment": "standard",
+  "epochs": 10,
+  "selection": "last",
+  "initialised_from": "imagenet",
+  "data": "data/processed/anemia_tiles (AneRBC-I, CC BY 4.0; 700/150/150 people)",
+  "dataset_manifest": "reports/dataset_manifests/anemia_tiles.json",
+  "command": "python scripts/train_cell_classifier.py --data data/processed/anemia_tiles --out models/checkpoints/candidates/3_anemia_tiles --augment standard --epochs 10",
+  "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md (anemia): person AUC and tile balanced accuracy above the replaced model on 150 held-out people"
 }

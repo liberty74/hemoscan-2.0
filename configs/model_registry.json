@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-08T19:43:07.368272+00:00",
+  "inventory_as_of_utc": "2026-10-08T20:33:11.418534+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "7fe7dcffba4e36d53f5e431a50094c438b0fed141926dbc70313a91e883e2477",
+  "source_catalog_sha256": "b2a889b83ab1871399b79ee325fe19a726af84ee77f0953acd7cf4867152508e",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -275,17 +275,17 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/3anemia_mobilenetv3/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
-      "checkpoint_hash": "sha256:1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
-      "checkpoint_size_bytes": 6203433,
-      "training_dataset": "AneRBC-II RGB Segmented",
-      "training_dataset_path": "data/processed/anemia_classification",
-      "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
-      "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+      "checkpoint_sha256": "7068ab2737a50e7a253f85d205849b61baef70125c45f081d6c8739cd7843213",
+      "checkpoint_hash": "sha256:7068ab2737a50e7a253f85d205849b61baef70125c45f081d6c8739cd7843213",
+      "checkpoint_size_bytes": 6199977,
+      "training_dataset": "AneRBC-I raw fields cut into 128 px tiles as the product does, split by person (CC BY 4.0)",
+      "training_dataset_path": "data/processed/anemia_tiles",
+      "dataset_version": "manifest-sha256:238d3da7b45ffbcf93a07f5863ca96f83214b02d67be7cb4d26af144ae19bb1e",
+      "dataset_manifest_path": "reports/dataset_manifests/anemia_tiles.json",
+      "dataset_manifest_sha256": "238d3da7b45ffbcf93a07f5863ca96f83214b02d67be7cb4d26af144ae19bb1e",
       "classes": [
         "Anemic",
         "Healthy"
@@ -299,56 +299,62 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.8466666666666667,
-        "macro_f1": 0.844550830751901,
-        "loss": 0.32305924475193026,
+        "accuracy": 0.86,
+        "balanced_accuracy": 0.86,
+        "macro_f1": 0.8595,
         "confusion_matrix": [
           [
-            438,
-            162
+            1377,
+            123
           ],
           [
-            22,
-            578
+            297,
+            1203
           ]
         ],
-        "per_class": {
-          "Anemic": {
-            "precision": 0.9521739130434783,
-            "recall": 0.73,
-            "f1": 0.8264150943396226,
-            "support": 600
+        "per_class": [
+          {
+            "precision": 0.8226,
+            "recall": 0.918,
+            "f1": 0.8677,
+            "support": 1500
           },
-          "Healthy": {
-            "precision": 0.7810810810810811,
-            "recall": 0.9633333333333334,
-            "f1": 0.8626865671641792,
-            "support": 600
+          {
+            "precision": 0.9072,
+            "recall": 0.802,
+            "f1": 0.8514,
+            "support": 1500
           }
-        },
-        "best_validation_macro_f1": 0.8757332855671489,
+        ],
         "positive_class": "Anemic",
-        "true_positive": 438,
-        "false_negative": 162,
-        "false_positive": 22,
-        "true_negative": 578,
-        "sensitivity": 0.73,
-        "specificity": 0.9633333333333334,
+        "true_positive": 1377,
+        "false_negative": 123,
+        "false_positive": 297,
+        "true_negative": 1203,
+        "sensitivity": 0.918,
+        "specificity": 0.802,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation/anemia_mobilenetv3/metrics.json",
-      "metrics_source_sha256": "e3e313a4d093f7422bf8b0acd983974648a130747353ca4511dd4d83eef8fbb7",
+      "metrics_source_path": "reports/registry_evaluations/pt_3_anemia_tiles.json",
+      "metrics_source_sha256": "b4831b17c1f2400b50d4ef6fcd98017a8f760f0c9bf288e81c3a9f340910e444",
       "metadata_path": "models/checkpoints/3anemia_mobilenetv3/training_config.json",
-      "metadata_sha256": "e329c85ce3dcdba7ac0d3eab41bbfc3cc9a59e9a63f1f4d1a04100946d5079e1",
-      "training_date": "2026-07-14T07:51:13.979086+00:00",
+      "metadata_sha256": "48eb34a2b7be0e13f60aa9447dfc7985b9477bb7603378d59939ca4558a4a2ef",
+      "training_date": "2026-10-08T20:33:11.418534+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+        "Recognises the anemic look of the smear as AneRBC labels it; Spearman with haemoglobin -0.25 (-0.40 to -0.08); Hb itself separates the AneRBC labels with AUC 0.61.",
+        "Not a haemoglobin measurement; one public dataset (AneRBC, one laboratory).",
+        "Tiles are 128 px of the raw field at native scale; another camera magnification changes what a tile shows."
       ],
-      "positive_class": "Anemic"
+      "positive_class": "Anemic",
+      "release_gate": "RETRAINING_GATES.md (anemia): 150 held-out people, person AUC 0.954 (0.921-0.980) vs 0.658; tile balanced accuracy 0.860 vs 0.546 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_3_anemia_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_4_leukemia_mobilenetv3_small",
@@ -1273,5 +1279,5 @@
       ]
     }
   ],
-  "registry_sha256": "614ed2d76136a4e4ca78d55aeb6d224d9dad1afdbfbec68366d0c31feaea47e2"
+  "registry_sha256": "9429e127d19cd71f6388590f00eb7917ce58c105e4efe8e6cf6f48b49843e15a"
 }
