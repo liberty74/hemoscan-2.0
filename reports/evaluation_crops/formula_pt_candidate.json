@@ -1,0 +1,132 @@
+{
+ "created_at_utc": "2026-10-08T16:43:46.975879+00:00",
+ "task": "formula",
+ "crops_manifest": {
+  "detector": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "detector_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+  "detector_confidence": 0.25,
+  "padding": 0.08,
+  "size": 128,
+  "ku_upscale": 3,
+  "box": "white cell nearest the picture centre",
+  "pbc_per_class": 600
+ },
+ "models": {
+  "#5 PyTorch": {
+   "kind": "pt",
+   "path": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt"
+  },
+  "#13 Keras": {
+   "kind": "keras",
+   "path": "models/checkpoints_keras/13_wbc_formula_mobilenetv3_large/best.keras"
+  },
+  "кандидат 5_formula_crops": {
+   "kind": "pt",
+   "path": "models/checkpoints/candidates/5_formula_crops/best.pt"
+  }
+ },
+ "results": {
+  "#5 PyTorch": {
+   "ku_test": {
+    "n": 4898,
+    "accuracy": 0.3932,
+    "macro_f1": 0.3774,
+    "macro_f1_ci95": [
+     0.3602,
+     0.3936
+    ],
+    "recall": {
+     "Basophil": 0.8478,
+     "Eosinophil": 0.9857,
+     "Lymphocyte": 0.0,
+     "Monocyte": 1.0,
+     "Neutrophil": 0.4473
+    }
+   },
+   "pbc": {
+    "n": 2995,
+    "accuracy": 0.6891,
+    "macro_f1": 0.6199,
+    "macro_f1_ci95": [
+     0.6083,
+     0.6308
+    ],
+    "recall": {
+     "Basophil": 0.8896,
+     "Eosinophil": 0.9917,
+     "Lymphocyte": 0.0,
+     "Monocyte": 0.8831,
+     "Neutrophil": 0.6828
+    }
+   }
+  },
+  "#13 Keras": {
+   "ku_test": {
+    "n": 4898,
+    "accuracy": 0.655,
+    "macro_f1": 0.5007,
+    "macro_f1_ci95": [
+     0.4823,
+     0.5165
+    ],
+    "recall": {
+     "Basophil": 0.8478,
+     "Eosinophil": 0.9357,
+     "Lymphocyte": 0.0329,
+     "Monocyte": 0.9965,
+     "Neutrophil": 0.83
+    }
+   },
+   "pbc": {
+    "n": 2995,
+    "accuracy": 0.6474,
+    "macro_f1": 0.5929,
+    "macro_f1_ci95": [
+     0.5802,
+     0.6055
+    ],
+    "recall": {
+     "Basophil": 0.8462,
+     "Eosinophil": 0.9432,
+     "Lymphocyte": 0.0,
+     "Monocyte": 0.99,
+     "Neutrophil": 0.4591
+    }
+   }
+  },
+  "кандидат 5_formula_crops": {
+   "ku_test": {
+    "n": 4898,
+    "accuracy": 0.9953,
+    "macro_f1": 0.9876,
+    "macro_f1_ci95": [
+     0.9792,
+     0.9936
+    ],
+    "recall": {
+     "Basophil": 1.0,
+     "Eosinophil": 1.0,
+     "Lymphocyte": 0.9931,
+     "Monocyte": 0.965,
+     "Neutrophil": 0.9985
+    }
+   },
+   "pbc": {
+    "n": 2995,
+    "accuracy": 0.8658,
+    "macro_f1": 0.856,
+    "macro_f1_ci95": [
+     0.8432,
+     0.8683
+    ],
+    "recall": {
+     "Basophil": 0.9532,
+     "Eosinophil": 0.975,
+     "Lymphocyte": 0.4533,
+     "Monocyte": 0.9933,
+     "Neutrophil": 0.9549
+    }
+   }
+  }
+ }
+}

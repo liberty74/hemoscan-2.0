@@ -1,15 +1,49 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\wbc_formula",
+  "task": "five-class white-cell formula on product-path crops (detector #0, 8 % margin)",
+  "architecture": "mobilenet_v3_small",
+  "class_names": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+  ],
+  "class_folders": {
+    "Basophil": [
+      "Basophil"
+    ],
+    "Eosinophil": [
+      "Eosinophil"
+    ],
+    "Lymphocyte": [
+      "Lymphocyte"
+    ],
+    "Monocyte": [
+      "Monocyte"
+    ],
+    "Neutrophil": [
+      "Neutrophil"
+    ]
+  },
   "image_size": 128,
-  "epochs": 20,
-  "batch_size": 32,
-  "learning_rate": 0.0003,
-  "weight_decay": 0.0001,
-  "patience": 5,
-  "workers": 0,
-  "device": "cuda:0",
-  "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\5 wbc_formula_mobilenetv3",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\5 wbc_formula_mobilenetv3",
-  "overwrite": false
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augment": "strong",
+  "epochs": 10,
+  "selection": "last",
+  "initialised_from": "imagenet",
+  "data": "data/processed/wbc_crops/ku (KU-Optofil, CC BY 4.0, official patient split, cut by detector #0)",
+  "dataset_manifest": "reports/dataset_manifests/wbc_crops.json",
+  "command": "python scripts/train_cell_classifier.py --data data/processed/wbc_crops/ku --out models/checkpoints/candidates/5_formula_crops --classes Basophil,Eosinophil,Lymphocyte,Monocyte,Neutrophil --augment strong --epochs 10",
+  "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md (formula: PBC macro-F1 not below the replaced model; KU not worse by more than 0.01)"
 }

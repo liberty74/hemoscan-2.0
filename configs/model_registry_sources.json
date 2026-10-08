@@ -181,15 +181,15 @@
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/5 wbc_formula_mobilenetv3/training_config.json",
-      "evaluation_path": "reports/evaluation/5 wbc_formula_mobilenetv3/metrics.json",
+      "evaluation_path": "reports/registry_evaluations/pt_5_formula_crops.json",
       "metrics_selector": "pytorch_classification",
-      "training_dataset": "Five-class WBC formula dataset",
-      "training_dataset_path": "data/processed/wbc_formula",
-      "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split), five classes",
+      "training_dataset_path": "data/processed/wbc_crops/ku",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
       "classes": [
         "Basophil",
         "Eosinophil",
@@ -206,8 +206,11 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Closed-set crop classification; percentages are not a validated clinical CBC differential."
-      ]
+        "Closed set of five mature classes; blasts and immature cells are not a class (the blast signal is a separate model).",
+        "Another laboratory's lymphocytes (PBC) are recognised only 45 % of the time; calibrate on own smears before use.",
+        "Trained on KU-Optofil crops only; percentages are not a clinical differential."
+      ],
+      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.856 vs 0.620 and KU test 0.988 vs 0.377 for v1.0.0"
     },
     {
       "model_id": "pt_6_platelet_autoencoder",

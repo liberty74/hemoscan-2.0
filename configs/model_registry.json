@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-08T16:19:53.294407+00:00",
+  "inventory_as_of_utc": "2026-10-08T16:46:57.143847+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "299dcc41ebff9ba91a373633252933385a7950e051ff4310b2be7a8b4cde09cb",
+  "source_catalog_sha256": "f8295fd54186427709b821a2ad6914add302be99e04423cf41bc527df4182f85",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -443,17 +443,17 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
-      "checkpoint_hash": "sha256:4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
-      "checkpoint_size_bytes": 6216489,
-      "training_dataset": "Five-class WBC formula dataset",
-      "training_dataset_path": "data/processed/wbc_formula",
-      "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
-      "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
-      "dataset_manifest_sha256": "22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+      "checkpoint_sha256": "8deb0d77d0a11ba3ddfc984cdcf029c35921b25447e5122949402fa5acedb5b2",
+      "checkpoint_hash": "sha256:8deb0d77d0a11ba3ddfc984cdcf029c35921b25447e5122949402fa5acedb5b2",
+      "checkpoint_size_bytes": 6212393,
+      "training_dataset": "KU-Optofil white cells cut by detector #0 (patient split), five classes",
+      "training_dataset_path": "data/processed/wbc_crops/ku",
+      "dataset_version": "manifest-sha256:212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
+      "dataset_manifest_path": "reports/dataset_manifests/wbc_crops.json",
+      "dataset_manifest_sha256": "212d60ccf5c3cc50828c4b149f7b3fe5517341944db595b6c3fb707757d11e78",
       "classes": [
         "Basophil",
         "Eosinophil",
@@ -470,96 +470,99 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.9924458962841977,
-        "balanced_accuracy": 0.972973322894634,
-        "macro_precision": 0.9797252393344295,
-        "macro_recall": 0.972973322894634,
-        "macro_f1": 0.9762046964485591,
-        "loss": 0.026809719711753693,
+        "accuracy": 0.9953,
+        "balanced_accuracy": 0.9913,
+        "macro_f1": 0.9876,
         "confusion_matrix": [
           [
-            44,
-            1,
+            46,
             0,
-            1,
+            0,
+            0,
             0
           ],
           [
             0,
-            139,
+            140,
             0,
             0,
-            1
+            0
           ],
           [
             2,
             0,
-            1148,
-            4,
-            1
+            1147,
+            6,
+            0
           ],
           [
             0,
             0,
-            16,
-            264,
-            6
+            7,
+            276,
+            3
           ],
           [
             0,
-            1,
-            2,
+            0,
+            3,
             2,
             3266
           ]
         ],
-        "per_class": {
-          "Basophil": {
-            "precision": 0.9565217391304348,
-            "recall": 0.9565217391304348,
-            "f1": 0.9565217391304348,
+        "per_class": [
+          {
+            "precision": 0.9583,
+            "recall": 1.0,
+            "f1": 0.9787,
             "support": 46
           },
-          "Eosinophil": {
-            "precision": 0.9858156028368794,
-            "recall": 0.9928571428571429,
-            "f1": 0.9893238434163701,
+          {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
             "support": 140
           },
-          "Lymphocyte": {
-            "precision": 0.9845626072041166,
-            "recall": 0.9939393939393939,
-            "f1": 0.9892287806979749,
+          {
+            "precision": 0.9914,
+            "recall": 0.9931,
+            "f1": 0.9922,
             "support": 1155
           },
-          "Monocyte": {
-            "precision": 0.974169741697417,
-            "recall": 0.9230769230769231,
-            "f1": 0.947935368043088,
+          {
+            "precision": 0.9718,
+            "recall": 0.965,
+            "f1": 0.9684,
             "support": 286
           },
-          "Neutrophil": {
-            "precision": 0.9975565058032987,
-            "recall": 0.9984714154692754,
-            "f1": 0.9980137509549275,
+          {
+            "precision": 0.9991,
+            "recall": 0.9985,
+            "f1": 0.9988,
             "support": 3271
           }
-        },
-        "best_validation_macro_f1": 0.9764638161080473,
+        ],
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation/5 wbc_formula_mobilenetv3/metrics.json",
-      "metrics_source_sha256": "4acd5d474b14a3d225d71d2d5f58e2d39fff934e0e359dbe1c79170d2bec53a8",
+      "metrics_source_path": "reports/registry_evaluations/pt_5_formula_crops.json",
+      "metrics_source_sha256": "7c5bc4d8e51ba3f281f0dbff8388a366a6e4300d5b19803b6714a27e086c1da1",
       "metadata_path": "models/checkpoints/5 wbc_formula_mobilenetv3/training_config.json",
-      "metadata_sha256": "558ab16a2b211382e86eb741c5b9d40ece4f64c3a97db0dac115224f1cbdf1a0",
-      "training_date": "2026-07-14T09:20:32.121176+00:00",
+      "metadata_sha256": "39988abcaf0c3cd071bd21fd047126ba3b24ea9d5566047587be674982dcd067",
+      "training_date": "2026-10-08T16:46:57.143847+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Closed-set crop classification; percentages are not a validated clinical CBC differential."
-      ]
+        "Closed set of five mature classes; blasts and immature cells are not a class (the blast signal is a separate model).",
+        "Another laboratory's lymphocytes (PBC) are recognised only 45 % of the time; calibrate on own smears before use.",
+        "Trained on KU-Optofil crops only; percentages are not a clinical differential."
+      ],
+      "release_gate": "RETRAINING_GATES.md: product-path crops, PBC macro-F1 0.856 vs 0.620 and KU test 0.988 vs 0.377 for v1.0.0",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_5_wbc_formula_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_6_platelet_autoencoder",
@@ -1243,5 +1246,5 @@
       ]
     }
   ],
-  "registry_sha256": "5a3e5d2f30fd6cdea87c5ae8426e6832b5c99b522e8f401616da3f22a9458ae3"
+  "registry_sha256": "4d3a5cc8d18d00f77f5ea6f70f5f88abef09009f236be0cf325b37c4891044c0"
 }

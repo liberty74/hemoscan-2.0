@@ -78,6 +78,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--model-number", type=int, required=True)
     ap.add_argument("--threads", type=int, default=0, help="TensorFlow threads (0 = all cores)")
+    ap.add_argument("--resolution", type=int, default=0,
+                    help="inside the model, scale the input down to this many px and back up, so every camera "
+                         "reaches the backbone at the same effective resolution (0 = off)")
+    ap.add_argument("--extra-train", type=Path, action="append", default=[],
+                    help="another folder of <class folder>/*.jpg added to the training split only")
     ap.add_argument("--max-per-folder", type=int, default=0,
                     help="at most this many training pictures per source folder (fixed random sample)")
     args = ap.parse_args(argv)
@@ -96,6 +101,9 @@ def main(argv: list[str] | None = None) -> int:
     size = args.image_size
     split = {s: records(args.data / s, layout, args.max_per_folder if s == "train" else 0, args.seed)
              for s in ("train", "val", "test")}
+    for extra in args.extra_train:
+        more_paths, more_labels = records(extra, layout, args.max_per_folder, args.seed)
+        split["train"] = (split["train"][0] + more_paths, split["train"][1] + more_labels)
     counts = Counter(split["train"][1])
     total = sum(counts.values())
     class_weight = {k: total / (len(classes) * v) for k, v in counts.items()}
@@ -132,9 +140,13 @@ def main(argv: list[str] | None = None) -> int:
         layer.trainable = index >= boundary and not isinstance(layer, keras.layers.BatchNormalization)
 
     inputs = keras.Input(shape=(size, size, 3), dtype=tf.float32, name="image")
+    x = inputs
+    if args.resolution:
+        x = keras.layers.Resizing(args.resolution, args.resolution, interpolation="area", name="resolution_down")(x)
+        x = keras.layers.Resizing(size, size, interpolation="bilinear", name="resolution_up")(x)
     x = keras.Sequential([keras.layers.RandomFlip("horizontal_and_vertical", seed=args.seed),
                           keras.layers.RandomRotation(0.25, fill_mode="reflect", seed=args.seed + 1)],
-                         name="training_augmentation")(inputs)
+                         name="training_augmentation")(x)
     x = backbone(x, training=False)
     x = keras.layers.Dropout(0.35, seed=args.seed + 2, name="head_dropout")(x)
     outputs = keras.layers.Dense(len(classes), activation="softmax", dtype="float32", name="probabilities")(x)
@@ -185,6 +197,8 @@ def main(argv: list[str] | None = None) -> int:
         "train_counts": {classes[k]: v for k, v in sorted(counts.items())},
         "epochs": args.epochs,
         "max_per_folder": args.max_per_folder,
+        "effective_resolution": args.resolution or size,
+        "extra_training_data": [str(p) for p in args.extra_train],
         "selection": "last epoch of a fixed cosine schedule",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }
