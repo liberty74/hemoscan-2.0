@@ -48,7 +48,7 @@ def test_known_audit_findings_stay_on_the_cards():
     assert "D05" in audit[4] and "D05" in audit[12]      # v1 flagged healthy cells; fixed in v2
     assert "D07" in audit[12]                            # released below its gate by the owner's decision
     assert "D02" in audit[2] and "D02" in audit[10]      # oval source confound (fixed in v2, stays on record)
-    assert "D04" in audit[1] and "D04" in audit[9]       # sickle source confound, not fixed
+    assert "D10" in audit[1] and "D10" in audit[9]       # sickle source confound, not fixed
     assert "D06" in audit[5] and "D06" in audit[13]      # formula trained on whole pictures, fed crops
     assert "D03" in audit[3] and "D03" in audit[11]      # anemia patches, no Hb endpoint
 
