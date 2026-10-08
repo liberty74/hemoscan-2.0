@@ -38,6 +38,7 @@ OUT = ROOT / "reports" / "evaluation_crops"
 FIVE = ["Basophil", "Eosinophil", "Lymphocyte", "Monocyte", "Neutrophil"]
 OTHERS = ["Neutrophil", "Lymphocyte", "Monocyte", "Eosinophil", "Basophil", "ReactiveLymphocyte",
           "ImmatureGranulocyte", "Erythroblast"]
+ZENODO = ["Granulocyte", "Monocyte", "Lymphocyte"]
 HEALTHY_FORMULA = {"Neutrophil": 0.60, "Lymphocyte": 0.30, "Monocyte": 0.06, "Eosinophil": 0.03, "Basophil": 0.01}
 REGISTERED = {
     "formula": {"#5 PyTorch": ("pt", ROOT / "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt"),
@@ -144,7 +145,20 @@ def blast_scores(rows: dict[str, dict[str, np.ndarray]]) -> dict:
     rate = sum(HEALTHY_FORMULA[c] * pbc[c]["flagged"] for c in HEALTHY_FORMULA if c in pbc)
     out["healthy_smear_100_wbc"] = {"expected_flagged_cells": round(100 * rate, 2),
                                     "probability_red": round(1 - (1 - rate) ** 100, 4)}
+    if "zenodo" in rows:
+        flags = np.concatenate(list(rows["zenodo"].values())) >= 0.5
+        out["zenodo_all_white_cells"] = {"n": int(flags.size), "flagged": round(float(flags.mean()), 4),
+                                         "ci95": wilson(int(flags.sum()), int(flags.size))}
     return out
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
+    if n == 0:
+        return [0.0, 1.0]
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return [round(float(max(0.0, centre - half)), 4), round(float(min(1.0, centre + half)), 4)]
 
 
 def evaluate(task: str, models: dict[str, tuple[str, Path]]) -> dict:
@@ -158,7 +172,8 @@ def evaluate(task: str, models: dict[str, tuple[str, Path]]) -> dict:
                 results[label][set_name] = formula_scores(labels, names, probs)
             print(label, json.dumps(results[label]), flush=True)
         return results
-    sets = {"ku_test": cells("ku", "test", ["Blast", *OTHERS]), "pbc": cells("pbc", "external", OTHERS)}
+    sets = {"ku_test": cells("ku", "test", ["Blast", *OTHERS]), "pbc": cells("pbc", "external", OTHERS),
+            "zenodo": cells("zenodo", "external", ZENODO)}
     for label, (kind, path) in models.items():
         rows = {}
         for set_name, (paths, labels) in sets.items():
@@ -173,7 +188,8 @@ def evaluate(task: str, models: dict[str, tuple[str, Path]]) -> dict:
 
 NAMES_RU = {"Blast": "бласты", "Neutrophil": "нейтрофилы", "Lymphocyte": "лимфоциты", "Monocyte": "моноциты",
             "Eosinophil": "эозинофилы", "Basophil": "базофилы", "ReactiveLymphocyte": "реактивные лимфоциты",
-            "ImmatureGranulocyte": "незрелые гранулоциты", "Erythroblast": "эритробласты"}
+            "ImmatureGranulocyte": "незрелые гранулоциты", "Erythroblast": "эритробласты",
+            "Granulocyte": "гранулоциты"}
 
 
 def markdown(task: str, results: dict) -> str:
@@ -199,6 +215,7 @@ def markdown(task: str, results: dict) -> str:
     rows = [("ku_test", "Blast", "KU: бласты (нужно найти)")]
     rows += [("ku_test", c, f"KU: {NAMES_RU[c]}") for c in OTHERS]
     rows += [("pbc", c, f"PBC: {NAMES_RU[c]}") for c in OTHERS]
+    rows += [("zenodo", c, f"Zenodo (третья лаборатория): {NAMES_RU[c]}") for c in ZENODO]
     for set_name, cls, title in rows:
         vals = []
         for m in labels:
@@ -208,6 +225,10 @@ def markdown(task: str, results: dict) -> str:
     lines += ["", "| Здоровый мазок, 100 лейкоцитов | " + " | ".join(
         f"{results[m]['healthy_smear_100_wbc']['expected_flagged_cells']} клеток, Red {results[m]['healthy_smear_100_wbc']['probability_red']:.0%}"
         for m in labels) + " |"]
+    if all("zenodo_all_white_cells" in results[m] for m in labels):
+        lines.append("| Zenodo, все лейкоциты: доля флагов (95 %) | " + " | ".join(
+            f"{results[m]['zenodo_all_white_cells']['flagged']:.1%} ({results[m]['zenodo_all_white_cells']['ci95'][0]:.1%}–"
+            f"{results[m]['zenodo_all_white_cells']['ci95'][1]:.1%})" for m in labels) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -223,16 +244,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.no_keras:
         models = {k: v for k, v in models.items() if v[0] != "keras"}
     for path in args.candidate:
-        models[f"кандидат {path.parent.name}"] = ("pt", path)
+        models[f"кандидат {path.parent.name}"] = ("pt", path.resolve())
     for path in args.keras_candidate:
-        models[f"кандидат {path.parent.name}"] = ("keras", path)
+        models[f"кандидат {path.parent.name}"] = ("keras", path.resolve())
     results = evaluate(args.task, models)
     OUT.mkdir(parents=True, exist_ok=True)
     name = args.label or args.task
     (OUT / f"{name}.json").write_text(json.dumps({
         "created_at_utc": datetime.now(timezone.utc).isoformat(), "task": args.task,
         "crops_manifest": json.loads((CROPS / "manifest.json").read_text(encoding="utf-8"))["recipe"],
-        "models": {k: {"kind": v[0], "path": v[1].relative_to(ROOT).as_posix()} for k, v in models.items()},
+        "models": {k: {"kind": v[0], "path": v[1].resolve().relative_to(ROOT).as_posix()} for k, v in models.items()},
         "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / f"{name}.md").write_text(markdown(args.task, results), encoding="utf-8")
     print((OUT / f"{name}.md").read_text(encoding="utf-8"))

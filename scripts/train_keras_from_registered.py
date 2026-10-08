@@ -47,15 +47,18 @@ def layout_from_args(args, folders: list[str]) -> dict[str, list[str]]:
     return layout or {c: [c] for c in folders}
 
 
-def records(root: Path, layout: dict[str, list[str]]) -> tuple[list[str], list[int]]:
+def records(root: Path, layout: dict[str, list[str]], cap: int = 0, seed: int = 0) -> tuple[list[str], list[int]]:
+    import random
+
     paths, labels = [], []
     for index, folders in enumerate(layout.values()):
         for folder in folders:
             if (root / folder).is_dir():
-                for p in sorted((root / folder).iterdir()):
-                    if p.suffix.lower() in EXTS:
-                        paths.append(str(p))
-                        labels.append(index)
+                files = [p for p in sorted((root / folder).iterdir()) if p.suffix.lower() in EXTS]
+                if cap and len(files) > cap:
+                    files = sorted(random.Random(seed).sample(files, cap))
+                paths += [str(p) for p in files]
+                labels += [index] * len(files)
     return paths, labels
 
 
@@ -74,18 +77,25 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--image-size", type=int, default=128)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--model-number", type=int, required=True)
+    ap.add_argument("--threads", type=int, default=0, help="TensorFlow threads (0 = all cores)")
+    ap.add_argument("--max-per-folder", type=int, default=0,
+                    help="at most this many training pictures per source folder (fixed random sample)")
     args = ap.parse_args(argv)
 
     os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
     import tensorflow as tf
     keras = tf.keras
     tf.keras.utils.set_random_seed(args.seed)
+    if args.threads:
+        tf.config.threading.set_intra_op_parallelism_threads(args.threads)
+        tf.config.threading.set_inter_op_parallelism_threads(max(1, args.threads // 2))
 
     folders = sorted(p.name for p in (args.data / "train").iterdir() if p.is_dir())
     layout = layout_from_args(args, folders)
     classes = list(layout)
     size = args.image_size
-    split = {s: records(args.data / s, layout) for s in ("train", "val", "test")}
+    split = {s: records(args.data / s, layout, args.max_per_folder if s == "train" else 0, args.seed)
+             for s in ("train", "val", "test")}
     counts = Counter(split["train"][1])
     total = sum(counts.values())
     class_weight = {k: total / (len(classes) * v) for k, v in counts.items()}
@@ -174,6 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         "data_root": str(args.data.resolve()),
         "train_counts": {classes[k]: v for k, v in sorted(counts.items())},
         "epochs": args.epochs,
+        "max_per_folder": args.max_per_folder,
         "selection": "last epoch of a fixed cosine schedule",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
     }

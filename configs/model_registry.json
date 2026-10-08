@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-07-14T14:28:16.854129+00:00",
+  "inventory_as_of_utc": "2026-10-08T16:19:53.294407+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "e0c3b165bcedb970e74ae704b320b36356f7e5fb4b9aec7c34ea98d3e9e9b21e",
+  "source_catalog_sha256": "299dcc41ebff9ba91a373633252933385a7950e051ff4310b2be7a8b4cde09cb",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -186,80 +186,86 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
-      "checkpoint_hash": "sha256:8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
-      "checkpoint_size_bytes": 6203241,
-      "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
-      "training_dataset_path": "data/processed/rbc_normal_oval_classification",
-      "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
-      "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+      "checkpoint_sha256": "a0642d07f891e9d8b2dd81de094b3793f0cabdc01921fb77ba1087177aecf964",
+      "checkpoint_hash": "sha256:a0642d07f891e9d8b2dd81de094b3793f0cabdc01921fb77ba1087177aecf964",
+      "checkpoint_size_bytes": 6200105,
+      "training_dataset": "Elsafty RBCs (25 slides, CC BY 4.0): oval against every other shape, split by slide",
+      "training_dataset_path": "data/processed/rbc_elsafty",
+      "dataset_version": "manifest-sha256:59168c4d377406ce16d816897d584d799a105f56de0f8188876df04e0182bd50",
+      "dataset_manifest_path": "reports/dataset_manifests/rbc_elsafty.json",
+      "dataset_manifest_sha256": "59168c4d377406ce16d816897d584d799a105f56de0f8188876df04e0182bd50",
       "classes": [
         "normal",
         "oval"
       ],
       "input_size": [
-        128,
-        128
+        64,
+        64
       ],
       "thresholds": {
         "oval_probability": 0.5
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 1.0,
-        "macro_f1": 1.0,
-        "loss": 0.00037559381499621935,
+        "accuracy": 0.9786,
+        "balanced_accuracy": 0.9589,
+        "macro_f1": 0.952,
         "confusion_matrix": [
           [
-            166,
-            0
+            10310,
+            155
           ],
           [
-            0,
-            166
+            101,
+            1399
           ]
         ],
         "per_class": [
           {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 166
+            "precision": 0.9903,
+            "recall": 0.9852,
+            "f1": 0.9877,
+            "support": 10465
           },
           {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 166
+            "precision": 0.9003,
+            "recall": 0.9327,
+            "f1": 0.9162,
+            "support": 1500
           }
         ],
-        "best_validation_macro_f1": 1.0,
         "positive_class": "oval",
-        "true_positive": 166,
-        "false_negative": 0,
-        "false_positive": 0,
-        "true_negative": 166,
-        "sensitivity": 1.0,
-        "specificity": 1.0,
+        "true_positive": 1399,
+        "false_negative": 101,
+        "false_positive": 155,
+        "true_negative": 10310,
+        "sensitivity": 0.9326666666666666,
+        "specificity": 0.985188724319159,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation/rbc_normal_oval_mobilenetv3_small/metrics.json",
-      "metrics_source_sha256": "3174b481147553af41e7e0c77e23c4bc3df4ab1f681d0746e89b54f0def0f94c",
+      "metrics_source_path": "reports/registry_evaluations/pt_2_oval_elsafty.json",
+      "metrics_source_sha256": "97310931c39d8e52789ffb5566c45804fc4fdf9d5fb265b13c4dc516dc3e749a",
       "metadata_path": "models/checkpoints/2 (Детектор шаров и овалов)/training_config.json",
-      "metadata_sha256": "8a488687ad9d3610061c012187d161ce409c1970cd669434e2e751678e846881",
-      "training_date": "2026-07-13T16:01:05.843416+00:00",
+      "metadata_sha256": "f018e430fd2d59f66b05134dee0872df030cd299bc6a1153c68bb26273b86c14",
+      "training_date": "2026-10-08T16:19:53.294407+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+        "Trained and tested on one public dataset (Elsafty, 25 slides); calibrate on own camera before clinical use.",
+        "Borderline ovalocytes are called oval about 60 % of the time; they were left out of training.",
+        "Input is the red-cell crop at 64 px; the detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
       ],
-      "positive_class": "oval"
+      "positive_class": "oval",
+      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.966 (0.960-0.972) vs 0.672 for v1.0.0 on the same 5 held-out slides",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_2_oval_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_3_anemia_mobilenetv3_small",
@@ -1237,5 +1243,5 @@
       ]
     }
   ],
-  "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203"
+  "registry_sha256": "5a3e5d2f30fd6cdea87c5ae8426e6832b5c99b522e8f401616da3f22a9458ae3"
 }

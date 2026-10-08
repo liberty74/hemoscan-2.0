@@ -13,7 +13,7 @@ sickle (#1, #9): Elsafty has no sickle cells, so every sickle call is a false
   alarm; reported per shape.
 
 A flag is P(positive) >= 0.5, the product's threshold.
-Writes reports/evaluation_rbc/rbc_shapes.json and .md.
+Writes reports/evaluation_rbc/<label>.json and .md (default label rbc_shapes).
 """
 
 from __future__ import annotations
@@ -70,12 +70,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--candidate", type=Path, action="append", default=[])
     ap.add_argument("--keras-candidate", type=Path, action="append", default=[])
+    ap.add_argument("--label", default="rbc_shapes", help="report file name")
     args = ap.parse_args(argv)
     oval_models = dict(REGISTERED["oval"])
     for path in args.candidate:
-        oval_models[f"кандидат {path.parent.name}"] = ("pt", path)
+        oval_models[f"кандидат {path.parent.name}"] = ("pt", path.resolve())
     for path in args.keras_candidate:
-        oval_models[f"кандидат {path.parent.name}"] = ("keras", path)
+        oval_models[f"кандидат {path.parent.name}"] = ("keras", path.resolve())
     results = {"oval": {}, "sickle": {}}
     for label, (kind, path) in oval_models.items():
         results["oval"][label] = oval_scores(flags(kind, path, "oval"))
@@ -88,9 +89,9 @@ def main(argv: list[str] | None = None) -> int:
     counts = {s: len(list((DATA / s).glob("*.jpg"))) for s in SHAPES}
     manifest = json.loads((DATA.parent / "dataset_manifest.json").read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "rbc_shapes.json").write_text(json.dumps({
+    (OUT / f"{args.label}.json").write_text(json.dumps({
         "created_at_utc": datetime.now(timezone.utc).isoformat(), "test_slides": manifest["slides"]["test"],
-        "cells": counts, "models": {k: v[1].relative_to(ROOT).as_posix() for k, v in {**oval_models, **REGISTERED["sickle"]}.items()},
+        "cells": counts, "models": {k: v[1].resolve().relative_to(ROOT).as_posix() for k, v in {**oval_models, **REGISTERED["sickle"]}.items()},
         "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     labels = list(results["oval"])
     lines = ["# Формы эритроцитов на мазках Elsafty, которых не было в обучении", "",
@@ -111,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
               "| Форма | " + " | ".join(sl) + " |", "|---|" + "---|" * len(sl)]
     for s in SHAPES:
         lines.append(f"| {NAMES_RU[s]} | " + " | ".join(f"{results['sickle'][m][s]:.1%}" for m in sl) + " |")
-    (OUT / "rbc_shapes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / f"{args.label}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0
 

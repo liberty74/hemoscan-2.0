@@ -119,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rest", metavar="NAME", help="one class made of every folder not named in --group")
     ap.add_argument("--augment", choices=("standard", "strong", "shape"), default="standard")
     ap.add_argument("--workers", type=int, default=0, help="data-loading processes (decoding and augmentation)")
+    ap.add_argument("--extra-train", type=Path, action="append", default=[],
+                    help="another folder of <class folder>/*.jpg added to the training split only")
     args = ap.parse_args(argv)
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -159,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     ])
     eval_tf = transforms.Compose([transforms.Resize((size, size)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
     train = Cells(args.data / "train", layout, train_tf)
+    for extra in args.extra_train:
+        train.items += Cells(extra, layout, train_tf).items
     val = Cells(args.data / "val", layout, eval_tf)
     test = Cells(args.data / "test", layout, eval_tf)
     counts = Counter(label for _, label in train.items)
@@ -212,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
             "val_macro_f1_present_classes": val_f1,
             "initialised_from": str(args.init) if args.init else "imagenet",
             "class_folders": layout, "augment": args.augment, "epochs": args.epochs,
+            "extra_training_data": [str(p) for p in args.extra_train],
         }, args.out / "best.pt")
 
     print(f"classes {classes}\ntrain counts {dict(sorted((classes[k], v) for k, v in counts.items()))}", flush=True)

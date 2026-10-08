@@ -19,11 +19,23 @@
       "training_dataset": "BCCD YOLO conversion",
       "training_dataset_path": "data/processed/bccd_yolo",
       "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
-      "classes": ["RBC", "WBC", "Platelets"],
-      "input_size": [640, 640],
-      "thresholds": {"detector_confidence": 0.25, "nms_iou": 0.7},
+      "classes": [
+        "RBC",
+        "WBC",
+        "Platelets"
+      ],
+      "input_size": [
+        640,
+        640
+      ],
+      "thresholds": {
+        "detector_confidence": 0.25,
+        "nms_iou": 0.7
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["BCCD-domain detector; external microscope and staining validation is pending."]
+      "limitations": [
+        "BCCD-domain detector; external microscope and staining validation is pending."
+      ]
     },
     {
       "model_id": "pt_1_sickle_mobilenetv3_small",
@@ -41,12 +53,22 @@
       "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
       "training_dataset_path": "data/processed/rbc_shape_classification",
       "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
-      "classes": ["normal", "sickle"],
+      "classes": [
+        "normal",
+        "sickle"
+      ],
       "positive_class": "sickle",
-      "input_size": [128, 128],
-      "thresholds": {"sickle_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "sickle_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."]
+      "limitations": [
+        "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+      ]
     },
     {
       "model_id": "pt_2_oval_mobilenetv3_small",
@@ -55,21 +77,34 @@
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/2 (Детектор шаров и овалов)/training_config.json",
-      "evaluation_path": "reports/evaluation/rbc_normal_oval_mobilenetv3_small/metrics.json",
+      "evaluation_path": "reports/registry_evaluations/pt_2_oval_elsafty.json",
       "metrics_selector": "pytorch_classification",
-      "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
-      "training_dataset_path": "data/processed/rbc_normal_oval_classification",
-      "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
-      "classes": ["normal", "oval"],
+      "training_dataset": "Elsafty RBCs (25 slides, CC BY 4.0): oval against every other shape, split by slide",
+      "training_dataset_path": "data/processed/rbc_elsafty",
+      "dataset_manifest_path": "reports/dataset_manifests/rbc_elsafty.json",
+      "classes": [
+        "normal",
+        "oval"
+      ],
       "positive_class": "oval",
-      "input_size": [128, 128],
-      "thresholds": {"oval_probability": 0.5},
+      "input_size": [
+        64,
+        64
+      ],
+      "thresholds": {
+        "oval_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."]
+      "limitations": [
+        "Trained and tested on one public dataset (Elsafty, 25 slides); calibrate on own camera before clinical use.",
+        "Borderline ovalocytes are called oval about 60 % of the time; they were left out of training.",
+        "Input is the red-cell crop at 64 px; the detector must see cells at their trained scale (see reports/evaluation_external/detector_zenodo.md)."
+      ],
+      "release_gate": "RETRAINING_GATES.md: balanced accuracy 0.966 (0.960-0.972) vs 0.672 for v1.0.0 on the same 5 held-out slides"
     },
     {
       "model_id": "pt_3_anemia_mobilenetv3_small",
@@ -87,12 +122,22 @@
       "training_dataset": "AneRBC-II RGB Segmented",
       "training_dataset_path": "data/processed/anemia_classification",
       "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
-      "classes": ["Anemic", "Healthy"],
+      "classes": [
+        "Anemic",
+        "Healthy"
+      ],
       "positive_class": "Anemic",
-      "input_size": [128, 128],
-      "thresholds": {"anemic_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "anemic_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."]
+      "limitations": [
+        "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+      ]
     },
     {
       "model_id": "pt_4_leukemia_mobilenetv3_small",
@@ -110,12 +155,24 @@
       "training_dataset": "C-NMC leukemia classification",
       "training_dataset_path": "data/processed/leukemia_classification",
       "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
-      "classes": ["all", "hem"],
+      "classes": [
+        "all",
+        "hem"
+      ],
       "positive_class": "all",
-      "input_size": [128, 128],
-      "thresholds": {"review_probability": 0.5, "red_probability": 0.5, "formula_gate_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "review_probability": 0.5,
+        "red_probability": 0.5,
+        "formula_gate_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."]
+      "limitations": [
+        "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+      ]
     },
     {
       "model_id": "pt_5_wbc_formula_mobilenetv3_small",
@@ -133,11 +190,24 @@
       "training_dataset": "Five-class WBC formula dataset",
       "training_dataset_path": "data/processed/wbc_formula",
       "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
-      "classes": ["Basophil", "Eosinophil", "Lymphocyte", "Monocyte", "Neutrophil"],
-      "input_size": [128, 128],
-      "thresholds": {"minimum_class_confidence": 0.5},
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "minimum_class_confidence": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Closed-set crop classification; percentages are not a validated clinical CBC differential."]
+      "limitations": [
+        "Closed-set crop classification; percentages are not a validated clinical CBC differential."
+      ]
     },
     {
       "model_id": "pt_6_platelet_autoencoder",
@@ -155,11 +225,20 @@
       "training_dataset": "BCCD platelet reference crops",
       "training_dataset_path": "data/processed/platelets_anomaly",
       "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
-      "classes": ["reference_outlier_score"],
-      "input_size": [64, 64],
-      "thresholds": {"reconstruction_mse": 0.0039094636682421},
+      "classes": [
+        "reference_outlier_score"
+      ],
+      "input_size": [
+        64,
+        64
+      ],
+      "thresholds": {
+        "reconstruction_mse": 0.0039094636682421
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."]
+      "limitations": [
+        "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+      ]
     },
     {
       "model_id": "keras_8_yolo_saved_model",
@@ -177,11 +256,23 @@
       "training_dataset": "Export of registered PyTorch BCCD detector",
       "training_dataset_path": "data/processed/bccd_yolo",
       "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
-      "classes": ["RBC", "WBC", "Platelets"],
-      "input_size": [640, 640],
-      "thresholds": {"detector_confidence": 0.25, "nms_iou": 0.7},
+      "classes": [
+        "RBC",
+        "WBC",
+        "Platelets"
+      ],
+      "input_size": [
+        640,
+        640
+      ],
+      "thresholds": {
+        "detector_confidence": 0.25,
+        "nms_iou": 0.7
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."]
+      "limitations": [
+        "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
+      ]
     },
     {
       "model_id": "keras_9_sickle_mobilenetv3_large",
@@ -199,12 +290,22 @@
       "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
       "training_dataset_path": "data/processed/rbc_shape_classification",
       "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
-      "classes": ["normal", "sickle"],
+      "classes": [
+        "normal",
+        "sickle"
+      ],
       "positive_class": "sickle",
-      "input_size": [128, 128],
-      "thresholds": {"sickle_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "sickle_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."]
+      "limitations": [
+        "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+      ]
     },
     {
       "model_id": "keras_10_oval_mobilenetv3_large",
@@ -222,12 +323,22 @@
       "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
       "training_dataset_path": "data/processed/rbc_normal_oval_classification",
       "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
-      "classes": ["normal", "oval"],
+      "classes": [
+        "normal",
+        "oval"
+      ],
       "positive_class": "oval",
-      "input_size": [128, 128],
-      "thresholds": {"oval_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "oval_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain morphology member; domain separation may inflate internal metrics."]
+      "limitations": [
+        "Twin Brain morphology member; domain separation may inflate internal metrics."
+      ]
     },
     {
       "model_id": "keras_11_anemia_mobilenetv3_small",
@@ -245,12 +356,22 @@
       "training_dataset": "AneRBC-II RGB Segmented",
       "training_dataset_path": "data/processed/anemia_classification",
       "dataset_manifest_path": "data/processed/anemia_classification/dataset_manifest.json",
-      "classes": ["Anemic", "Healthy"],
+      "classes": [
+        "Anemic",
+        "Healthy"
+      ],
       "positive_class": "Anemic",
-      "input_size": [128, 128],
-      "thresholds": {"anemic_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "anemic_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain image-pattern member; does not diagnose anaemia."]
+      "limitations": [
+        "Twin Brain image-pattern member; does not diagnose anaemia."
+      ]
     },
     {
       "model_id": "keras_12_leukemia_densenet121",
@@ -268,12 +389,24 @@
       "training_dataset": "C-NMC leukemia classification",
       "training_dataset_path": "data/processed/leukemia_classification",
       "dataset_manifest_path": "data/processed/leukemia_classification/dataset_manifest.json",
-      "classes": ["all", "hem"],
+      "classes": [
+        "all",
+        "hem"
+      ],
       "positive_class": "all",
-      "input_size": [128, 128],
-      "thresholds": {"review_probability": 0.5, "red_probability": 0.5, "formula_gate_probability": 0.5},
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "review_probability": 0.5,
+        "red_probability": 0.5,
+        "formula_gate_probability": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain C-NMC member; cannot confirm or exclude leukemia."]
+      "limitations": [
+        "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+      ]
     },
     {
       "model_id": "keras_13_wbc_formula_mobilenetv3_large",
@@ -291,11 +424,24 @@
       "training_dataset": "Five-class WBC formula dataset",
       "training_dataset_path": "data/processed/wbc_formula",
       "dataset_manifest_path": "data/processed/wbc_formula/dataset_manifest.json",
-      "classes": ["Basophil", "Eosinophil", "Lymphocyte", "Monocyte", "Neutrophil"],
-      "input_size": [128, 128],
-      "thresholds": {"minimum_class_confidence": 0.5},
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "input_size": [
+        128,
+        128
+      ],
+      "thresholds": {
+        "minimum_class_confidence": 0.5
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain closed-set member; not a clinical CBC differential."]
+      "limitations": [
+        "Twin Brain closed-set member; not a clinical CBC differential."
+      ]
     },
     {
       "model_id": "keras_14_platelet_autoencoder",
@@ -313,11 +459,20 @@
       "training_dataset": "BCCD platelet reference crops",
       "training_dataset_path": "data/processed/platelets_anomaly",
       "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
-      "classes": ["reference_outlier_score"],
-      "input_size": [64, 64],
-      "thresholds": {"reconstruction_mse": 0.0062902491306886105},
+      "classes": [
+        "reference_outlier_score"
+      ],
+      "input_size": [
+        64,
+        64
+      ],
+      "thresholds": {
+        "reconstruction_mse": 0.0062902491306886105
+      },
       "deployment_status": "research_twin_brain",
-      "limitations": ["Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."]
+      "limitations": [
+        "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+      ]
     }
   ]
 }

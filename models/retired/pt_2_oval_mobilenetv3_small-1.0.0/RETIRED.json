@@ -1,0 +1,88 @@
+{
+ "retired_at_utc": "2026-10-08T16:19:56.028346+00:00",
+ "registry_entry": {
+  "model_id": "pt_2_oval_mobilenetv3_small",
+  "model_number": 2,
+  "clinical_role": "Oval-like RBC morphology signal",
+  "framework": "pytorch_torchvision",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+  "checkpoint_hash": "sha256:8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+  "checkpoint_size_bytes": 6203241,
+  "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops",
+  "training_dataset_path": "data/processed/rbc_normal_oval_classification",
+  "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+  "dataset_manifest_path": "data/processed/rbc_normal_oval_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+  "classes": [
+   "normal",
+   "oval"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "oval_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "loss": 0.00037559381499621935,
+   "confusion_matrix": [
+    [
+     166,
+     0
+    ],
+    [
+     0,
+     166
+    ]
+   ],
+   "per_class": [
+    {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 166
+    },
+    {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "support": 166
+    }
+   ],
+   "best_validation_macro_f1": 1.0,
+   "positive_class": "oval",
+   "true_positive": 166,
+   "false_negative": 0,
+   "false_positive": 0,
+   "true_negative": 166,
+   "sensitivity": 1.0,
+   "specificity": 1.0,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation/rbc_normal_oval_mobilenetv3_small/metrics.json",
+  "metrics_source_sha256": "3174b481147553af41e7e0c77e23c4bc3df4ab1f681d0746e89b54f0def0f94c",
+  "metadata_path": "models/checkpoints/2 (Детектор шаров и овалов)/training_config.json",
+  "metadata_sha256": "8a488687ad9d3610061c012187d161ce409c1970cd669434e2e751678e846881",
+  "training_date": "2026-07-13T16:01:05.843416+00:00",
+  "training_date_source": "evaluation.created_at_utc",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+  ],
+  "positive_class": "oval"
+ },
+ "replaced_by": "models/checkpoints/candidates/2_oval_elsafty/best.pt",
+ "reason": "RETRAINING_GATES.md: balanced accuracy 0.966 (0.960-0.972) vs 0.672 for v1.0.0 on the same 5 held-out slides"
+}

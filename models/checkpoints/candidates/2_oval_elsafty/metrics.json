@@ -1,0 +1,100 @@
+{
+ "created_at_utc": "2026-10-08T14:35:20.690553+00:00",
+ "data": "data\\processed\\rbc_elsafty",
+ "classes": [
+  "normal",
+  "oval"
+ ],
+ "class_folders": {
+  "normal": [
+   "rounded",
+   "teardrop",
+   "fragmented",
+   "burr",
+   "angled",
+   "two_overlapping",
+   "three_overlapping"
+  ],
+  "oval": [
+   "ovalocyte"
+  ]
+ },
+ "augment": "shape",
+ "train_counts": {
+  "normal": 21000,
+  "oval": 3000
+ },
+ "selection": "last",
+ "epoch_kept": 8,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.38062141809860867,
+   "val_macro_f1_present_classes": 0.8998434049872
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.26265760107835134,
+   "val_macro_f1_present_classes": 0.9325873134063752
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.23288194354375202,
+   "val_macro_f1_present_classes": 0.9479008918791667
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.21075780474146208,
+   "val_macro_f1_present_classes": 0.9630414314435931
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.19753861805796624,
+   "val_macro_f1_present_classes": 0.9632920685552264
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.18913010477026304,
+   "val_macro_f1_present_classes": 0.9626560190450112
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.1839522532025973,
+   "val_macro_f1_present_classes": 0.9632422699300258
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.17979462173581123,
+   "val_macro_f1_present_classes": 0.966691726183018
+  }
+ ],
+ "test": {
+  "accuracy": 0.9786042624320936,
+  "macro_f1_present_classes": 0.9519563109604182,
+  "per_class": {
+   "normal": {
+    "precision": 0.9903,
+    "recall": 0.9852,
+    "f1": 0.9877,
+    "support": 10465
+   },
+   "oval": {
+    "precision": 0.9003,
+    "recall": 0.9327,
+    "f1": 0.9162,
+    "support": 1500
+   }
+  },
+  "confusion": [
+   [
+    10310,
+    155
+   ],
+   [
+    101,
+    1399
+   ]
+  ]
+ },
+ "note": "Research model. Patient-level split; test patients never seen in training."
+}

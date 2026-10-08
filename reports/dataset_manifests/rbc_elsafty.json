@@ -1,0 +1,123 @@
+{
+ "created_at_utc": "2026-10-07T16:39:10.666555+00:00",
+ "source": "Elsafty_RBCs_for_Classification, figshare article 25599981 (collection 10.6084/m9.figshare.c.7220115), CC BY 4.0",
+ "citation": "Elsafty A., Soliman A., Ahmed Y. Scientific Data 11, 722 (2024)",
+ "archive_md5": "88c9f7c37bc4afd3a92e4ec4a99a8b85",
+ "split": "by slide (patient), seed 2024",
+ "slides": {
+  "train": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "12",
+   "14",
+   "16",
+   "18",
+   "19",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25"
+  ],
+  "val": [
+   "1",
+   "13",
+   "15"
+  ],
+  "test": [
+   "2",
+   "3",
+   "11",
+   "17",
+   "20"
+  ]
+ },
+ "crop": {
+  "window": 80,
+  "box": "from the file name, centred in the window",
+  "padding": 0.08,
+  "size": 128,
+  "same_as": "pipeline_supervisor.crop_detection (product RBC crop)"
+ },
+ "caps_per_class": {
+  "train": 3000,
+  "val": 600,
+  "test": 1500
+ },
+ "counts": {
+  "test": {
+   "angled": 1500,
+   "borderline_ovalocyte": 1500,
+   "burr": 1468,
+   "fragmented": 1500,
+   "ovalocyte": 1500,
+   "rounded": 1500,
+   "teardrop": 1500,
+   "three_overlapping": 1500,
+   "two_overlapping": 1500
+  },
+  "train": {
+   "angled": 3000,
+   "borderline_ovalocyte": 3000,
+   "burr": 3000,
+   "fragmented": 3000,
+   "ovalocyte": 3000,
+   "rounded": 3000,
+   "teardrop": 3000,
+   "three_overlapping": 3000,
+   "two_overlapping": 3000
+  },
+  "val": {
+   "angled": 600,
+   "borderline_ovalocyte": 600,
+   "burr": 600,
+   "fragmented": 585,
+   "ovalocyte": 600,
+   "rounded": 600,
+   "teardrop": 600,
+   "three_overlapping": 600,
+   "two_overlapping": 600
+  }
+ },
+ "available": {
+  "test": {
+   "angled": 3542,
+   "borderline_ovalocyte": 7908,
+   "burr": 1468,
+   "fragmented": 2040,
+   "ovalocyte": 11315,
+   "rounded": 8437,
+   "teardrop": 3457,
+   "three_overlapping": 3676,
+   "two_overlapping": 7423
+  },
+  "train": {
+   "angled": 18676,
+   "borderline_ovalocyte": 23817,
+   "burr": 5864,
+   "fragmented": 4560,
+   "ovalocyte": 37953,
+   "rounded": 29251,
+   "teardrop": 9932,
+   "three_overlapping": 10398,
+   "two_overlapping": 20953
+  },
+  "val": {
+   "angled": 1965,
+   "borderline_ovalocyte": 3815,
+   "burr": 1615,
+   "fragmented": 585,
+   "ovalocyte": 5805,
+   "rounded": 8650,
+   "teardrop": 2906,
+   "three_overlapping": 1503,
+   "two_overlapping": 2983
+  }
+ },
+ "unreadable": 0
+}

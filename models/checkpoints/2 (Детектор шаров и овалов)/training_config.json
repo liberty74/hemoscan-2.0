@@ -1,20 +1,43 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_normal_oval_classification",
+  "task": "red-cell shape: oval against every other shape (not borderline ovalocytes)",
   "architecture": "mobilenet_v3_small",
-  "image_size": 128,
-  "epochs": 30,
-  "batch_size": 32,
-  "learning_rate": 0.0003,
-  "weight_decay": 0.0001,
-  "patience": 8,
-  "workers": 0,
-  "device": "0",
-  "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\rbc_shape_mobilenetv3_small",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\rbc_normal_oval_mobilenetv3_small",
-  "expected_classes": [
+  "class_names": [
     "normal",
     "oval"
   ],
-  "overwrite": true
+  "class_folders": {
+    "normal": [
+      "rounded",
+      "teardrop",
+      "fragmented",
+      "burr",
+      "angled",
+      "two_overlapping",
+      "three_overlapping"
+    ],
+    "oval": [
+      "ovalocyte"
+    ]
+  },
+  "image_size": 64,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augment": "shape",
+  "epochs": 8,
+  "selection": "last",
+  "initialised_from": "imagenet",
+  "data": "data/processed/rbc_elsafty (Elsafty_RBCs_for_Classification, CC BY 4.0; split by slide)",
+  "dataset_manifest": "reports/dataset_manifests/rbc_elsafty.json",
+  "command": "python scripts/train_cell_classifier.py --data data/processed/rbc_elsafty --out models/checkpoints/candidates/2_oval_elsafty --group normal=rounded,teardrop,fragmented,burr,angled,two_overlapping,three_overlapping --group oval=ovalocyte --augment shape --epochs 8 --image-size 64",
+  "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md (oval: balanced accuracy above the replaced model on the same held-out slides)"
 }
