@@ -102,6 +102,21 @@ Avoid characters such as `@`, `:`, `$`, `#`, and spaces in these two
 passwords because the database password is embedded in a connection URL and
 Docker Compose also parses dollar signs.
 
+Three more secrets keep the services apart (audit S05):
+
+- `HEMOVAULT_ACCESS_KEY` / `HEMOVAULT_SECRET_KEY` — the account the API and
+  the worker use for object storage. `minio-init` creates it with a policy
+  limited to the HemoVault bucket (objects and their versions only); the MinIO
+  root credentials are no longer given to the application containers.
+- `REDIS_PASSWORD` — Redis now requires a password, also inside the Compose
+  network. Use `openssl rand -hex 32`: it is placed in a `redis://` URL.
+
+Images are pinned by digest in `docker-compose.prod.yml`. To update one, read
+its changelog, replace the tag and digest together and run it on staging
+first. The bucket policy has not yet been exercised against a live MinIO in
+this repository: check uploads, downloads and retention deletes on staging
+before the first pilot.
+
 For a domain, set:
 
 ```dotenv

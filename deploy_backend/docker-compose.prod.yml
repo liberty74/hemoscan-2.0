@@ -2,7 +2,9 @@ name: hemoscan-production
 
 services:
   postgres:
-    image: postgres:16-alpine
+    # Images are pinned by digest (audit S05): an upstream retag cannot change
+    # what runs here. Update deliberately: new digest, changelog read, staging run.
+    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env.production}
@@ -21,13 +23,17 @@ services:
       - no-new-privileges:true
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
     restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    # A password even on the internal network (audit S05): a compromised
+    # container next to it must not read or rewrite the analysis queue.
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.production}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --save 60 1 --requirepass \"$$REDIS_PASSWORD\""]
     volumes:
       - redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -64,6 +70,12 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env.production}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env.production}
       HEMOVAULT_BUCKET: ${HEMOVAULT_BUCKET:-hemovault}
+      HEMOVAULT_ACCESS_KEY: ${HEMOVAULT_ACCESS_KEY:?Set HEMOVAULT_ACCESS_KEY in .env.production}
+      HEMOVAULT_SECRET_KEY: ${HEMOVAULT_SECRET_KEY:?Set HEMOVAULT_SECRET_KEY in .env.production}
+    # The API and the worker get their own account limited to the HemoVault
+    # bucket (audit S05); the root credentials stay with this init job and the
+    # MinIO server. The policy is exactly what services/storage uses: objects
+    # and their versions in one bucket, no bucket or admin operations.
     entrypoint:
       - /bin/sh
       - -ec
@@ -71,12 +83,25 @@ services:
         mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
         mc mb --ignore-existing "local/$$HEMOVAULT_BUCKET"
         mc version enable "local/$$HEMOVAULT_BUCKET"
-        echo "HemoVault bucket is ready."
+        cat > /tmp/hemovault-app.json <<POLICY
+        {"Version": "2012-10-17", "Statement": [
+          {"Effect": "Allow",
+           "Action": ["s3:ListBucket", "s3:ListBucketVersions", "s3:GetBucketLocation", "s3:GetBucketVersioning"],
+           "Resource": ["arn:aws:s3:::$$HEMOVAULT_BUCKET"]},
+          {"Effect": "Allow",
+           "Action": ["s3:GetObject", "s3:GetObjectVersion", "s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+           "Resource": ["arn:aws:s3:::$$HEMOVAULT_BUCKET/*"]}
+        ]}
+        POLICY
+        mc admin policy create local hemovault-app /tmp/hemovault-app.json
+        mc admin user add local "$$HEMOVAULT_ACCESS_KEY" "$$HEMOVAULT_SECRET_KEY"
+        mc admin policy attach local hemovault-app --user "$$HEMOVAULT_ACCESS_KEY" || true
+        echo "HemoVault bucket and application account are ready."
     security_opt:
       - no-new-privileges:true
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.34.4@sha256:8262851b2846b87c649eddf3e76beb270c52f4d1bc94559f47efde16b0841551
     restart: unless-stopped
     volumes:
       - ollama_data:/root/.ollama
@@ -100,10 +125,10 @@ services:
     environment:
       HEMOSCAN_DEPLOYMENT_MODE: production
       HEMOSCAN_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      HEMOSCAN_REDIS_URL: redis://redis:6379/0
+      HEMOSCAN_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       HEMOSCAN_S3_ENDPOINT_URL: http://minio:9000
-      HEMOSCAN_S3_ACCESS_KEY: ${MINIO_ROOT_USER}
-      HEMOSCAN_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      HEMOSCAN_S3_ACCESS_KEY: ${HEMOVAULT_ACCESS_KEY}
+      HEMOSCAN_S3_SECRET_KEY: ${HEMOVAULT_SECRET_KEY}
       HEMOSCAN_S3_BUCKET: ${HEMOVAULT_BUCKET:-hemovault}
       HEMOSCAN_S3_REGION: us-east-1
       HEMOSCAN_S3_SERVER_SIDE_ENCRYPTION: "true"
@@ -146,10 +171,10 @@ services:
     environment:
       HEMOSCAN_DEPLOYMENT_MODE: production
       HEMOSCAN_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      HEMOSCAN_REDIS_URL: redis://redis:6379/0
+      HEMOSCAN_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       HEMOSCAN_S3_ENDPOINT_URL: http://minio:9000
-      HEMOSCAN_S3_ACCESS_KEY: ${MINIO_ROOT_USER}
-      HEMOSCAN_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      HEMOSCAN_S3_ACCESS_KEY: ${HEMOVAULT_ACCESS_KEY}
+      HEMOSCAN_S3_SECRET_KEY: ${HEMOVAULT_SECRET_KEY}
       HEMOSCAN_S3_BUCKET: ${HEMOVAULT_BUCKET:-hemovault}
       HEMOSCAN_S3_REGION: us-east-1
       HEMOSCAN_S3_SERVER_SIDE_ENCRYPTION: "true"
@@ -169,7 +194,7 @@ services:
       - no-new-privileges:true
 
   caddy:
-    image: caddy:2.10-alpine
+    image: caddy:2.10-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
     restart: unless-stopped
     env_file:
       - .env.production
