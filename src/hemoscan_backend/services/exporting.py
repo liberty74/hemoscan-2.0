@@ -25,6 +25,8 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Callable
 
+from .qr import qr_svg
+
 logger = logging.getLogger(__name__)
 
 #: How many cell crops to embed. A smear with thousands of cells would
@@ -317,6 +319,20 @@ def build_html_report(
 
     status = str(consensus.get("status") or "—")
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    # The paper copy's identity, scannable: case, revision and the sealed
+    # bundle's SHA-256. Matching it to the archive (or the case screen) shows
+    # the printout is of exactly that revision.
+    bundle_sha = str(integrity.get("bundle_content_sha256") or "")
+    seal = f"hemoscan:{case_id}:r{bundle.get('bundle_revision')}:sha256:{bundle_sha}"
+    seal_qr = qr_svg(seal, module_px=3) if bundle_sha else ""
+    seal_html = (
+        f'<div class="seal">{seal_qr}<p class="sub">QR-код содержит кейс, ревизию и SHA-256 '
+        "запечатанного пакета. Отсканируйте его и сравните с архивом или с экраном кейса: "
+        "совпадение значит, что этот документ относится именно к этой ревизии. Отчёт без кода "
+        f'или с другим хэшем — не копия этого кейса.</p></div><p class="mono">{_e(seal)}</p>'
+        if seal_qr
+        else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
@@ -347,6 +363,9 @@ def build_html_report(
   .sc .k {{ font-family:ui-monospace,Consolas,monospace; color:var(--muted); }}
   .sc .v {{ font-family:ui-monospace,Consolas,monospace; }}
   .sev {{ text-transform:uppercase; font-size:10px; color:var(--muted); }}
+  .head {{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }}
+  .seal {{ display:flex; gap:14px; align-items:flex-start; }}
+  .seal svg {{ flex:none; }}
   ul {{ margin:0; padding-left:18px; }}
   footer {{ margin-top:28px; padding-top:10px; border-top:1px solid var(--line);
             color:var(--muted); font-size:11px; }}
@@ -362,9 +381,11 @@ def build_html_report(
   }}
 </style></head><body>
 
+<div class="head"><div>
 <h1>HemoScan LabOS · доказательный отчёт</h1>
 <div class="sub">Кейс {_e(case_id)} · образец {_e(bundle.get("sample_id"))} ·
 пациент {_e(bundle.get("patient_pseudonym"))} · ревизия {_e(bundle.get("bundle_revision"))}</div>
+</div>{seal_qr}</div>
 
 <div class="notice"><strong>{_e(RESEARCH_ONLY)}</strong></div>
 
@@ -423,6 +444,7 @@ def build_html_report(
 </table>
 
 <h2>Целостность</h2>
+{seal_html}
 <table class="kv">{_rows([
     ("SHA-256 бандла", integrity.get("bundle_content_sha256")),
     ("Предыдущая ревизия", integrity.get("previous_bundle_sha256")),
