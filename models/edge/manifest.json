@@ -1,0 +1,48 @@
+{
+ "created_at_utc": "2026-10-09T20:56:05.443473+00:00",
+ "source": {
+  "model_number": 0,
+  "version": "2.0.0",
+  "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c"
+ },
+ "imgsz": 640,
+ "input": "float32 RGB 0-1, NCHW, square 640 letterbox (pad 114)",
+ "output": "raw YOLOv8 head; decode and NMS as Ultralytics does",
+ "acceptance": {
+  "fp32_vs_pytorch_map50": 0.01,
+  "int8_vs_fp32_map50": 0.02
+ },
+ "files": {
+  "detector_2.0.0_fp32.onnx": {
+   "sha256": "7e6db4525902ecacb3aa03981cb5fa14cef51380cfee0fa62d625036623596ae",
+   "bytes": 12266874
+  },
+  "detector_2.0.0_int8.onnx": {
+   "sha256": "5f6ae043dcfb2725396df4c0bba6467981682beb04c94381fc03f8003a3629b0",
+   "bytes": 5646344
+  }
+ },
+ "map50": {
+  "pytorch": {
+   "bccd_test": 0.9124,
+   "zenodo_test": 0.9494
+  },
+  "fp32": {
+   "bccd_test": 0.9124,
+   "zenodo_test": 0.9494
+  },
+  "int8": {
+   "bccd_test": 0.9124,
+   "zenodo_test": 0.9487
+  }
+ },
+ "cpu_ms_single_thread_median": {
+  "fp32": 79.7,
+  "int8": 71.6
+ },
+ "shipped": {
+  "fp32": true,
+  "int8": true
+ }
+}
