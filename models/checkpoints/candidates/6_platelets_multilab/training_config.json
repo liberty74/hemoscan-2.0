@@ -1,0 +1,17 @@
+{
+  "data": "data\\processed\\platelet_crops",
+  "image_size": 64,
+  "base_channels": 16,
+  "epochs": 30,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 1e-05,
+  "patience": 5,
+  "threshold_percentile": 99.0,
+  "workers": 0,
+  "device": "cpu",
+  "seed": 42,
+  "checkpoint_dir": "models\\checkpoints\\candidates\\6_platelets_multilab",
+  "evaluation_dir": "reports\\evaluation\\candidates_6_platelets_multilab",
+  "overwrite": true
+}

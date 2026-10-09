@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 14,
+  "run_name": "14_platelet_autoencoder",
+  "architecture": "convolutional_autoencoder_64x64_v1",
+  "data_root": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\platelet_crops",
+  "label_semantics": "BCCD supplies only Platelets object labels. 'reference' does not prove that every crop is clinically normal and contains no aggregate labels.",
+  "dataset_manifest_sha256": "c69987c672643e6c7fc3b84d3cacfdd8f78f8c8f12ac49040cb9634258a7c5f6",
+  "split_counts": {
+    "train": 2583,
+    "val": 552,
+    "test": 525
+  },
+  "runtime": {
+    "tensorflow_version": "2.19.0",
+    "keras_version": "3.15.1",
+    "physical_gpus": [],
+    "selected_gpu": null,
+    "mixed_precision_policy": "float32",
+    "deterministic_ops": true
+  },
+  "training": {
+    "epochs_requested": 50,
+    "epochs_completed": 50,
+    "best_epoch_by_val_loss": 50,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "patience": 5,
+    "seed": 42,
+    "cache_mode": "disk",
+    "cache_references": {
+      "train": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\train_58bd80a42b4a5d6b.cache",
+      "val": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\val_30d8dca99d293de0.cache",
+      "test": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\test_55c5311b75243c0e.cache"
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\models\\checkpoints_keras\\candidates\\14_platelets_multilab\\best.keras",
+    "sha256": "5207e086a12c36df32ec1476b2ae3083feeb370d52bacddce3b602492e7d2689",
+    "selection_metric": "val_loss"
+  },
+  "threshold": {
+    "schema_version": "1.0.0",
+    "score": "per-image mean squared reconstruction error over H,W,C",
+    "higher_is_more_outlying": true,
+    "value": 0.002499717972241343,
+    "percentile": 99.0,
+    "calibration_count": 552,
+    "calibration_split": "validation reference only",
+    "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+    "preprocessing": {
+      "image_size": 64,
+      "channels": 3,
+      "input_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+  },
+  "validation_reference_errors": {
+    "count": 552,
+    "mean": 0.0007324942992757618,
+    "std": 0.0004890218604168052,
+    "min": 0.00012633267033379525,
+    "p50": 0.0006021632871124893,
+    "p95": 0.0016559759271331125,
+    "p99": 0.002499717972241343,
+    "max": 0.0040307119488716125
+  },
+  "test_reference_errors": {
+    "count": 525,
+    "mean": 0.0007971507623802782,
+    "std": 0.000538724765698928,
+    "min": 0.00013707437028642744,
+    "p50": 0.0006579927285201848,
+    "p95": 0.001876422483474015,
+    "p99": 0.0030012181680649495,
+    "max": 0.003958120942115784
+  },
+  "test_reference_above_threshold": {
+    "count": 10,
+    "percent": 1.9047619047619047
+  }
+}

@@ -70,7 +70,11 @@ def _download(url: str, target: Path, user_agent: str, attempts: int = 4) -> Non
         request = urllib.request.Request(url, headers={"User-Agent": user_agent})
         try:
             with urllib.request.urlopen(request, timeout=300) as response, target.open("wb") as handle:  # noqa: S310
+                expected = response.headers.get("Content-Length")
                 shutil.copyfileobj(response, handle, 1 << 20)
+            if expected and target.stat().st_size != int(expected):
+                # a connection that drops quietly leaves a short file; treat it like an error
+                raise OSError(f"short download: {target.stat().st_size} of {expected} bytes")
             return
         except (OSError, urllib.error.URLError) as error:      # a dropped connection leaves a short file; start over
             if attempt == attempts:

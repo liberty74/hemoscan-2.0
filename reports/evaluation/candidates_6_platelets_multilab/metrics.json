@@ -1,0 +1,223 @@
+{
+  "created_at_utc": "2026-10-09T13:38:19.988820+00:00",
+  "architecture": "platelet_conv_autoencoder_v1",
+  "device": "cpu",
+  "image_size": 64,
+  "split_counts": {
+    "train": 2583,
+    "val": 552,
+    "test": 525
+  },
+  "best_epoch": 29,
+  "best_val_reconstruction_mse": 0.0003607999343607251,
+  "anomaly_threshold": 0.0012797000969294462,
+  "threshold_percentile": 99.0,
+  "validation_reference_errors": {
+    "count": 552,
+    "mean": 0.0003607999341102845,
+    "std": 0.00023137025172967874,
+    "min": 8.571529178880155e-05,
+    "median": 0.00030210170370992273,
+    "p95": 0.0007964763266500083,
+    "p99": 0.0012797000969294462,
+    "max": 0.0021097075659781694,
+    "above_threshold_count": 6,
+    "above_threshold_fraction": 0.010869565217391304
+  },
+  "test_reference_errors": {
+    "count": 525,
+    "mean": 0.0003937832581383797,
+    "std": 0.0002500517023609027,
+    "min": 9.497615246800706e-05,
+    "median": 0.00032962302793748677,
+    "p95": 0.0008922405075281855,
+    "p99": 0.0013163590105250457,
+    "max": 0.0018615368753671646,
+    "above_threshold_count": 6,
+    "above_threshold_fraction": 0.011428571428571429
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.0009972609476841367,
+      "train_reconstruction_mse": 0.03607596871214138,
+      "val_reconstruction_mse": 0.006458202788633281
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.0009890738003669028,
+      "train_reconstruction_mse": 0.004732765263127487,
+      "val_reconstruction_mse": 0.0030566599301022034
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.0009755282581475768,
+      "train_reconstruction_mse": 0.0030595088046602254,
+      "val_reconstruction_mse": 0.0021594583185092693
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.0009567727288213003,
+      "train_reconstruction_mse": 0.002359965062572935,
+      "val_reconstruction_mse": 0.0018205411118063805
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.0009330127018922195,
+      "train_reconstruction_mse": 0.0018933510355163903,
+      "val_reconstruction_mse": 0.001381529034520297
+    },
+    {
+      "epoch": 6,
+      "learning_rate": 0.0009045084971874739,
+      "train_reconstruction_mse": 0.0015232417930063238,
+      "val_reconstruction_mse": 0.0010846178823461135
+    },
+    {
+      "epoch": 7,
+      "learning_rate": 0.0008715724127386972,
+      "train_reconstruction_mse": 0.0013095905555053778,
+      "val_reconstruction_mse": 0.0010545185743493662
+    },
+    {
+      "epoch": 8,
+      "learning_rate": 0.0008345653031794292,
+      "train_reconstruction_mse": 0.001169974705477671,
+      "val_reconstruction_mse": 0.000912209275090878
+    },
+    {
+      "epoch": 9,
+      "learning_rate": 0.0007938926261462366,
+      "train_reconstruction_mse": 0.0010380100529529862,
+      "val_reconstruction_mse": 0.00113618358011371
+    },
+    {
+      "epoch": 10,
+      "learning_rate": 0.00075,
+      "train_reconstruction_mse": 0.000988453370636164,
+      "val_reconstruction_mse": 0.0007164035940650797
+    },
+    {
+      "epoch": 11,
+      "learning_rate": 0.0007033683215379003,
+      "train_reconstruction_mse": 0.0009471278600149546,
+      "val_reconstruction_mse": 0.0006953547944895167
+    },
+    {
+      "epoch": 12,
+      "learning_rate": 0.0006545084971874739,
+      "train_reconstruction_mse": 0.0008628072034664225,
+      "val_reconstruction_mse": 0.0006550606719785086
+    },
+    {
+      "epoch": 13,
+      "learning_rate": 0.0006039558454088797,
+      "train_reconstruction_mse": 0.0007809647685259384,
+      "val_reconstruction_mse": 0.0006558439851252605
+    },
+    {
+      "epoch": 14,
+      "learning_rate": 0.0005522642316338269,
+      "train_reconstruction_mse": 0.0007269824211432682,
+      "val_reconstruction_mse": 0.0005433768939996219
+    },
+    {
+      "epoch": 15,
+      "learning_rate": 0.0005000000000000002,
+      "train_reconstruction_mse": 0.000685884666665552,
+      "val_reconstruction_mse": 0.0005319166424063345
+    },
+    {
+      "epoch": 16,
+      "learning_rate": 0.0004477357683661734,
+      "train_reconstruction_mse": 0.000630410919935838,
+      "val_reconstruction_mse": 0.0005503443780058212
+    },
+    {
+      "epoch": 17,
+      "learning_rate": 0.00039604415459112036,
+      "train_reconstruction_mse": 0.0006639258589911406,
+      "val_reconstruction_mse": 0.0004984014064404249
+    },
+    {
+      "epoch": 18,
+      "learning_rate": 0.0003454915028125264,
+      "train_reconstruction_mse": 0.0006117043231422478,
+      "val_reconstruction_mse": 0.0005070722941984085
+    },
+    {
+      "epoch": 19,
+      "learning_rate": 0.0002966316784621,
+      "train_reconstruction_mse": 0.0006541361144599276,
+      "val_reconstruction_mse": 0.00044462620871195543
+    },
+    {
+      "epoch": 20,
+      "learning_rate": 0.00025000000000000017,
+      "train_reconstruction_mse": 0.000592209940665898,
+      "val_reconstruction_mse": 0.0004331582171869451
+    },
+    {
+      "epoch": 21,
+      "learning_rate": 0.00020610737385376354,
+      "train_reconstruction_mse": 0.0005683361484510143,
+      "val_reconstruction_mse": 0.0006457286898681111
+    },
+    {
+      "epoch": 22,
+      "learning_rate": 0.00016543469682057108,
+      "train_reconstruction_mse": 0.00057259345325478,
+      "val_reconstruction_mse": 0.00043249878217466176
+    },
+    {
+      "epoch": 23,
+      "learning_rate": 0.00012842758726130298,
+      "train_reconstruction_mse": 0.0005442782399286792,
+      "val_reconstruction_mse": 0.0003960210074117218
+    },
+    {
+      "epoch": 24,
+      "learning_rate": 9.549150281252637e-05,
+      "train_reconstruction_mse": 0.0005232186395237947,
+      "val_reconstruction_mse": 0.00043125024471985364
+    },
+    {
+      "epoch": 25,
+      "learning_rate": 6.698729810778068e-05,
+      "train_reconstruction_mse": 0.0005117114467464857,
+      "val_reconstruction_mse": 0.00036944149600247437
+    },
+    {
+      "epoch": 26,
+      "learning_rate": 4.322727117869953e-05,
+      "train_reconstruction_mse": 0.0005124737301273859,
+      "val_reconstruction_mse": 0.0004048457603726158
+    },
+    {
+      "epoch": 27,
+      "learning_rate": 2.447174185242324e-05,
+      "train_reconstruction_mse": 0.00048130564824283193,
+      "val_reconstruction_mse": 0.000380183444392152
+    },
+    {
+      "epoch": 28,
+      "learning_rate": 1.092619963309716e-05,
+      "train_reconstruction_mse": 0.0005279339516792841,
+      "val_reconstruction_mse": 0.00036868086781528223
+    },
+    {
+      "epoch": 29,
+      "learning_rate": 2.7390523158633003e-06,
+      "train_reconstruction_mse": 0.0005328743565327153,
+      "val_reconstruction_mse": 0.0003607999343607251
+    },
+    {
+      "epoch": 30,
+      "learning_rate": 0.0,
+      "train_reconstruction_mse": 0.0005115122208750345,
+      "val_reconstruction_mse": 0.0003630777633667964
+    }
+  ],
+  "interpretation": "Scores above threshold are outliers relative to the reference crops (training_data), not supervised proof of aggregation or disease.",
+  "clinical_note": "This model cannot diagnose thrombocytopenia or bleeding risk. It has no abnormal ground-truth labels and requires external annotated validation."
+}

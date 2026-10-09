@@ -1,0 +1,103 @@
+{
+ "created_at_utc": "2026-10-09T13:39:46.306925+00:00",
+ "models": {
+  "#6 PyTorch": "models/checkpoints/6 platelets_nn/best.pt",
+  "#14 Keras": "models/checkpoints_keras/14_platelet_autoencoder",
+  "кандидат 6_platelets_multilab": "models/checkpoints/candidates/6_platelets_multilab/best.pt",
+  "кандидат 14_platelets_multilab": "models/checkpoints_keras/candidates/14_platelets_multilab"
+ },
+ "results": {
+  "#6 PyTorch": {
+   "threshold": 0.0039094636682421,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0145,
+    "median_mse": 0.0009409043123014271
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.9715,
+    "median_mse": 0.010605973191559315
+   },
+   "pbc_third_lab": {
+    "n": 600,
+    "outlier_rate": 1.0,
+    "median_mse": 0.0158493435010314
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.9976,
+    "median_mse": 0.019341249018907547
+   }
+  },
+  "#14 Keras": {
+   "threshold": 0.0062902491306886105,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0145,
+    "median_mse": 0.0019256105879321694
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.9956,
+    "median_mse": 0.019889764487743378
+   },
+   "pbc_third_lab": {
+    "n": 600,
+    "outlier_rate": 1.0,
+    "median_mse": 0.026220064610242844
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 1.0,
+    "median_mse": 0.027391448616981506
+   }
+  },
+  "кандидат 6_platelets_multilab": {
+   "threshold": 0.0012797000969294462,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0,
+    "median_mse": 0.00020610936917364597
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.0132,
+    "median_mse": 0.0003522235056152567
+   },
+   "pbc_third_lab": {
+    "n": 600,
+    "outlier_rate": 0.99,
+    "median_mse": 0.0025363981258124113
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.9602,
+    "median_mse": 0.0036809223238378763
+   }
+  },
+  "кандидат 14_platelets_multilab": {
+   "threshold": 0.002499717972241343,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0,
+    "median_mse": 0.0007346600177697837
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.0219,
+    "median_mse": 0.0006468968640547246
+   },
+   "pbc_third_lab": {
+    "n": 600,
+    "outlier_rate": 0.9,
+    "median_mse": 0.0034679266391322017
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.9473,
+    "median_mse": 0.006387691013514996
+   }
+  }
+ }
+}

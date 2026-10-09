@@ -129,14 +129,18 @@ def set_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
 
 
 def require_cuda_zero(requested: str) -> torch.device:
+    """cuda:0 by default; --device cpu trains on the processor (small 64 px autoencoder)."""
+    if requested == "cpu":
+        return torch.device("cpu")
     if requested != "cuda:0":
-        raise SystemExit("This training script requires --device cuda:0.")
+        raise SystemExit("This training script supports --device cuda:0 or cpu.")
     if not torch.cuda.is_available() or torch.cuda.device_count() < 1:
         raise SystemExit("CUDA cuda:0 is required but not available.")
     return torch.device("cuda:0")
@@ -171,11 +175,12 @@ def make_loaders(
     datasets_by_split: dict[str, PlateletReferenceDataset],
     batch_size: int,
     workers: int,
+    pin: bool = True,
 ) -> dict[str, DataLoader]:
     return {
-        "train": DataLoader(datasets_by_split["train"], batch_size=batch_size, shuffle=True, num_workers=workers, pin_memory=True),
-        "val": DataLoader(datasets_by_split["val"], batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=True),
-        "test": DataLoader(datasets_by_split["test"], batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=True),
+        "train": DataLoader(datasets_by_split["train"], batch_size=batch_size, shuffle=True, num_workers=workers, pin_memory=pin),
+        "val": DataLoader(datasets_by_split["val"], batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=pin),
+        "test": DataLoader(datasets_by_split["test"], batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=pin),
     }
 
 
@@ -198,13 +203,13 @@ def run_epoch(
         inputs = inputs.to(device, non_blocking=True)
         if training:
             optimizer.zero_grad(set_to_none=True)
-        with torch.amp.autocast(device_type="cuda", enabled=True):
+        with torch.amp.autocast(device_type=device.type, enabled=device.type == "cuda"):
             outputs = model(inputs)
             errors = reconstruction_errors(inputs, outputs)
             loss = errors.mean()
         if training:
             if scaler is None:
-                raise RuntimeError("CUDA training requires an AMP GradScaler.")
+                raise RuntimeError("Training requires a GradScaler (disabled on CPU).")
             scaler.scale(loss).backward()
             scaler.step(optimizer)
             scaler.update()
@@ -219,7 +224,7 @@ def collect_errors(model: nn.Module, loader: DataLoader, device: torch.device) -
     with torch.no_grad():
         for inputs in loader:
             inputs = inputs.to(device, non_blocking=True)
-            with torch.amp.autocast(device_type="cuda", enabled=True):
+            with torch.amp.autocast(device_type=device.type, enabled=device.type == "cuda"):
                 outputs = model(inputs)
             values.extend(reconstruction_errors(inputs, outputs).detach().cpu().tolist())
     return np.asarray(values, dtype=np.float64)
@@ -262,17 +267,17 @@ def main() -> int:
         args.evaluation_dir, PROJECT_ROOT / "reports" / "evaluation", args.overwrite
     )
     datasets_by_split = make_datasets(data_root, args.image_size)
-    loaders = make_loaders(datasets_by_split, args.batch_size, args.workers)
+    loaders = make_loaders(datasets_by_split, args.batch_size, args.workers, device.type == "cuda")
     model = PlateletAutoencoder(args.base_channels).to(device)
     optimizer = AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
     scheduler = CosineAnnealingLR(optimizer, T_max=args.epochs)
-    scaler = torch.amp.GradScaler("cuda", enabled=True)
+    scaler = torch.amp.GradScaler(device.type, enabled=device.type == "cuda")
     best_path = checkpoint_dir / "best.pt"
     history: list[dict[str, float | int]] = []
     best_val_loss = float("inf")
     no_improvement = 0
 
-    print(f"Device: {device} ({torch.cuda.get_device_name(0)})")
+    print(f"Device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
     print(
         "Reference crops: "
         + ", ".join(f"{split}={len(dataset)}" for split, dataset in datasets_by_split.items())
@@ -307,7 +312,7 @@ def main() -> int:
                     "epoch": epoch,
                     "best_val_reconstruction_mse": best_val_loss,
                     "training_data": str(data_root),
-                    "label_limitation": "BCCD has Platelets boxes but no normal/aggregate labels.",
+                    "label_limitation": "Reference platelet boxes carry no normal/aggregate labels.",
                 },
                 best_path,
             )
@@ -340,7 +345,7 @@ def main() -> int:
         "validation_reference_errors": distribution_summary(val_errors, threshold),
         "test_reference_errors": distribution_summary(test_errors, threshold),
         "history": history,
-        "interpretation": "Scores above threshold are outliers relative to BCCD reference crops, not supervised proof of aggregation or disease.",
+        "interpretation": "Scores above threshold are outliers relative to the reference crops (training_data), not supervised proof of aggregation or disease.",
         "clinical_note": "This model cannot diagnose thrombocytopenia or bleeding risk. It has no abnormal ground-truth labels and requires external annotated validation.",
     }
     metrics_path = evaluation_dir / "metrics.json"
