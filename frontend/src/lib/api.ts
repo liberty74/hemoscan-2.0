@@ -84,18 +84,44 @@ export const demo = {
   },
 };
 
+/**
+ * Session tokens (audit S01).
+ *
+ * Against a real backend the access token lives only in this module's memory
+ * and the refresh token only in an HttpOnly cookie the server sets — script on
+ * the page, injected or not, can read neither from storage. A reload loses the
+ * access token; `resumeSession` gets a new one through the cookie. The demo
+ * (VITE_USE_MOCKS) keeps its fake tokens in localStorage so a reload keeps the
+ * chosen role.
+ */
+let accessInMemory: string | null = null;
+
 export const tokens = {
-  access: () => localStorage.getItem(ACCESS_KEY),
-  refresh: () => localStorage.getItem(REFRESH_KEY),
-  set(access: string, refresh: string) {
-    localStorage.setItem(ACCESS_KEY, access);
-    localStorage.setItem(REFRESH_KEY, refresh);
+  access: () => (USE_MOCKS ? localStorage.getItem(ACCESS_KEY) : accessInMemory),
+  set(access: string, refresh?: string) {
+    if (USE_MOCKS) {
+      localStorage.setItem(ACCESS_KEY, access);
+      if (refresh) localStorage.setItem(REFRESH_KEY, refresh);
+      return;
+    }
+    accessInMemory = access;
   },
   clear() {
+    accessInMemory = null;
     localStorage.removeItem(ACCESS_KEY);
     localStorage.removeItem(REFRESH_KEY);
   },
 };
+
+// Tokens an earlier version left in localStorage are dropped, not used.
+if (!USE_MOCKS) {
+  try {
+    localStorage.removeItem(ACCESS_KEY);
+    localStorage.removeItem(REFRESH_KEY);
+  } catch {
+    /* storage blocked: nothing was stored there either */
+  }
+}
 
 export class ApiError extends Error {
   constructor(
@@ -117,6 +143,7 @@ const delay = (ms = 260) => new Promise((r) => setTimeout(r, ms));
  * existed and the app bounced straight back to the login screen.
  */
 function completeSession(result: LoginResponse): LoginResponse {
+  // The refresh token in the body is ignored: the browser keeps it as an HttpOnly cookie.
   if (result.tokens) tokens.set(result.tokens.access_token, result.tokens.refresh_token);
   return result;
 }
@@ -125,31 +152,43 @@ function completeSession(result: LoginResponse): LoginResponse {
  * One refresh at a time. The server rotates the refresh token on every use and
  * treats a reused one as stolen, closing the session — so two requests that
  * hit 401 together must share one refresh instead of racing with the same
- * token. A 409 means another tab already rotated it: pick up the newest pair.
+ * token. The token is the HttpOnly cookie; the header is what the server asks
+ * of a cookie refresh (a page on another site cannot send it). A 409 means
+ * another tab rotated the cookie a moment ago: the browser already holds the
+ * newest one, so one more try picks it up.
  */
 let refreshing: Promise<string | null> | null = null;
+
+async function cookieRefresh(): Promise<Response> {
+  return fetch(`${API_BASE_URL}/api/auth/refresh`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "X-HemoScan-Refresh": "1" },
+  });
+}
 
 function refreshOnce(): Promise<string | null> {
   if (!refreshing) {
     refreshing = (async () => {
-      const presented = tokens.refresh();
-      const renewed = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refresh_token: presented }),
+      let renewed = await cookieRefresh();
+      if (renewed.status === 409) renewed = await cookieRefresh();
+      if (!renewed.ok) return null;
+      const pair = await renewed.json();
+      tokens.set(pair.access_token);
+      return pair.access_token as string;
+    })()
+      .catch(() => null)
+      .finally(() => {
+        refreshing = null;
       });
-      if (renewed.ok) {
-        const pair = await renewed.json();
-        tokens.set(pair.access_token, pair.refresh_token);
-        return pair.access_token as string;
-      }
-      if (renewed.status === 409 && tokens.refresh() !== presented) return tokens.access();
-      return null;
-    })().finally(() => {
-      refreshing = null;
-    });
   }
   return refreshing;
+}
+
+/** After a reload: a new access token from the refresh cookie, if the session is still open. */
+export async function resumeSession(): Promise<boolean> {
+  if (USE_MOCKS) return Boolean(tokens.access());
+  return Boolean(tokens.access() || (await refreshOnce()));
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -160,16 +199,17 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, credentials: "include" });
 
-  if (response.status === 401 && tokens.refresh()) {
+  // A 401 from signing in itself is an answer, not an expired session.
+  if (response.status === 401 && !USE_MOCKS && !/^\/api\/auth\/(login|refresh|mfa)/.test(path)) {
     // Silent refresh, then one retry. A failed refresh means the session is
     // genuinely over — including the case where an admin reset MFA, which the
     // backend answers with 403 rather than 401.
     const access = await refreshOnce();
     if (access) {
       headers.set("Authorization", `Bearer ${access}`);
-      const retry = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+      const retry = await fetch(`${API_BASE_URL}${path}`, { ...init, headers, credentials: "include" });
       if (!retry.ok) throw new ApiError(retry.status, await errorText(retry));
       if (retry.status === 204) return undefined as T;
       return retry.json();

@@ -77,7 +77,8 @@ class TokenPair(BaseModel):
 
 
 class RefreshRequest(BaseModel):
-    refresh_token: str
+    #: Optional: a browser sends the HttpOnly cookie instead.
+    refresh_token: str | None = None
 
 
 class SessionOut(BaseModel):

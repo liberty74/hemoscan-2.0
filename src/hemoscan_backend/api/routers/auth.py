@@ -10,7 +10,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -65,6 +65,40 @@ from ...services import sessions as session_service
 from ..deps import bearer_scheme, client_ip, get_current_user, require
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+#: The refresh token also travels as an HttpOnly cookie (audit S01): script on
+#: the page — including injected script — cannot read it, and it is sent only
+#: to the auth endpoints of this site. The body still carries it for clients
+#: that are not browsers (the CyberDeck, scripts).
+REFRESH_COOKIE = "hemoscan_refresh"
+REFRESH_COOKIE_PATH = "/api/auth"
+#: A cookie-authenticated refresh must carry this header. A form or image on
+#: another site cannot set it, and a cross-origin fetch that sets it is stopped
+#: by CORS before it is sent — so the cookie alone never refreshes a session.
+REFRESH_HEADER = "X-HemoScan-Refresh"
+
+
+def _set_refresh_cookie(response: Response, refresh_token: str) -> None:
+    settings = get_settings()
+    response.set_cookie(
+        REFRESH_COOKIE,
+        refresh_token,
+        max_age=settings.refresh_token_days * 24 * 3600,
+        path=REFRESH_COOKIE_PATH,
+        httponly=True,
+        secure=settings.deployment_mode == "production",
+        samesite="strict",
+    )
+
+
+def _clear_refresh_cookie(response: Response) -> None:
+    response.delete_cookie(REFRESH_COOKIE, path=REFRESH_COOKIE_PATH)
+
+
+def _signed_in(response: Response, result: LoginResponse) -> LoginResponse:
+    if result.tokens is not None:
+        _set_refresh_cookie(response, result.tokens.refresh_token)
+    return result
 
 
 def _to_user_out(user: User) -> UserOut:
@@ -171,6 +205,7 @@ def _too_many(error: ThrottleLocked) -> HTTPException:
 def login(
     payload: LoginRequest,
     request: Request,
+    response: Response,
     session: Session = Depends(get_session),
 ) -> LoginResponse:
     throttle = get_throttle()
@@ -255,7 +290,7 @@ def login(
         ip_address=client_ip(request),
     )
     session.commit()
-    return LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request))
+    return _signed_in(response, LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request)))
 
 
 @router.post("/mfa/enroll", response_model=MfaEnrollResponse)
@@ -380,6 +415,7 @@ def mfa_reset_self(
 def mfa_activate(
     payload: MfaActivateRequest,
     request: Request,
+    response: Response,
     session: Session = Depends(get_session),
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> LoginResponse:
@@ -429,13 +465,14 @@ def mfa_activate(
         ip_address=client_ip(request),
     )
     session.commit()
-    return LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request))
+    return _signed_in(response, LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request)))
 
 
 @router.post("/mfa/verify", response_model=LoginResponse)
 def mfa_verify(
     payload: MfaVerifyRequest,
     request: Request,
+    response: Response,
     session: Session = Depends(get_session),
 ) -> LoginResponse:
     """Complete a login with a TOTP code or a single-use recovery code."""
@@ -513,7 +550,7 @@ def mfa_verify(
         ip_address=client_ip(request),
     )
     session.commit()
-    return LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request))
+    return _signed_in(response, LoginResponse(mfa=MfaChallenge.COMPLETE, tokens=_issue_tokens(user, session, request)))
 
 
 @router.post(
@@ -555,12 +592,23 @@ def mfa_reset(
 
 @router.post("/refresh", response_model=TokenPair)
 def refresh(
-    payload: RefreshRequest,
     request: Request,
+    response: Response,
+    payload: RefreshRequest | None = None,
     session: Session = Depends(get_session),
 ) -> TokenPair:
+    presented = payload.refresh_token if payload and payload.refresh_token else None
+    if presented is None:
+        presented = request.cookies.get(REFRESH_COOKIE)
+        if presented and request.headers.get(REFRESH_HEADER) != "1":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"A cookie refresh needs the {REFRESH_HEADER} header.",
+            )
+    if not presented:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated.")
     try:
-        claims = decode_token(payload.refresh_token, expected_type="refresh")
+        claims = decode_token(presented, expected_type="refresh")
     except TokenError as error:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail=str(error)
@@ -584,9 +632,11 @@ def refresh(
             detail="Multi-factor enrolment is required. Sign in again.",
         )
     try:
-        return session_service.rotate(session, claims, user, ip=client_ip(request))
+        pair = session_service.rotate(session, claims, user, ip=client_ip(request))
     except session_service.SessionError as error:
         raise HTTPException(status_code=error.status_code, detail=error.detail) from error
+    _set_refresh_cookie(response, pair.refresh_token)
+    return pair
 
 
 def _current_sid(credentials: HTTPAuthorizationCredentials | None) -> str | None:
@@ -601,11 +651,13 @@ def _current_sid(credentials: HTTPAuthorizationCredentials | None) -> str | None
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(
     request: Request,
+    response: Response,
     user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> None:
     """End this session: its access and refresh tokens stop working at once."""
+    _clear_refresh_cookie(response)
     sid = _current_sid(credentials)
     row = session_service.get_own(session, user, uuid.UUID(sid)) if sid else None
     if row is not None:
@@ -617,10 +669,12 @@ def logout(
 @router.post("/logout-all")
 def logout_all(
     request: Request,
+    response: Response,
     user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ) -> dict:
     """Sign out everywhere — e.g. after losing a laptop."""
+    _clear_refresh_cookie(response)
     count = session_service.revoke_all(session, user, reason="logout_all", ip=client_ip(request))
     session.commit()
     return {"revoked": count}

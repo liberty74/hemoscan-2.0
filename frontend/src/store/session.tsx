@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { api, tokens } from "../lib/api";
+import { api, resumeSession, tokens } from "../lib/api";
 import type { UserOut } from "../lib/types";
 
 interface SessionValue {
@@ -23,7 +23,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    if (!tokens.access()) {
+    // Against a real backend the access token is in memory only, so after a
+    // reload it comes back through the HttpOnly refresh cookie.
+    if (!(await resumeSession())) {
       setUser(null);
       setLoading(false);
       return;
