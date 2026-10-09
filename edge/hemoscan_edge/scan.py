@@ -27,22 +27,55 @@ from .smart_stop import StopRule
 from .spool import Spool
 
 
+# Scale at which the detector (#0/#8) sees cells as it learned them: a red cell
+# of about 7.5 um spans about 64 px (reports/evaluation_external/frame_scale.md).
+DETECTOR_UM_PER_PX = 0.117
+
+
 @dataclass(frozen=True)
 class StageCalibration:
     steps_per_um_x: float = 2.0
     steps_per_um_y: float = 2.0
     um_per_px: float = 0.25          # camera scale; measured with the stage micrometer
     frame_px: tuple[int, int] = (640, 480)
+    # Scale of the frames sent for analysis; 0 keeps the camera's own scale.
+    # Set it to DETECTOR_UM_PER_PX when the camera's cells are much smaller or
+    # larger than the detector's (audit D09): each accepted frame is resampled
+    # before it is counted and spooled, so the spooled frame, its SHA-256 and
+    # the um_per_px in its passport all describe the same picture.
+    analysis_um_per_px: float = 0.0
 
     @property
     def field_um(self) -> tuple[float, float]:
         return self.frame_px[0] * self.um_per_px, self.frame_px[1] * self.um_per_px
+
+    @property
+    def frame_um_per_px(self) -> float:
+        """Micrometres per pixel of the frames that leave the deck."""
+        return self.analysis_um_per_px or self.um_per_px
+
+    @property
+    def analysis_scale(self) -> float:
+        return self.um_per_px / self.analysis_um_per_px if self.analysis_um_per_px else 1.0
 
     @classmethod
     def load(cls, path: str | Path) -> "StageCalibration":
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         d["frame_px"] = tuple(d.get("frame_px", (640, 480)))
         return cls(**d)
+
+
+def to_analysis_scale(image: np.ndarray, calib: StageCalibration) -> np.ndarray:
+    """Resample a captured frame to the analysis scale (identity when off or ~1)."""
+    scale = calib.analysis_scale
+    if abs(scale - 1.0) < 0.02:
+        return image
+    from PIL import Image
+
+    h, w = image.shape[:2]
+    size = (max(1, round(w * scale)), max(1, round(h * scale)))
+    method = Image.Resampling.BICUBIC if scale > 1 else Image.Resampling.LANCZOS
+    return np.asarray(Image.fromarray(image).resize(size, method))
 
 
 @dataclass(frozen=True)
@@ -129,7 +162,7 @@ class Scanner:
         summary = ScanSummary(scan_id=scan_id, wbc_target=rule.wbc_target if rule else 0)
         if rule and counter is None:
             def counter(image: np.ndarray) -> int:
-                return count_wbc(image, self.calib.um_per_px).wbc
+                return count_wbc(image, self.calib.frame_um_per_px).wbc
         try:
             self.robot.home()
             plan = plan_serpentine(cfg.origin, cfg.area_um, self.calib, cfg.overlap)[: cfg.max_fields]
@@ -165,6 +198,7 @@ class Scanner:
                 accepted = v.ok and fr.ok
                 if fr.ok:
                     z = fr.z
+                img = to_analysis_scale(img, self.calib)
                 wbc = counter(img) if (counter and accepted) else None
                 self.spool.add_frame(
                     scan_id, f.row, f.col, (f.x, f.y, fr.z), img, v.sharpness, accepted,

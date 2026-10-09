@@ -63,7 +63,10 @@ def build_passport(spool: Spool, scan_id: str, frame) -> dict | None:
         "focus_score": frame_meta.get("focus_score"),
         "field": {"row": frame["row"], "col": frame["col"],
                   "stage_xyz_steps": [frame["x"], frame["y"], frame["z"]]},
-        "calibration": {k: float(calib[k]) for k in ("um_per_px", "steps_per_um_x", "steps_per_um_y")},
+        # um_per_px of the spooled frame: after resampling to the analysis scale, not the camera's
+        "calibration": {"um_per_px": float(calib.get("analysis_um_per_px") or calib["um_per_px"]),
+                        "steps_per_um_x": float(calib["steps_per_um_x"]),
+                        "steps_per_um_y": float(calib["steps_per_um_y"])},
         "scan": {
             "scan_id": scan_id,
             "status": scan["status"],

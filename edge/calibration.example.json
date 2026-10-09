@@ -2,5 +2,9 @@
   "steps_per_um_x": 2.0,
   "steps_per_um_y": 2.0,
   "um_per_px": 0.25,
-  "frame_px": [640, 480]
+  "frame_px": [
+    640,
+    480
+  ],
+  "analysis_um_per_px": 0.0
 }

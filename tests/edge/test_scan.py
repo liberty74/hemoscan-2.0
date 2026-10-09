@@ -102,3 +102,32 @@ def test_scan_without_a_slide_fails_focus_instead_of_spooling_garbage(tmp_path):
     spool = Spool(tmp_path)
     s = Scanner(robot, _BlankCamera(), spool, StageCalibration()).run(ScanConfig(max_fields=4))
     assert s.status == "failed_focus" and s.captured == 0
+
+
+def test_frames_keep_the_camera_scale_unless_an_analysis_scale_is_set():
+    from hemoscan_edge.scan import DETECTOR_UM_PER_PX, to_analysis_scale
+
+    frame = np.zeros((48, 64, 3), np.uint8)
+    assert to_analysis_scale(frame, StageCalibration()) is frame                     # off by default
+    calib = StageCalibration(um_per_px=0.234, analysis_um_per_px=DETECTOR_UM_PER_PX)  # cells at half size
+    assert calib.analysis_scale == pytest.approx(2.0, rel=0.01)
+    assert to_analysis_scale(frame, calib).shape == (96, 128, 3)
+    assert calib.frame_um_per_px == DETECTOR_UM_PER_PX
+
+
+def test_scan_spools_resampled_frames_and_the_passport_says_their_scale(tmp_path):
+    from hemoscan_edge.uploader import build_passport
+
+    sim, robot, cam = _rig()
+    spool = Spool(tmp_path)
+    calib = StageCalibration(um_per_px=0.25, analysis_um_per_px=0.125)              # 2x
+    s = Scanner(robot, cam, spool, calib).run(ScanConfig(origin=(4000, 4000), area_um=(160, 120), max_fields=1, z_start=3000))
+    assert s.status == "complete", s.error
+    frame = spool.frames(s.scan_id)[0]
+    image = spool.read_frame(frame)
+    from PIL import Image
+    import io
+
+    assert Image.open(io.BytesIO(image)).size == (1280, 960)                          # camera 640x480 at 2x
+    assert hashlib.sha256(image).hexdigest() == frame["sha256"]
+    assert build_passport(spool, s.scan_id, frame)["calibration"]["um_per_px"] == 0.125
