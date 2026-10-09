@@ -32,13 +32,18 @@ import prepare_sickle_uganda as prep  # noqa: E402
 OUT = ROOT / "reports" / "evaluation_detector"
 
 
-def recall(path: Path) -> dict:
+def recall(path: Path, split: str = "all") -> dict:
     from ultralytics import YOLO
 
     detector = YOLO(str(path))
     raw = prep.RAW / "Positive"
+    pictures = sorted((raw / "Labelled").glob("*.jpg"), key=lambda p: int(p.stem))
+    if split != "all":
+        # the blocks of scripts/prepare_sickle_uganda.py
+        split_of = prep.split_blocks([int(p.stem) for p in pictures])
+        pictures = [p for p in pictures if split_of[int(p.stem)] == split]
     found = touched = total = 0
-    for labelled_path in sorted((raw / "Labelled").glob("*.jpg"), key=lambda p: int(p.stem)):
+    for labelled_path in pictures:
         labelled = ps.imread_unicode(labelled_path)
         clean = ps.imread_unicode(raw / "Unlabelled" / labelled_path.name)
         if clean.shape != labelled.shape:
@@ -50,7 +55,7 @@ def recall(path: Path) -> dict:
             total += 1
             touched += bool(inside)
             found += any(prep.iou(b, d) >= prep.MATCH_IOU for b in inside)
-    return {"boxed_sickle_cells": total, "found": found, "found_rate": round(found / total, 4),
+    return {"split": split, "pictures": len(pictures), "boxed_sickle_cells": total, "found": found, "found_rate": round(found / total, 4),
             "touched": touched, "touched_rate": round(touched / total, 4)}
 
 
@@ -58,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", action="append", default=[], help="LABEL=PATH (.pt)")
     ap.add_argument("--label", default="detector_sickle")
+    ap.add_argument("--split", choices=("all", "train", "val", "test"), default="all",
+                    help="only pictures of this split of the sickle data (the D11 gate uses test)")
     args = ap.parse_args(argv)
     models = {"#0 (реестр)": ROOT / "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt"}
     for item in args.model:
@@ -65,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         models[label] = (ROOT / path).resolve()
     results = {}
     for label, path in models.items():
-        results[label] = recall(path)
+        results[label] = recall(path, args.split)
         print(label, json.dumps(results[label]), flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{args.label}.json").write_text(json.dumps({

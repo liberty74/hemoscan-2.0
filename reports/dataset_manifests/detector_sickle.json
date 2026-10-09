@@ -1,0 +1,31 @@
+{
+ "created_at_utc": "2026-10-09T19:00:26.672279+00:00",
+ "source": "Uganda sickle-cell pictures (Kaggle florencetushabe/sickle-cell-disease-dataset, ODbL) + detector_mix",
+ "pseudo_labels": {
+  "detector": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+  "imgsz": 1600,
+  "confidence": 0.25
+ },
+ "sickle_labels": "authors' drawn boxes (Labelled minus Unlabelled), class RBC",
+ "tiles": {
+  "scale": 1.6,
+  "size": 640,
+  "stride": 480,
+  "keep_fraction": 0.6,
+  "seed": 2026
+ },
+ "split": "same blocks as scripts/prepare_sickle_uganda.py; test pictures excluded",
+ "counts": {
+  "pictures_left_for_test/neg": 20,
+  "pictures_left_for_test/pos": 60,
+  "train/pseudo_boxes": 60196,
+  "train/sickle_boxes": 1026,
+  "train/tiles": 1782,
+  "train/tiles_with_sickle": 1270,
+  "val/pseudo_boxes": 11134,
+  "val/sickle_boxes": 178,
+  "val/tiles": 343,
+  "val/tiles_with_sickle": 244
+ }
+}
