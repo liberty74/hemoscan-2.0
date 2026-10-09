@@ -27,6 +27,24 @@ WBC_CLASSES = (
 )
 
 
+# Version of the consensus rules, i.e. of this module. Every case records it,
+# so a status can be traced to the rules that produced it. When the module
+# changes: run the scenario suite (configs/consensus_scenarios.json), raise the
+# version and record it with `python scripts/consensus_rules.py --record "<what changed>"`;
+# tests/test_consensus_rules.py fails until that is done.
+CONSENSUS_RULES_VERSION = "2.0.0"
+
+
+def consensus_rules_sha256() -> str:
+    """SHA-256 of this module's source, line endings normalised."""
+    source = Path(__file__).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(source).hexdigest()
+
+
+def consensus_rules() -> dict[str, str]:
+    return {"version": CONSENSUS_RULES_VERSION, "source_sha256": consensus_rules_sha256()}
+
+
 @dataclass(frozen=True)
 class TwinBrainConfig:
     detector_match_iou: float = 0.50
@@ -395,6 +413,7 @@ class TwinBrainConsensusEngine:
         if pytorch_report is None and keras_report is None:
             return {
                 "consensus_config": asdict(self.config),
+                "consensus_rules": consensus_rules(),
                 "fusion": {
                     "status": "NoResult",
                     "decision_quality": "no_result",
@@ -1267,6 +1286,7 @@ class TwinBrainConsensusEngine:
         )
         return {
             "consensus_config": asdict(self.config),
+            "consensus_rules": consensus_rules(),
             "brain_statuses": {
                 "pytorch": {"state": pytorch_state, "status": pt_status},
                 "keras": {"state": keras_state, "status": keras_status},

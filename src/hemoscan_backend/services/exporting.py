@@ -448,6 +448,7 @@ def build_html_report(
 <table class="kv">{_rows([
     ("SHA-256 бандла", integrity.get("bundle_content_sha256")),
     ("Предыдущая ревизия", integrity.get("previous_bundle_sha256")),
+    ("Правила Consensus Engine", (consensus.get("consensus_configuration") or {}).get("rules_version")),
     ("Bundle ID", bundle.get("bundle_id")),
     ("Analysis ID", bundle.get("analysis_id")),
     ("Схема", f"{bundle.get('schema_name')} v{bundle.get('schema_version')}"),

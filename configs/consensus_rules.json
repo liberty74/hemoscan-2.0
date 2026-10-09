@@ -1,0 +1,12 @@
+{
+ "rules_module": "src/hemoscan/twin_brain.py",
+ "history": [
+  {
+   "version": "2.0.0",
+   "source_sha256": "92f69010c775ae819b66df1a6fa716ae6030c7379d588fb26aa031ecf8321839",
+   "recorded_utc": "2026-10-09T16:16:39+00:00",
+   "scenarios_passed": 72,
+   "change": "First versioned rules: safety union, no veto, strict WBC formula consensus (HemoScan 2.0)"
+  }
+ ]
+}

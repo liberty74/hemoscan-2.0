@@ -345,6 +345,7 @@ def run_twin_brain(
                 "expert_pairs": "distinct_architectures_shared_training_data",
             },
             "consensus_config": core["consensus_config"],
+            "consensus_rules": core["consensus_rules"],
         },
         "brain_runs": {
             "pytorch": {

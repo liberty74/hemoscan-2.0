@@ -2521,6 +2521,15 @@ class CaseBundleBuilder:
             or twin.get("consensus_config")
             or asdict(TwinBrainConfig())
         )
+        # Which version of the rules produced this status. Older reports have
+        # none, and the bundle then says nothing rather than guessing.
+        rules = twin.get("governance", {}).get("consensus_rules") or twin.get("consensus_rules")
+        if rules:
+            consensus_config = {
+                **consensus_config,
+                "rules_version": rules.get("version"),
+                "rules_source_sha256": rules.get("source_sha256"),
+            }
         return {
             "analysis_id": analysis_id,
             "source_schema": "twin_brain_report/2.0.0",

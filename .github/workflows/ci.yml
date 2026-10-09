@@ -46,6 +46,7 @@ jobs:
           tests/test_prepare_leukemia_split.py
           tests/test_dataset_tools.py
           tests/test_consensus_scenarios.py
+          tests/test_consensus_rules.py
           tests/test_twin_brain.py
           tests/test_frame_scale_probe.py
           tests/edge
