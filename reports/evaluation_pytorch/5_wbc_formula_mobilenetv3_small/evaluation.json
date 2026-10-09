@@ -1,0 +1,17 @@
+{
+ "model_number": 5,
+ "class_names": [
+  "Basophil",
+  "Eosinophil",
+  "Lymphocyte",
+  "Monocyte",
+  "Neutrophil"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/5 wbc_formula_mobilenetv3/best.pt",
+  "sha256": "8deb0d77d0a11ba3ddfc984cdcf029c35921b25447e5122949402fa5acedb5b2"
+ },
+ "created_at_utc": "2026-10-09T17:46:52.170441+00:00",
+ "test_pictures": 4898,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

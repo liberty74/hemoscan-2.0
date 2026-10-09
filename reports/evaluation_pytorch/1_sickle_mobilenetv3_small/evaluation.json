@@ -1,0 +1,14 @@
+{
+ "model_number": 1,
+ "class_names": [
+  "normal",
+  "sickle"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+  "sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51"
+ },
+ "created_at_utc": "2026-10-09T17:51:46.697092+00:00",
+ "test_pictures": 2476,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

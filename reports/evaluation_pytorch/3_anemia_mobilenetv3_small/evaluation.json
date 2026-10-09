@@ -1,0 +1,14 @@
+{
+ "model_number": 3,
+ "class_names": [
+  "Anemic",
+  "Healthy"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/3anemia_mobilenetv3/best.pt",
+  "sha256": "7068ab2737a50e7a253f85d205849b61baef70125c45f081d6c8739cd7843213"
+ },
+ "created_at_utc": "2026-10-09T17:49:19.997537+00:00",
+ "test_pictures": 3000,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

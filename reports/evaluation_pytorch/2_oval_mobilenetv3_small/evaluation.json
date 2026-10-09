@@ -1,0 +1,14 @@
+{
+ "model_number": 2,
+ "class_names": [
+  "normal",
+  "oval"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/2 (Детектор шаров и овалов)/best.pt",
+  "sha256": "a0642d07f891e9d8b2dd81de094b3793f0cabdc01921fb77ba1087177aecf964"
+ },
+ "created_at_utc": "2026-10-09T17:50:46.324663+00:00",
+ "test_pictures": 11965,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

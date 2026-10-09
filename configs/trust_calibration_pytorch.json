@@ -1,0 +1,851 @@
+{
+  "schema": "hemoscan.trust_calibration.v1",
+  "brain": "pytorch_brain",
+  "method": "class-conditional split conformal, score 1 - p(class), top label always kept; reliability with equal-width bins",
+  "seed": 20260928,
+  "calibration_fraction": 0.5,
+  "alphas": [
+    "0.05",
+    "0.10"
+  ],
+  "default_alpha": "0.05",
+  "bins": 10,
+  "limitations": [
+    "Гарантия покрытия действует для каждого истинного класса в среднем по клеткам этого класса, а не для отдельной клетки.",
+    "Если калибровочных клеток класса меньше, чем нужно для уровня (19 для 95 %), класс получает общий порог, и гарантия по этому классу не заявляется — такие классы перечислены явно.",
+    "Гарантия действует только для клеток, взаимозаменяемых с калибровочными — публичный тестовый набор каждой модели. Новый микроскоп, окраска или популяция требуют своей калибровочной выборки.",
+    "Слой только информирует: выходы моделей, пороги и статус Consensus Engine не меняются.",
+    "PyTorch-стек калибруется отдельно от Keras на своих сохранённых тестовых вероятностях; согласие двух откалиброванных стеков не делает их независимыми доказательствами."
+  ],
+  "models": {
+    "wbc_formula": {
+      "label": "Лейкоцитарная формула",
+      "unit": "клетка WBC",
+      "model_number": 5,
+      "model_id": "pt_5_wbc_formula_mobilenetv3_small",
+      "checkpoint_sha256": "8deb0d77d0a11ba3ddfc984cdcf029c35921b25447e5122949402fa5acedb5b2",
+      "predictions_sha256": "a5871582d0e50fbdd045cf26e2e7a87b8ad884f971175b08969aae6cdb89ae5e",
+      "classes": [
+        "Basophil",
+        "Eosinophil",
+        "Lymphocyte",
+        "Monocyte",
+        "Neutrophil"
+      ],
+      "n_total": 4898,
+      "accuracy": 0.9953,
+      "reliability": {
+        "n": 2449,
+        "accuracy": 0.9943,
+        "ece": 0.0445,
+        "mce": 0.4777,
+        "brier": 0.0109,
+        "nll": 0.0585,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 1,
+            "mean_confidence": 0.3909,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 1,
+            "mean_confidence": 0.4777,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 5,
+            "mean_confidence": 0.5402,
+            "accuracy": 1.0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 7,
+            "mean_confidence": 0.6737,
+            "accuracy": 0.4286
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 13,
+            "mean_confidence": 0.7566,
+            "accuracy": 0.6923
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 37,
+            "mean_confidence": 0.8639,
+            "accuracy": 0.9459
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 2385,
+            "mean_confidence": 0.9571,
+            "accuracy": 0.9992
+          }
+        ]
+      },
+      "temperature": {
+        "value": 0.5507,
+        "ece_after": 0.0034,
+        "nll_after": 0.02,
+        "note": "Измерено, но не применяется к выходам в продукте."
+      },
+      "conformal": {
+        "0.05": {
+          "alpha": 0.05,
+          "qhat": {
+            "Basophil": 0.07213526964187622,
+            "Eosinophil": 0.060808777809143066,
+            "Lymphocyte": 0.06655436754226685,
+            "Monocyte": 0.8765005767345428,
+            "Neutrophil": 0.0694769024848938
+          },
+          "n_calibration": 2449,
+          "n_calibration_per_class": {
+            "Basophil": 17,
+            "Eosinophil": 88,
+            "Lymphocyte": 555,
+            "Monocyte": 134,
+            "Neutrophil": 1655
+          },
+          "pooled_classes": [
+            "Basophil"
+          ],
+          "n_evaluation": 2449,
+          "coverage": 0.9947,
+          "mean_set_size": 1.0033,
+          "singleton_rate": 0.9967,
+          "class_coverage": {
+            "Basophil": 1.0,
+            "Eosinophil": 1.0,
+            "Lymphocyte": 0.9883,
+            "Monocyte": 0.9868,
+            "Neutrophil": 0.9975
+          },
+          "set_size_counts": {
+            "1": 2441,
+            "2": 8,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "repeated_split_coverage_mean": 0.9953,
+          "repeated_split_coverage_p05": 0.9935,
+          "repeated_split_worst_class_mean": 0.9658,
+          "repeated_splits": 200
+        },
+        "0.10": {
+          "alpha": 0.1,
+          "qhat": {
+            "Basophil": 0.23442143201828003,
+            "Eosinophil": 0.054848313331604004,
+            "Lymphocyte": 0.053058505058288574,
+            "Monocyte": 0.24787068367004395,
+            "Neutrophil": 0.05981278419494629
+          },
+          "n_calibration": 2449,
+          "n_calibration_per_class": {
+            "Basophil": 17,
+            "Eosinophil": 88,
+            "Lymphocyte": 555,
+            "Monocyte": 134,
+            "Neutrophil": 1655
+          },
+          "pooled_classes": [],
+          "n_evaluation": 2449,
+          "coverage": 0.9943,
+          "mean_set_size": 1.0,
+          "singleton_rate": 1.0,
+          "class_coverage": {
+            "Basophil": 1.0,
+            "Eosinophil": 1.0,
+            "Lymphocyte": 0.9883,
+            "Monocyte": 0.9803,
+            "Neutrophil": 0.9975
+          },
+          "set_size_counts": {
+            "1": 2449,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "repeated_split_coverage_mean": 0.9953,
+          "repeated_split_coverage_p05": 0.9935,
+          "repeated_split_worst_class_mean": 0.9647,
+          "repeated_splits": 200
+        }
+      }
+    },
+    "leukemia": {
+      "label": "ALL-like сигнал",
+      "unit": "клетка WBC",
+      "model_number": 4,
+      "model_id": "pt_4_leukemia_mobilenetv3_small",
+      "checkpoint_sha256": "011a81ed55679da2112ea1a81909d8994196ac42dba5fce969f1d7485eeb8764",
+      "predictions_sha256": "22eba9bfc3c8801a28d058ce9d161cd29099d2871ba9f132f5b9d24db3b7fdde",
+      "classes": [
+        "all",
+        "hem"
+      ],
+      "n_total": 5109,
+      "accuracy": 0.9724,
+      "reliability": {
+        "n": 2555,
+        "accuracy": 0.9691,
+        "ece": 0.0242,
+        "mce": 0.17,
+        "brier": 0.0484,
+        "nll": 0.0973,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 30,
+            "mean_confidence": 0.5514,
+            "accuracy": 0.4333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 43,
+            "mean_confidence": 0.644,
+            "accuracy": 0.814
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 81,
+            "mean_confidence": 0.7481,
+            "accuracy": 0.716
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 127,
+            "mean_confidence": 0.8531,
+            "accuracy": 0.874
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 2274,
+            "mean_confidence": 0.9732,
+            "accuracy": 0.9934
+          }
+        ]
+      },
+      "temperature": {
+        "value": 0.6688,
+        "ece_after": 0.0084,
+        "nll_after": 0.0883,
+        "note": "Измерено, но не применяется к выходам в продукте."
+      },
+      "conformal": {
+        "0.05": {
+          "alpha": 0.05,
+          "qhat": {
+            "all": 0.9662955515086651,
+            "hem": 0.259734570980072
+          },
+          "n_calibration": 2554,
+          "n_calibration_per_class": {
+            "all": 44,
+            "hem": 2510
+          },
+          "pooled_classes": [],
+          "n_evaluation": 2555,
+          "coverage": 0.9706,
+          "mean_set_size": 1.227,
+          "singleton_rate": 0.773,
+          "class_coverage": {
+            "all": 0.9286,
+            "hem": 0.9713
+          },
+          "set_size_counts": {
+            "1": 1975,
+            "2": 580
+          },
+          "repeated_split_coverage_mean": 0.9742,
+          "repeated_split_coverage_p05": 0.9703,
+          "repeated_split_worst_class_mean": 0.9526,
+          "repeated_splits": 200
+        },
+        "0.10": {
+          "alpha": 0.1,
+          "qhat": {
+            "all": 0.7663485407829285,
+            "hem": 0.11203283071517944
+          },
+          "n_calibration": 2554,
+          "n_calibration_per_class": {
+            "all": 44,
+            "hem": 2510
+          },
+          "pooled_classes": [],
+          "n_evaluation": 2555,
+          "coverage": 0.9695,
+          "mean_set_size": 1.0341,
+          "singleton_rate": 0.9659,
+          "class_coverage": {
+            "all": 0.8571,
+            "hem": 0.9713
+          },
+          "set_size_counts": {
+            "1": 2468,
+            "2": 87
+          },
+          "repeated_split_coverage_mean": 0.9733,
+          "repeated_split_coverage_p05": 0.9691,
+          "repeated_split_worst_class_mean": 0.908,
+          "repeated_splits": 200
+        }
+      }
+    },
+    "anemia": {
+      "label": "Анемический паттерн",
+      "unit": "патч мазка",
+      "model_number": 3,
+      "model_id": "pt_3_anemia_mobilenetv3_small",
+      "checkpoint_sha256": "7068ab2737a50e7a253f85d205849b61baef70125c45f081d6c8739cd7843213",
+      "predictions_sha256": "81196d16fe9ec00518f174e3867937011a9b3430667e125854d30feb682d9462",
+      "classes": [
+        "Anemic",
+        "Healthy"
+      ],
+      "n_total": 3000,
+      "accuracy": 0.86,
+      "reliability": {
+        "n": 1500,
+        "accuracy": 0.8533,
+        "ece": 0.0448,
+        "mce": 0.2082,
+        "brier": 0.2195,
+        "nll": 0.3727,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 96,
+            "mean_confidence": 0.5541,
+            "accuracy": 0.5729
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 116,
+            "mean_confidence": 0.6544,
+            "accuracy": 0.6293
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 100,
+            "mean_confidence": 0.7491,
+            "accuracy": 0.71
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 120,
+            "mean_confidence": 0.8499,
+            "accuracy": 0.6417
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1068,
+            "mean_confidence": 0.9715,
+            "accuracy": 0.9401
+          }
+        ]
+      },
+      "temperature": {
+        "value": 1.3592,
+        "ece_after": 0.0297,
+        "nll_after": 0.3534,
+        "note": "Измерено, но не применяется к выходам в продукте."
+      },
+      "conformal": {
+        "0.05": {
+          "alpha": 0.05,
+          "qhat": {
+            "Anemic": 0.6147279739379883,
+            "Healthy": 0.9503813944756985
+          },
+          "n_calibration": 1500,
+          "n_calibration_per_class": {
+            "Anemic": 732,
+            "Healthy": 768
+          },
+          "pooled_classes": [],
+          "n_evaluation": 1500,
+          "coverage": 0.946,
+          "mean_set_size": 1.222,
+          "singleton_rate": 0.778,
+          "class_coverage": {
+            "Anemic": 0.9362,
+            "Healthy": 0.9563
+          },
+          "set_size_counts": {
+            "1": 1167,
+            "2": 333
+          },
+          "repeated_split_coverage_mean": 0.951,
+          "repeated_split_coverage_p05": 0.9367,
+          "repeated_split_worst_class_mean": 0.945,
+          "repeated_splits": 200
+        },
+        "0.10": {
+          "alpha": 0.1,
+          "qhat": {
+            "Anemic": 0.4412672519683838,
+            "Healthy": 0.7830408662557602
+          },
+          "n_calibration": 1500,
+          "n_calibration_per_class": {
+            "Anemic": 732,
+            "Healthy": 768
+          },
+          "pooled_classes": [],
+          "n_evaluation": 1500,
+          "coverage": 0.9,
+          "mean_set_size": 1.092,
+          "singleton_rate": 0.908,
+          "class_coverage": {
+            "Anemic": 0.9154,
+            "Healthy": 0.8839
+          },
+          "set_size_counts": {
+            "1": 1362,
+            "2": 138
+          },
+          "repeated_split_coverage_mean": 0.9099,
+          "repeated_split_coverage_p05": 0.8966,
+          "repeated_split_worst_class_mean": 0.9003,
+          "repeated_splits": 200
+        }
+      }
+    },
+    "sickle": {
+      "label": "Серповидные эритроциты",
+      "unit": "клетка RBC",
+      "model_number": 1,
+      "model_id": "pt_1_sickle_mobilenetv3_small",
+      "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+      "predictions_sha256": "78267924c736cd07994c737d53b136e5b359bbdc8bad69976bfb288c79a3d2a7",
+      "classes": [
+        "normal",
+        "sickle"
+      ],
+      "n_total": 2476,
+      "accuracy": 0.9814,
+      "reliability": {
+        "n": 1238,
+        "accuracy": 0.9806,
+        "ece": 0.0134,
+        "mce": 0.5464,
+        "brier": 0.0309,
+        "nll": 0.0974,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 3,
+            "mean_confidence": 0.5464,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 4,
+            "mean_confidence": 0.6742,
+            "accuracy": 0.25
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 5,
+            "mean_confidence": 0.7703,
+            "accuracy": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 15,
+            "mean_confidence": 0.857,
+            "accuracy": 0.7333
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 1211,
+            "mean_confidence": 0.9986,
+            "accuracy": 0.9893
+          }
+        ]
+      },
+      "temperature": {
+        "value": 2.4331,
+        "ece_after": 0.0099,
+        "nll_after": 0.0633,
+        "note": "Измерено, но не применяется к выходам в продукте."
+      },
+      "conformal": {
+        "0.05": {
+          "alpha": 0.05,
+          "qhat": {
+            "normal": 0.011786460876464844,
+            "sickle": 0.9999993429594269
+          },
+          "n_calibration": 1238,
+          "n_calibration_per_class": {
+            "normal": 1210,
+            "sickle": 28
+          },
+          "pooled_classes": [],
+          "n_evaluation": 1238,
+          "coverage": 0.9887,
+          "mean_set_size": 1.353,
+          "singleton_rate": 0.647,
+          "class_coverage": {
+            "normal": 0.9892,
+            "sickle": 0.9655
+          },
+          "set_size_counts": {
+            "1": 801,
+            "2": 437
+          },
+          "repeated_split_coverage_mean": 0.9903,
+          "repeated_split_coverage_p05": 0.987,
+          "repeated_split_worst_class_mean": 0.9626,
+          "repeated_splits": 200
+        },
+        "0.10": {
+          "alpha": 0.1,
+          "qhat": {
+            "normal": 0.0006080865859985352,
+            "sickle": 0.9999991542310909
+          },
+          "n_calibration": 1238,
+          "n_calibration_per_class": {
+            "normal": 1210,
+            "sickle": 28
+          },
+          "pooled_classes": [],
+          "n_evaluation": 1238,
+          "coverage": 0.9887,
+          "mean_set_size": 1.3425,
+          "singleton_rate": 0.6575,
+          "class_coverage": {
+            "normal": 0.9892,
+            "sickle": 0.9655
+          },
+          "set_size_counts": {
+            "1": 814,
+            "2": 424
+          },
+          "repeated_split_coverage_mean": 0.9892,
+          "repeated_split_coverage_p05": 0.9847,
+          "repeated_split_worst_class_mean": 0.9178,
+          "repeated_splits": 200
+        }
+      }
+    },
+    "oval": {
+      "label": "Овальные эритроциты",
+      "unit": "клетка RBC",
+      "model_number": 2,
+      "model_id": "pt_2_oval_mobilenetv3_small",
+      "checkpoint_sha256": "a0642d07f891e9d8b2dd81de094b3793f0cabdc01921fb77ba1087177aecf964",
+      "predictions_sha256": "0eb18550813b0066e0592cf066d6618c1c30bf0c7731b6709bcf0a868d8defda",
+      "classes": [
+        "normal",
+        "oval"
+      ],
+      "n_total": 11965,
+      "accuracy": 0.9786,
+      "reliability": {
+        "n": 5983,
+        "accuracy": 0.9766,
+        "ece": 0.021,
+        "mce": 0.0506,
+        "brier": 0.0354,
+        "nll": 0.0774,
+        "bins": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "mean_confidence": 0.0,
+            "accuracy": 0.0
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 66,
+            "mean_confidence": 0.5506,
+            "accuracy": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 78,
+            "mean_confidence": 0.6437,
+            "accuracy": 0.6538
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 112,
+            "mean_confidence": 0.7488,
+            "accuracy": 0.7321
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 208,
+            "mean_confidence": 0.8598,
+            "accuracy": 0.9038
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 5519,
+            "mean_confidence": 0.9746,
+            "accuracy": 0.9946
+          }
+        ]
+      },
+      "temperature": {
+        "value": 0.6588,
+        "ece_after": 0.0056,
+        "nll_after": 0.0665,
+        "note": "Измерено, но не применяется к выходам в продукте."
+      },
+      "conformal": {
+        "0.05": {
+          "alpha": 0.05,
+          "qhat": {
+            "normal": 0.16655772924423218,
+            "oval": 0.549198180437088
+          },
+          "n_calibration": 5982,
+          "n_calibration_per_class": {
+            "normal": 5224,
+            "oval": 758
+          },
+          "pooled_classes": [],
+          "n_evaluation": 5983,
+          "coverage": 0.9773,
+          "mean_set_size": 1.0027,
+          "singleton_rate": 0.9973,
+          "class_coverage": {
+            "normal": 0.9845,
+            "oval": 0.9259
+          },
+          "set_size_counts": {
+            "1": 5967,
+            "2": 16
+          },
+          "repeated_split_coverage_mean": 0.9808,
+          "repeated_split_coverage_p05": 0.9781,
+          "repeated_split_worst_class_mean": 0.9502,
+          "repeated_splits": 200
+        },
+        "0.10": {
+          "alpha": 0.1,
+          "qhat": {
+            "normal": 0.06347763538360596,
+            "oval": 0.2646099328994751
+          },
+          "n_calibration": 5982,
+          "n_calibration_per_class": {
+            "normal": 5224,
+            "oval": 758
+          },
+          "pooled_classes": [],
+          "n_evaluation": 5983,
+          "coverage": 0.9766,
+          "mean_set_size": 1.0,
+          "singleton_rate": 1.0,
+          "class_coverage": {
+            "normal": 0.9845,
+            "oval": 0.9205
+          },
+          "set_size_counts": {
+            "1": 5983,
+            "2": 0
+          },
+          "repeated_split_coverage_mean": 0.9786,
+          "repeated_split_coverage_p05": 0.9764,
+          "repeated_split_worst_class_mean": 0.9324,
+          "repeated_splits": 200
+        }
+      }
+    }
+  }
+}

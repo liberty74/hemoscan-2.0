@@ -1,0 +1,14 @@
+{
+ "model_number": 4,
+ "class_names": [
+  "all",
+  "hem"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/4 leukemia_mobilenetv3/best.pt",
+  "sha256": "011a81ed55679da2112ea1a81909d8994196ac42dba5fce969f1d7485eeb8764"
+ },
+ "created_at_utc": "2026-10-09T17:47:41.348469+00:00",
+ "test_pictures": 5109,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}
