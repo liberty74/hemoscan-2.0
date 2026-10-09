@@ -1,0 +1,5504 @@
+{
+ "case_id": "CASE-2026-000001",
+ "bundle_revision": 1,
+ "patient_pseudonym": "PT-2D7A",
+ "schema_name": "hemoscan.case_bundle",
+ "schema_version": "1.0.0",
+ "consensus_summary": {
+  "analysis_fingerprint_sha256": "60c12a00bc38064b9c9681b0e59a67531fbb885f0dcf3bc70bfe6c923751bc6e",
+  "analysis_id": "AN-497F371A0CBC",
+  "both_brains_completed": true,
+  "consensus_configuration": {
+   "detector_match_iou": 0.5,
+   "material_anemia_percent_delta": 20.0,
+   "material_probability_delta": 0.35,
+   "minimum_consensus_formula_cells": 5,
+   "minimum_detector_coverage": 0.9,
+   "minimum_mean_iou": 0.85
+  },
+  "decision_quality": "limited",
+  "degraded_consensus": false,
+  "detector_reconciliation": {
+   "adequacy": "limited",
+   "algorithm": "deterministic_greedy_highest_iou",
+   "class_conflict_count": 0,
+   "class_conflicts": [],
+   "keras_coverage": 1.0,
+   "keras_detection_count": 17,
+   "keras_only": [],
+   "keras_only_count": 0,
+   "matched_same_class_count": 17,
+   "matches": [
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.16562169790267944,
+     "iou": 0.9778238089435848,
+     "keras_bbox_xyxy": [
+      95,
+      1,
+      247,
+      108
+     ],
+     "keras_cell_id": "CELL_0002",
+     "pytorch_bbox_xyxy": [
+      97,
+      0,
+      247,
+      108
+     ],
+     "pytorch_cell_id": "RBC_0001"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.10439538955688477,
+     "iou": 0.9837181369277993,
+     "keras_bbox_xyxy": [
+      159,
+      168,
+      276,
+      294
+     ],
+     "keras_cell_id": "CELL_0011",
+     "pytorch_bbox_xyxy": [
+      159,
+      167,
+      277,
+      294
+     ],
+     "pytorch_cell_id": "RBC_0002"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.03604775667190552,
+     "iou": 0.9631943850038518,
+     "keras_bbox_xyxy": [
+      189,
+      58,
+      311,
+      153
+     ],
+     "keras_cell_id": "CELL_0005",
+     "pytorch_bbox_xyxy": [
+      188,
+      59,
+      310,
+      152
+     ],
+     "pytorch_cell_id": "RBC_0003"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.08923506736755371,
+     "iou": 0.7801589212617385,
+     "keras_bbox_xyxy": [
+      17,
+      0,
+      107,
+      73
+     ],
+     "keras_cell_id": "CELL_0001",
+     "pytorch_bbox_xyxy": [
+      4,
+      1,
+      108,
+      80
+     ],
+     "pytorch_cell_id": "RBC_0004"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.2950778901576996,
+     "iou": 0.9448275862068966,
+     "keras_bbox_xyxy": [
+      242,
+      407,
+      387,
+      480
+     ],
+     "keras_cell_id": "CELL_0017",
+     "pytorch_bbox_xyxy": [
+      243,
+      407,
+      380,
+      480
+     ],
+     "pytorch_cell_id": "RBC_0005"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.050532758235931396,
+     "iou": 0.9724494907330106,
+     "keras_bbox_xyxy": [
+      33,
+      123,
+      146,
+      229
+     ],
+     "keras_cell_id": "CELL_0008",
+     "pytorch_bbox_xyxy": [
+      33,
+      125,
+      145,
+      229
+     ],
+     "pytorch_cell_id": "RBC_0006"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.16518837213516235,
+     "iou": 0.871919823464509,
+     "keras_bbox_xyxy": [
+      42,
+      376,
+      151,
+      464
+     ],
+     "keras_cell_id": "CELL_0015",
+     "pytorch_bbox_xyxy": [
+      41,
+      377,
+      152,
+      474
+     ],
+     "pytorch_cell_id": "RBC_0007"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.04938316345214844,
+     "iou": 0.9497321147179325,
+     "keras_bbox_xyxy": [
+      383,
+      379,
+      506,
+      479
+     ],
+     "keras_cell_id": "CELL_0016",
+     "pytorch_bbox_xyxy": [
+      381,
+      380,
+      508,
+      478
+     ],
+     "pytorch_cell_id": "RBC_0008"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.015720486640930176,
+     "iou": 0.9171106646868722,
+     "keras_bbox_xyxy": [
+      77,
+      105,
+      184,
+      212
+     ],
+     "keras_cell_id": "CELL_0007",
+     "pytorch_bbox_xyxy": [
+      79,
+      106,
+      184,
+      206
+     ],
+     "pytorch_cell_id": "RBC_0009"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.0470462441444397,
+     "iou": 0.915716688469445,
+     "keras_bbox_xyxy": [
+      460,
+      355,
+      562,
+      455
+     ],
+     "keras_cell_id": "CELL_0014",
+     "pytorch_bbox_xyxy": [
+      459,
+      357,
+      560,
+      459
+     ],
+     "pytorch_cell_id": "RBC_0010"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.15192285180091858,
+     "iou": 0.9720507846940575,
+     "keras_bbox_xyxy": [
+      274,
+      44,
+      379,
+      149
+     ],
+     "keras_cell_id": "CELL_0004",
+     "pytorch_bbox_xyxy": [
+      274,
+      43,
+      380,
+      150
+     ],
+     "pytorch_cell_id": "RBC_0011"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.03081268072128296,
+     "iou": 0.98989898989899,
+     "keras_bbox_xyxy": [
+      563,
+      149,
+      640,
+      248
+     ],
+     "keras_cell_id": "CELL_0009",
+     "pytorch_bbox_xyxy": [
+      563,
+      150,
+      640,
+      248
+     ],
+     "pytorch_cell_id": "RBC_0013"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.08665090799331665,
+     "iou": 0.9894736842105263,
+     "keras_bbox_xyxy": [
+      157,
+      164,
+      270,
+      258
+     ],
+     "keras_cell_id": "CELL_0010",
+     "pytorch_bbox_xyxy": [
+      157,
+      163,
+      270,
+      258
+     ],
+     "pytorch_cell_id": "RBC_0014"
+    },
+    {
+     "class_name": "RBC",
+     "confidence_delta": 0.0757254958152771,
+     "iou": 0.9329098848749504,
+     "keras_bbox_xyxy": [
+      234,
+      15,
+      334,
+      112
+     ],
+     "keras_cell_id": "CELL_0003",
+     "pytorch_bbox_xyxy": [
+      233,
+      15,
+      337,
+      109
+     ],
+     "pytorch_cell_id": "RBC_0015"
+    },
+    {
+     "class_name": "WBC",
+     "confidence_delta": 0.05667424201965332,
+     "iou": 0.977005171085928,
+     "keras_bbox_xyxy": [
+      245,
+      272,
+      393,
+      392
+     ],
+     "keras_cell_id": "CELL_0012",
+     "pytorch_bbox_xyxy": [
+      245,
+      270,
+      394,
+      392
+     ],
+     "pytorch_cell_id": "WBC_0001"
+    },
+    {
+     "class_name": "WBC",
+     "confidence_delta": 0.001322031021118164,
+     "iou": 0.9653328239900678,
+     "keras_bbox_xyxy": [
+      398,
+      101,
+      550,
+      235
+     ],
+     "keras_cell_id": "CELL_0006",
+     "pytorch_bbox_xyxy": [
+      397,
+      102,
+      551,
+      237
+     ],
+     "pytorch_cell_id": "WBC_0002"
+    },
+    {
+     "class_name": "Platelets",
+     "confidence_delta": 0.03988677263259888,
+     "iou": 0.9493754109138725,
+     "keras_bbox_xyxy": [
+      495,
+      295,
+      533,
+      333
+     ],
+     "keras_cell_id": "CELL_0013",
+     "pytorch_bbox_xyxy": [
+      495,
+      294,
+      534,
+      333
+     ],
+     "pytorch_cell_id": "Platelets_0001"
+    }
+   ],
+   "mean_iou": 0.9442763747108255,
+   "minimum_iou": 0.5,
+   "pytorch_coverage": 0.8947368421052632,
+   "pytorch_detection_count": 19,
+   "pytorch_only": [
+    {
+     "bbox_xyxy": [
+      31,
+      115,
+      179,
+      230
+     ],
+     "cell_id": "RBC_0012",
+     "class_name": "RBC",
+     "confidence": 0.4523617923259735
+    },
+    {
+     "bbox_xyxy": [
+      147,
+      447,
+      249,
+      480
+     ],
+     "cell_id": "RBC_0016",
+     "class_name": "RBC",
+     "confidence": 0.382919043302536
+    }
+   ],
+   "pytorch_only_count": 2
+  },
+  "fusion_rule": "safety_union_maximum_severity_no_veto",
+  "immutable_by_llm": true,
+  "manual_review_required": true,
+  "module_summaries": {
+   "anemia": {
+    "absolute_percent_delta": 20.0,
+    "keras_candidate_percent": 10.0,
+    "keras_only_patch_count": 0,
+    "matched_patch_count": 10,
+    "probabilities_averaged": false,
+    "pytorch_candidate_percent": 30.0,
+    "pytorch_only_patch_count": 0,
+    "safety_union_candidate_count": 3,
+    "safety_union_candidate_percent": 30.0
+   },
+   "leukemia": {
+    "all_like_safety_union_count": 0,
+    "canonical_wbc_count": 2,
+    "keras_native_only_all_like_count": 0,
+    "keras_native_only_wbc_count": 0,
+    "leukemia_gate_split_count": 0,
+    "probabilities_averaged": false,
+    "red_rule": "any_valid_red"
+   },
+   "platelets": {
+    "canonical_platelet_count": 1,
+    "keras_native_only_outlier_count": 0,
+    "keras_native_only_platelet_count": 0,
+    "outlier_split_count": 0,
+    "raw_mse_directly_comparable": false,
+    "safety_union_outlier_count": 0
+   },
+   "rbc_shape": {
+    "canonical_rbc_count": 16,
+    "keras_native_only_oval_candidate_count": 0,
+    "keras_native_only_rbc_count": 0,
+    "keras_native_only_sickle_candidate_count": 0,
+    "oval_safety_union_count": 0,
+    "oval_safety_union_percent": 0.0,
+    "oval_threshold_split_count": 0,
+    "probabilities_averaged": false,
+    "sickle_safety_union_count": 0,
+    "sickle_safety_union_percent": 0.0,
+    "sickle_threshold_split_count": 0
+   },
+   "wbc_formula": {
+    "adequate": false,
+    "all_like_safety_union_excluded_count": 0,
+    "class_counts": {
+     "Basophil": 0,
+     "Eosinophil": 0,
+     "Lymphocyte": 0,
+     "Monocyte": 1,
+     "Neutrophil": 0
+    },
+    "class_percentages": {
+     "Basophil": 0.0,
+     "Eosinophil": 0.0,
+     "Lymphocyte": 0.0,
+     "Monocyte": 100.0,
+     "Neutrophil": 0.0
+    },
+    "classes": [
+     "Basophil",
+     "Eosinophil",
+     "Lymphocyte",
+     "Monocyte",
+     "Neutrophil"
+    ],
+    "strict_consensus_denominator": 1,
+    "unresolved_disagreement_count": 1
+   }
+  },
+  "platelet_mse_directly_compared": false,
+  "probabilities_averaged": false,
+  "reasons": [
+   {
+    "code": "TB_DETECTOR_DISAGREEMENT",
+    "evidence_refs": [
+     "DET-497F371A0CBC-PT-0001",
+     "DET-497F371A0CBC-PT-0002",
+     "DET-497F371A0CBC-PT-0003",
+     "DET-497F371A0CBC-PT-0004",
+     "DET-497F371A0CBC-PT-0005",
+     "DET-497F371A0CBC-PT-0006",
+     "DET-497F371A0CBC-PT-0007",
+     "DET-497F371A0CBC-PT-0008",
+     "DET-497F371A0CBC-PT-0009",
+     "DET-497F371A0CBC-PT-0010",
+     "DET-497F371A0CBC-PT-0011",
+     "DET-497F371A0CBC-PT-0012",
+     "DET-497F371A0CBC-PT-0013",
+     "DET-497F371A0CBC-PT-0014",
+     "DET-497F371A0CBC-PT-0015",
+     "DET-497F371A0CBC-PT-0016",
+     "DET-497F371A0CBC-PT-0017",
+     "DET-497F371A0CBC-PT-0018",
+     "DET-497F371A0CBC-PT-0019",
+     "DET-497F371A0CBC-KR-0001",
+     "DET-497F371A0CBC-KR-0002",
+     "DET-497F371A0CBC-KR-0003",
+     "DET-497F371A0CBC-KR-0004",
+     "DET-497F371A0CBC-KR-0005",
+     "DET-497F371A0CBC-KR-0006",
+     "DET-497F371A0CBC-KR-0007",
+     "DET-497F371A0CBC-KR-0008",
+     "DET-497F371A0CBC-KR-0009",
+     "DET-497F371A0CBC-KR-0010",
+     "DET-497F371A0CBC-KR-0011",
+     "DET-497F371A0CBC-KR-0012",
+     "DET-497F371A0CBC-KR-0013",
+     "DET-497F371A0CBC-KR-0014",
+     "DET-497F371A0CBC-KR-0015",
+     "DET-497F371A0CBC-KR-0016",
+     "DET-497F371A0CBC-KR-0017",
+     "ART-REPORT-TWIN"
+    ],
+    "message": "Detector parity coverage/localization did not meet the configured Twin Brain gate.",
+    "module": "detector",
+    "reason_id": "RSN-497F371A0CBC-TB-0001",
+    "severity": "warning",
+    "source": "consensus",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "TB_CELL_EXPERT_DISAGREEMENT",
+    "evidence_refs": [
+     "CELL-497F371A0CBC-000013",
+     "ART-REPORT-TWIN"
+    ],
+    "message": "TB_CELL_EXPERT_DISAGREEMENT: {\"details\": [\"TB_WBC_FORMULA_CLASS_SPLIT\"]}",
+    "module": "cell",
+    "reason_id": "RSN-497F371A0CBC-TB-0002",
+    "severity": "warning",
+    "source": "consensus",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "TB_INSUFFICIENT_SHARED_EVIDENCE",
+    "evidence_refs": [
+     "CELL-497F371A0CBC-000006",
+     "CELL-497F371A0CBC-000013",
+     "ART-REPORT-TWIN"
+    ],
+    "message": "Too few WBC received the same accepted subtype from both brains.",
+    "module": "wbc_formula",
+    "reason_id": "RSN-497F371A0CBC-TB-0003",
+    "severity": "warning",
+    "source": "consensus",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "TB_ANEMIA_PATCH_SPLIT",
+    "evidence_refs": [
+     "PATCH-497F371A0CBC-000001",
+     "PATCH-497F371A0CBC-000003",
+     "ART-REPORT-TWIN"
+    ],
+    "message": "TB_ANEMIA_PATCH_SPLIT: {\"affected_patch_count\": 2}",
+    "module": "module",
+    "reason_id": "RSN-497F371A0CBC-TB-0004",
+    "severity": "warning",
+    "source": "consensus",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "TB_ANEMIA_AGGREGATE_SPLIT",
+    "evidence_refs": [
+     "ART-REPORT-TWIN"
+    ],
+    "message": "TB_ANEMIA_AGGREGATE_SPLIT: {\"absolute_percent_delta\": 20.0}",
+    "module": "module",
+    "reason_id": "RSN-497F371A0CBC-TB-0005",
+    "severity": "warning",
+    "source": "consensus",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "elevated_anemic_patch_fraction",
+    "evidence_refs": [
+     "EVD-497F371A0CBC-P000001-03",
+     "EVD-497F371A0CBC-P000003-03",
+     "EVD-497F371A0CBC-P000004-03",
+     "ART-REPORT-PYTORCH"
+    ],
+    "message": "Повышенная модельная доля Anemic-патчей: 30.0%.",
+    "module": "anemia_patches",
+    "reason_id": "RSN-497F371A0CBC-CF-0006",
+    "severity": "warning",
+    "source": "pytorch_supervisor",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "insufficient_wbc_formula_cells",
+    "evidence_refs": [
+     "EVD-497F371A0CBC-C000006-05",
+     "EVD-497F371A0CBC-C000013-05",
+     "ART-REPORT-PYTORCH"
+    ],
+    "message": "Для модельной лейкоцитарной формулы уверенно классифицировано только 1 WBC; требуется минимум 5.",
+    "module": "wbc_formula",
+    "reason_id": "RSN-497F371A0CBC-CF-0007",
+    "severity": "warning",
+    "source": "pytorch_supervisor",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "insufficient_platelet_detections",
+    "evidence_refs": [
+     "EVD-497F371A0CBC-C000014-06",
+     "ART-REPORT-PYTORCH"
+    ],
+    "message": "Для автоэнкодера доступны только 1 platelet-кропа; требуется минимум 3.",
+    "module": "platelets",
+    "reason_id": "RSN-497F371A0CBC-CF-0008",
+    "severity": "warning",
+    "source": "pytorch_supervisor",
+    "workflow_effect": "Yellow"
+   },
+   {
+    "code": "INSUFFICIENT_EVIDENCE",
+    "evidence_refs": [
+     "EVD-497F371A0CBC-P000004-11",
+     "ART-REPORT-KERAS"
+    ],
+    "message": "Недостаточно объектов для надёжной агрегации модулей: wbc_formula, platelets",
+    "module": "case",
+    "reason_id": "RSN-497F371A0CBC-CF-0009",
+    "severity": "warning",
+    "source": "keras_supervisor",
+    "workflow_effect": "Yellow"
+   }
+  ],
+  "source_report_artifact_id": "ART-REPORT-TWIN",
+  "source_report_sha256": "497f371a0cbca5939165209189a30f7dd1aa4a95e8e5c096b227655b4fd0ae6b",
+  "source_schema": "twin_brain_report/2.0.0",
+  "status": "Yellow",
+  "technical_agreement": "discordant",
+  "technical_differences": [
+   {
+    "code": "TB_DETECTOR_DISAGREEMENT",
+    "message": "Detector parity coverage/localization did not meet the configured Twin Brain gate.",
+    "scope": "detector",
+    "severity": "warning"
+   },
+   {
+    "cell_id": "WBC_0001",
+    "code": "TB_CELL_EXPERT_DISAGREEMENT",
+    "details": [
+     "TB_WBC_FORMULA_CLASS_SPLIT"
+    ],
+    "scope": "cell",
+    "severity": "warning"
+   },
+   {
+    "code": "TB_INSUFFICIENT_SHARED_EVIDENCE",
+    "message": "Too few WBC received the same accepted subtype from both brains.",
+    "observed": 1,
+    "required": 5,
+    "scope": "wbc_formula",
+    "severity": "warning"
+   },
+   {
+    "affected_patch_count": 2,
+    "code": "TB_ANEMIA_PATCH_SPLIT",
+    "scope": "module",
+    "severity": "warning"
+   },
+   {
+    "absolute_percent_delta": 20.0,
+    "code": "TB_ANEMIA_AGGREGATE_SPLIT",
+    "scope": "module",
+    "severity": "warning"
+   }
+  ],
+  "wbc_formula": {
+   "adequate": false,
+   "class_counts": {
+    "Basophil": 0,
+    "Eosinophil": 0,
+    "Lymphocyte": 0,
+    "Monocyte": 1,
+    "Neutrophil": 0
+   },
+   "class_percentages": {
+    "Basophil": 0.0,
+    "Eosinophil": 0.0,
+    "Lymphocyte": 0.0,
+    "Monocyte": 100.0,
+    "Neutrophil": 0.0
+   },
+   "classes": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+   ],
+   "denominator": 1,
+   "excluded_all_like_count": 0,
+   "unresolved_disagreement_count": 1
+  }
+ },
+ "quality_summary": {
+  "analysis_completeness": "complete",
+  "analysis_id": "AN-497F371A0CBC",
+  "cell_counts": {
+   "Platelets": 1,
+   "RBC": 16,
+   "WBC": 2,
+   "total": 19
+  },
+  "detector_adequacy": "limited",
+  "exposure_assessment_available": false,
+  "focus_assessment_available": false,
+  "formula_adequacy": "insufficient",
+  "input_readable": true,
+  "overall_quality": "limited",
+  "stain_assessment_available": false,
+  "unreadable_crop_count": 0,
+  "warnings": [
+   {
+    "code": "DETECTOR_PARITY_LIMITED",
+    "evidence_refs": [
+     "DET-497F371A0CBC-PT-0001",
+     "DET-497F371A0CBC-PT-0002",
+     "DET-497F371A0CBC-PT-0003",
+     "DET-497F371A0CBC-PT-0004",
+     "DET-497F371A0CBC-PT-0005",
+     "DET-497F371A0CBC-PT-0006",
+     "DET-497F371A0CBC-PT-0007",
+     "DET-497F371A0CBC-PT-0008",
+     "DET-497F371A0CBC-PT-0009",
+     "DET-497F371A0CBC-PT-0010",
+     "DET-497F371A0CBC-PT-0011",
+     "DET-497F371A0CBC-PT-0012",
+     "DET-497F371A0CBC-PT-0013",
+     "DET-497F371A0CBC-PT-0014",
+     "DET-497F371A0CBC-PT-0015",
+     "DET-497F371A0CBC-PT-0016",
+     "DET-497F371A0CBC-PT-0017",
+     "DET-497F371A0CBC-PT-0018",
+     "DET-497F371A0CBC-PT-0019",
+     "DET-497F371A0CBC-KR-0001",
+     "DET-497F371A0CBC-KR-0002",
+     "DET-497F371A0CBC-KR-0003",
+     "DET-497F371A0CBC-KR-0004",
+     "DET-497F371A0CBC-KR-0005",
+     "DET-497F371A0CBC-KR-0006",
+     "DET-497F371A0CBC-KR-0007",
+     "DET-497F371A0CBC-KR-0008",
+     "DET-497F371A0CBC-KR-0009",
+     "DET-497F371A0CBC-KR-0010",
+     "DET-497F371A0CBC-KR-0011",
+     "DET-497F371A0CBC-KR-0012",
+     "DET-497F371A0CBC-KR-0013",
+     "DET-497F371A0CBC-KR-0014",
+     "DET-497F371A0CBC-KR-0015",
+     "DET-497F371A0CBC-KR-0016",
+     "DET-497F371A0CBC-KR-0017"
+    ],
+    "message": "PyTorch and Keras native detector observations are not fully concordant; manual review is required.",
+    "observed": 17,
+    "required": 19,
+    "severity": "warning"
+   },
+   {
+    "code": "INSUFFICIENT_WBC_FORMULA_DENOMINATOR",
+    "evidence_refs": [
+     "CELL-497F371A0CBC-000006",
+     "CELL-497F371A0CBC-000013"
+    ],
+    "message": "Too few WBC received the same accepted subtype from both brains for an adequate strict formula.",
+    "observed": 1,
+    "required": 5,
+    "severity": "warning"
+   },
+   {
+    "code": "DEDICATED_IMAGE_QUALITY_MODEL_NOT_AVAILABLE",
+    "evidence_refs": [
+     "ART-SOURCE-IMAGE"
+    ],
+    "message": "Focus, stain and exposure were not independently scored by a dedicated quality model in this analysis cycle.",
+    "observed": "not_available",
+    "required": "manual_check",
+    "severity": "info"
+   }
+  ]
+ },
+ "cells_analysis": [
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    97,
+    0,
+    247,
+    108
+   ],
+   "canonical_pixel_tensor_sha256": "cf35313d65ece798397a7c8d70d4e93788d4d1c250660b16585de955ed18a906",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000001",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000001",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0002",
+    "match_iou": 0.9778238089435848,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0001",
+    "support": "dual_native_match"
+   },
+   "display_id": "#001",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000001-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 9.173890920400186e-16
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0001/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000001-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 9.299109926530491e-09
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0001/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000001-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.00014653129619546235
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0001/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000001-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999998807907104,
+      "oval": 7.824667846989541e-08
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0001/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000004"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0001",
+    "keras_native": "CELL_0002",
+    "pytorch_native": "RBC_0001"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    4,
+    1,
+    108,
+    80
+   ],
+   "canonical_pixel_tensor_sha256": "b2ef8d6227d85148cf8e6f439937b1a206453b0bbc4a781e9f8411b2d1b3d2af",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000002",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000002",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0001",
+    "match_iou": 0.7801589212617385,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0002",
+    "support": "dual_native_match"
+   },
+   "display_id": "#002",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000002-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 3.4280325994865953e-16
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0004/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000002-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 2.548386390799351e-09
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0004/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000002-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.003517488483339548
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0004/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000002-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999971389770508,
+      "oval": 2.898644652304938e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0004/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000001"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0004",
+    "keras_native": "CELL_0001",
+    "pytorch_native": "RBC_0004"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    233,
+    15,
+    337,
+    109
+   ],
+   "canonical_pixel_tensor_sha256": "66ca5bbb9073ed1911d6a77c8481e1dd3301a6e08a75ffd0805c8b8444b02ad6",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000003",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000003",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0003",
+    "match_iou": 0.9329098848749504,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0003",
+    "support": "dual_native_match"
+   },
+   "display_id": "#003",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000003-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 7.231010495239998e-14
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0015/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000003-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 1.1464516494831825e-18
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0015/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000003-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 9.72351263044402e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0015/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000003-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999986886978149,
+      "oval": 1.3429746559268096e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0015/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000007"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0015",
+    "keras_native": "CELL_0003",
+    "pytorch_native": "RBC_0015"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    274,
+    43,
+    380,
+    150
+   ],
+   "canonical_pixel_tensor_sha256": "11566041582eb874caa07de7fa2ac13af9c44bc88b053ad6dcbffc383faa92e7",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000004",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000004",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0004",
+    "match_iou": 0.9720507846940575,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0004",
+    "support": "dual_native_match"
+   },
+   "display_id": "#004",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000004-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 9.107936627117397e-12
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0011/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000004-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 5.113290145437139e-16
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0011/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000004-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.000180582792381756
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0011/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000004-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999657869338989,
+      "oval": 3.422139707254246e-05
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0011/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000007"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0011",
+    "keras_native": "CELL_0004",
+    "pytorch_native": "RBC_0011"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    188,
+    59,
+    310,
+    152
+   ],
+   "canonical_pixel_tensor_sha256": "ce8f934706554de4e9f9d6975d203402f89d3d329ad157a9ee67e7116646c8c8",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000005",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000005",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0005",
+    "match_iou": 0.9631943850038518,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0005",
+    "support": "dual_native_match"
+   },
+   "display_id": "#005",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000005-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 7.246229441135177e-13
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0003/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000005-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 1.6679344017056508e-10
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0003/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000005-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.00047285447362810373
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0003/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000005-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999909400939941,
+      "oval": 9.017752745421603e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0003/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000004"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0003",
+    "keras_native": "CELL_0005",
+    "pytorch_native": "RBC_0003"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    397,
+    102,
+    551,
+    237
+   ],
+   "canonical_pixel_tensor_sha256": "56fa72590c0712b8b23355a783b37dc3aa4a51c5c1f9366eaa6c8524cb5c4e77",
+   "canonical_type": "WBC",
+   "cell_id": "CELL-497F371A0CBC-000006",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000006",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0015",
+    "match_iou": 0.9653328239900678,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0017",
+    "support": "dual_native_match"
+   },
+   "display_id": "#006",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_red_candidate",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000006-04",
+     "expert_role": "leukemia",
+     "model_run_id": "MR-497F371A0CBC-04",
+     "positive_class": "all",
+     "predicted_label": "hem",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Binary PyTorch ALL-like versus HEM cell probabilities.",
+     "scores": {
+      "all": 0.27422988414764404,
+      "hem": 0.725770115852356
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/modules/wbc_leukemia/cells/WBC_0002",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5,
+      "review_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_red_candidate",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000006-12",
+     "expert_role": "leukemia",
+     "model_run_id": "MR-497F371A0CBC-12",
+     "positive_class": "all",
+     "predicted_label": "hem",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Binary Keras ALL-like versus HEM cell probabilities.",
+     "scores": {
+      "all": 0.3293079733848572,
+      "hem": 0.6706920266151428
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/WBC_0002/expert_predictions/leukemia_model_12",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5,
+      "review_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": "Monocyte",
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": null,
+     "decision": "accepted:Monocyte",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000006-05",
+     "expert_role": "wbc_formula",
+     "model_run_id": "MR-497F371A0CBC-05",
+     "positive_class": null,
+     "predicted_label": "Monocyte",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Five-class WBC subtype probability distribution.",
+     "scores": {
+      "Basophil": 0.2731282114982605,
+      "Eosinophil": 0.04988627880811691,
+      "Lymphocyte": 0.06202387809753418,
+      "Monocyte": 0.5878918170928955,
+      "Neutrophil": 0.027069780975580215
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/modules/wbc_formula/cells/WBC_0002",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "minimum_confidence": 0.5
+     }
+    },
+    {
+     "accepted_label": "Monocyte",
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": null,
+     "decision": "accepted:Monocyte",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000006-13",
+     "expert_role": "wbc_formula",
+     "model_run_id": "MR-497F371A0CBC-13",
+     "positive_class": null,
+     "predicted_label": "Monocyte",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Five-class WBC subtype probability distribution.",
+     "scores": {
+      "Basophil": 0.007451410870999098,
+      "Eosinophil": 0.004644935019314289,
+      "Lymphocyte": 0.0008259936585091054,
+      "Monocyte": 0.8834996223449707,
+      "Neutrophil": 0.103578120470047
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/WBC_0002/expert_predictions/wbc_formula_model_13",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "minimum_confidence": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "WBC_0002",
+    "keras_native": "CELL_0006",
+    "pytorch_native": "WBC_0002"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    79,
+    106,
+    184,
+    206
+   ],
+   "canonical_pixel_tensor_sha256": "212dc06e58231fa3b1d25f3670f45099e09d3b1032788581d5fb74573085a124",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000007",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000007",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0006",
+    "match_iou": 0.9171106646868722,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0006",
+    "support": "dual_native_match"
+   },
+   "display_id": "#007",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000007-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 3.9706061247084257e-13
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0009/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000007-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 2.331473645668749e-15
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0009/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000007-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 3.4808123018592596e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0009/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000007-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999998807907104,
+      "oval": 1.461458225548995e-07
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0009/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000005"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0009",
+    "keras_native": "CELL_0007",
+    "pytorch_native": "RBC_0009"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    31,
+    115,
+    179,
+    230
+   ],
+   "canonical_pixel_tensor_sha256": "78d8811828acce3e79a07f7be24f0a3fa1a6160113726f1c551fda4a094501ed",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000008",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000008",
+   "detector_evidence": {
+    "keras_detection_id": null,
+    "match_iou": null,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0007",
+    "support": "pytorch_native_only_keras_expert_on_pytorch_box"
+   },
+   "display_id": "#008",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000008-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 8.753787989550471e-16
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0012/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000008-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 6.108673983318269e-11
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0012/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000008-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 1.1936024748138152e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0012/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000008-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999998807907104,
+      "oval": 1.0567043062792436e-07
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0012/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [
+    "TB_PYTORCH_NATIVE_ONLY"
+   ],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000002"
+   ],
+   "review_required": true,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "absent",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0012",
+    "pytorch_native": "RBC_0012"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    33,
+    125,
+    145,
+    229
+   ],
+   "canonical_pixel_tensor_sha256": "3d7e73de446a4a5da8d1bef8d6e06f01c9079bc4c04e73915116dcdd217ff594",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000009",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000009",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0007",
+    "match_iou": 0.9724494907330106,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0008",
+    "support": "dual_native_match"
+   },
+   "display_id": "#009",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000009-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 1.1614354058941212e-18
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0006/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000009-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 6.240914403172451e-16
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0006/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000009-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.00027694733580574393
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0006/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000009-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999946355819702,
+      "oval": 5.379094545787666e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0006/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000002"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0006",
+    "keras_native": "CELL_0008",
+    "pytorch_native": "RBC_0006"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    563,
+    150,
+    640,
+    248
+   ],
+   "canonical_pixel_tensor_sha256": "e0a139827f73c0f3cfd3af6e5c06bfbb198df2f7989d0e1d578ea01ad7fb47b0",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000010",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000010",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0008",
+    "match_iou": 0.98989898989899,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0009",
+    "support": "dual_native_match"
+   },
+   "display_id": "#010",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000010-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 3.6001081368146944e-15
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0013/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000010-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 4.7631953013909344e-27
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0013/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000010-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 5.3910844144411385e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0013/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000010-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9996057152748108,
+      "oval": 0.0003943488700315356
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0013/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000010"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0013",
+    "keras_native": "CELL_0009",
+    "pytorch_native": "RBC_0013"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    157,
+    163,
+    270,
+    258
+   ],
+   "canonical_pixel_tensor_sha256": "553abbd1df62cc513051a81e285e96824702a743bc3f31dde437c47df3596bf2",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000011",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000011",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0009",
+    "match_iou": 0.9894736842105263,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0010",
+    "support": "dual_native_match"
+   },
+   "display_id": "#011",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000011-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 1.104918023395185e-12
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0014/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000011-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 3.066204344267894e-17
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0014/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000011-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 1.8162224932893878e-06
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0014/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000011-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "oval": 3.187608754728899e-08
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0014/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000005"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0014",
+    "keras_native": "CELL_0010",
+    "pytorch_native": "RBC_0014"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    159,
+    167,
+    277,
+    294
+   ],
+   "canonical_pixel_tensor_sha256": "704ce7d71a5b4e981c9193789483e1d2f48f3594a20928a25e91c963c2264dc1",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000012",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000012",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0010",
+    "match_iou": 0.9837181369277993,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0011",
+    "support": "dual_native_match"
+   },
+   "display_id": "#012",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000012-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 3.6131196216757045e-17
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0002/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000012-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 1.8705561292465638e-23
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0002/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000012-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 2.7003115974366665e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0002/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000012-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999997615814209,
+      "oval": 2.0440934633825236e-07
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0002/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000005"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0002",
+    "keras_native": "CELL_0011",
+    "pytorch_native": "RBC_0002"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    245,
+    270,
+    394,
+    392
+   ],
+   "canonical_pixel_tensor_sha256": "6b196519f5daa336fd97b5532ae80bf4c5f0409ff9b650ac491715af1f5511d6",
+   "canonical_type": "WBC",
+   "cell_id": "CELL-497F371A0CBC-000013",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000013",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0016",
+    "match_iou": 0.977005171085928,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0018",
+    "support": "dual_native_match"
+   },
+   "display_id": "#013",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_red_candidate",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000013-04",
+     "expert_role": "leukemia",
+     "model_run_id": "MR-497F371A0CBC-04",
+     "positive_class": "all",
+     "predicted_label": "hem",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Binary PyTorch ALL-like versus HEM cell probabilities.",
+     "scores": {
+      "all": 0.26702573895454407,
+      "hem": 0.7329742908477783
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/modules/wbc_leukemia/cells/WBC_0001",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5,
+      "review_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_red_candidate",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000013-12",
+     "expert_role": "leukemia",
+     "model_run_id": "MR-497F371A0CBC-12",
+     "positive_class": "all",
+     "predicted_label": "hem",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Binary Keras ALL-like versus HEM cell probabilities.",
+     "scores": {
+      "all": 0.08556096255779266,
+      "hem": 0.9144390225410461
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/WBC_0001/expert_predictions/leukemia_model_12",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5,
+      "review_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": null,
+     "decision": "unclassified_low_confidence",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000013-05",
+     "expert_role": "wbc_formula",
+     "model_run_id": "MR-497F371A0CBC-05",
+     "positive_class": null,
+     "predicted_label": "Basophil",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Five-class WBC subtype probability distribution.",
+     "scores": {
+      "Basophil": 0.43919599056243896,
+      "Eosinophil": 0.13201549649238586,
+      "Lymphocyte": 0.12006949633359909,
+      "Monocyte": 0.2708451747894287,
+      "Neutrophil": 0.037873897701501846
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/modules/wbc_formula/cells/WBC_0001",
+     "state": "low_confidence",
+     "technical_warnings": [],
+     "thresholds": {
+      "minimum_confidence": 0.5
+     }
+    },
+    {
+     "accepted_label": "Monocyte",
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": null,
+     "decision": "accepted:Monocyte",
+     "eligible_for_downstream": true,
+     "evidence_id": "EVD-497F371A0CBC-C000013-13",
+     "expert_role": "wbc_formula",
+     "model_run_id": "MR-497F371A0CBC-13",
+     "positive_class": null,
+     "predicted_label": "Monocyte",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Five-class WBC subtype probability distribution.",
+     "scores": {
+      "Basophil": 0.009815198369324207,
+      "Eosinophil": 0.004418140277266502,
+      "Lymphocyte": 0.015763824805617332,
+      "Monocyte": 0.9363061189651489,
+      "Neutrophil": 0.033696722239255905
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/WBC_0001/expert_predictions/wbc_formula_model_13",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "minimum_confidence": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Yellow",
+   "reason_codes": [
+    "TB_WBC_FORMULA_CLASS_SPLIT"
+   ],
+   "related_patch_ids": [],
+   "review_required": true,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "WBC_0001",
+    "keras_native": "CELL_0012",
+    "pytorch_native": "WBC_0001"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    495,
+    294,
+    534,
+    333
+   ],
+   "canonical_pixel_tensor_sha256": "2f1e3f3366d9ca0f63b35ce09dc22d5cc719b9955eebb997c6a182f229ccfbcb",
+   "canonical_type": "Platelets",
+   "cell_id": "CELL-497F371A0CBC-000014",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000014",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0017",
+    "match_iou": 0.9493754109138725,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0019",
+    "support": "dual_native_match"
+   },
+   "display_id": "#014",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_outlier",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000014-06",
+     "expert_role": "platelets",
+     "model_run_id": "MR-497F371A0CBC-06",
+     "positive_class": null,
+     "predicted_label": null,
+     "score_kind": "reconstruction_mse",
+     "score_semantics": "Autoencoder reconstruction MSE; higher means more outlying. MSE values are calibrated per model and must not be averaged across brains.",
+     "scores": {
+      "reconstruction_mse": 0.0005603376775979996
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/platelets/cells/Platelets_0001",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "outlier_threshold": 0.0039094636682421
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_outlier",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000014-14",
+     "expert_role": "platelets",
+     "model_run_id": "MR-497F371A0CBC-14",
+     "positive_class": null,
+     "predicted_label": null,
+     "score_kind": "reconstruction_mse",
+     "score_semantics": "Autoencoder reconstruction MSE; higher means more outlying. MSE values are calibrated per model and must not be averaged across brains.",
+     "scores": {
+      "reconstruction_mse": 0.0007818295271135867
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/cells_analysis/Platelets_0001/expert_predictions/platelet_autoencoder_14",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "outlier_threshold": 0.0062902491306886105
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "Platelets_0001",
+    "keras_native": "CELL_0013",
+    "pytorch_native": "Platelets_0001"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    459,
+    357,
+    560,
+    459
+   ],
+   "canonical_pixel_tensor_sha256": "e186db388d27ce7eeadd4d9d4560a1d8fc57c09a76840ddf9a7592095abe10cc",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000015",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000015",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0011",
+    "match_iou": 0.915716688469445,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0012",
+    "support": "dual_native_match"
+   },
+   "display_id": "#015",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000015-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 9.663315836405673e-08
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0010/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000015-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999998807907104,
+      "sickle": 1.3607953519567673e-07
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0010/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000015-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 5.3491330618271604e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0010/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000015-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9996564388275146,
+      "oval": 0.0003435674880165607
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0010/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000009"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0010",
+    "keras_native": "CELL_0014",
+    "pytorch_native": "RBC_0010"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    41,
+    377,
+    152,
+    474
+   ],
+   "canonical_pixel_tensor_sha256": "846f0a155739d2c8a9d7e2f766e1e7b6465899598cf2b9c084e01b3e1e6fbf7d",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000016",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000016",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0012",
+    "match_iou": 0.871919823464509,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0013",
+    "support": "dual_native_match"
+   },
+   "display_id": "#016",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000016-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 8.066775193790385e-14
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0007/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000016-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 3.081555360599e-16
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0007/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000016-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.0002420384407741949
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0007/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000016-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999985694885254,
+      "oval": 1.489008809585357e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0007/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000003"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0007",
+    "keras_native": "CELL_0015",
+    "pytorch_native": "RBC_0007"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    381,
+    380,
+    508,
+    478
+   ],
+   "canonical_pixel_tensor_sha256": "f8bd12f786e18b9d5b48107bd5522a3ff320246c74813945fd247705c1c51ef1",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000017",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000017",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0013",
+    "match_iou": 0.9497321147179325,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0014",
+    "support": "dual_native_match"
+   },
+   "display_id": "#017",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000017-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 3.679938732209509e-12
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0008/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000017-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 4.030127787046922e-09
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0008/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000017-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 2.355261858610902e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0008/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000017-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999977350234985,
+      "oval": 2.2685951535095228e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0008/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000009"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0008",
+    "keras_native": "CELL_0016",
+    "pytorch_native": "RBC_0008"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    243,
+    407,
+    380,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "6ec7da6eeb28ad8c6e69bea8c5957375c517c3f4ff317bc63ec5e59a80349959",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000018",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000018",
+   "detector_evidence": {
+    "keras_detection_id": "DET-497F371A0CBC-KR-0014",
+    "match_iou": 0.9448275862068966,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0015",
+    "support": "dual_native_match"
+   },
+   "display_id": "#018",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000018-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 2.9049573618995794e-13
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0005/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000018-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "sickle": 1.1833269086825027e-10
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0005/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000018-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 6.427061452995986e-05
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0005/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000018-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 1.0,
+      "oval": 1.0280384543648324e-08
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0005/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000008"
+   ],
+   "review_required": false,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "matched",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0005",
+    "keras_native": "CELL_0017",
+    "pytorch_native": "RBC_0005"
+   },
+   "technical_warnings": []
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "canonical_bbox_source": "pytorch",
+   "canonical_bbox_xyxy": [
+    147,
+    447,
+    249,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "77dfdb82e6a025c900902cdbc2ee14347674039864ed5a13ff59c79caf0e424f",
+   "canonical_type": "RBC",
+   "cell_id": "CELL-497F371A0CBC-000019",
+   "crop_artifact_id": "ART-497F371A0CBC-CELL-000019",
+   "detector_evidence": {
+    "keras_detection_id": null,
+    "match_iou": null,
+    "pytorch_detection_id": "DET-497F371A0CBC-PT-0016",
+    "support": "pytorch_native_only_keras_expert_on_pytorch_box"
+   },
+   "display_id": "#019",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000019-01",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-01",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(sickle); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "sickle": 2.2671443715427397e-12
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0016/sickle",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000019-09",
+     "expert_role": "sickle",
+     "model_run_id": "MR-497F371A0CBC-09",
+     "positive_class": "sickle",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(sickle) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.9999557733535767,
+      "sickle": 4.4248361518839374e-05
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0016/expert_predictions/sickle_model_9",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000019-02",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-02",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "Positive-class probability P(oval); the complementary class score was not serialized by the source PyTorch report.",
+     "scores": {
+      "oval": 0.0003029734070878476
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/rbc_shape/cells/RBC_0016/oval",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-C000019-10",
+     "expert_role": "oval",
+     "model_run_id": "MR-497F371A0CBC-10",
+     "positive_class": "oval",
+     "predicted_label": "normal",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras softmax distribution; P(oval) is the configured positive-class signal.",
+     "scores": {
+      "normal": 0.999995231628418,
+      "oval": 4.755524059874006e-06
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/cells_analysis/RBC_0016/expert_predictions/oval_model_10",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_cell_status": "Green",
+   "reason_codes": [
+    "TB_PYTORCH_NATIVE_ONLY"
+   ],
+   "related_patch_ids": [
+    "PATCH-497F371A0CBC-000006"
+   ],
+   "review_required": true,
+   "routing_provenance": {
+    "canonical_crop_source": "pytorch_detector_bbox",
+    "keras_expert_crop_source": "pytorch_canonical_bbox",
+    "keras_native_detector_support": "absent",
+    "pytorch_expert_crop_source": "pytorch_detector_bbox",
+    "same_bbox_for_experts": true,
+    "source_image_artifact_id": "ART-SOURCE-IMAGE"
+   },
+   "source_cell_ids": {
+    "keras_expert_route": "RBC_0016",
+    "pytorch_native": "RBC_0016"
+   },
+   "technical_warnings": []
+  }
+ ],
+ "patches_analysis": [
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    0,
+    0,
+    128,
+    128
+   ],
+   "canonical_pixel_tensor_sha256": "33143430e78817867b2fc25f81a8c335bff194edfebdb4b9bbc95870c7e7fbcc",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000001",
+   "disagreement_codes": [
+    "TB_BINARY_THRESHOLD_SPLIT"
+   ],
+   "display_id": "P#001",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": true,
+     "decision": "candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000001-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Anemic",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.5198259949684143
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r00_c00",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000001-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.26808953285217285,
+      "Healthy": 0.7319105267524719
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0001",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Yellow",
+   "patch_id": "PATCH-497F371A0CBC-000001",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000002"
+   ],
+   "review_required": true,
+   "safety_union_candidate": true
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    0,
+    128,
+    128,
+    256
+   ],
+   "canonical_pixel_tensor_sha256": "e537c4c1d9090942d1cb2e01d62d17aae51dd6c55b7b071a1d7688a577d110e1",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000002",
+   "disagreement_codes": [],
+   "display_id": "P#002",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000002-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.18851065635681152
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r01_c00",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000002-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.4238024055957794,
+      "Healthy": 0.5761975646018982
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0004",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000002",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000008",
+    "CELL-497F371A0CBC-000009"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    0,
+    384,
+    128,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "caa95bcd3f273c48ce3110753e9743e8f48599a9ead727d6557e0f28f7e9a587",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000003",
+   "disagreement_codes": [
+    "TB_BINARY_SCORE_GAP",
+    "TB_BINARY_THRESHOLD_SPLIT"
+   ],
+   "display_id": "P#003",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": true,
+     "decision": "candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000003-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Anemic",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.6453644037246704
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r03_c00",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000003-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.24536027014255524,
+      "Healthy": 0.7546396851539612
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0007",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Yellow",
+   "patch_id": "PATCH-497F371A0CBC-000003",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000016"
+   ],
+   "review_required": true,
+   "safety_union_candidate": true
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    128,
+    0,
+    256,
+    128
+   ],
+   "canonical_pixel_tensor_sha256": "bbb1065ed59e4c19ee0b6f234b5215f1499d366338693abb3e1f55a9c3b3566c",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000004",
+   "disagreement_codes": [],
+   "display_id": "P#004",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": true,
+     "decision": "candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000004-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Anemic",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.5821495652198792
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r00_c01",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": true,
+     "decision": "candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000004-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Anemic",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.6665454506874084,
+      "Healthy": 0.33345457911491394
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0002",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Yellow",
+   "patch_id": "PATCH-497F371A0CBC-000004",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000001",
+    "CELL-497F371A0CBC-000005"
+   ],
+   "review_required": true,
+   "safety_union_candidate": true
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    128,
+    128,
+    256,
+    256
+   ],
+   "canonical_pixel_tensor_sha256": "11f762f6cf38ffba64ba77ac84117c97b7265cc4f99180be62724ce3450a848a",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000005",
+   "disagreement_codes": [],
+   "display_id": "P#005",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000005-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.23344412446022034
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r01_c01",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000005-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.27490535378456116,
+      "Healthy": 0.7250946164131165
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0005",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000005",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000007",
+    "CELL-497F371A0CBC-000011",
+    "CELL-497F371A0CBC-000012"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    128,
+    384,
+    256,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "9cc625c5e81e42b86599311362e66832d4f424c7c4858d13676436c93fbfe45c",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000006",
+   "disagreement_codes": [],
+   "display_id": "P#006",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000006-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.17831110954284668
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r03_c01",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000006-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.4348543584346771,
+      "Healthy": 0.56514573097229
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0008",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000006",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000019"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    256,
+    0,
+    384,
+    128
+   ],
+   "canonical_pixel_tensor_sha256": "64cd6c011ee46a6ccdbc971082f6522008f4a9636a4634173f11b7e7e2117e52",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000007",
+   "disagreement_codes": [],
+   "display_id": "P#007",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000007-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.0838903859257698
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r00_c02",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000007-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.14862199127674103,
+      "Healthy": 0.8513780236244202
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0003",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000007",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000003",
+    "CELL-497F371A0CBC-000004"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    256,
+    384,
+    384,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "9f132b6a3aefc8918869239c34d4099c450a7c51ac07b245234978ee0866f93a",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000008",
+   "disagreement_codes": [],
+   "display_id": "P#008",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000008-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.10989668220281601
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r03_c02",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000008-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.18897408246994019,
+      "Healthy": 0.8110259175300598
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0009",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000008",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000018"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    384,
+    384,
+    512,
+    480
+   ],
+   "canonical_pixel_tensor_sha256": "e20299fbdde1d759b96751f93237a7030c896a8e67a3e653d5bbc4b92e6d4d7c",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000009",
+   "disagreement_codes": [],
+   "display_id": "P#009",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000009-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.3091279864311218
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r03_c03",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000009-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.07892657071352005,
+      "Healthy": 0.9210734367370605
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0010",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000009",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000015",
+    "CELL-497F371A0CBC-000017"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  },
+  {
+   "analysis_id": "AN-497F371A0CBC",
+   "bbox_xyxy": [
+    512,
+    128,
+    640,
+    256
+   ],
+   "canonical_pixel_tensor_sha256": "f94e256b15beeeb55776b65d30fa1012bd7c4b0d3afa72ee3b134c9f137d8946",
+   "crop_artifact_id": "ART-497F371A0CBC-PATCH-000010",
+   "disagreement_codes": [],
+   "display_id": "P#010",
+   "expert_assessments": [
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "pytorch_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000010-03",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-03",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "positive_class_probability",
+     "score_semantics": "PyTorch P(Anemic) on the exact 128x128 grid patch; the complementary score was not serialized.",
+     "scores": {
+      "Anemic": 0.33570465445518494
+     },
+     "scores_complete_distribution": false,
+     "source_json_pointer": "/modules/anemia_patches/patches/patch_r01_c04",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    },
+    {
+     "accepted_label": null,
+     "analysis_id": "AN-497F371A0CBC",
+     "brain_id": "keras_brain",
+     "candidate": false,
+     "decision": "not_candidate",
+     "eligible_for_downstream": null,
+     "evidence_id": "EVD-497F371A0CBC-P000010-11",
+     "expert_role": "anemia",
+     "model_run_id": "MR-497F371A0CBC-11",
+     "positive_class": "Anemic",
+     "predicted_label": "Healthy",
+     "score_kind": "probability_distribution",
+     "score_semantics": "Keras binary anemia probability distribution on the exact 128x128 grid patch.",
+     "scores": {
+      "Anemic": 0.029591169208288193,
+      "Healthy": 0.9704088568687439
+     },
+     "scores_complete_distribution": true,
+     "source_json_pointer": "/summary/anemia_patches/patches/ANEMIA_PATCH_0006",
+     "state": "completed",
+     "technical_warnings": [],
+     "thresholds": {
+      "candidate_threshold": 0.5
+     }
+    }
+   ],
+   "fused_status": "Green",
+   "patch_id": "PATCH-497F371A0CBC-000010",
+   "related_cell_ids": [
+    "CELL-497F371A0CBC-000010"
+   ],
+   "review_required": false,
+   "safety_union_candidate": false
+  }
+ ],
+ "model_runs": [
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+   "classes": [
+    "RBC",
+    "WBC",
+    "Platelets"
+   ],
+   "clinical_role": "RBC/WBC/Platelets object detection on a full smear image",
+   "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "detector",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_ultralytics",
+   "input_size": [
+    640,
+    640
+   ],
+   "limitations": [
+    "BCCD-domain detector; external microscope and staining validation is pending."
+   ],
+   "model_id": "pt_0_yolo_bccd_detector",
+   "model_number": 0,
+   "model_run_id": "MR-497F371A0CBC-00",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "clinical_validation": "not_established",
+    "epoch": 33,
+    "evaluation_split": "validation",
+    "independent_test_metrics_available": false,
+    "map50": 0.91136,
+    "map50_95": 0.63369,
+    "precision": 0.85418,
+    "recall": 0.86572,
+    "selection": "best observed validation mAP50-95 row"
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "detector_confidence": 0.25
+   },
+   "training_dataset": "BCCD YOLO conversion"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+   "classes": [
+    "normal",
+    "sickle"
+   ],
+   "clinical_role": "Sickle-like RBC morphology signal",
+   "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "sickle",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_torchvision",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+   ],
+   "model_id": "pt_1_sickle_mobilenetv3_small",
+   "model_number": 1,
+   "model_run_id": "MR-497F371A0CBC-01",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "accuracy": 0.9992242048099301,
+    "best_validation_macro_f1": 1.0,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      1158,
+      1
+     ],
+     [
+      0,
+      130
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 0,
+    "false_positive": 1,
+    "loss": 0.0040456887970610365,
+    "macro_f1": 0.9978684948994356,
+    "per_class": [
+     {
+      "f1": 0.9995684074233924,
+      "precision": 1.0,
+      "recall": 0.999137187230371,
+      "support": 1159
+     },
+     {
+      "f1": 0.9961685823754789,
+      "precision": 0.9923664122137404,
+      "recall": 1.0,
+      "support": 130
+     }
+    ],
+    "positive_class": "sickle",
+    "sensitivity": 1.0,
+    "specificity": 0.999137187230371,
+    "true_negative": 1158,
+    "true_positive": 130
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "sickle_probability": 0.5
+   },
+   "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "8d6c7cf2c3dad27d0d915d4b74cc1614c440b2724b3e8f4de4cb40317bea6a06",
+   "classes": [
+    "normal",
+    "oval"
+   ],
+   "clinical_role": "Oval-like RBC morphology signal",
+   "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "oval",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_torchvision",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Training classes contain domain differences; an oval-like signal is not a hereditary diagnosis."
+   ],
+   "model_id": "pt_2_oval_mobilenetv3_small",
+   "model_number": 2,
+   "model_run_id": "MR-497F371A0CBC-02",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "accuracy": 1.0,
+    "best_validation_macro_f1": 1.0,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      166,
+      0
+     ],
+     [
+      0,
+      166
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 0,
+    "false_positive": 0,
+    "loss": 0.00037559381499621935,
+    "macro_f1": 1.0,
+    "per_class": [
+     {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 166
+     },
+     {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 166
+     }
+    ],
+    "positive_class": "oval",
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "true_negative": 166,
+    "true_positive": 166
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "oval_probability": 0.5
+   },
+   "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "1836feff0395834d008659fd4a72918262033ea9095e59b6dd18df4acdf1dab4",
+   "classes": [
+    "Anemic",
+    "Healthy"
+   ],
+   "clinical_role": "Anemic image-pattern signal on selected RGB patches",
+   "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "anemia",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_torchvision",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Validated on multi-cell RGB patches, not individual YOLO RBC crops; morphology does not diagnose anaemia."
+   ],
+   "model_id": "pt_3_anemia_mobilenetv3_small",
+   "model_number": 3,
+   "model_run_id": "MR-497F371A0CBC-03",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "accuracy": 0.8466666666666667,
+    "best_validation_macro_f1": 0.8757332855671489,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      438,
+      162
+     ],
+     [
+      22,
+      578
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 162,
+    "false_positive": 22,
+    "loss": 0.32305924475193026,
+    "macro_f1": 0.844550830751901,
+    "per_class": {
+     "Anemic": {
+      "f1": 0.8264150943396226,
+      "precision": 0.9521739130434783,
+      "recall": 0.73,
+      "support": 600
+     },
+     "Healthy": {
+      "f1": 0.8626865671641792,
+      "precision": 0.7810810810810811,
+      "recall": 0.9633333333333334,
+      "support": 600
+     }
+    },
+    "positive_class": "Anemic",
+    "sensitivity": 0.73,
+    "specificity": 0.9633333333333334,
+    "true_negative": 578,
+    "true_positive": 438
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "anemia_patch_probability": 0.5,
+    "anemia_warning_percent": 30.0
+   },
+   "training_dataset": "AneRBC-II RGB Segmented"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "f032a18fdd3c0b7b78f099d4489e1984108ae49084abb98585243749cf24eed1",
+   "classes": [
+    "all",
+    "hem"
+   ],
+   "clinical_role": "ALL-like WBC triage signal",
+   "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "leukemia",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_torchvision",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "C-NMC single-cell classifier; it neither confirms nor excludes acute leukemia from a patient smear."
+   ],
+   "model_id": "pt_4_leukemia_mobilenetv3_small",
+   "model_number": 4,
+   "model_run_id": "MR-497F371A0CBC-04",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "accuracy": 0.9006622516556292,
+    "best_validation_macro_f1": 0.8750613273782335,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      679,
+      39
+     ],
+     [
+      66,
+      273
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 39,
+    "false_positive": 66,
+    "loss": 0.26442398832124825,
+    "macro_f1": 0.8834696712455625,
+    "per_class": {
+     "all": {
+      "f1": 0.9282296650717703,
+      "precision": 0.9114093959731544,
+      "recall": 0.9456824512534819,
+      "support": 718
+     },
+     "hem": {
+      "f1": 0.8387096774193548,
+      "precision": 0.875,
+      "recall": 0.8053097345132744,
+      "support": 339
+     }
+    },
+    "positive_class": "all",
+    "sensitivity": 0.9456824512534819,
+    "specificity": 0.8053097345132744,
+    "true_negative": 273,
+    "true_positive": 679
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "leukemia_formula_gate_probability": 0.5,
+    "leukemia_red_probability": 0.5,
+    "leukemia_review_probability": 0.5
+   },
+   "training_dataset": "C-NMC leukemia classification"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "4214d89973d967c248640113709c8cbe3c2f3a6e5e2cc04420f3d1f67cdad6a9",
+   "classes": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+   ],
+   "clinical_role": "Closed-set five-class WBC formula signal",
+   "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "wbc_formula",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_torchvision",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Closed-set crop classification; percentages are not a validated clinical CBC differential."
+   ],
+   "model_id": "pt_5_wbc_formula_mobilenetv3_small",
+   "model_number": 5,
+   "model_run_id": "MR-497F371A0CBC-05",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "accuracy": 0.9924458962841977,
+    "balanced_accuracy": 0.972973322894634,
+    "best_validation_macro_f1": 0.9764638161080473,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      44,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      139,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      1148,
+      4,
+      1
+     ],
+     [
+      0,
+      0,
+      16,
+      264,
+      6
+     ],
+     [
+      0,
+      1,
+      2,
+      2,
+      3266
+     ]
+    ],
+    "evaluation_split": "test",
+    "loss": 0.026809719711753693,
+    "macro_f1": 0.9762046964485591,
+    "macro_precision": 0.9797252393344295,
+    "macro_recall": 0.972973322894634,
+    "per_class": {
+     "Basophil": {
+      "f1": 0.9565217391304348,
+      "precision": 0.9565217391304348,
+      "recall": 0.9565217391304348,
+      "support": 46
+     },
+     "Eosinophil": {
+      "f1": 0.9893238434163701,
+      "precision": 0.9858156028368794,
+      "recall": 0.9928571428571429,
+      "support": 140
+     },
+     "Lymphocyte": {
+      "f1": 0.9892287806979749,
+      "precision": 0.9845626072041166,
+      "recall": 0.9939393939393939,
+      "support": 1155
+     },
+     "Monocyte": {
+      "f1": 0.947935368043088,
+      "precision": 0.974169741697417,
+      "recall": 0.9230769230769231,
+      "support": 286
+     },
+     "Neutrophil": {
+      "f1": 0.9980137509549275,
+      "precision": 0.9975565058032987,
+      "recall": 0.9984714154692754,
+      "support": 3271
+     }
+    }
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "wbc_formula_min_confidence": 0.5
+   },
+   "training_dataset": "Five-class WBC formula dataset"
+  },
+  {
+   "analysis_fingerprint_sha256": "f859dbf09f11bfd0901bc53bc1af9a21720f9acb5801954cdeffd97f7854609d",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "pytorch_brain",
+   "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+   "classes": [
+    "reference_outlier_score"
+   ],
+   "clinical_role": "Platelet reference-distribution reconstruction outlier",
+   "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "cuda:0",
+   "execution_role": "production",
+   "expert_role": "platelets",
+   "finished_at": "2026-07-23T13:28:59.493969Z",
+   "framework": "pytorch_custom_autoencoder",
+   "input_size": [
+    64,
+    64
+   ],
+   "limitations": [
+    "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+   ],
+   "model_id": "pt_6_platelet_autoencoder",
+   "model_number": 6,
+   "model_run_id": "MR-497F371A0CBC-06",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "policy": "checkpoint_native",
+    "source": "PyTorch brain report and registered checkpoint"
+   },
+   "registered_metrics": {
+    "abnormal_ground_truth_available": false,
+    "anomaly_threshold": 0.0039094636682421,
+    "best_val_reconstruction_mse": 0.0013095374758306303,
+    "clinical_validation": "not_established",
+    "evaluation_split": "reference-only validation/test",
+    "sensitivity_specificity_available": false,
+    "test_reference_errors": {
+     "above_threshold_count": 3,
+     "above_threshold_fraction": 0.08571428571428572,
+     "count": 35,
+     "max": 0.006895711179822683,
+     "mean": 0.0015803771675564349,
+     "median": 0.0009892515372484922,
+     "min": 0.0005519320839084685,
+     "p95": 0.005923962872475385,
+     "p99": 0.006600809004157778,
+     "std": 0.0015691577950786488
+    },
+    "threshold_percentile": 99.0,
+    "validation_reference_errors": {
+     "above_threshold_count": 1,
+     "above_threshold_fraction": 0.02631578947368421,
+     "count": 38,
+     "max": 0.004368320573121309,
+     "mean": 0.00130953753097473,
+     "median": 0.0011334905284456909,
+     "min": 0.00048390228766947985,
+     "p95": 0.0025673125172033895,
+     "p99": 0.0039094636682421,
+     "std": 0.0007255756009485376
+    }
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-PYTORCH",
+   "source_report_sha256": "69f2a1feeecc22b0c5a88680a6f0f9334847e7efe219e133e62c84f950c25647",
+   "state": "completed",
+   "thresholds": {
+    "platelet_reconstruction_mse": 0.0039094636682421,
+    "platelet_warning_percent": 10.0
+   },
+   "training_dataset": "BCCD platelet reference crops"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+   "classes": [
+    "RBC",
+    "WBC",
+    "Platelets"
+   ],
+   "clinical_role": "Twin Brain RBC/WBC/Platelets object detection",
+   "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "detector",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_saved_model",
+   "input_size": [
+    640,
+    640
+   ],
+   "limitations": [
+    "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
+   ],
+   "model_id": "keras_8_yolo_saved_model",
+   "model_number": 8,
+   "model_run_id": "MR-497F371A0CBC-08",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "layout": "BHWC",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "resize": "aspect-preserving letterbox; fill=114",
+    "shape": [
+     1,
+     640,
+     640,
+     3
+    ]
+   },
+   "registered_metrics": {
+    "clinical_validation": "not_established",
+    "evaluation_split": "export smoke test only",
+    "finite_smoke_outputs": true,
+    "independent_detection_metrics_available": false,
+    "numerical_equivalence_to_source_validated": false,
+    "tensorflow_version": "2.19.1"
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "detector_confidence": 0.25,
+    "detector_iou": 0.7
+   },
+   "training_dataset": "Export of registered PyTorch BCCD detector"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+   "classes": [
+    "normal",
+    "sickle"
+   ],
+   "clinical_role": "Twin Brain sickle-like RBC morphology signal",
+   "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "sickle",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+   ],
+   "model_id": "keras_9_sickle_mobilenetv3_large",
+   "model_number": 9,
+   "model_run_id": "MR-497F371A0CBC-09",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "implementation": "mobilenet_v3_large include_preprocessing=True",
+    "range": [
+     0.0,
+     255.0
+    ],
+    "shape": [
+     null,
+     128,
+     128,
+     3
+    ],
+    "spatial_policy": "reflect_letterbox"
+   },
+   "registered_metrics": {
+    "accuracy": 0.9945694336695112,
+    "balanced_accuracy": 0.9901506603836199,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      1154,
+      5
+     ],
+     [
+      2,
+      128
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 2,
+    "false_positive": 5,
+    "macro_f1": 0.9851801361594494,
+    "macro_precision": 0.9803379556156828,
+    "macro_recall": 0.9901506603836199,
+    "per_class": {
+     "normal": {
+      "f1": 0.9969762419006479,
+      "precision": 0.9982698961937716,
+      "recall": 0.9956859361518551,
+      "support": 1159
+     },
+     "sickle": {
+      "f1": 0.973384030418251,
+      "precision": 0.9624060150375939,
+      "recall": 0.9846153846153847,
+      "support": 130
+     }
+    },
+    "positive_class": "sickle",
+    "sensitivity": 0.9846153846153847,
+    "specificity": 0.9956859361518551,
+    "true_negative": 1154,
+    "true_positive": 128
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "sickle_probability": 0.5
+   },
+   "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "05841e1726e527c6bd15442994be66ed20aa8297a3393e69de985ca97426735b",
+   "classes": [
+    "normal",
+    "oval"
+   ],
+   "clinical_role": "Twin Brain oval-like RBC morphology signal",
+   "dataset_version": "manifest-sha256:707b13ad77ef575939ba754aa6a1022a8d7bb3a403f71f22a69a9170a7ca3f57",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "oval",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Twin Brain morphology member; domain separation may inflate internal metrics."
+   ],
+   "model_id": "keras_10_oval_mobilenetv3_large",
+   "model_number": 10,
+   "model_run_id": "MR-497F371A0CBC-10",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "implementation": "mobilenet_v3_large include_preprocessing=True",
+    "range": [
+     0.0,
+     255.0
+    ],
+    "shape": [
+     null,
+     128,
+     128,
+     3
+    ],
+    "spatial_policy": "reflect_letterbox"
+   },
+   "registered_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      166,
+      0
+     ],
+     [
+      0,
+      166
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 0,
+    "false_positive": 0,
+    "macro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "per_class": {
+     "normal": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 166
+     },
+     "oval": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 166
+     }
+    },
+    "positive_class": "oval",
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "true_negative": 166,
+    "true_positive": 166
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "oval_probability": 0.5
+   },
+   "training_dataset": "BCCD-derived normal RBC + Erythrocytes Classification oval crops"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "f524ddc151166ec8fe7a6f5d3fc702ffb1a7418920a86fe94e4e4dc24781d851",
+   "classes": [
+    "Anemic",
+    "Healthy"
+   ],
+   "clinical_role": "Twin Brain anemic image-pattern signal",
+   "dataset_version": "manifest-sha256:c46b16d593a2bd8f5872583b71cf737a6d7994c87fdfc6393b496d22b969be4a",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "anemia",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Twin Brain image-pattern member; does not diagnose anaemia."
+   ],
+   "model_id": "keras_11_anemia_mobilenetv3_small",
+   "model_number": 11,
+   "model_run_id": "MR-497F371A0CBC-11",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "implementation": "mobilenet_v3_small include_preprocessing=True",
+    "range": [
+     0.0,
+     255.0
+    ],
+    "shape": [
+     null,
+     128,
+     128,
+     3
+    ],
+    "spatial_policy": "direct_bilinear"
+   },
+   "registered_metrics": {
+    "accuracy": 0.6825,
+    "balanced_accuracy": 0.6825,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      337,
+      263
+     ],
+     [
+      118,
+      482
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 263,
+    "false_positive": 118,
+    "macro_f1": 0.677795591888511,
+    "macro_precision": 0.6938196032155763,
+    "macro_recall": 0.6825,
+    "per_class": {
+     "Anemic": {
+      "f1": 0.6388625592417062,
+      "precision": 0.7406593406593407,
+      "recall": 0.5616666666666666,
+      "support": 600
+     },
+     "Healthy": {
+      "f1": 0.7167286245353159,
+      "precision": 0.6469798657718121,
+      "recall": 0.8033333333333333,
+      "support": 600
+     }
+    },
+    "positive_class": "Anemic",
+    "sensitivity": 0.5616666666666666,
+    "specificity": 0.8033333333333333,
+    "true_negative": 482,
+    "true_positive": 337
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "anemia_probability": 0.5,
+    "anemia_warning_percent": 30.0
+   },
+   "training_dataset": "AneRBC-II RGB Segmented"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "7b33251daf3679805727fd055e14d1472445f374203e7aa163d97723235ba991",
+   "classes": [
+    "all",
+    "hem"
+   ],
+   "clinical_role": "Twin Brain ALL-like WBC triage signal",
+   "dataset_version": "manifest-sha256:0d37145b715296ceaa24e55688d238c1811476b6656207a8d78ac6ae8e3bd8ab",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "leukemia",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Twin Brain C-NMC member; cannot confirm or exclude leukemia."
+   ],
+   "model_id": "keras_12_leukemia_densenet121",
+   "model_number": 12,
+   "model_run_id": "MR-497F371A0CBC-12",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "implementation": "Rescaling(1/255)+ImageNet RGB mean/std",
+    "range": [
+     0.0,
+     255.0
+    ],
+    "shape": [
+     null,
+     128,
+     128,
+     3
+    ],
+    "spatial_policy": "direct_bilinear"
+   },
+   "registered_metrics": {
+    "accuracy": 0.7417218543046358,
+    "balanced_accuracy": 0.7530546174641128,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      518,
+      200
+     ],
+     [
+      73,
+      266
+     ]
+    ],
+    "evaluation_split": "test",
+    "false_negative": 200,
+    "false_positive": 73,
+    "macro_f1": 0.7261567077423855,
+    "macro_precision": 0.7236479960494688,
+    "macro_recall": 0.7530546174641128,
+    "per_class": {
+     "all": {
+      "f1": 0.7914438502673797,
+      "precision": 0.8764805414551607,
+      "recall": 0.7214484679665738,
+      "support": 718
+     },
+     "hem": {
+      "f1": 0.6608695652173913,
+      "precision": 0.5708154506437768,
+      "recall": 0.7846607669616519,
+      "support": 339
+     }
+    },
+    "positive_class": "all",
+    "sensitivity": 0.7214484679665738,
+    "specificity": 0.7846607669616519,
+    "true_negative": 266,
+    "true_positive": 518
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "leukemia_formula_gate_probability": 0.5,
+    "leukemia_red_probability": 0.5,
+    "leukemia_review_probability": 0.5
+   },
+   "training_dataset": "C-NMC leukemia classification"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "07319264c235ec5d783ef993f95e4600f4d9c35871a15058d2b8440a2dd40046",
+   "classes": [
+    "Basophil",
+    "Eosinophil",
+    "Lymphocyte",
+    "Monocyte",
+    "Neutrophil"
+   ],
+   "clinical_role": "Twin Brain closed-set five-class WBC formula signal",
+   "dataset_version": "manifest-sha256:22a94735ee32f42d38ca141c3492fb4e57ac00b9f11cbf85f2ea70daf321fb33",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "wbc_formula",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    128,
+    128
+   ],
+   "limitations": [
+    "Twin Brain closed-set member; not a clinical CBC differential."
+   ],
+   "model_id": "keras_13_wbc_formula_mobilenetv3_large",
+   "model_number": 13,
+   "model_run_id": "MR-497F371A0CBC-13",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "implementation": "mobilenet_v3_large include_preprocessing=True",
+    "range": [
+     0.0,
+     255.0
+    ],
+    "shape": [
+     null,
+     128,
+     128,
+     3
+    ],
+    "spatial_policy": "white_letterbox_lanczos"
+   },
+   "registered_metrics": {
+    "accuracy": 0.9759085340955492,
+    "balanced_accuracy": 0.9829727940458606,
+    "clinical_validation": "not_established",
+    "confusion_matrix": [
+     [
+      46,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      138,
+      0,
+      2,
+      0
+     ],
+     [
+      8,
+      0,
+      1126,
+      20,
+      1
+     ],
+     [
+      0,
+      0,
+      4,
+      280,
+      2
+     ],
+     [
+      20,
+      3,
+      14,
+      44,
+      3190
+     ]
+    ],
+    "evaluation_split": "test",
+    "macro_f1": 0.9203020602122762,
+    "macro_precision": 0.8785839519557601,
+    "macro_recall": 0.9829727940458606,
+    "per_class": {
+     "Basophil": {
+      "f1": 0.7666666666666667,
+      "precision": 0.6216216216216216,
+      "recall": 1.0,
+      "support": 46
+     },
+     "Eosinophil": {
+      "f1": 0.9822064056939502,
+      "precision": 0.9787234042553191,
+      "recall": 0.9857142857142858,
+      "support": 140
+     },
+     "Lymphocyte": {
+      "f1": 0.9795563288386255,
+      "precision": 0.9842657342657343,
+      "recall": 0.9748917748917749,
+      "support": 1155
+     },
+     "Monocyte": {
+      "f1": 0.8860759493670888,
+      "precision": 0.8092485549132948,
+      "recall": 0.9790209790209791,
+      "support": 286
+     },
+     "Neutrophil": {
+      "f1": 0.9870049504950495,
+      "precision": 0.9990604447228312,
+      "recall": 0.9752369306022624,
+      "support": 3271
+     }
+    }
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "min_wbc_formula_cells": 5,
+    "wbc_formula_min_confidence": 0.5
+   },
+   "training_dataset": "Five-class WBC formula dataset"
+  },
+  {
+   "analysis_fingerprint_sha256": "b26276f13ba71750ed819cd83e063a267d94e8565c30b4c79953a3effc477878",
+   "analysis_id": "AN-497F371A0CBC",
+   "brain_id": "keras_brain",
+   "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+   "classes": [
+    "reference_outlier_score"
+   ],
+   "clinical_role": "Twin Brain platelet reference-distribution reconstruction outlier",
+   "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
+   "deployment_status": "research_twin_brain",
+   "device": "/CPU:0",
+   "execution_role": "production",
+   "expert_role": "platelets",
+   "finished_at": "2026-07-23T13:29:12.138416Z",
+   "framework": "tensorflow_keras",
+   "input_size": [
+    64,
+    64
+   ],
+   "limitations": [
+    "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+   ],
+   "model_id": "keras_14_platelet_autoencoder",
+   "model_number": 14,
+   "model_run_id": "MR-497F371A0CBC-14",
+   "model_version": "1.0.0",
+   "preprocessing": {
+    "color_order": "RGB",
+    "dtype": "float32",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "shape": [
+     null,
+     64,
+     64,
+     3
+    ]
+   },
+   "registered_metrics": {
+    "abnormal_ground_truth_available": false,
+    "clinical_validation": "not_established",
+    "evaluation_split": "reference-only validation/test",
+    "sensitivity_specificity_available": false,
+    "test_reference_above_threshold": {
+     "count": 3,
+     "percent": 8.571428571428571
+    },
+    "test_reference_errors": {
+     "count": 35,
+     "max": 0.011850767768919468,
+     "mean": 0.0028861666331067683,
+     "min": 0.0008212833781726658,
+     "p50": 0.0018643448129296303,
+     "p95": 0.009605081100016831,
+     "p99": 0.011184820253401988,
+     "std": 0.002629912355740767
+    },
+    "threshold": {
+     "calibration_count": 38,
+     "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+     "calibration_split": "validation reference only",
+     "higher_is_more_outlying": true,
+     "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label.",
+     "percentile": 99.0,
+     "preprocessing": {
+      "channels": 3,
+      "image_size": 64,
+      "input_range": [
+       0.0,
+       1.0
+      ]
+     },
+     "schema_version": "1.0.0",
+     "score": "per-image mean squared reconstruction error over H,W,C",
+     "value": 0.0062902491306886105
+    },
+    "validation_reference_errors": {
+     "count": 38,
+     "max": 0.006731582805514336,
+     "mean": 0.0025841817903136345,
+     "min": 0.0008097491227090359,
+     "p50": 0.002333151176571846,
+     "p95": 0.0053587151691317555,
+     "p99": 0.0062902491306886105,
+     "std": 0.0012573693878071045
+    }
+   },
+   "registry_sha256": "50661a4b5985b801efe5f99bacb3fa5288b9cd9427a314c5aecf433656ef9203",
+   "source_report_artifact_id": "ART-REPORT-KERAS",
+   "source_report_sha256": "f3ef74af6765cc8cfe9747dcdc6915c4a06636e4762e3af1ae4e275c425fe816",
+   "state": "completed",
+   "thresholds": {
+    "platelet_reconstruction_mse": 0.0062902491306886105,
+    "platelet_warning_percent": 10.0
+   },
+   "training_dataset": "BCCD platelet reference crops"
+  }
+ ]
+}
