@@ -174,3 +174,30 @@ def test_camera_redirect_is_rejected():
             {"Location": "https://example.com/private"},
             "https://example.com/private",
         )
+
+
+@pytest.mark.parametrize(
+    ("url", "message"),
+    [
+        ("http://172.18.0.5:5432/", "вне разрешённых сетей"),      # Docker network: the database
+        ("http://169.254.169.254/latest/meta-data/", "вне разрешённых сетей"),  # cloud metadata (link-local)
+        ("http://172.17.0.1:81/stream", "вне разрешённых сетей"),
+        ("http://192.168.1.20:6379/", "Порт 6379"),               # Redis on the lab network
+        ("http://10.0.0.7:9000/", "Порт 9000"),                   # object storage
+    ],
+)
+def test_infrastructure_and_metadata_addresses_are_refused(url, message):
+    with pytest.raises(CameraCaptureError, match=message):
+        camera_service._validated_local_camera_url(url)
+
+
+def test_the_usual_camera_addresses_pass():
+    for url in ("http://192.168.4.1:81/stream", "http://192.168.1.50/capture", "http://10.1.2.3:8080/jpg"):
+        assert camera_service._validated_local_camera_url(url) == url
+
+
+def test_a_deployment_can_allow_its_own_camera_network():
+    url = "http://172.20.1.2:81/stream"
+    assert camera_service._validated_local_camera_url(
+        url, allowed_networks="172.20.1.0/24", allowed_ports="81"
+    ) == url

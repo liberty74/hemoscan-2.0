@@ -244,6 +244,12 @@ class Settings(BaseSettings):
     # the browser, so this endpoint cannot become a generic URL fetcher.
     esp32_camera_capture_url: str = Field(default="")
     esp32_camera_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
+    #: Where a camera may be (audit S04). The defaults are the usual lab and
+    #: ESP32 access-point networks; 172.16.0.0/12 (Docker, where the database,
+    #: Redis and object storage live) and 169.254.0.0/16 (cloud metadata) are
+    #: left out on purpose. Comma-separated CIDRs and ports.
+    camera_allowed_networks: str = Field(default="192.168.0.0/16,10.0.0.0/8")
+    camera_allowed_ports: str = Field(default="80,81,443,8080")
 
     # --- Panic Room notifications (plan §8) ---
     #

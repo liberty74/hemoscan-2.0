@@ -48,6 +48,8 @@ def capture_case(
             capture_url=stream_url or settings.esp32_camera_capture_url,
             timeout_seconds=settings.esp32_camera_timeout_seconds,
             max_bytes=settings.max_upload_mb * 1024 * 1024,
+            allowed_networks=settings.camera_allowed_networks,
+            allowed_ports=settings.camera_allowed_ports,
         )
         case, analysis = intake.accept_smear(
             session,

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from ipaddress import ip_address
+from ipaddress import ip_address, ip_network
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -31,11 +31,19 @@ class _RejectRedirects(HTTPRedirectHandler):
         raise CameraCaptureError("ESP32-CAM перенаправила запрос на другой адрес.")
 
 
-def _validated_local_camera_url(value: str) -> str:
-    """Accept only a literal private/link-local camera IP.
+DEFAULT_NETWORKS = "192.168.0.0/16,10.0.0.0/8"
+DEFAULT_PORTS = "80,81,443,8080"
+
+
+def _validated_local_camera_url(
+    value: str, *, allowed_networks: str = DEFAULT_NETWORKS, allowed_ports: str = DEFAULT_PORTS
+) -> str:
+    """Accept only a literal private camera IP inside the allowed networks and ports.
 
     The operator may supply the URL from the browser, but the API must not
-    become a general server-side URL fetcher.
+    become a general server-side URL fetcher — in particular not one that
+    reaches the infrastructure next to it (database, queue, object storage) or
+    a cloud metadata address (audit S04).
     """
 
     url = value.strip()
@@ -65,6 +73,20 @@ def _validated_local_camera_url(value: str) -> str:
         or address.is_unspecified
     ):
         raise CameraCaptureError("Адрес камеры должен быть локальным IPv4-адресом.")
+
+    networks = [ip_network(item.strip(), strict=False) for item in allowed_networks.split(",") if item.strip()]
+    if not any(address in network for network in networks):
+        raise CameraCaptureError(
+            "Адрес камеры вне разрешённых сетей ("
+            + ", ".join(str(n) for n in networks)
+            + "). Разрешённые сети задаёт администратор развёртывания."
+        )
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    ports = {int(item) for item in allowed_ports.split(",") if item.strip()}
+    if port not in ports:
+        raise CameraCaptureError(
+            f"Порт {port} не разрешён для камеры (разрешены: {', '.join(map(str, sorted(ports)))})."
+        )
 
     return url
 
@@ -105,11 +127,18 @@ def _read_first_jpeg(response, *, max_bytes: int) -> bytes:
 
 
 def fetch_camera_frame(
-    *, capture_url: str, timeout_seconds: float, max_bytes: int
+    *,
+    capture_url: str,
+    timeout_seconds: float,
+    max_bytes: int,
+    allowed_networks: str = DEFAULT_NETWORKS,
+    allowed_ports: str = DEFAULT_PORTS,
 ) -> CameraFrame:
     """Fetch a bounded image payload from one fixed, configured URL."""
 
-    url = _validated_local_camera_url(capture_url)
+    url = _validated_local_camera_url(
+        capture_url, allowed_networks=allowed_networks, allowed_ports=allowed_ports
+    )
 
     request = Request(
         url,
