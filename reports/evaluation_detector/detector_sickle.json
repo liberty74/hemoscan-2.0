@@ -1,0 +1,24 @@
+{
+ "created_at_utc": "2026-10-09T18:30:08.900437+00:00",
+ "imgsz": 1600,
+ "models": {
+  "#0 (реестр)": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "#0 v1.0.0 (выведен)": "models/retired/pt_0_yolo_bccd_detector-1.0.0/best.pt"
+ },
+ "results": {
+  "#0 (реестр)": {
+   "boxed_sickle_cells": 1440,
+   "found": 506,
+   "found_rate": 0.3514,
+   "touched": 690,
+   "touched_rate": 0.4792
+  },
+  "#0 v1.0.0 (выведен)": {
+   "boxed_sickle_cells": 1440,
+   "found": 345,
+   "found_rate": 0.2396,
+   "touched": 466,
+   "touched_rate": 0.3236
+  }
+ }
+}

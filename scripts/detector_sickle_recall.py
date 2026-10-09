@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", action="append", default=[], help="LABEL=PATH (.pt)")
     ap.add_argument("--label", default="detector_sickle")
     args = ap.parse_args(argv)
-    models = {"#0 PyTorch": ROOT / "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt"}
+    models = {"#0 (реестр)": ROOT / "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt"}
     for item in args.model:
         label, _, path = item.partition("=")
         models[label] = (ROOT / path).resolve()

@@ -1,0 +1,117 @@
+{
+ "created_at_utc": "2026-10-09T18:39:22.512393+00:00",
+ "rule": "cell flagged if either brain has P(sickle) >= 0.5",
+ "models": {
+  "#1 сейчас": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+  "#1 кандидат": "models/checkpoints/candidates/1_sickle_uganda/best.pt",
+  "#9 сейчас": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
+  "#9 кандидат 1": "models/checkpoints_keras/candidates/9_sickle_uganda/best.keras",
+  "#9 кандидат 2": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras"
+ },
+ "results": {
+  "#1 сейчас + #9 сейчас": {
+   "sickle": {
+    "rate": 0.7544,
+    "ci95": [
+     0.629,
+     0.8477
+    ],
+    "n": 57
+   },
+   "negative": {
+    "rate": 0.0232,
+    "ci95": [
+     0.0179,
+     0.0299
+    ],
+    "n": 2419
+   },
+   "elsafty": {
+    "rate": 0.0942,
+    "ci95": [
+     0.0894,
+     0.0993
+    ],
+    "n": 13465
+   }
+  },
+  "#1 кандидат + #9 сейчас": {
+   "sickle": {
+    "rate": 0.8947,
+    "ci95": [
+     0.7888,
+     0.9509
+    ],
+    "n": 57
+   },
+   "negative": {
+    "rate": 0.0157,
+    "ci95": [
+     0.0115,
+     0.0215
+    ],
+    "n": 2419
+   },
+   "elsafty": {
+    "rate": 0.0758,
+    "ci95": [
+     0.0715,
+     0.0804
+    ],
+    "n": 13465
+   }
+  },
+  "#1 кандидат + #9 кандидат 1": {
+   "sickle": {
+    "rate": 0.9123,
+    "ci95": [
+     0.8105,
+     0.9619
+    ],
+    "n": 57
+   },
+   "negative": {
+    "rate": 0.0058,
+    "ci95": [
+     0.0035,
+     0.0097
+    ],
+    "n": 2419
+   },
+   "elsafty": {
+    "rate": 0.1145,
+    "ci95": [
+     0.1092,
+     0.12
+    ],
+    "n": 13465
+   }
+  },
+  "#1 кандидат + #9 кандидат 2": {
+   "sickle": {
+    "rate": 0.8772,
+    "ci95": [
+     0.7675,
+     0.9392
+    ],
+    "n": 57
+   },
+   "negative": {
+    "rate": 0.0008,
+    "ci95": [
+     0.0002,
+     0.003
+    ],
+    "n": 2419
+   },
+   "elsafty": {
+    "rate": 0.0445,
+    "ci95": [
+     0.0411,
+     0.0481
+    ],
+    "n": 13465
+   }
+  }
+ }
+}
