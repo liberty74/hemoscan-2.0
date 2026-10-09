@@ -1,0 +1,28 @@
+{
+ "created_at_utc": "2026-10-09T20:51:03.945006+00:00",
+ "imgsz": 1600,
+ "models": {
+  "#0 (реестр)": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "кандидат D11": "models/checkpoints/candidates/0_detector_sickle/weights/best.pt"
+ },
+ "results": {
+  "#0 (реестр)": {
+   "split": "test",
+   "pictures": 60,
+   "boxed_sickle_cells": 236,
+   "found": 66,
+   "found_rate": 0.2797,
+   "touched": 105,
+   "touched_rate": 0.4449
+  },
+  "кандидат D11": {
+   "split": "test",
+   "pictures": 60,
+   "boxed_sickle_cells": 236,
+   "found": 127,
+   "found_rate": 0.5381,
+   "touched": 150,
+   "touched_rate": 0.6356
+  }
+ }
+}
