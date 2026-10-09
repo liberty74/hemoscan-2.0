@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Card,
@@ -73,6 +73,28 @@ const TARGET_CLASSES: Record<FeedbackTargetTask, string[]> = {
   platelet_adjudication: ["normal", "outlier"],
 };
 
+/**
+ * The correction a flagged cell most likely needs: the model that flagged it
+ * was wrong, so the cell goes back to that task's normal class. A cell no
+ * model flagged falls back to the detector task.
+ */
+function suggestedCorrection(cell: CellAnalysis): CellCorrection {
+  const flaggedBy = cell.expert_assessments.find((a) => a.decision === "candidate");
+  const target: FeedbackTargetTask | null =
+    flaggedBy?.expert_role === "rbc_shape" && "sickle" in flaggedBy.scores ? "rbc_sickle"
+    : flaggedBy?.expert_role === "rbc_shape" && "oval" in flaggedBy.scores ? "rbc_oval"
+    : flaggedBy?.expert_role === "leukemia" ? "wbc_leukemia"
+    : flaggedBy?.expert_role === "platelet_autoencoder" ? "platelet_adjudication"
+    : null;
+  if (!target) return defaultCorrection(cell);
+  return {
+    cell_id: cell.cell_id,
+    target_task: target,
+    reason_code: "model_false_positive",
+    corrected_class: TARGET_CLASSES[target][0],
+  };
+}
+
 function defaultCorrection(cell: CellAnalysis): CellCorrection {
   const target = TARGET_TASKS[cell.canonical_type][0].value;
   return {
@@ -110,6 +132,7 @@ export function ReviewPanel({
   existing,
   cells,
   imageUrl,
+  correctionRequest = null,
 }: {
   caseId: string;
   analysisId: string;
@@ -118,6 +141,8 @@ export function ReviewPanel({
   existing: ReviewOut[];
   cells: CellAnalysis[];
   imageUrl: string;
+  /** Cells marked in the gallery; each new request adds them once. */
+  correctionRequest?: { ids: string[]; nonce: number } | null;
 }) {
   const queryClient = useQueryClient();
   const { can } = useSession();
@@ -128,6 +153,21 @@ export function ReviewPanel({
   const [closeCase, setCloseCase] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(CHECKLIST.map(() => false));
   const [corrections, setCorrections] = useState<CellCorrection[]>([]);
+
+  useEffect(() => {
+    if (!correctionRequest) return;
+    setCorrections((current) => {
+      const present = new Set(current.map((c) => c.cell_id));
+      const added = correctionRequest.ids
+        .filter((id) => !present.has(id))
+        .map((id) => cells.find((cell) => cell.cell_id === id))
+        .filter((cell): cell is CellAnalysis => Boolean(cell))
+        .map(suggestedCorrection);
+      return [...current, ...added];
+    });
+    // cells is stable for a loaded bundle; the nonce is what asks for a new batch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [correctionRequest?.nonce]);
 
   const isRed = consensusStatus === "Red";
   const decisionClosesRed = DECISIONS.find((d) => d.value === decision)?.closesRed ?? false;

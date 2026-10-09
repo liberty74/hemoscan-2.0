@@ -37,16 +37,18 @@ import { patchCandidate } from "../lib/types";
 import type { AnemiaPatch, CaseDetail, CellAnalysis, ExpertAssessment } from "../lib/types";
 import { useSession } from "../store/session";
 import { CaseExport } from "./CaseExport";
+import { CellGallery } from "./CellGallery";
 import { CouncilPanel, CouncilSummary } from "./CouncilPanel";
 import { ReviewPanel } from "./ReviewPanel";
 
-type Tab = "overview" | "precision" | "quality" | "evidence" | "map" | "council" | "reviews" | "audit";
+type Tab = "overview" | "precision" | "quality" | "evidence" | "gallery" | "map" | "council" | "reviews" | "audit";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Обзор" },
   { id: "precision", label: "Точность" },
   { id: "quality", label: "Качество снимка" },
   { id: "evidence", label: "Evidence Chain" },
+  { id: "gallery", label: "Галерея клеток" },
   { id: "map", label: "Карта клеток" },
   { id: "council", label: "Консилиум" },
   { id: "reviews", label: "Решения врача" },
@@ -105,6 +107,8 @@ export function CaseView() {
   const [selectedCell, setSelectedCell] = useState<string | null>(null);
   const [typeFilter, setTypeFilter] = useState<"all" | "RBC" | "WBC" | "Platelets">("all");
   const [onlyFlagged, setOnlyFlagged] = useState(false);
+  // Cells marked in the gallery, handed to the decision form as corrections.
+  const [correctionRequest, setCorrectionRequest] = useState<{ ids: string[]; nonce: number } | null>(null);
 
   const detail = useQuery({ queryKey: ["case", caseId], queryFn: () => api.getCase(caseId) });
   const bundle = useQuery({ queryKey: ["bundle", caseId], queryFn: () => api.getBundle(caseId) });
@@ -735,6 +739,26 @@ export function CaseView() {
         </div>
       )}
 
+      {/* --------------------------------------------------- cell gallery */}
+      {tab === "gallery" && (
+        <div className="space-y-5">
+          <CellGallery
+            cells={cells}
+            imageUrl={smearImage.url}
+            selectedId={selectedCell}
+            onSelect={setSelectedCell}
+            canCorrect={can("review:submit")}
+            onSendToReview={(ids) => {
+              setCorrectionRequest({ ids, nonce: Date.now() });
+              setTab("reviews");
+            }}
+          />
+          {selected && (
+            <CellDetail cell={selected} models={b.model_runs} imageUrl={smearImage.url} />
+          )}
+        </div>
+      )}
+
       {/* ------------------------------------------------------- cell map */}
       {tab === "map" && (
         <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
@@ -797,6 +821,7 @@ export function CaseView() {
           existing={c.reviews}
           cells={cells}
           imageUrl={smearImage.url}
+          correctionRequest={correctionRequest}
         />
       )}
 
@@ -1122,12 +1147,13 @@ function CellDetail({
               </tr>
             </thead>
             <tbody>
-              {cell.expert_assessments.map((a) => {
+              {cell.expert_assessments.map((a, i) => {
                 const model = modelOf(a);
                 const [key, value] = Object.entries(a.scores)[0] ?? ["—", null];
                 const threshold = Object.values(a.thresholds)[0];
                 return (
-                  <tr key={a.evidence_id}>
+                  // sickle and oval can share one evidence_id per brain, so the position keeps rows apart
+                  <tr key={`${a.evidence_id}-${i}`}>
                     <Td className="text-[12px] text-fog">
                       {a.brain_id === "pytorch_brain" ? "PyTorch" : "Keras"}
                     </Td>
