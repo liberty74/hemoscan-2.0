@@ -1,0 +1,105 @@
+{
+ "created_at_utc": "2026-10-09T17:20:21.436152+00:00",
+ "data": "data\\processed\\sickle_uganda",
+ "classes": [
+  "sickle",
+  "normal"
+ ],
+ "class_folders": {
+  "sickle": [
+   "sickle"
+  ],
+  "normal": [
+   "unboxed",
+   "negative"
+  ]
+ },
+ "augment": "shape",
+ "train_counts": {
+  "sickle": 239,
+  "normal": 33163
+ },
+ "selection": "last",
+ "epoch_kept": 10,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.3437768447995186,
+   "val_macro_f1_present_classes": 0.5894823328468624
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.25137176930904387,
+   "val_macro_f1_present_classes": 0.6126543095439122
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.21264109456539154,
+   "val_macro_f1_present_classes": 0.6735769719733729
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.1881854713857174,
+   "val_macro_f1_present_classes": 0.686685827941948
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.16918454164266586,
+   "val_macro_f1_present_classes": 0.6817555147058824
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.16609451180696488,
+   "val_macro_f1_present_classes": 0.6933611797104562
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.155645136654377,
+   "val_macro_f1_present_classes": 0.7437919112960989
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.15257203850150108,
+   "val_macro_f1_present_classes": 0.7343026796589525
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.15021845105290413,
+   "val_macro_f1_present_classes": 0.7376889125427835
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.14897486814856528,
+   "val_macro_f1_present_classes": 0.7406288063337394
+  }
+ ],
+ "test": {
+  "accuracy": 0.9880774962742176,
+  "macro_f1_present_classes": 0.7801103675952973,
+  "per_class": {
+   "sickle": {
+    "precision": 0.4312,
+    "recall": 0.8246,
+    "f1": 0.5663,
+    "support": 57
+   },
+   "normal": {
+    "precision": 0.9983,
+    "recall": 0.9896,
+    "f1": 0.994,
+    "support": 5982
+   }
+  },
+  "confusion": [
+   [
+    47,
+    10
+   ],
+   [
+    62,
+    5920
+   ]
+  ]
+ },
+ "note": "Research model. Patient-level split; test patients never seen in training."
+}

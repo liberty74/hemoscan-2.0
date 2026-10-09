@@ -83,6 +83,8 @@ def main(argv: list[str] | None = None) -> int:
                          "reaches the backbone at the same effective resolution (0 = off)")
     ap.add_argument("--extra-train", type=Path, action="append", default=[],
                     help="another folder of <class folder>/*.jpg added to the training split only")
+    ap.add_argument("--class-weight-power", type=float, default=1.0,
+                    help="exponent on the inverse-frequency class weights (1 = fully balanced, 0.5 = square root)")
     ap.add_argument("--max-per-folder", type=int, default=0,
                     help="at most this many training pictures per source folder (fixed random sample)")
     args = ap.parse_args(argv)
@@ -106,7 +108,9 @@ def main(argv: list[str] | None = None) -> int:
         split["train"] = (split["train"][0] + more_paths, split["train"][1] + more_labels)
     counts = Counter(split["train"][1])
     total = sum(counts.values())
-    class_weight = {k: total / (len(classes) * v) for k, v in counts.items()}
+    # power 1: weights inversely proportional to class frequency; below 1 the
+    # rare class is weighted less (0.5: the square root of those weights)
+    class_weight = {k: (total / (len(classes) * v)) ** args.class_weight_power for k, v in counts.items()}
 
     def load(path, label):
         image = tf.io.decode_image(tf.io.read_file(path), channels=3, expand_animations=False)
