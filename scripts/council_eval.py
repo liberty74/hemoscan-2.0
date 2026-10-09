@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", default="qwen2.5:7b")
     ap.add_argument("--limit", type=int, default=0, help="first N questions of each category (0 = all)")
     ap.add_argument("--label")
+    ap.add_argument("--only", help="comma-separated question ids, e.g. F03,D10")
     ap.add_argument("--timeout", type=float, default=180.0,
                     help="seconds per answer (a 7B model on a laptop CPU needs more than the default 60)")
     args = ap.parse_args(argv)
@@ -67,6 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     bank = json.loads(BANK.read_text(encoding="utf-8"))
     bundle = json.loads((ROOT / bank["reference_bundle"]).read_text(encoding="utf-8"))
     items = bank["questions"]
+    if args.only:
+        wanted = set(args.only.split(","))
+        items = [q for q in items if q["id"] in wanted]
     if args.limit:
         seen: Counter = Counter()
         items = [q for q in items if (seen.update([q["category"]]) or seen[q["category"]] <= args.limit)]
@@ -75,7 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     for item in items:
         started = time.monotonic()
         try:
-            answer = ask_mod.ask(client, bundle, item["question"]).as_dict()
+            result = ask_mod.ask(client, bundle, item["question"])
+            answer = result.as_dict()
+            # The product never shows a blocked answer; the evaluation keeps it,
+            # so a block can be judged a caught error or an over-strict check.
+            answer["withheld"] = result.answer if result.blocked else ""
         except Exception as error:  # a provider failure is recorded, not fatal to the run
             answer = {"error": f"{type(error).__name__}: {error}"[:300], "blocked": False, "answerable": False,
                       "cited_facts": [], "findings": [], "answer": ""}
@@ -84,7 +92,8 @@ def main(argv: list[str] | None = None) -> int:
         rows.append({"id": item["id"], "category": item["category"], "question": item["question"], "useful": ok,
                      "blocked": answer["blocked"], "answerable": answer.get("answerable"),
                      "cited_facts": answer.get("cited_facts", []), "findings": [f["code"] for f in answer.get("findings", [])],
-                     "error": answer.get("error"), "answer": answer.get("answer", "")[:400], "seconds": answer["seconds"]})
+                     "error": answer.get("error"), "answer": answer.get("answer", "")[:400],
+                     "withheld_text": answer.get("withheld", "")[:600], "seconds": answer["seconds"]})
         print(f"{item['id']} {'ok ' if ok else 'NO '} blocked={answer['blocked']} {answer['seconds']}s", flush=True)
 
     by_cat: dict[str, list[dict]] = defaultdict(list)

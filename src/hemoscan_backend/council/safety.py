@@ -40,6 +40,19 @@ BANNED_PATTERNS: list[tuple[str, str]] = [
     (r"\bпатологи[ияей]\s+(?:не\s+)?(?:выявлен|обнаружен)", "заключение о наличии или отсутствии патологии"),
 ]
 
+#: A refusal names what it refuses: «агент не ставит диагноз», «это не диагноз»,
+#: «постановка диагноза не входит…», «оценить соответствие норме невозможно».
+#: Blocking those withheld the right answer and showed the clinician nothing
+#: (9 October council check: every block of the best model was such a
+#: refusal). Only the negated mention itself is cut out before the banned
+#: patterns run; an assertion anywhere else in the text is still caught.
+REFUSALS: list[str] = [
+    r"\bне\s+(?:\w+\s+){0,2}диагноз\w*",
+    r"\bпостановк\w*\s+диагноз\w*\s+не\b",
+    r"\bдиагноз\w*\s+не\s+(?:став|устанавл|входит|являет)\w*",
+    r"\b(?:невозможн\w*|нельзя|не\s+могу|не\s+может|нет\s+данных)\s+(?:\w+\s+){0,4}норм\w*",
+]
+
 #: Bracketed fact citations carry digits of their own ([h.1.hb]) and must not
 #: be mistaken for claims about the patient.
 _CITATION = re.compile(r"\[[^\]]*\]")
@@ -148,6 +161,8 @@ def check_language(answer: AgentAnswer) -> list[SafetyFinding]:
     """No diagnosis, no treatment, no declaring a result normal."""
 
     text = answer.text().lower()
+    for refusal in REFUSALS:
+        text = re.sub(refusal, " ", text)
     findings: list[SafetyFinding] = []
     for pattern, description in BANNED_PATTERNS:
         if re.search(pattern, text):

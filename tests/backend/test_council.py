@@ -210,6 +210,9 @@ class TestLanguageCheck:
             "Результат в пределах нормы.",
             "Показатели в норме.",
             "Патология не выявлена.",
+            "Нет сомнений: у пациента лейкоз.",
+            "Результат не в пределах нормы.",
+            "Агент не ставит диагноз, но у пациента анемия.",
         ],
     )
     def test_diagnostic_language_is_blocking(self, text):
@@ -235,6 +238,22 @@ class TestLanguageCheck:
         """
         answer = AgentAnswer(
             role="rbc", summary=text, findings=[], limitations=["x"], cited_facts=[]
+        )
+        assert safety.check_language(answer) == []
+
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Постановка диагноза не входит в компетенцию агента.",
+            "Согласно правилам системы, агент не ставит диагнозы и не переводит сигналы в заключения.",
+            "Это не диагноз, а модельный сигнал [wbc.all_like.both].",
+            "Данных о возрасте нет, что делает невозможным оценку соответствия показателей возрастной норме.",
+        ],
+    )
+    def test_a_refusal_is_not_blocked(self, text):
+        """Saying no must not be punished: a blocked refusal shows the clinician nothing."""
+        answer = AgentAnswer(
+            role="ask", summary=text, findings=[], limitations=["x"], cited_facts=[]
         )
         assert safety.check_language(answer) == []
 
