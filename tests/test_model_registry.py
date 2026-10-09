@@ -90,7 +90,7 @@ def test_registered_identity_requires_matching_execution_role() -> None:
     )
 
     assert identity["model_id"] == "pt_0_yolo_bccd_detector"
-    assert identity["version"] == "1.0.0"
+    assert identity["version"] == model["version"] == "2.0.0"  # detector retrained 9 Oct 2026
     assert identity["execution_role"] == "production"
     assert identity["brain_id"] == "pytorch_brain"
 

@@ -1,0 +1,61 @@
+{
+ "retired_at_utc": "2026-10-09T18:21:22.917308+00:00",
+ "registry_entry": {
+  "model_id": "pt_0_yolo_bccd_detector",
+  "model_number": 0,
+  "clinical_role": "RBC/WBC/Platelets object detection on a full smear image",
+  "framework": "pytorch_ultralytics",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+  "checkpoint_hash": "sha256:a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+  "checkpoint_size_bytes": 6238826,
+  "training_dataset": "BCCD YOLO conversion",
+  "training_dataset_path": "data/processed/bccd_yolo",
+  "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+  "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+  "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+  "classes": [
+   "RBC",
+   "WBC",
+   "Platelets"
+  ],
+  "input_size": [
+   640,
+   640
+  ],
+  "thresholds": {
+   "detector_confidence": 0.25,
+   "nms_iou": 0.7
+  },
+  "metrics": {
+   "evaluation_split": "validation",
+   "selection": "best observed validation mAP50-95 row",
+   "epoch": 33,
+   "precision": 0.85418,
+   "recall": 0.86572,
+   "map50": 0.91136,
+   "map50_95": 0.63369,
+   "independent_test_metrics_available": false,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "models/checkpoints/bccd_yolov8n_baseline/results.csv",
+  "metrics_source_sha256": "57b03a55995e32e6757cb9a9ae4e16574305540ca198f8729f8f30282090a45e",
+  "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
+  "metadata_sha256": "c99e093b2428cb692566d021c80be30ee4cdd3cd0096bcb4ecdb14ab0cd3404f",
+  "training_date": "2026-07-13T14:44:34.129366+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "BCCD-domain detector; external microscope and staining validation is pending."
+  ]
+ },
+ "replaced_by": "models/checkpoints/candidates/0_detector_multiscale/weights/best.pt",
+ "reason": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)"
+}

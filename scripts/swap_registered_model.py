@@ -153,76 +153,96 @@ def main(argv: list[str] | None = None) -> int:
         "reason": args.gate,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    copy_artifact(args.checkpoint, target)
-    shutil.copy2(args.metadata, target_meta)
-    for extra in args.extra_file:
-        shutil.copy2(extra, target.parent / extra.name)
-    if mapping:
-        if target.suffix == ".pt":
-            rename_pytorch_classes(target, mapping)
+    # From here files change. Any failure puts the slot back exactly as it was
+    # (weights, metadata, extra files, source catalogue) and removes the retired
+    # copy, so a slot and the registry can never be left disagreeing.
+    sources_before = SOURCES.read_text(encoding="utf-8")
+    try:
+        copy_artifact(args.checkpoint, target)
+        shutil.copy2(args.metadata, target_meta)
+        for extra in args.extra_file:
+            shutil.copy2(extra, target.parent / extra.name)
+        if mapping:
+            if target.suffix == ".pt":
+                rename_pytorch_classes(target, mapping)
+            if target_meta.name == "metadata.json":
+                rename_keras_metadata(target_meta, mapping)
         if target_meta.name == "metadata.json":
-            rename_keras_metadata(target_meta, mapping)
-    if target_meta.name == "metadata.json":
-        # The Keras supervisor checks the archive against metadata.checkpoint.sha256.
-        meta = json.loads(target_meta.read_text(encoding="utf-8"))
-        meta["checkpoint"] = {"path": rel(target), "sha256": sha256_artifact(target)}
-        target_meta.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+            # The Keras supervisor checks the archive against metadata.checkpoint.sha256.
+            meta = json.loads(target_meta.read_text(encoding="utf-8"))
+            meta["checkpoint"] = {"path": rel(target), "sha256": sha256_artifact(target)}
+            target_meta.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-    evaluation = args.evaluation.resolve()
-    manifest = args.dataset_manifest.resolve()
-    spec.update({
-        "version": args.version,
-        "evaluation_path": rel(evaluation),
-        "training_dataset": args.training_dataset,
-        "training_dataset_path": args.training_dataset_path or rel(manifest.parent),
-        "dataset_manifest_path": rel(manifest),
-        "limitations": args.limitation or spec.get("limitations", []),
-        "release_gate": args.gate,
-        "replaces": {"version": entry["version"], "retired_copy": rel(retired)},
-    })
-    if args.architecture:
-        spec["architecture"] = args.architecture
-    if args.clinical_role:
-        spec["clinical_role"] = args.clinical_role
-    if args.input_size:
-        spec["input_size"] = [args.input_size, args.input_size]
-    if thresholds:
-        spec["thresholds"] = {**spec.get("thresholds", {}), **thresholds}
-    metrics = select_metrics(spec, evaluation_path=evaluation)
-    digest = sha256_artifact(target)
-    manifest_digest = sha256_file(manifest)
-    payload = json.loads(evaluation.read_text(encoding="utf-8"))
-    entry.update({
-        "clinical_role": spec["clinical_role"],
-        "version": args.version,
-        "checkpoint_sha256": digest,
-        "checkpoint_hash": f"sha256:{digest}",
-        "checkpoint_size_bytes": artifact_size_bytes(target),
-        "training_dataset": spec["training_dataset"],
-        "training_dataset_path": spec["training_dataset_path"],
-        "dataset_version": f"manifest-sha256:{manifest_digest}",
-        "dataset_manifest_path": spec["dataset_manifest_path"],
-        "dataset_manifest_sha256": manifest_digest,
-        "input_size": spec["input_size"],
-        "thresholds": spec.get("thresholds", entry.get("thresholds", {})),
-        "metrics": metrics,
-        "metrics_source_path": spec["evaluation_path"],
-        "metrics_source_sha256": sha256_file(evaluation),
-        "metadata_sha256": sha256_file(target_meta),
-        "training_date": payload.get("created_at_utc") or datetime.now(timezone.utc).isoformat(),
-        "training_date_source": "evaluation.created_at_utc",
-        "limitations": spec["limitations"],
-        "release_gate": args.gate,
-        "replaces": spec["replaces"],
-    })
-    if args.architecture:
-        entry["architecture"] = args.architecture
-    SOURCES.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    registry["source_catalog_sha256"] = sha256_file(SOURCES)
-    registry["inventory_as_of_utc"] = max(registry.get("inventory_as_of_utc", ""), entry["training_date"])
-    registry["registry_sha256"] = registry_sha256(registry)
-    require_valid_registry(registry, project_root=ROOT, verify_artifacts=True)
-    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        evaluation = args.evaluation.resolve()
+        manifest = args.dataset_manifest.resolve()
+        spec.update({
+            "version": args.version,
+            "evaluation_path": rel(evaluation),
+            "training_dataset": args.training_dataset,
+            "training_dataset_path": args.training_dataset_path or rel(manifest.parent),
+            "dataset_manifest_path": rel(manifest),
+            "limitations": args.limitation or spec.get("limitations", []),
+            "release_gate": args.gate,
+            "replaces": {"version": entry["version"], "retired_copy": rel(retired)},
+        })
+        if args.architecture:
+            spec["architecture"] = args.architecture
+        if args.clinical_role:
+            spec["clinical_role"] = args.clinical_role
+        if args.input_size:
+            spec["input_size"] = [args.input_size, args.input_size]
+        if thresholds:
+            spec["thresholds"] = {**spec.get("thresholds", {}), **thresholds}
+        metrics = select_metrics(spec, evaluation_path=evaluation)
+        digest = sha256_artifact(target)
+        manifest_digest = sha256_file(manifest)
+        # A YOLO slot's metrics come from results.csv, which has no creation field.
+        payload = json.loads(evaluation.read_text(encoding="utf-8")) if evaluation.suffix == ".json" else {}
+        entry.update({
+            "clinical_role": spec["clinical_role"],
+            "version": args.version,
+            "checkpoint_sha256": digest,
+            "checkpoint_hash": f"sha256:{digest}",
+            "checkpoint_size_bytes": artifact_size_bytes(target),
+            "training_dataset": spec["training_dataset"],
+            "training_dataset_path": spec["training_dataset_path"],
+            "dataset_version": f"manifest-sha256:{manifest_digest}",
+            "dataset_manifest_path": spec["dataset_manifest_path"],
+            "dataset_manifest_sha256": manifest_digest,
+            "input_size": spec["input_size"],
+            "thresholds": spec.get("thresholds", entry.get("thresholds", {})),
+            "metrics": metrics,
+            "metrics_source_path": spec["evaluation_path"],
+            "metrics_source_sha256": sha256_file(evaluation),
+            "metadata_sha256": sha256_file(target_meta),
+            "training_date": payload.get("created_at_utc")
+            or datetime.fromtimestamp(evaluation.stat().st_mtime, timezone.utc).isoformat(),
+            "training_date_source": "evaluation.created_at_utc" if payload.get("created_at_utc") else "evaluation file mtime (UTC)",
+            "limitations": spec["limitations"],
+            "release_gate": args.gate,
+            "replaces": spec["replaces"],
+        })
+        if args.architecture:
+            entry["architecture"] = args.architecture
+        SOURCES.write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        registry["source_catalog_sha256"] = sha256_file(SOURCES)
+        registry["inventory_as_of_utc"] = max(registry.get("inventory_as_of_utc", ""), entry["training_date"])
+        registry["registry_sha256"] = registry_sha256(registry)
+        require_valid_registry(registry, project_root=ROOT, verify_artifacts=True)
+        REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    except BaseException:
+        copy_artifact(retired / target.name, target)
+        shutil.copy2(retired / target_meta.name, target_meta)
+        for extra in args.extra_file:
+            kept = retired / extra.name
+            if kept.is_file():
+                shutil.copy2(kept, target.parent / extra.name)
+            else:
+                (target.parent / extra.name).unlink(missing_ok=True)
+        SOURCES.write_text(sources_before, encoding="utf-8")
+        shutil.rmtree(retired)
+        print(f"slot {args.number}: swap failed, slot and source catalogue restored", file=sys.stderr)
+        raise
     print(f"slot {args.number}: {spec['model_id']} -> v{args.version}, sha256 {digest[:12]}…; old copy in {rel(retired)}")
     return 0
 

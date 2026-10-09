@@ -1,7 +1,7 @@
-description: Ultralytics best model trained on C:\Users\admin\Desktop\HemoScan_AI\data\processed\bccd_yolo\data.yaml
+description: Ultralytics best model trained on C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\data\processed\detector_mix\data.yaml
 author: Ultralytics
-date: '2026-07-14T19:14:12.458294'
-version: 8.4.95
+date: '2026-10-09T23:17:06.943362+05:00'
+version: 8.4.127
 license: AGPL-3.0 License (https://ultralytics.com/license)
 docs: https://docs.ultralytics.com
 stride: 32
@@ -21,6 +21,7 @@ args:
   fraction: 1.0
   quantize: null
   keras: true
+  opset: null
   nms: false
 channels: 3
 end2end: false

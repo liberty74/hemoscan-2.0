@@ -257,8 +257,17 @@ def keras_yolo_export_metrics(payload: Mapping[str, Any]) -> dict[str, Any]:
         if isinstance(tensorflow_validation, dict)
         else {}
     )
+    # A release (scripts/evaluate_detector.py) adds the held-out test of the
+    # export and its comparison with the PyTorch source; an older manifest has
+    # neither and reads as a smoke test only.
+    independent = payload.get("independent_test")
+    equivalence = payload.get("equivalence_check")
+    independent = independent if isinstance(independent, dict) else None
+    equivalence = equivalence if isinstance(equivalence, dict) else None
     return {
-        "evaluation_split": "export smoke test only",
+        "evaluation_split": (
+            "held-out test (BCCD official test, Zenodo held-out fields)" if independent else "export smoke test only"
+        ),
         "tensorflow_version": (
             tensorflow_validation.get("tensorflow_version")
             if isinstance(tensorflow_validation, dict)
@@ -267,8 +276,10 @@ def keras_yolo_export_metrics(payload: Mapping[str, Any]) -> dict[str, Any]:
         "finite_smoke_outputs": (
             smoke.get("finite_outputs") if isinstance(smoke, dict) else None
         ),
-        "independent_detection_metrics_available": False,
-        "numerical_equivalence_to_source_validated": False,
+        "independent_detection_metrics_available": independent is not None,
+        "numerical_equivalence_to_source_validated": bool(equivalence and equivalence.get("passed")),
+        **({"test_map50": independent} if independent else {}),
+        **({"equivalence_check": equivalence} if equivalence else {}),
         "clinical_validation": "not_established",
     }
 

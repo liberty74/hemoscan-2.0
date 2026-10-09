@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 8,
+  "format": "TensorFlow SavedModel",
+  "native_keras_archive": false,
+  "load_contract": "Use tf.saved_model.load or a Keras TFSMLayer. Keras 3 load_model does not load a SavedModel directory as a native .keras archive.",
+  "source_checkpoint": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "source_checkpoint_sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+  "ultralytics_version": "8.4.127",
+  "class_names": {
+    "0": "RBC",
+    "1": "WBC",
+    "2": "Platelets"
+  },
+  "export_arguments": {
+    "format": "saved_model",
+    "keras": true,
+    "imgsz": 640,
+    "batch": 1,
+    "device": "cpu",
+    "nms": false,
+    "detector_stride": 32
+  },
+  "input_contract": {
+    "semantic_layout": "Use the validated SavedModel signature (normally BHWC).",
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "color_order": "RGB",
+    "resize": "Ultralytics letterbox to 640x640"
+  },
+  "output_contract": "Raw YOLO detector tensor; use Ultralytics TensorFlow postprocessing for decoding and NMS rather than assuming a tensor column convention.",
+  "saved_model_dir": "models/checkpoints_keras/8_yolo_detector/saved_model",
+  "tensorflow_validation": {
+    "tensorflow_version": "2.19.0",
+    "signatures": {
+      "serving_default": {
+        "structured_input_signature": "((), {'images': TensorSpec(shape=(1, 640, 640, 3), dtype=tf.float32, name='images')})",
+        "structured_outputs": "{'output_0': TensorSpec(shape=(1, 7, 8400), dtype=tf.float32, name='output_0')}"
+      }
+    },
+    "smoke_inference": {
+      "endpoint": "serving_default",
+      "input_name": "images",
+      "input_layout": "BHWC",
+      "input_shape": [
+        1,
+        640,
+        640,
+        3
+      ],
+      "input_dtype": "float32",
+      "input_value": 0.0,
+      "outputs": [
+        {
+          "name": "",
+          "shape": [
+            1,
+            7,
+            8400
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "finite_outputs": true
+    }
+  },
+  "files": [
+    {
+      "path": "best_float16.tflite",
+      "bytes": 6133538,
+      "sha256": "37e1cc6bd33274d645180d3ce9950fb80c9160d3d9b77d2ecccbf5331400c62d"
+    },
+    {
+      "path": "best_float32.tflite",
+      "bytes": 12181402,
+      "sha256": "18b4758e6443180ffcd9807b31e73a51dc2dc6f55e59bf380207b2ef0247ac9e"
+    },
+    {
+      "path": "fingerprint.pb",
+      "bytes": 79,
+      "sha256": "da87458ca58310d4bf7ae7880314dd3b943ce77de731d609e4b75eafe21b87b5"
+    },
+    {
+      "path": "metadata.yaml",
+      "bytes": 566,
+      "sha256": "bb2e22ccde986fb99bcb7a05fca4781c7745f7e66ba442da41e909675af294d0"
+    },
+    {
+      "path": "saved_model.pb",
+      "bytes": 12357988,
+      "sha256": "3409ef38abf99f28bf812a0cdbcbfb55e502dc3f0ea8c5a30d6f0459ebb4275b"
+    },
+    {
+      "path": "variables/variables.data-00000-of-00001",
+      "bytes": 6737,
+      "sha256": "558dedff601f3185a2d84b50da2f4d453224e7fe93c28f59b39eda91a8b4403d"
+    },
+    {
+      "path": "variables/variables.index",
+      "bytes": 145,
+      "sha256": "17b9c42a7558c51fcf279f74d142d196d8b1ab40aa50ae6b42139deb26858bc2"
+    }
+  ],
+  "equivalence_check": {
+    "source": "reports/evaluation_detector/detector_candidate_export.json",
+    "protocol": "square 640 letterbox, batch 1",
+    "map50_abs_difference": {
+      "bccd_test": 0.0,
+      "zenodo_test": 0.0
+    },
+    "tolerance": 0.01,
+    "passed": true
+  },
+  "independent_test": {
+    "bccd_test": 0.9124,
+    "zenodo_test": 0.9494
+  }
+}

@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-08T20:33:11.418534+00:00",
+  "inventory_as_of_utc": "2026-10-09T18:20:02.981818+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "b2a889b83ab1871399b79ee325fe19a726af84ee77f0953acd7cf4867152508e",
+  "source_catalog_sha256": "deb89cff40f2ebe46ff4720b1499947ae7b5d4fe8b681b2ab005fcf9216a65e1",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -47,17 +47,17 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
-      "checkpoint_hash": "sha256:a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
-      "checkpoint_size_bytes": 6238826,
-      "training_dataset": "BCCD YOLO conversion",
-      "training_dataset_path": "data/processed/bccd_yolo",
-      "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
-      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
-      "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "checkpoint_sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+      "checkpoint_hash": "sha256:7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+      "checkpoint_size_bytes": 6234922,
+      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields, scale gain 0.1-1.9",
+      "training_dataset_path": "data/processed/detector_mix",
+      "dataset_version": "manifest-sha256:c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
+      "dataset_manifest_sha256": "c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
       "classes": [
         "RBC",
         "WBC",
@@ -74,26 +74,33 @@
       "metrics": {
         "evaluation_split": "validation",
         "selection": "best observed validation mAP50-95 row",
-        "epoch": 33,
-        "precision": 0.85418,
-        "recall": 0.86572,
-        "map50": 0.91136,
-        "map50_95": 0.63369,
+        "epoch": 29,
+        "precision": 0.91222,
+        "recall": 0.92642,
+        "map50": 0.94448,
+        "map50_95": 0.70288,
         "independent_test_metrics_available": false,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "models/checkpoints/bccd_yolov8n_baseline/results.csv",
-      "metrics_source_sha256": "57b03a55995e32e6757cb9a9ae4e16574305540ca198f8729f8f30282090a45e",
+      "metrics_source_path": "models/checkpoints/candidates/0_detector_multiscale/results.csv",
+      "metrics_source_sha256": "613c02d2f38769920d7fe4aefa75144e2ca7a4da10e1adc1d57e994a581d9d9e",
       "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
-      "metadata_sha256": "c99e093b2428cb692566d021c80be30ee4cdd3cd0096bcb4ecdb14ab0cd3404f",
-      "training_date": "2026-07-13T14:44:34.129366+00:00",
-      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "metadata_sha256": "2d9cdb7389522f274d1938cfd3e3cc83d3f46f9e76ef151480aa26d7d4b31d35",
+      "training_date": "2026-10-09T18:14:42.931521+00:00",
+      "training_date_source": "evaluation file mtime (UTC)",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "BCCD-domain detector; external microscope and staining validation is pending."
-      ]
+        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.912, Zenodo 15676241 held-out fields 0.949 (platelets 0.870). Zenodo fields are split by field without slide numbers, so the Zenodo figure may be optimistic.",
+        "Elongated red cells: on the Uganda sickle-cell photographs the detector misses most cells the authors boxed as sickle (audit D11, reports/evaluation_detector/detector_sickle.md); a missed cell never reaches the sickle classifier.",
+        "Frames must reach the detector at its scale (red cell about 64 px at 640); the CyberDeck resamples to analysis_um_per_px and the PyTorch brain adds frame_scale_too_small when a 2x probe finds many more cells."
+      ],
+      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-1.0.0"
+      }
     },
     {
       "model_id": "pt_1_sickle_mobilenetv3_small",
@@ -660,17 +667,17 @@
       "stack": "keras",
       "brain_id": "keras_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
       "checkpoint_type": "directory",
-      "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
-      "checkpoint_hash": "sha256:ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
-      "checkpoint_size_bytes": 30680371,
-      "training_dataset": "Export of registered PyTorch BCCD detector",
-      "training_dataset_path": "data/processed/bccd_yolo",
-      "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
-      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
-      "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+      "checkpoint_sha256": "cac43284411666468073e201b2d2ef669dee8584de4425d7938371c86f495305",
+      "checkpoint_hash": "sha256:cac43284411666468073e201b2d2ef669dee8584de4425d7938371c86f495305",
+      "checkpoint_size_bytes": 30680455,
+      "training_dataset": "TensorFlow export of detector #0 v2.0.0 (BCCD + Zenodo 15676241)",
+      "training_dataset_path": "data/processed/detector_mix",
+      "dataset_version": "manifest-sha256:c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
+      "dataset_manifest_sha256": "c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
       "classes": [
         "RBC",
         "WBC",
@@ -685,25 +692,45 @@
         "nms_iou": 0.7
       },
       "metrics": {
-        "evaluation_split": "export smoke test only",
-        "tensorflow_version": "2.19.1",
+        "evaluation_split": "held-out test (BCCD official test, Zenodo held-out fields)",
+        "tensorflow_version": "2.19.0",
         "finite_smoke_outputs": true,
-        "independent_detection_metrics_available": false,
-        "numerical_equivalence_to_source_validated": false,
+        "independent_detection_metrics_available": true,
+        "numerical_equivalence_to_source_validated": true,
+        "test_map50": {
+          "bccd_test": 0.9124,
+          "zenodo_test": 0.9494
+        },
+        "equivalence_check": {
+          "source": "reports/evaluation_detector/detector_candidate_export.json",
+          "protocol": "square 640 letterbox, batch 1",
+          "map50_abs_difference": {
+            "bccd_test": 0.0,
+            "zenodo_test": 0.0
+          },
+          "tolerance": 0.01,
+          "passed": true
+        },
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation_keras/8_yolo_detector/export_manifest.json",
-      "metrics_source_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
+      "metrics_source_path": "reports/evaluation_keras/candidates_8_detector_multiscale/export_manifest.json",
+      "metrics_source_sha256": "fba8cbec62b20ba46c8d88d8ff2fc79772fe58b69e6b444a7f9eb658a5da7061",
       "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
-      "metadata_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
-      "training_date": "2026-07-14T14:14:24.780078+00:00",
-      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "metadata_sha256": "320c86781b11870e0575362754b50dd63b2ed5eb21e94369a633e4b6666e59e9",
+      "training_date": "2026-10-09T18:20:02.981818+00:00",
+      "training_date_source": "evaluation file mtime (UTC)",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
-      ]
+        "TensorFlow SavedModel export of #0 v2.0.0; mAP50 equal to the PyTorch source on both held-out tests (0.912 BCCD, 0.949 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
+        "Elongated red cells: misses most sickle cells on the Uganda photographs (audit D11), like #0."
+      ],
+      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_8_yolo_saved_model-1.0.0"
+      }
     },
     {
       "model_id": "keras_9_sickle_mobilenetv3_large",
@@ -1279,5 +1306,5 @@
       ]
     }
   ],
-  "registry_sha256": "9429e127d19cd71f6388590f00eb7917ce58c105e4efe8e6cf6f48b49843e15a"
+  "registry_sha256": "5f67f7a5a6a10090961269db5f5eb1ffafdf57d2aaecec0e8fd3956a55dafd45"
 }

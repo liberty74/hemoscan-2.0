@@ -1,0 +1,58 @@
+{
+ "retired_at_utc": "2026-10-09T18:21:23.396115+00:00",
+ "registry_entry": {
+  "model_id": "keras_8_yolo_saved_model",
+  "model_number": 8,
+  "clinical_role": "Twin Brain RBC/WBC/Platelets object detection",
+  "framework": "tensorflow_saved_model",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
+  "checkpoint_type": "directory",
+  "checkpoint_sha256": "ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+  "checkpoint_hash": "sha256:ad925366e5068861dc55499fabb06344ac20bfbdc60b58fb1354f62a5f9acda8",
+  "checkpoint_size_bytes": 30680371,
+  "training_dataset": "Export of registered PyTorch BCCD detector",
+  "training_dataset_path": "data/processed/bccd_yolo",
+  "dataset_version": "manifest-sha256:37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+  "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+  "dataset_manifest_sha256": "37dede7a28bd1bfc449754a853b171b28ee397c6bd11822cce8b14eafeb4b434",
+  "classes": [
+   "RBC",
+   "WBC",
+   "Platelets"
+  ],
+  "input_size": [
+   640,
+   640
+  ],
+  "thresholds": {
+   "detector_confidence": 0.25,
+   "nms_iou": 0.7
+  },
+  "metrics": {
+   "evaluation_split": "export smoke test only",
+   "tensorflow_version": "2.19.1",
+   "finite_smoke_outputs": true,
+   "independent_detection_metrics_available": false,
+   "numerical_equivalence_to_source_validated": false,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/8_yolo_detector/export_manifest.json",
+  "metrics_source_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
+  "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
+  "metadata_sha256": "db4f22bad5adf705a4c860ce13b7ae3ab124df1d3a7afe57a39ff7ec604c4293",
+  "training_date": "2026-07-14T14:14:24.780078+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
+  ]
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/8_detector_multiscale/saved_model",
+ "reason": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)"
+}

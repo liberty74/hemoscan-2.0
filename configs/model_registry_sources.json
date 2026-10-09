@@ -10,15 +10,15 @@
       "framework": "pytorch_ultralytics",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
-      "evaluation_path": "models/checkpoints/bccd_yolov8n_baseline/results.csv",
+      "evaluation_path": "models/checkpoints/candidates/0_detector_multiscale/results.csv",
       "metrics_selector": "yolo_results_csv",
-      "training_dataset": "BCCD YOLO conversion",
-      "training_dataset_path": "data/processed/bccd_yolo",
-      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields, scale gain 0.1-1.9",
+      "training_dataset_path": "data/processed/detector_mix",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
       "classes": [
         "RBC",
         "WBC",
@@ -34,8 +34,15 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "BCCD-domain detector; external microscope and staining validation is pending."
-      ]
+        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.912, Zenodo 15676241 held-out fields 0.949 (platelets 0.870). Zenodo fields are split by field without slide numbers, so the Zenodo figure may be optimistic.",
+        "Elongated red cells: on the Uganda sickle-cell photographs the detector misses most cells the authors boxed as sickle (audit D11, reports/evaluation_detector/detector_sickle.md); a missed cell never reaches the sickle classifier.",
+        "Frames must reach the detector at its scale (red cell about 64 px at 640); the CyberDeck resamples to analysis_um_per_px and the PyTorch brain adds frame_scale_too_small when a 2x probe finds many more cells."
+      ],
+      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-1.0.0"
+      }
     },
     {
       "model_id": "pt_1_sickle_mobilenetv3_small",
@@ -273,15 +280,15 @@
       "framework": "tensorflow_saved_model",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
       "artifact_type": "directory",
       "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/8_yolo_detector/export_manifest.json",
+      "evaluation_path": "reports/evaluation_keras/candidates_8_detector_multiscale/export_manifest.json",
       "metrics_selector": "keras_yolo_export",
-      "training_dataset": "Export of registered PyTorch BCCD detector",
-      "training_dataset_path": "data/processed/bccd_yolo",
-      "dataset_manifest_path": "data/processed/bccd_yolo/conversion_report.json",
+      "training_dataset": "TensorFlow export of detector #0 v2.0.0 (BCCD + Zenodo 15676241)",
+      "training_dataset_path": "data/processed/detector_mix",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
       "classes": [
         "RBC",
         "WBC",
@@ -297,8 +304,14 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "TensorFlow export of the PyTorch detector; runtime agreement is not independent clinical confirmation."
-      ]
+        "TensorFlow SavedModel export of #0 v2.0.0; mAP50 equal to the PyTorch source on both held-out tests (0.912 BCCD, 0.949 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
+        "Elongated red cells: misses most sickle cells on the Uganda photographs (audit D11), like #0."
+      ],
+      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_8_yolo_saved_model-1.0.0"
+      }
     },
     {
       "model_id": "keras_9_sickle_mobilenetv3_large",

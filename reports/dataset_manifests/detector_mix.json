@@ -1,0 +1,24 @@
+{
+ "created_at_utc": "2026-10-09T13:03:24.382667+00:00",
+ "sources": {
+  "bccd": {
+   "zip_sha256": "2eae886a645cba4710c4987d15ed1706480232dab8f0a9466824cdd37efb3a1c",
+   "origin": "https://github.com/Shenggan/BCCD_Dataset (MIT)",
+   "split": "ImageSets/Main train/val/test"
+  },
+  "zenodo": {
+   "zip_md5": "3fff762999c5fe80a73299efe7ddea41",
+   "origin": "Zenodo 15676241, CC BY 4.0",
+   "split": "fields 70/15/15, seed 2026",
+   "class_mapping": "RBC+Schistocyte->RBC, GRAN+MONO+LYM->WBC, PLT->Platelets"
+  }
+ },
+ "counts": {
+  "bccd/test": 72,
+  "bccd/train": 205,
+  "bccd/val": 87,
+  "zen/test": 92,
+  "zen/train": 431,
+  "zen/val": 92
+ }
+}
