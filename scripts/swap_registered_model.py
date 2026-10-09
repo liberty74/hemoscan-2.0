@@ -25,6 +25,12 @@ whose SHA-256 is not in configs/model_registry.json. So a swap is:
 example blast=all, other=hem) without touching the weights; the meaning is
 written into the limitations.
 
+A directory artifact (the #8 SavedModel) is copied as a tree. --extra-file
+copies a file the supervisor reads beside the checkpoint (the Keras
+autoencoder's threshold.json) and retires the old one with it. --threshold
+KEY=VALUE updates the slot's registered thresholds (an autoencoder's
+reconstruction_mse changes with every retraining).
+
 The registry cannot be rebuilt from sources on this computer (the original
 dataset manifests are not here), so the entry is updated in place with the
 same fields scripts/build_model_registry.py writes.
@@ -58,6 +64,15 @@ SOURCES = ROOT / "configs" / "model_registry_sources.json"
 
 def rel(path: Path) -> str:
     return path.resolve().relative_to(ROOT).as_posix()
+
+
+def copy_artifact(source: Path, target: Path) -> None:
+    if source.is_dir():
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(source, target)
+    else:
+        shutil.copy2(source, target)
 
 
 def rename_pytorch_classes(path: Path, mapping: dict[str, str]) -> None:
@@ -97,6 +112,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rename-class", action="append", default=[], metavar="FROM=TO")
     ap.add_argument("--input-size", type=int)
     ap.add_argument("--architecture", help="when it differs from what the model_id says (e.g. a new backbone in an old slot)")
+    ap.add_argument("--extra-file", type=Path, action="append", default=[],
+                    help="file copied beside the registered checkpoint under the same name (e.g. threshold.json)")
+    ap.add_argument("--threshold", action="append", default=[], metavar="KEY=VALUE")
     args = ap.parse_args(argv)
 
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
@@ -106,20 +124,28 @@ def main(argv: list[str] | None = None) -> int:
     target = ROOT / spec["artifact_path"]
     target_meta = ROOT / spec["metadata_path"]
     mapping = dict(item.split("=", 1) for item in args.rename_class)
+    thresholds = {k: float(v) for k, v in (item.split("=", 1) for item in args.threshold)}
+    if set(thresholds) - set(spec.get("thresholds", {})):
+        raise SystemExit(f"unknown threshold key(s) {sorted(set(thresholds) - set(spec.get('thresholds', {})))}")
 
     # Check every input before any file is touched: a failure after the copy
     # would leave the slot and the registry disagreeing.
-    for required in (args.checkpoint, args.metadata, args.evaluation, args.dataset_manifest):
+    for required in (args.metadata, args.evaluation, args.dataset_manifest, *args.extra_file):
         if not required.is_file():
             raise SystemExit(f"missing input: {required}")
+    if not (args.checkpoint.is_dir() if target.is_dir() else args.checkpoint.is_file()):
+        raise SystemExit(f"missing input or wrong kind (slot is a {'directory' if target.is_dir() else 'file'}): {args.checkpoint}")
     select_metrics({**spec, "evaluation_path": rel(args.evaluation.resolve())}, evaluation_path=args.evaluation.resolve())
 
     retired = ROOT / "models" / "retired" / f"{spec['model_id']}-{spec['version']}"
     if retired.exists():
         raise SystemExit(f"{rel(retired)} already exists: this slot was already swapped from that version")
     retired.mkdir(parents=True)
-    shutil.copy2(target, retired / target.name)
+    copy_artifact(target, retired / target.name)
     shutil.copy2(target_meta, retired / target_meta.name)
+    for extra in args.extra_file:
+        if (target.parent / extra.name).is_file():
+            shutil.copy2(target.parent / extra.name, retired / extra.name)
     (retired / "RETIRED.json").write_text(json.dumps({
         "retired_at_utc": datetime.now(timezone.utc).isoformat(),
         "registry_entry": entry,
@@ -127,8 +153,10 @@ def main(argv: list[str] | None = None) -> int:
         "reason": args.gate,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    shutil.copy2(args.checkpoint, target)
+    copy_artifact(args.checkpoint, target)
     shutil.copy2(args.metadata, target_meta)
+    for extra in args.extra_file:
+        shutil.copy2(extra, target.parent / extra.name)
     if mapping:
         if target.suffix == ".pt":
             rename_pytorch_classes(target, mapping)
@@ -158,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
         spec["clinical_role"] = args.clinical_role
     if args.input_size:
         spec["input_size"] = [args.input_size, args.input_size]
+    if thresholds:
+        spec["thresholds"] = {**spec.get("thresholds", {}), **thresholds}
     metrics = select_metrics(spec, evaluation_path=evaluation)
     digest = sha256_artifact(target)
     manifest_digest = sha256_file(manifest)
@@ -174,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         "dataset_manifest_path": spec["dataset_manifest_path"],
         "dataset_manifest_sha256": manifest_digest,
         "input_size": spec["input_size"],
+        "thresholds": spec.get("thresholds", entry.get("thresholds", {})),
         "metrics": metrics,
         "metrics_source_path": spec["evaluation_path"],
         "metrics_source_sha256": sha256_file(evaluation),

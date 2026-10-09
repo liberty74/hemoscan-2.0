@@ -11,7 +11,8 @@ Distortions (docs/hemoscan_2_0/RETRAINING_GATES.md, second candidate):
 zoom x0.7-2.0 about the centre (reflect padding when zooming out, as the
 product's square crop does), hue +-12 degrees, saturation x0.7-1.6, value
 x0.75-1.15, then either a Gaussian blur, an unsharp mask or nothing, then a
-random 90-degree rotation and flip.
+random 90-degree rotation and flip. A copy blown out to a blank square
+(pixel std < 3) is dropped.
 """
 
 from __future__ import annotations
@@ -87,7 +88,11 @@ def main() -> int:
             cv2.imwrite(str(target / path.name), image)
             counts[f"{split}/original"] += 1
             for k in range(copies):
-                cv2.imwrite(str(target / f"{path.stem}_aug{k}.png"), distort(image, rng))
+                copy = distort(image, rng)
+                if copy.std() < 3:      # blown out to a blank square: no platelet left
+                    counts[f"{split}/dropped_blank"] += 1
+                    continue
+                cv2.imwrite(str(target / f"{path.stem}_aug{k}.png"), copy)
                 counts[f"{split}/distorted"] += 1
     manifest = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
