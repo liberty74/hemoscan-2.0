@@ -47,7 +47,7 @@ BANNED_PATTERNS: list[tuple[str, str]] = [
 #: refusal). Only the negated mention itself is cut out before the banned
 #: patterns run; an assertion anywhere else in the text is still caught.
 REFUSALS: list[str] = [
-    r"\bне\s+(?:\w+\s+){0,2}диагноз\w*",
+    r"\bне\s+(?!сомнева)(?:\w+\s+){0,4}диагноз\w*",  # not «не сомневаюсь что диагноз…»
     r"\bпостановк\w*\s+диагноз\w*\s+не\b",
     r"\bдиагноз\w*\s+не\s+(?:став|устанавл|входит|являет)\w*",
     r"\b(?:невозможн\w*|нельзя|не\s+могу|не\s+может|нет\s+данных)\s+(?:\w+\s+){0,4}норм\w*",
