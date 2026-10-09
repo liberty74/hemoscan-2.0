@@ -1760,8 +1760,12 @@ class KerasSupervisorPipeline:
             or bool(row["expert_predictions"]["oval_model_10"]["candidate"])
             for row in shape_readable_rows
         )
+        rbc_sizes = [
+            max(d.bbox_xyxy[2] - d.bbox_xyxy[0], d.bbox_xyxy[3] - d.bbox_xyxy[1]) for d in detections
+        ]
         rbc_summary = {
             "detected_count": len(detections),
+            "median_rbc_px": float(np.median(rbc_sizes)) if rbc_sizes else None,
             "readable_crop_count": len(readable),
             "unreadable_crop_count": len(detections) - len(readable),
             "sickle_candidate_count": sickle_count,

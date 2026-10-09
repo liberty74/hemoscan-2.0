@@ -147,6 +147,11 @@ class PipelineConfig:
     platelet_warning_percent: float = 10.0
     platelet_critical_percent: float = 50.0
     min_rbc_detections: int = 5
+    # Scale probe (audit D09): the detector learned red cells of about 64 px and
+    # misses smaller ones. A second pass on the frame at 2x that finds many more
+    # red cells means cells were missed at 1x: the frame is at too small a scale.
+    scale_probe_ratio: float = 1.5
+    scale_probe_min_extra: int = 10
     min_wbc_detections: int = 1
     min_wbc_formula_cells: int = 5
     min_platelet_detections: int = 3
@@ -584,6 +589,27 @@ def run_detector(
     return detections, names
 
 
+def count_rbc_at_scale(
+    detector_path: Path,
+    image: np.ndarray,
+    confidence: float,
+    device: torch.device,
+    scale: int,
+) -> int:
+    """Red cells the detector finds when the frame is presented at ``scale`` x."""
+    detector = YOLO(str(detector_path))
+    result = detector.predict(
+        source=image,
+        conf=confidence,
+        imgsz=640 * scale,
+        device=0 if device.type == "cuda" else "cpu",
+        verbose=False,
+    )[0]
+    if result.boxes is None:
+        return 0
+    return int(sum(result.names[int(c)] == "RBC" for c in result.boxes.cls.detach().cpu().numpy()))
+
+
 def build_anemia_grid_patches(
     image: np.ndarray,
     rbc_detections: list[Detection],
@@ -656,6 +682,19 @@ def build_verdict(
 ) -> dict[str, Any]:
     red: list[dict[str, str]] = []
     yellow: list[dict[str, str]] = []
+    probe = rbc_shape.get("scale_probe") or {}
+    at_1x, at_2x = int(probe.get("rbc_detected_1x", 0)), int(probe.get("rbc_detected_2x", 0))
+    if at_2x >= config.scale_probe_ratio * at_1x and at_2x - at_1x >= config.scale_probe_min_extra:
+        yellow.append(
+            make_reason(
+                "frame_scale_too_small",
+                "Yellow",
+                "rbc_shape",
+                f"Кадр в слишком мелком масштабе для детектора: при увеличении ×2 он находит {at_2x} "
+                f"эритроцитов вместо {at_1x}. Часть клеток пропущена, счёт и формула занижены; "
+                "нужна калибровка масштаба камеры (analysis_um_per_px).",
+            )
+        )
     if rbc_shape["rbc_count"] < config.min_rbc_detections:
         yellow.append(
             make_reason(
@@ -1019,6 +1058,7 @@ def run_pipeline(config: PipelineConfig) -> tuple[dict[str, Any], dict[str, Path
     detections, detector_names = run_detector(
         detector_path, image, config.detector_confidence, device
     )
+    rbc_at_2x = count_rbc_at_scale(detector_path, image, config.detector_confidence, device, 2)
     by_class: defaultdict[str, list[Detection]] = defaultdict(list)
     for detection in detections:
         by_class[detection.class_name].append(detection)
@@ -1075,8 +1115,11 @@ def run_pipeline(config: PipelineConfig) -> tuple[dict[str, Any], dict[str, Path
         )
     sickle_count = sum(bool(row["sickle_candidate"]) for row in rbc_rows)
     oval_count = sum(bool(row["oval_candidate"]) for row in rbc_rows)
+    rbc_sizes = [max(d.bbox_xyxy[2] - d.bbox_xyxy[0], d.bbox_xyxy[3] - d.bbox_xyxy[1]) for d in rbc_detections]
     rbc_shape = {
         "rbc_count": len(rbc_rows),
+        "median_rbc_px": float(np.median(rbc_sizes)) if rbc_sizes else None,
+        "scale_probe": {"rbc_detected_1x": len(rbc_detections), "rbc_detected_2x": rbc_at_2x},
         "detected_but_unreadable_crop_count": len(rbc_detections) - len(rbc_rows),
         "sickle": {
             "probability_threshold": config.sickle_probability_threshold,
