@@ -113,9 +113,12 @@ Three more secrets keep the services apart (audit S05):
 
 Images are pinned by digest in `docker-compose.prod.yml`. To update one, read
 its changelog, replace the tag and digest together and run it on staging
-first. The bucket policy has not yet been exercised against a live MinIO in
-this repository: check uploads, downloads and retention deletes on staging
-before the first pilot.
+first. `python deploy_backend/scripts/check_storage_policy.py` starts MinIO,
+minio-init and Redis from this compose file with throwaway secrets and checks
+that the application account can write (encrypted), version, read and delete
+every version in HemoVault, cannot create or delete buckets or read another
+bucket, and that Redis refuses a client without the password (passed on
+10 October 2026). Run it again after changing the images or the policy.
 
 For a domain, set:
 
