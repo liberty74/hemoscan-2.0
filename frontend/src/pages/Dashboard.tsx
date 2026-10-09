@@ -7,7 +7,7 @@ import { api } from "../lib/api";
 import { statusOf } from "../lib/consensus";
 import { percent, relative } from "../lib/format";
 import { useSession } from "../store/session";
-import type { ConsensusStatus } from "../lib/types";
+import type { ConsensusStatus, OpsMetricsOut } from "../lib/types";
 
 const ORDER: ConsensusStatus[] = ["Red", "Yellow", "Green", "NoResult"];
 
@@ -27,6 +27,12 @@ export function Dashboard() {
     enabled: can("task:read"),
   });
   const health = useQuery({ queryKey: ["health"], queryFn: () => api.health() });
+  const ops = useQuery({
+    queryKey: ["ops"],
+    queryFn: () => api.opsMetrics(),
+    enabled: can("system_metrics:read"),
+    refetchInterval: 60_000,
+  });
   const radar = useQuery({
     queryKey: ["radar"],
     queryFn: () => api.labRadar(),
@@ -261,6 +267,8 @@ export function Dashboard() {
             </div>
           </Card>
 
+          {can("system_metrics:read") && ops.data && <SystemCard ops={ops.data} />}
+
           {/* Real aggregates, or nothing. These four figures were hardcoded
               constants that looked like measurements of this laboratory. */}
           {can("lab_radar:read") && (
@@ -332,5 +340,61 @@ export function Dashboard() {
         </div>
       </div>
     </Page>
+  );
+}
+
+function seconds(value: number | null): string {
+  if (value === null) return "—";
+  return value < 120 ? `${Math.round(value)} сек` : `${Math.round(value / 60)} мин`;
+}
+
+/**
+ * Operations panel (plan §14.3): queue, run time, failures and disk, from the
+ * server's rows. A stuck run, a failure or low disk is shown in plain words —
+ * on a clinical system a silent backlog is a patient waiting.
+ */
+function SystemCard({ ops }: { ops: OpsMetricsOut }) {
+  const problems = ops.stuck_running + ops.queued_over_30_min;
+  return (
+    <Card>
+      <SectionTitle hint={`За ${ops.window_hours} ч`}>Система</SectionTitle>
+      <dl className="space-y-3 text-[13px]">
+        {[
+          ["Готово анализов", ops.completed_in_window],
+          ["С ошибкой", ops.failure_rate === null ? ops.failed_in_window : `${ops.failed_in_window} (${percent(ops.failure_rate * 100)})`],
+          ["Время анализа, медиана", seconds(ops.run_time.median_seconds)],
+          ["Время анализа, 95 %", seconds(ops.run_time.p95_seconds)],
+          ["Ожидание в очереди", seconds(ops.queue_wait.median_seconds)],
+          ["Свободно на диске", `${ops.disk.free_gb} / ${ops.disk.total_gb} ГБ`],
+        ].map(([label, value]) => (
+          <div key={String(label)} className="flex justify-between border-b border-slate-elevated pb-2.5 last:border-0">
+            <dt className="text-fog">{label}</dt>
+            <dd className="font-mono tabular-nums text-bone">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {(problems > 0 || ops.disk.low || !ops.queue_ok) && (
+        <div className="mt-4 space-y-1 text-[12px] text-consensus-red">
+          {!ops.queue_ok && <p>Нет связи с очередью анализов.</p>}
+          {ops.stuck_running > 0 && <p>Анализов дольше 30 минут: {ops.stuck_running}</p>}
+          {ops.queued_over_30_min > 0 && <p>Ждут в очереди дольше 30 минут: {ops.queued_over_30_min}</p>}
+          {ops.disk.low && <p>На диске меньше 10 % свободного места.</p>}
+        </div>
+      )}
+      {ops.recent_failures.length > 0 && (
+        <div className="mt-4 space-y-2">
+          <span className="label-caps">Последние ошибки</span>
+          {ops.recent_failures.slice(0, 3).map((f) => (
+            <div key={f.analysis_id} className="text-[11px]">
+              <Link to={`/app/cases/${f.case_id}`} className="font-mono text-bone hover:underline">
+                {f.case_id}
+              </Link>
+              <span className="ml-2 text-smoke">попыток: {f.attempts}</span>
+              <code className="mt-0.5 block truncate text-smoke" title={f.error}>{f.error}</code>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
   );
 }

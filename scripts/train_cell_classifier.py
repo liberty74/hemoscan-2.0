@@ -119,6 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rest", metavar="NAME", help="one class made of every folder not named in --group")
     ap.add_argument("--augment", choices=("standard", "strong", "shape"), default="standard")
     ap.add_argument("--workers", type=int, default=0, help="data-loading processes (decoding and augmentation)")
+    ap.add_argument("--epoch-samples", type=int, default=0,
+                    help="class-balanced draws per epoch (default: the training-set size); for a rare class "
+                         "in a large set, a smaller epoch repeats the rare class less per pass")
     ap.add_argument("--extra-train", type=Path, action="append", default=[],
                     help="another folder of <class folder>/*.jpg added to the training split only")
     args = ap.parse_args(argv)
@@ -170,7 +173,8 @@ def main(argv: list[str] | None = None) -> int:
     extra = {"num_workers": args.workers, "persistent_workers": args.workers > 0}
     loaders = {
         "train": DataLoader(train, batch_size=args.batch_size,
-                            sampler=WeightedRandomSampler(weights, len(weights), replacement=True), **extra),
+                            sampler=WeightedRandomSampler(weights, args.epoch_samples or len(weights), replacement=True),
+                            **extra),
         "val": DataLoader(val, batch_size=64, **extra),
         "test": DataLoader(test, batch_size=64, **extra),
     }

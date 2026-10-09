@@ -661,6 +661,48 @@ class HealthOut(BaseModel):
     version: str
 
 
+# --- Operations panel (plan §14.3) ---
+
+
+class OpsDuration(BaseModel):
+    count: int
+    median_seconds: float | None = None
+    p95_seconds: float | None = None
+    max_seconds: float | None = None
+
+
+class OpsFailure(BaseModel):
+    analysis_id: str
+    case_id: str
+    finished_at: datetime | None = None
+    attempts: int
+    error: str
+
+
+class OpsDisk(BaseModel):
+    total_gb: float
+    free_gb: float
+    free_fraction: float
+    low: bool
+
+
+class OpsMetricsOut(BaseModel):
+    generated_at: datetime
+    window_hours: int
+    queue_ok: bool
+    queue_depth: int | None = None
+    analyses_by_state: dict[str, int]
+    completed_in_window: int
+    failed_in_window: int
+    failure_rate: float | None = None
+    run_time: OpsDuration
+    queue_wait: OpsDuration
+    stuck_running: int
+    queued_over_30_min: int
+    recent_failures: list[OpsFailure]
+    disk: OpsDisk
+
+
 # --- Analytics ---
 #
 # Every field here is derived from stored rows. Optional fields are null when

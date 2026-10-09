@@ -52,7 +52,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
   lab_director: [
     "case:create", "case:read", "case:read_all", "analysis:run", "bundle:read",
     "artifact:read", "review:submit", "case:close", "lab_radar:read",
-    "ml_metrics:read", "alert:read", "alert:acknowledge", "task:read",
+    "ml_metrics:read", "system_metrics:read", "alert:read", "alert:acknowledge", "task:read",
     "task:claim", "task:assign", "feedback:read", "feedback:validate",
     "feedback:export", "golden_dataset:read", "golden_dataset:seal",
     "golden_dataset:export", "model_candidate:read", "model_candidate:manage",
@@ -60,13 +60,13 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
   ],
   ml_engineer: [
     "case:read", "case:read_all", "bundle:read", "lab_radar:read",
-    "ml_metrics:read", "feedback:read", "feedback:export",
+    "ml_metrics:read", "system_metrics:read", "feedback:read", "feedback:export",
     "golden_dataset:read", "golden_dataset:export",
     "model_candidate:read", "model_candidate:manage",
   ],
   admin: [
     "user:manage", "case:read", "case:read_all", "audit:read", "lab_radar:read",
-    "retention:manage", "alert:read", "task:read",
+    "system_metrics:read", "retention:manage", "alert:read", "task:read",
   ],
   auditor: [
     "case:read", "case:read_all", "bundle:read", "audit:read", "alert:read",
@@ -692,6 +692,32 @@ export const MOCK_TIMELINE = {
     { case_id: "CASE-2026-000119", date: "2026-07-10T09:00:00Z", hb: 96, mcv: 72, wbc: 6.2, plt: 218, oval_pct: 11.2, all_like: 1, status: "Yellow" as ConsensusStatus },
     { case_id: "CASE-2026-000001", date: "2026-07-28T09:00:00Z", hb: 92, mcv: 71, wbc: 6.1, plt: 220, oval_pct: 14.2, all_like: 3, status: "Red" as ConsensusStatus },
   ],
+};
+
+/** Demo operations panel: the shape the server returns, with plausible figures. */
+export const MOCK_OPS = {
+  generated_at: "2026-07-28T10:00:00Z",
+  window_hours: 24,
+  queue_ok: true,
+  queue_depth: 1,
+  analyses_by_state: { queued: 1, running_inference: 0, building_bundle: 0, completed: 41, failed: 2 },
+  completed_in_window: 9,
+  failed_in_window: 1,
+  failure_rate: 0.1,
+  run_time: { count: 9, median_seconds: 74, p95_seconds: 131, max_seconds: 140 },
+  queue_wait: { count: 9, median_seconds: 6, p95_seconds: 22, max_seconds: 25 },
+  stuck_running: 0,
+  queued_over_30_min: 0,
+  recent_failures: [
+    {
+      analysis_id: "demo-failed-1",
+      case_id: "CASE-2026-000007",
+      finished_at: "2026-07-28T08:12:00Z",
+      attempts: 3,
+      error: "Source image could not be decoded (truncated PNG).",
+    },
+  ],
+  disk: { total_gb: 476, free_gb: 175, free_fraction: 0.37, low: false },
 };
 
 export const MOCK_HEALTH = {

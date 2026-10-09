@@ -29,6 +29,7 @@ from .routers import (
     imports,
     insights,
     live,
+    ops,
     quality,
     retention,
     reviews,
@@ -84,6 +85,7 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(ops.router)
 app.include_router(auth.router)
 app.include_router(camera.router)
 app.include_router(cases.router)

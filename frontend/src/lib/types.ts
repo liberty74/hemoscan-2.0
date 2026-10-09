@@ -641,6 +641,31 @@ export interface HealthOut {
   version: string;
 }
 
+/** Operations panel (GET /api/ops/metrics): figures from analysis rows and the disk. */
+export interface OpsDuration {
+  count: number;
+  median_seconds: number | null;
+  p95_seconds: number | null;
+  max_seconds: number | null;
+}
+
+export interface OpsMetricsOut {
+  generated_at: string;
+  window_hours: number;
+  queue_ok: boolean;
+  queue_depth: number | null;
+  analyses_by_state: Record<string, number>;
+  completed_in_window: number;
+  failed_in_window: number;
+  failure_rate: number | null;
+  run_time: OpsDuration;
+  queue_wait: OpsDuration;
+  stuck_running: number;
+  queued_over_30_min: number;
+  recent_failures: { analysis_id: string; case_id: string; finished_at: string | null; attempts: number; error: string }[];
+  disk: { total_gb: number; free_gb: number; free_fraction: number; low: boolean };
+}
+
 // --- Analytics (real aggregates; a null field means the lab has no such fact) ---
 
 export interface MicroscopeRow {

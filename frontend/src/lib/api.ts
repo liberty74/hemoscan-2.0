@@ -33,6 +33,7 @@ import type {
   AskAnswerOut,
   CouncilRunOut,
   HealthOut,
+  OpsMetricsOut,
   ImportReport,
   LabRadarOut,
   LiveAnalysisOut,
@@ -778,6 +779,14 @@ export const api = {
       return mock.MOCK_HEALTH;
     }
     return request("/api/health");
+  },
+
+  async opsMetrics(): Promise<OpsMetricsOut> {
+    if (USE_MOCKS) {
+      await delay(120);
+      return mock.MOCK_OPS;
+    }
+    return request("/api/ops/metrics");
   },
 
   /* ------------------------------------------------- virtual council (6) */

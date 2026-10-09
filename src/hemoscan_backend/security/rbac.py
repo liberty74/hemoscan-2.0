@@ -65,6 +65,8 @@ class Permission(str, Enum):
     # Oversight
     LAB_RADAR_READ = "lab_radar:read"
     ML_METRICS_READ = "ml_metrics:read"
+    # Queue, run times, failures and disk of the installation (no case content).
+    SYSTEM_METRICS_READ = "system_metrics:read"
     AUDIT_READ = "audit:read"
     # Academy: everyone trains; seeing colleagues' results is the director's.
     ACADEMY_TEAM_READ = "academy:team_read"
@@ -135,6 +137,7 @@ _LAB_DIRECTOR = frozenset(
         Permission.COUNCIL_RUN,
         Permission.LAB_RADAR_READ,
         Permission.ML_METRICS_READ,
+        Permission.SYSTEM_METRICS_READ,
         Permission.ALERT_READ,
         Permission.ALERT_ACKNOWLEDGE,
         Permission.TASK_READ,
@@ -164,6 +167,7 @@ _ML_ENGINEER = frozenset(
         Permission.BUNDLE_READ,
         Permission.LAB_RADAR_READ,
         Permission.ML_METRICS_READ,
+        Permission.SYSTEM_METRICS_READ,
         Permission.FEEDBACK_READ,
         Permission.FEEDBACK_EXPORT,
         Permission.GOLDEN_DATASET_READ,
@@ -186,6 +190,7 @@ _ADMIN = frozenset(
         Permission.CASE_READ_ALL,
         Permission.AUDIT_READ,
         Permission.LAB_RADAR_READ,
+        Permission.SYSTEM_METRICS_READ,
         Permission.RETENTION_MANAGE,
         Permission.ALERT_READ,
         Permission.TASK_READ,
