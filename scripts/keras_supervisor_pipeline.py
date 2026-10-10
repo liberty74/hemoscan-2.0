@@ -122,6 +122,12 @@ class KerasPipelineConfig:
     leukemia_formula_gate_probability: float = 0.50
     wbc_formula_min_confidence: float = 0.50
     rbc_warning_percent: float = 5.0
+    # Sickle cells are absent from a normal smear and, where present, are often
+    # 2-4 % of red cells, so their Yellow line is lower than the other shapes'.
+    # Chosen on the Uganda validation pictures for the owner-approved models
+    # (docs/hemoscan_2_0/RETRAINING_GATES.md); with the 1.0.0 sickle models
+    # this line flags 40 % of negative pictures, so it ships with them only.
+    sickle_warning_percent: float = 1.0
     rbc_critical_percent: float = 30.0
     anemia_warning_percent: float = 30.0
     platelet_warning_percent: float = 10.0
@@ -1484,10 +1490,11 @@ class KerasSupervisorPipeline:
                 "Для логики «Red ALL-like либо WBC formula» leukemia formula gate "
                 "должен точно совпадать с leukemia Red threshold."
             )
-        if self.config.rbc_warning_percent > self.config.rbc_critical_percent:
+        if max(self.config.rbc_warning_percent, self.config.sickle_warning_percent) > self.config.rbc_critical_percent:
             raise KerasPipelineError("RBC warning percent не может быть выше critical.")
         percentage_values = (
             self.config.rbc_warning_percent,
+            self.config.sickle_warning_percent,
             self.config.rbc_critical_percent,
             self.config.anemia_warning_percent,
             self.config.platelet_warning_percent,
@@ -2028,8 +2035,11 @@ class KerasSupervisorPipeline:
         ]
         warning_shape_modules = [
             name
-            for name, value in (("sickle", sickle_percent), ("oval", oval_percent))
-            if value is not None and value >= self.config.rbc_warning_percent
+            for name, value, line in (
+                ("sickle", sickle_percent, self.config.sickle_warning_percent),
+                ("oval", oval_percent, self.config.rbc_warning_percent),
+            )
+            if value is not None and value >= line
         ]
         if critical_shape_modules:
             add_reason(
@@ -2441,6 +2451,7 @@ class KerasSupervisorPipeline:
                     "wbc_formula_min_confidence": self.config.wbc_formula_min_confidence,
                     "platelet_reconstruction_mse": self.platelet_model.threshold,
                     "rbc_warning_percent": self.config.rbc_warning_percent,
+                    "sickle_warning_percent": self.config.sickle_warning_percent,
                     "rbc_critical_percent": self.config.rbc_critical_percent,
                     "anemia_warning_percent": self.config.anemia_warning_percent,
                     "platelet_warning_percent": self.config.platelet_warning_percent,

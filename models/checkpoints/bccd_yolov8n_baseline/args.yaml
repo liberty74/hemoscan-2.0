@@ -1,8 +1,8 @@
 task: detect
 mode: train
 model: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\models\checkpoints\bccd_yolov8n_baseline\weights\best.pt
-data: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\data\processed\detector_mix\data.yaml
-epochs: 30
+data: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\data\processed\detector_sickle\data.yaml
+epochs: 10
 time: null
 patience: 10
 batch: 8
@@ -13,7 +13,7 @@ cache: false
 device: cpu
 workers: 4
 project: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\models\checkpoints\candidates
-name: 0_detector_multiscale
+name: 0_detector_sickle
 exist_ok: true
 pretrained: true
 cls_remap: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\models\checkpoints\candidates\0_detector_multiscale
+save_dir: C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\models\checkpoints\candidates\0_detector_sickle

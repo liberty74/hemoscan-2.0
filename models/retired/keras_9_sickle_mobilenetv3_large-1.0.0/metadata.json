@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 9,
+  "run_name": "9_sickle_mobilenetv3_large",
+  "architecture": {
+    "architecture": "mobilenet_v3_large",
+    "initial_weights": "imagenet",
+    "trainable_policy": "last 24 backbone layers eligible; BatchNormalization frozen",
+    "backbone_layer_count": 188,
+    "trainable_parameter_count": 1102322,
+    "non_trainable_parameter_count": 1895952,
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_large include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "normal",
+    "sickle"
+  ],
+  "class_to_index": {
+    "normal": 0,
+    "sickle": 1
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_shape_classification",
+  "dataset_manifest": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_shape_classification\\dataset_manifest.json",
+  "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+  "split_class_counts": {
+    "train": {
+      "normal": 5379,
+      "sickle": 588
+    },
+    "val": {
+      "normal": 1166,
+      "sickle": 120
+    },
+    "test": {
+      "normal": 1159,
+      "sickle": 130
+    }
+  },
+  "training_class_weights": {
+    "normal": 0.5546569994422755,
+    "sickle": 5.073979591836735
+  },
+  "runtime": {
+    "tensorflow_version": "2.19.1",
+    "keras_version": "3.15.0",
+    "physical_gpus": [],
+    "selected_gpu": null,
+    "mixed_precision_policy": "float32",
+    "deterministic_ops": true
+  },
+  "training": {
+    "epochs_requested": 20,
+    "epochs_completed": 20,
+    "best_epoch_by_val_loss": 19,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "patience": 5,
+    "fine_tune_layers": 24,
+    "dropout": 0.3,
+    "seed": 42,
+    "cache_mode": "disk",
+    "cache_references": {
+      "train": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\9_sickle_mobilenetv3_large\\train_570963256d066c99.cache",
+      "val": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\9_sickle_mobilenetv3_large\\val_834bb8d77de2680c.cache",
+      "test": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\9_sickle_mobilenetv3_large\\test_8bf5f7776eb443d5.cache"
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\9_sickle_mobilenetv3_large\\best.keras",
+    "sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+    "selection_metric": "val_loss",
+    "selection_mode": "min"
+  },
+  "test": {
+    "keras_evaluate": {
+      "accuracy": 0.9945694208145142,
+      "loss": 0.021945323795080185
+    },
+    "classification": {
+      "accuracy": 0.9945694336695112,
+      "balanced_accuracy": 0.9901506603836199,
+      "macro_precision": 0.9803379556156828,
+      "macro_recall": 0.9901506603836199,
+      "macro_f1": 0.9851801361594494,
+      "per_class": {
+        "normal": {
+          "precision": 0.9982698961937716,
+          "recall": 0.9956859361518551,
+          "f1": 0.9969762419006479,
+          "support": 1159
+        },
+        "sickle": {
+          "precision": 0.9624060150375939,
+          "recall": 0.9846153846153847,
+          "f1": 0.973384030418251,
+          "support": 130
+        }
+      },
+      "confusion_matrix": [
+        [
+          1154,
+          5
+        ],
+        [
+          2,
+          128
+        ]
+      ]
+    }
+  },
+  "clinical_note": "Research-only morphology classifier. A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+}

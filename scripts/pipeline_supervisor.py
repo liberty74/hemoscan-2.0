@@ -141,6 +141,12 @@ class PipelineConfig:
     leukemia_formula_gate_probability: float = 0.50
     wbc_formula_min_confidence: float = 0.50
     rbc_warning_percent: float = 5.0
+    # Sickle cells are absent from a normal smear and, where present, are often
+    # 2-4 % of red cells, so their Yellow line is lower than the other shapes'.
+    # Chosen on the Uganda validation pictures for the owner-approved models
+    # (docs/hemoscan_2_0/RETRAINING_GATES.md); with the 1.0.0 sickle models
+    # this line flags 40 % of negative pictures, so it ships with them only.
+    sickle_warning_percent: float = 1.0
     rbc_critical_percent: float = 30.0
     anemia_warning_percent: float = 30.0
     anemia_critical_percent: float = 80.0
@@ -205,6 +211,7 @@ def validate_config(config: PipelineConfig) -> None:
         )
     percentages = {
         "rbc_warning_percent": config.rbc_warning_percent,
+        "sickle_warning_percent": config.sickle_warning_percent,
         "rbc_critical_percent": config.rbc_critical_percent,
         "anemia_warning_percent": config.anemia_warning_percent,
         "anemia_critical_percent": config.anemia_critical_percent,
@@ -213,7 +220,7 @@ def validate_config(config: PipelineConfig) -> None:
     }
     if any(not 0 <= value <= 100 for value in percentages.values()):
         raise SystemExit(f"All percentage thresholds must be in [0, 100]: {percentages}")
-    if config.rbc_warning_percent > config.rbc_critical_percent:
+    if max(config.rbc_warning_percent, config.sickle_warning_percent) > config.rbc_critical_percent:
         raise SystemExit("rbc warning percent cannot exceed critical percent.")
     if config.anemia_warning_percent > config.anemia_critical_percent:
         raise SystemExit("anemia warning percent cannot exceed critical percent.")
@@ -716,7 +723,9 @@ def build_verdict(
                         f"Критически высокая модельная доля {label_ru} RBC: {abnormal_percent:.1f}%.",
                     )
                 )
-            elif abnormal_percent >= config.rbc_warning_percent:
+            elif abnormal_percent >= (
+                config.sickle_warning_percent if name == "sickle" else config.rbc_warning_percent
+            ):
                 yellow.append(
                     make_reason(
                         f"elevated_{name}_rbc_fraction",
@@ -1444,6 +1453,7 @@ def run_pipeline(config: PipelineConfig) -> tuple[dict[str, Any], dict[str, Path
             "leukemia_formula_gate_probability": config.leukemia_formula_gate_probability,
             "wbc_formula_min_confidence": config.wbc_formula_min_confidence,
             "rbc_warning_percent": config.rbc_warning_percent,
+            "sickle_warning_percent": config.sickle_warning_percent,
             "rbc_critical_percent": config.rbc_critical_percent,
             "anemia_warning_percent": config.anemia_warning_percent,
             "anemia_critical_percent": config.anemia_critical_percent,
@@ -1559,6 +1569,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
     parser.add_argument("--leukemia-formula-gate-threshold", type=float, default=0.50)
     parser.add_argument("--wbc-formula-confidence-threshold", type=float, default=0.50)
     parser.add_argument("--rbc-warning-percent", type=float, default=5.0)
+    parser.add_argument("--sickle-warning-percent", type=float, default=1.0)
     parser.add_argument("--rbc-critical-percent", type=float, default=30.0)
     parser.add_argument("--anemia-warning-percent", type=float, default=30.0)
     parser.add_argument("--anemia-critical-percent", type=float, default=80.0)
@@ -1596,6 +1607,7 @@ def config_from_args(args: argparse.Namespace) -> PipelineConfig:
         leukemia_formula_gate_probability=args.leukemia_formula_gate_threshold,
         wbc_formula_min_confidence=args.wbc_formula_confidence_threshold,
         rbc_warning_percent=args.rbc_warning_percent,
+        sickle_warning_percent=args.sickle_warning_percent,
         rbc_critical_percent=args.rbc_critical_percent,
         anemia_warning_percent=args.anemia_warning_percent,
         anemia_critical_percent=args.anemia_critical_percent,

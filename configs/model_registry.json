@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "registry_version": "2.0.0-research",
   "research_only": true,
-  "inventory_as_of_utc": "2026-10-09T18:20:02.981818+00:00",
+  "inventory_as_of_utc": "2026-10-10T05:22:44.808987+00:00",
   "author": "HemoScan AI project team",
   "architecture": "twin_brain",
   "decision_authority": "twin_brain_consensus",
@@ -37,7 +37,7 @@
   "deployment_policy_path": "configs/ml_deployment_policy.json",
   "deployment_policy_sha256": "27914ab29e5840c1d66f82242b45d6cd84bfd4898a690496a07ce7ee1ca72405",
   "source_catalog_path": "configs/model_registry_sources.json",
-  "source_catalog_sha256": "deb89cff40f2ebe46ff4720b1499947ae7b5d4fe8b681b2ab005fcf9216a65e1",
+  "source_catalog_sha256": "a36205cec9a0e69f5a9e4755873ebaece035e638e4d8684c0144c7dcc51dfe76",
   "models": [
     {
       "model_id": "pt_0_yolo_bccd_detector",
@@ -47,17 +47,17 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
-      "checkpoint_hash": "sha256:7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
-      "checkpoint_size_bytes": 6234922,
-      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields, scale gain 0.1-1.9",
-      "training_dataset_path": "data/processed/detector_mix",
-      "dataset_version": "manifest-sha256:c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
-      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
-      "dataset_manifest_sha256": "c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+      "checkpoint_sha256": "4c22e74bc32f3e70f1c44b4abdc2a2348dc5caec7f26faac8d700523d56ba207",
+      "checkpoint_hash": "sha256:4c22e74bc32f3e70f1c44b4abdc2a2348dc5caec7f26faac8d700523d56ba207",
+      "checkpoint_size_bytes": 6245610,
+      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields + Uganda sickle-cell pictures (train blocks; authors' sickle boxes, other cells pseudo-labelled by 2.0.0), 640 px tiles at 1.6x",
+      "training_dataset_path": "data/processed/detector_sickle",
+      "dataset_version": "manifest-sha256:7a5de9882989c4e5cbe121fcf7f8309a3370f3fd1b4bcf24c36632435cc44e9d",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_sickle.json",
+      "dataset_manifest_sha256": "7a5de9882989c4e5cbe121fcf7f8309a3370f3fd1b4bcf24c36632435cc44e9d",
       "classes": [
         "RBC",
         "WBC",
@@ -74,32 +74,33 @@
       "metrics": {
         "evaluation_split": "validation",
         "selection": "best observed validation mAP50-95 row",
-        "epoch": 29,
-        "precision": 0.91222,
-        "recall": 0.92642,
-        "map50": 0.94448,
-        "map50_95": 0.70288,
+        "epoch": 10,
+        "precision": 0.81412,
+        "recall": 0.78712,
+        "map50": 0.85693,
+        "map50_95": 0.64211,
         "independent_test_metrics_available": false,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "models/checkpoints/candidates/0_detector_multiscale/results.csv",
-      "metrics_source_sha256": "613c02d2f38769920d7fe4aefa75144e2ca7a4da10e1adc1d57e994a581d9d9e",
+      "metrics_source_path": "models/checkpoints/candidates/0_detector_sickle/results.csv",
+      "metrics_source_sha256": "9590aa11a2a0bd3bb4bd90a79ad02408a211babe0601e7a0d787dc29288e5f60",
       "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
-      "metadata_sha256": "2d9cdb7389522f274d1938cfd3e3cc83d3f46f9e76ef151480aa26d7d4b31d35",
-      "training_date": "2026-10-09T18:14:42.931521+00:00",
+      "metadata_sha256": "e02e093710a34dbf2f7b0eb0ec6c94a084972db6ff396907a5b3caec6dda9ef6",
+      "training_date": "2026-10-09T20:49:21.280953+00:00",
       "training_date_source": "evaluation file mtime (UTC)",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.912, Zenodo 15676241 held-out fields 0.949 (platelets 0.870). Zenodo fields are split by field without slide numbers, so the Zenodo figure may be optimistic.",
-        "Elongated red cells: on the Uganda sickle-cell photographs the detector misses most cells the authors boxed as sickle (audit D11, reports/evaluation_detector/detector_sickle.md); a missed cell never reaches the sickle classifier.",
+        "Released by the product owner below the pre-registered gate: finds 53.8 % of the authors' boxed sickle cells on the Uganda test pictures (2.0.0: 28.0 %; gate 60 %); the rest never reach the sickle classifier (D11).",
+        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.904 (2.0.0: 0.912; red cells 0.791 vs 0.817), Zenodo 15676241 held-out fields 0.955 (split by field without slide numbers, may be optimistic).",
+        "Non-sickle cells of the Uganda pictures were labelled by detector 2.0.0 (pseudo-labels); the authors' sickle boxes are wider than the cells, so sickle boxes may be wide.",
         "Frames must reach the detector at its scale (red cell about 64 px at 640); the CyberDeck resamples to analysis_um_per_px and the PyTorch brain adds frame_scale_too_small when a 2x probe finds many more cells."
       ],
-      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, D11 detector): released below gate item 1 - sickle cells found on the Uganda test pictures 53.8 % vs 28.0 % for 2.0.0, gate 60 %; item 2 passed (BCCD 0.904 >= 0.892, Zenodo 0.955 >= 0.929); item 3 passed (export equal to 0.000)",
       "replaces": {
-        "version": "1.0.0",
-        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-1.0.0"
+        "version": "2.0.0",
+        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-2.0.0"
       }
     },
     {
@@ -110,17 +111,17 @@
       "stack": "pytorch",
       "brain_id": "pytorch_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
-      "checkpoint_hash": "sha256:6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
-      "checkpoint_size_bytes": 6203177,
-      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
-      "training_dataset_path": "data/processed/rbc_shape_classification",
-      "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
-      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "checkpoint_sha256": "546475d777766b3eca83b92ee7d8b9f46661f46e2f7c57cdc19411cfb96814c0",
+      "checkpoint_hash": "sha256:546475d777766b3eca83b92ee7d8b9f46661f46e2f7c57cdc19411cfb96814c0",
+      "checkpoint_size_bytes": 6200041,
+      "training_dataset": "Uganda sickle-cell pictures (Kaggle, Tushabe et al., ODbL), product-path crops of detector #0 1.0.0",
+      "training_dataset_path": "data/processed/sickle_uganda",
+      "dataset_version": "manifest-sha256:d1a00d4d28c7c7e7be39303d60de6cedf92718e2f924cb3e9caf2c8faedf9e7b",
+      "dataset_manifest_path": "reports/dataset_manifests/sickle_uganda.json",
+      "dataset_manifest_sha256": "d1a00d4d28c7c7e7be39303d60de6cedf92718e2f924cb3e9caf2c8faedf9e7b",
       "classes": [
         "normal",
         "sickle"
@@ -134,56 +135,64 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.9992242048099301,
-        "macro_f1": 0.9978684948994356,
-        "loss": 0.0040456887970610365,
+        "accuracy": 0.9881,
+        "balanced_accuracy": 0.9071,
+        "macro_f1": 0.7801,
         "confusion_matrix": [
           [
-            1158,
-            1
+            5920,
+            62
           ],
           [
-            0,
-            130
+            10,
+            47
           ]
         ],
         "per_class": [
           {
-            "precision": 1.0,
-            "recall": 0.999137187230371,
-            "f1": 0.9995684074233924,
-            "support": 1159
+            "precision": 0.9983,
+            "recall": 0.9896,
+            "f1": 0.994,
+            "support": 5982
           },
           {
-            "precision": 0.9923664122137404,
-            "recall": 1.0,
-            "f1": 0.9961685823754789,
-            "support": 130
+            "precision": 0.4312,
+            "recall": 0.8246,
+            "f1": 0.5663,
+            "support": 57
           }
         ],
-        "best_validation_macro_f1": 1.0,
         "positive_class": "sickle",
-        "true_positive": 130,
-        "false_negative": 0,
-        "false_positive": 1,
-        "true_negative": 1158,
-        "sensitivity": 1.0,
-        "specificity": 0.999137187230371,
+        "true_positive": 47,
+        "false_negative": 10,
+        "false_positive": 62,
+        "true_negative": 5920,
+        "sensitivity": 0.8245614035087719,
+        "specificity": 0.9896355733868272,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation/rbc_shape_mobilenetv3_small/metrics.json",
-      "metrics_source_sha256": "c831ab6e119a7aef8fd8a60a3e4885948dc7e69af15cc6e7b6b8ee97d42cc265",
+      "metrics_source_path": "reports/registry_evaluations/pt_1_sickle_uganda.json",
+      "metrics_source_sha256": "d39a1ac1ab2e59d3994640c562a4b03c0c35541cb0463d3e60e49da62bb235e3",
       "metadata_path": "models/checkpoints/1 (Детектор серповидных клеток)/training_config.json",
-      "metadata_sha256": "4c392a8c3c97bd5e45f8c764edd934c62045585a4b19959ec25a3c8e9fbc90b6",
-      "training_date": "2026-07-13T15:25:56.539361+00:00",
+      "metadata_sha256": "bd32e7dbba312e59ca9b054d7a06bd079d85e02b1b8b24e7ba97bad799134d79",
+      "training_date": "2026-10-10T05:22:44.808987+00:00",
       "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+        "Released by the product owner below the pre-registered pair rule (the Keras twin found 71.9 % of sickle cells, rule 80 %).",
+        "Trained and tested on the Uganda pictures (Kaggle, Tushabe et al., ODbL; two stains, phone camera through the eyepiece); no patient ids, so pictures are split in blocks of 10 consecutive numbers; the authors may not have boxed every sickle cell.",
+        "Elsafty (another laboratory, no sickle cells): teardrops and fragments are the shapes most often called sickle.",
+        "Most sickle cells are still missed by the detector before this model sees them (audit D11).",
+        "Ships with the sickle Yellow line of 1 % of red cells (other shapes keep 5 %)."
       ],
-      "positive_class": "sickle"
+      "positive_class": "sickle",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_1_sickle_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_2_oval_mobilenetv3_small",
@@ -667,17 +676,17 @@
       "stack": "keras",
       "brain_id": "keras_brain",
       "execution_role": "production",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "checkpoint_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
       "checkpoint_type": "directory",
-      "checkpoint_sha256": "cac43284411666468073e201b2d2ef669dee8584de4425d7938371c86f495305",
-      "checkpoint_hash": "sha256:cac43284411666468073e201b2d2ef669dee8584de4425d7938371c86f495305",
-      "checkpoint_size_bytes": 30680455,
-      "training_dataset": "TensorFlow export of detector #0 v2.0.0 (BCCD + Zenodo 15676241)",
-      "training_dataset_path": "data/processed/detector_mix",
-      "dataset_version": "manifest-sha256:c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
-      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
-      "dataset_manifest_sha256": "c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+      "checkpoint_sha256": "796f864c93fdb4c116bad9462288239d11817c4191477115b18940ce3b544915",
+      "checkpoint_hash": "sha256:796f864c93fdb4c116bad9462288239d11817c4191477115b18940ce3b544915",
+      "checkpoint_size_bytes": 30680461,
+      "training_dataset": "TensorFlow export of detector #0 v2.1.0",
+      "training_dataset_path": "data/processed/detector_sickle",
+      "dataset_version": "manifest-sha256:7a5de9882989c4e5cbe121fcf7f8309a3370f3fd1b4bcf24c36632435cc44e9d",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_sickle.json",
+      "dataset_manifest_sha256": "7a5de9882989c4e5cbe121fcf7f8309a3370f3fd1b4bcf24c36632435cc44e9d",
       "classes": [
         "RBC",
         "WBC",
@@ -698,11 +707,11 @@
         "independent_detection_metrics_available": true,
         "numerical_equivalence_to_source_validated": true,
         "test_map50": {
-          "bccd_test": 0.9124,
-          "zenodo_test": 0.9494
+          "bccd_test": 0.9036,
+          "zenodo_test": 0.9546
         },
         "equivalence_check": {
-          "source": "reports/evaluation_detector/detector_candidate_export.json",
+          "source": "reports/evaluation_detector/detector_d11_candidate_export.json",
           "protocol": "square 640 letterbox, batch 1",
           "map50_abs_difference": {
             "bccd_test": 0.0,
@@ -713,23 +722,23 @@
         },
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation_keras/candidates_8_detector_multiscale/export_manifest.json",
-      "metrics_source_sha256": "fba8cbec62b20ba46c8d88d8ff2fc79772fe58b69e6b444a7f9eb658a5da7061",
+      "metrics_source_path": "reports/evaluation_keras/candidates_8_detector_sickle/export_manifest.json",
+      "metrics_source_sha256": "c914ad95f2f024cba6dbc32cc2a90c5a8c8a37ed2dab0a1058a78e48d0e1e440",
       "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
-      "metadata_sha256": "320c86781b11870e0575362754b50dd63b2ed5eb21e94369a633e4b6666e59e9",
-      "training_date": "2026-10-09T18:20:02.981818+00:00",
+      "metadata_sha256": "18f7e7fafe9f074bfd439f002d3deae28e58375a028958c351ed3f344a42c4c9",
+      "training_date": "2026-10-10T04:57:22.762200+00:00",
       "training_date_source": "evaluation file mtime (UTC)",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "TensorFlow SavedModel export of #0 v2.0.0; mAP50 equal to the PyTorch source on both held-out tests (0.912 BCCD, 0.949 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
-        "Elongated red cells: misses most sickle cells on the Uganda photographs (audit D11), like #0."
+        "TensorFlow SavedModel export of #0 v2.1.0; mAP50 equal to the PyTorch source on both held-out tests (0.904 BCCD, 0.955 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
+        "Released by the product owner below the D11 gate, like #0 (sickle cells found 53.8 %, gate 60 %)."
       ],
-      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, D11 detector): released below gate item 1 - sickle cells found on the Uganda test pictures 53.8 % vs 28.0 % for 2.0.0, gate 60 %; item 2 passed (BCCD 0.904 >= 0.892, Zenodo 0.955 >= 0.929); item 3 passed (export equal to 0.000)",
       "replaces": {
-        "version": "1.0.0",
-        "retired_copy": "models/retired/keras_8_yolo_saved_model-1.0.0"
+        "version": "2.0.0",
+        "retired_copy": "models/retired/keras_8_yolo_saved_model-2.0.0"
       }
     },
     {
@@ -740,17 +749,17 @@
       "stack": "keras",
       "brain_id": "keras_brain",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "checkpoint_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
       "checkpoint_type": "file",
-      "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
-      "checkpoint_hash": "sha256:90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
-      "checkpoint_size_bytes": 21520686,
-      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
-      "training_dataset_path": "data/processed/rbc_shape_classification",
-      "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
-      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
-      "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+      "checkpoint_sha256": "d7383ace3ba93570d5957950db17f22baa4ec54e90e8e5d8dbdcd86b2a220c5b",
+      "checkpoint_hash": "sha256:d7383ace3ba93570d5957950db17f22baa4ec54e90e8e5d8dbdcd86b2a220c5b",
+      "checkpoint_size_bytes": 12687467,
+      "training_dataset": "Uganda sickle-cell pictures (Kaggle, Tushabe et al., ODbL), product-path crops of detector #0 1.0.0; backbone of registered #9, class weights square-rooted",
+      "training_dataset_path": "data/processed/sickle_uganda",
+      "dataset_version": "manifest-sha256:d1a00d4d28c7c7e7be39303d60de6cedf92718e2f924cb3e9caf2c8faedf9e7b",
+      "dataset_manifest_path": "reports/dataset_manifests/sickle_uganda.json",
+      "dataset_manifest_sha256": "d1a00d4d28c7c7e7be39303d60de6cedf92718e2f924cb3e9caf2c8faedf9e7b",
       "classes": [
         "normal",
         "sickle"
@@ -764,57 +773,64 @@
       },
       "metrics": {
         "evaluation_split": "test",
-        "accuracy": 0.9945694336695112,
-        "balanced_accuracy": 0.9901506603836199,
-        "macro_precision": 0.9803379556156828,
-        "macro_recall": 0.9901506603836199,
-        "macro_f1": 0.9851801361594494,
+        "accuracy": 0.9904,
+        "balanced_accuracy": 0.8561,
+        "macro_f1": 0.7904,
         "confusion_matrix": [
           [
-            1154,
-            5
+            5940,
+            42
           ],
           [
-            2,
-            128
+            16,
+            41
           ]
         ],
-        "per_class": {
-          "normal": {
-            "precision": 0.9982698961937716,
-            "recall": 0.9956859361518551,
-            "f1": 0.9969762419006479,
-            "support": 1159
+        "per_class": [
+          {
+            "precision": 0.9973,
+            "recall": 0.993,
+            "f1": 0.9951,
+            "support": 5982
           },
-          "sickle": {
-            "precision": 0.9624060150375939,
-            "recall": 0.9846153846153847,
-            "f1": 0.973384030418251,
-            "support": 130
+          {
+            "precision": 0.494,
+            "recall": 0.7193,
+            "f1": 0.5857,
+            "support": 57
           }
-        },
+        ],
         "positive_class": "sickle",
-        "true_positive": 128,
-        "false_negative": 2,
-        "false_positive": 5,
-        "true_negative": 1154,
-        "sensitivity": 0.9846153846153847,
-        "specificity": 0.9956859361518551,
+        "true_positive": 41,
+        "false_negative": 16,
+        "false_positive": 42,
+        "true_negative": 5940,
+        "sensitivity": 0.7192982456140351,
+        "specificity": 0.9929789368104313,
         "clinical_validation": "not_established"
       },
-      "metrics_source_path": "reports/evaluation_keras/9_sickle_mobilenetv3_large/evaluation.json",
-      "metrics_source_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
+      "metrics_source_path": "reports/registry_evaluations/keras_9_sickle_uganda_v2.json",
+      "metrics_source_sha256": "a41aa224310cf6352747a44d5de1ae688cc93661b20c4aebc31c0403ffa393ec",
       "metadata_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/metadata.json",
-      "metadata_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
-      "training_date": "2026-07-14T13:13:37.659964+00:00",
-      "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+      "metadata_sha256": "2bea91c430e40311adfc8765187e9813dba244ad6fd0e3540d0ae9379c12dd79",
+      "training_date": "2026-10-10T05:22:13.140135+00:00",
+      "training_date_source": "evaluation.created_at_utc",
       "author": "HemoScan AI project team",
       "deployment_status": "research_twin_brain",
       "research_only": true,
       "limitations": [
-        "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+        "Released by the product owner below the pre-registered pair rule (the Keras twin found 71.9 % of sickle cells, rule 80 %).",
+        "Trained and tested on the Uganda pictures (Kaggle, Tushabe et al., ODbL; two stains, phone camera through the eyepiece); no patient ids, so pictures are split in blocks of 10 consecutive numbers; the authors may not have boxed every sickle cell.",
+        "Elsafty (another laboratory, no sickle cells): teardrops and fragments are the shapes most often called sickle.",
+        "Most sickle cells are still missed by the detector before this model sees them (audit D11).",
+        "Ships with the sickle Yellow line of 1 % of red cells (other shapes keep 5 %)."
       ],
-      "positive_class": "sickle"
+      "positive_class": "sickle",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_9_sickle_mobilenetv3_large-1.0.0"
+      }
     },
     {
       "model_id": "keras_10_oval_mobilenetv3_large",
@@ -1306,5 +1322,5 @@
       ]
     }
   ],
-  "registry_sha256": "5f67f7a5a6a10090961269db5f5eb1ffafdf57d2aaecec0e8fd3956a55dafd45"
+  "registry_sha256": "59fdd9c3919b3bd67eec305b61bda84384f5bea08b2687b0c83f72339a70c75a"
 }

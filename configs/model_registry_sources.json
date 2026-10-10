@@ -10,15 +10,15 @@
       "framework": "pytorch_ultralytics",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "artifact_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
-      "evaluation_path": "models/checkpoints/candidates/0_detector_multiscale/results.csv",
+      "evaluation_path": "models/checkpoints/candidates/0_detector_sickle/results.csv",
       "metrics_selector": "yolo_results_csv",
-      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields, scale gain 0.1-1.9",
-      "training_dataset_path": "data/processed/detector_mix",
-      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
+      "training_dataset": "BCCD (official split) + Zenodo 15676241 fields + Uganda sickle-cell pictures (train blocks; authors' sickle boxes, other cells pseudo-labelled by 2.0.0), 640 px tiles at 1.6x",
+      "training_dataset_path": "data/processed/detector_sickle",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_sickle.json",
       "classes": [
         "RBC",
         "WBC",
@@ -34,14 +34,15 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.912, Zenodo 15676241 held-out fields 0.949 (platelets 0.870). Zenodo fields are split by field without slide numbers, so the Zenodo figure may be optimistic.",
-        "Elongated red cells: on the Uganda sickle-cell photographs the detector misses most cells the authors boxed as sickle (audit D11, reports/evaluation_detector/detector_sickle.md); a missed cell never reaches the sickle classifier.",
+        "Released by the product owner below the pre-registered gate: finds 53.8 % of the authors' boxed sickle cells on the Uganda test pictures (2.0.0: 28.0 %; gate 60 %); the rest never reach the sickle classifier (D11).",
+        "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.904 (2.0.0: 0.912; red cells 0.791 vs 0.817), Zenodo 15676241 held-out fields 0.955 (split by field without slide numbers, may be optimistic).",
+        "Non-sickle cells of the Uganda pictures were labelled by detector 2.0.0 (pseudo-labels); the authors' sickle boxes are wider than the cells, so sickle boxes may be wide.",
         "Frames must reach the detector at its scale (red cell about 64 px at 640); the CyberDeck resamples to analysis_um_per_px and the PyTorch brain adds frame_scale_too_small when a 2x probe finds many more cells."
       ],
-      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, D11 detector): released below gate item 1 - sickle cells found on the Uganda test pictures 53.8 % vs 28.0 % for 2.0.0, gate 60 %; item 2 passed (BCCD 0.904 >= 0.892, Zenodo 0.955 >= 0.929); item 3 passed (export equal to 0.000)",
       "replaces": {
-        "version": "1.0.0",
-        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-1.0.0"
+        "version": "2.0.0",
+        "retired_copy": "models/retired/pt_0_yolo_bccd_detector-2.0.0"
       }
     },
     {
@@ -51,15 +52,15 @@
       "framework": "pytorch_torchvision",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/1 (Детектор серповидных клеток)/training_config.json",
-      "evaluation_path": "reports/evaluation/rbc_shape_mobilenetv3_small/metrics.json",
+      "evaluation_path": "reports/registry_evaluations/pt_1_sickle_uganda.json",
       "metrics_selector": "pytorch_classification",
-      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
-      "training_dataset_path": "data/processed/rbc_shape_classification",
-      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+      "training_dataset": "Uganda sickle-cell pictures (Kaggle, Tushabe et al., ODbL), product-path crops of detector #0 1.0.0",
+      "training_dataset_path": "data/processed/sickle_uganda",
+      "dataset_manifest_path": "reports/dataset_manifests/sickle_uganda.json",
       "classes": [
         "normal",
         "sickle"
@@ -74,8 +75,17 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
-      ]
+        "Released by the product owner below the pre-registered pair rule (the Keras twin found 71.9 % of sickle cells, rule 80 %).",
+        "Trained and tested on the Uganda pictures (Kaggle, Tushabe et al., ODbL; two stains, phone camera through the eyepiece); no patient ids, so pictures are split in blocks of 10 consecutive numbers; the authors may not have boxed every sickle cell.",
+        "Elsafty (another laboratory, no sickle cells): teardrops and fragments are the shapes most often called sickle.",
+        "Most sickle cells are still missed by the detector before this model sees them (audit D11).",
+        "Ships with the sickle Yellow line of 1 % of red cells (other shapes keep 5 %)."
+      ],
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_1_sickle_mobilenetv3_small-1.0.0"
+      }
     },
     {
       "model_id": "pt_2_oval_mobilenetv3_small",
@@ -280,15 +290,15 @@
       "framework": "tensorflow_saved_model",
       "stack": "keras",
       "execution_role": "production",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "artifact_path": "models/checkpoints_keras/8_yolo_detector/saved_model",
       "artifact_type": "directory",
       "metadata_path": "models/checkpoints_keras/8_yolo_detector/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/candidates_8_detector_multiscale/export_manifest.json",
+      "evaluation_path": "reports/evaluation_keras/candidates_8_detector_sickle/export_manifest.json",
       "metrics_selector": "keras_yolo_export",
-      "training_dataset": "TensorFlow export of detector #0 v2.0.0 (BCCD + Zenodo 15676241)",
-      "training_dataset_path": "data/processed/detector_mix",
-      "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
+      "training_dataset": "TensorFlow export of detector #0 v2.1.0",
+      "training_dataset_path": "data/processed/detector_sickle",
+      "dataset_manifest_path": "reports/dataset_manifests/detector_sickle.json",
       "classes": [
         "RBC",
         "WBC",
@@ -304,13 +314,13 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "TensorFlow SavedModel export of #0 v2.0.0; mAP50 equal to the PyTorch source on both held-out tests (0.912 BCCD, 0.949 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
-        "Elongated red cells: misses most sickle cells on the Uganda photographs (audit D11), like #0."
+        "TensorFlow SavedModel export of #0 v2.1.0; mAP50 equal to the PyTorch source on both held-out tests (0.904 BCCD, 0.955 Zenodo). Agreement of #0 and #8 is the same detector twice, not independent confirmation.",
+        "Released by the product owner below the D11 gate, like #0 (sickle cells found 53.8 %, gate 60 %)."
       ],
-      "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, D11 detector): released below gate item 1 - sickle cells found on the Uganda test pictures 53.8 % vs 28.0 % for 2.0.0, gate 60 %; item 2 passed (BCCD 0.904 >= 0.892, Zenodo 0.955 >= 0.929); item 3 passed (export equal to 0.000)",
       "replaces": {
-        "version": "1.0.0",
-        "retired_copy": "models/retired/keras_8_yolo_saved_model-1.0.0"
+        "version": "2.0.0",
+        "retired_copy": "models/retired/keras_8_yolo_saved_model-2.0.0"
       }
     },
     {
@@ -320,15 +330,15 @@
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/9_sickle_mobilenetv3_large/evaluation.json",
+      "evaluation_path": "reports/registry_evaluations/keras_9_sickle_uganda_v2.json",
       "metrics_selector": "keras_classification",
-      "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
-      "training_dataset_path": "data/processed/rbc_shape_classification",
-      "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+      "training_dataset": "Uganda sickle-cell pictures (Kaggle, Tushabe et al., ODbL), product-path crops of detector #0 1.0.0; backbone of registered #9, class weights square-rooted",
+      "training_dataset_path": "data/processed/sickle_uganda",
+      "dataset_manifest_path": "reports/dataset_manifests/sickle_uganda.json",
       "classes": [
         "normal",
         "sickle"
@@ -343,8 +353,17 @@
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
-      ]
+        "Released by the product owner below the pre-registered pair rule (the Keras twin found 71.9 % of sickle cells, rule 80 %).",
+        "Trained and tested on the Uganda pictures (Kaggle, Tushabe et al., ODbL; two stains, phone camera through the eyepiece); no patient ids, so pictures are split in blocks of 10 consecutive numbers; the authors may not have boxed every sickle cell.",
+        "Elsafty (another laboratory, no sickle cells): teardrops and fragments are the shapes most often called sickle.",
+        "Most sickle cells are still missed by the detector before this model sees them (audit D11).",
+        "Ships with the sickle Yellow line of 1 % of red cells (other shapes keep 5 %)."
+      ],
+      "release_gate": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_9_sickle_mobilenetv3_large-1.0.0"
+      }
     },
     {
       "model_id": "keras_10_oval_mobilenetv3_large",

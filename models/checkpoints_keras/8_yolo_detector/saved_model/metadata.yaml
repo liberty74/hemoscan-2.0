@@ -1,6 +1,6 @@
-description: Ultralytics best model trained on C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\data\processed\detector_mix\data.yaml
+description: Ultralytics best model trained on C:\Users\arman\Desktop\HEMOSCAN\hemoscan-2.0\data\processed\detector_sickle\data.yaml
 author: Ultralytics
-date: '2026-10-09T23:17:06.943362+05:00'
+date: '2026-10-10T01:51:55.449309+05:00'
 version: 8.4.127
 license: AGPL-3.0 License (https://ultralytics.com/license)
 docs: https://docs.ultralytics.com

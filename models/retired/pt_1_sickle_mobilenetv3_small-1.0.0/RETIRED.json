@@ -1,0 +1,88 @@
+{
+ "retired_at_utc": "2026-10-10T05:33:54.855816+00:00",
+ "registry_entry": {
+  "model_id": "pt_1_sickle_mobilenetv3_small",
+  "model_number": 1,
+  "clinical_role": "Sickle-like RBC morphology signal",
+  "framework": "pytorch_torchvision",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+  "checkpoint_hash": "sha256:6d142b750531f0189889272c013284a2771f0bb15fd1cd5fc767c9ab4d342e51",
+  "checkpoint_size_bytes": 6203177,
+  "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+  "training_dataset_path": "data/processed/rbc_shape_classification",
+  "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+  "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+  "classes": [
+   "normal",
+   "sickle"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "sickle_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.9992242048099301,
+   "macro_f1": 0.9978684948994356,
+   "loss": 0.0040456887970610365,
+   "confusion_matrix": [
+    [
+     1158,
+     1
+    ],
+    [
+     0,
+     130
+    ]
+   ],
+   "per_class": [
+    {
+     "precision": 1.0,
+     "recall": 0.999137187230371,
+     "f1": 0.9995684074233924,
+     "support": 1159
+    },
+    {
+     "precision": 0.9923664122137404,
+     "recall": 1.0,
+     "f1": 0.9961685823754789,
+     "support": 130
+    }
+   ],
+   "best_validation_macro_f1": 1.0,
+   "positive_class": "sickle",
+   "true_positive": 130,
+   "false_negative": 0,
+   "false_positive": 1,
+   "true_negative": 1158,
+   "sensitivity": 1.0,
+   "specificity": 0.999137187230371,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation/rbc_shape_mobilenetv3_small/metrics.json",
+  "metrics_source_sha256": "c831ab6e119a7aef8fd8a60a3e4885948dc7e69af15cc6e7b6b8ee97d42cc265",
+  "metadata_path": "models/checkpoints/1 (Детектор серповидных клеток)/training_config.json",
+  "metadata_sha256": "4c392a8c3c97bd5e45f8c764edd934c62045585a4b19959ec25a3c8e9fbc90b6",
+  "training_date": "2026-07-13T15:25:56.539361+00:00",
+  "training_date_source": "evaluation.created_at_utc",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "A sickle-like crop is not a confirmed diagnosis of sickle-cell disease."
+  ],
+  "positive_class": "sickle"
+ },
+ "replaced_by": "models/checkpoints/candidates/1_sickle_uganda/best.pt",
+ "reason": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %"
+}

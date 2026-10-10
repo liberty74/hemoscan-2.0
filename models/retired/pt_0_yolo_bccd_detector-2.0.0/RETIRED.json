@@ -1,0 +1,68 @@
+{
+ "retired_at_utc": "2026-10-10T05:33:53.353366+00:00",
+ "registry_entry": {
+  "model_id": "pt_0_yolo_bccd_detector",
+  "model_number": 0,
+  "clinical_role": "RBC/WBC/Platelets object detection on a full smear image",
+  "framework": "pytorch_ultralytics",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "2.0.0",
+  "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+  "checkpoint_hash": "sha256:7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+  "checkpoint_size_bytes": 6234922,
+  "training_dataset": "BCCD (official split) + Zenodo 15676241 fields, scale gain 0.1-1.9",
+  "training_dataset_path": "data/processed/detector_mix",
+  "dataset_version": "manifest-sha256:c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+  "dataset_manifest_path": "reports/dataset_manifests/detector_mix.json",
+  "dataset_manifest_sha256": "c13eacfface5ec3d3ff62e80d5d9f1a179f41ee1d0b2f950bcb554d6ce5150f1",
+  "classes": [
+   "RBC",
+   "WBC",
+   "Platelets"
+  ],
+  "input_size": [
+   640,
+   640
+  ],
+  "thresholds": {
+   "detector_confidence": 0.25,
+   "nms_iou": 0.7
+  },
+  "metrics": {
+   "evaluation_split": "validation",
+   "selection": "best observed validation mAP50-95 row",
+   "epoch": 29,
+   "precision": 0.91222,
+   "recall": 0.92642,
+   "map50": 0.94448,
+   "map50_95": 0.70288,
+   "independent_test_metrics_available": false,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "models/checkpoints/candidates/0_detector_multiscale/results.csv",
+  "metrics_source_sha256": "613c02d2f38769920d7fe4aefa75144e2ca7a4da10e1adc1d57e994a581d9d9e",
+  "metadata_path": "models/checkpoints/bccd_yolov8n_baseline/args.yaml",
+  "metadata_sha256": "2d9cdb7389522f274d1938cfd3e3cc83d3f46f9e76ef151480aa26d7d4b31d35",
+  "training_date": "2026-10-09T18:14:42.931521+00:00",
+  "training_date_source": "evaluation file mtime (UTC)",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Held-out tests (square 640 letterbox): BCCD official test mAP50 0.912, Zenodo 15676241 held-out fields 0.949 (platelets 0.870). Zenodo fields are split by field without slide numbers, so the Zenodo figure may be optimistic.",
+   "Elongated red cells: on the Uganda sickle-cell photographs the detector misses most cells the authors boxed as sickle (audit D11, reports/evaluation_detector/detector_sickle.md); a missed cell never reaches the sickle classifier.",
+   "Frames must reach the detector at its scale (red cell about 64 px at 640); the CyberDeck resamples to analysis_um_per_px and the PyTorch brain adds frame_scale_too_small when a 2x probe finds many more cells."
+  ],
+  "release_gate": "docs/hemoscan_2_0/RETRAINING_GATES.md, detector (#0/#8): BCCD official test mAP50 0.912 vs 0.897 (rule: not lower by more than 0.02); Zenodo held-out 0.949 vs 0.539 (rule: higher); TensorFlow export equal to PyTorch to 0.000 on both tests (rule: within 0.01)",
+  "replaces": {
+   "version": "1.0.0",
+   "retired_copy": "models/retired/pt_0_yolo_bccd_detector-1.0.0"
+  }
+ },
+ "replaced_by": "models/checkpoints/candidates/0_detector_sickle/weights/best.pt",
+ "reason": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, D11 detector): released below gate item 1 - sickle cells found on the Uganda test pictures 53.8 % vs 28.0 % for 2.0.0, gate 60 %; item 2 passed (BCCD 0.904 >= 0.892, Zenodo 0.955 >= 0.929); item 3 passed (export equal to 0.000)"
+}

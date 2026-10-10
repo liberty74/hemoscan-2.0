@@ -52,19 +52,23 @@ ROLES = [
 # Open audit findings, quoted from the project's own audit. Keyed by model number.
 AUDIT = {
     0: [("D09", "Исправлено в версии 2.0.0: версия 1.0.0 (только BCCD) теряла половину клеток на кадрах другого увеличения "
-                "(mAP50 0,54 на Zenodo); новая дообучена на BCCD и Zenodo с разбросом масштаба 0,1–1,9× и проверена на отложенных "
-                "кадрах обеих лабораторий. Версия 1.0.0 лежит в models/retired."),
-        ("D11", "Вытянутые эритроциты: на снимках из Уганды детектор находит лишь часть серповидных клеток, обведённых авторами "
-                "(цифры ниже). Клетка, которую детектор не нашёл, до классификатора серповидных не доходит.")],
-    8: [("D09", "Версия 2.0.0 — экспорт №0 версии 2.0.0 в TensorFlow; на обоих отложенных тестах даёт тот же mAP50, что и "
-                "PyTorch-исходник. Согласие №0 и №8 — один и тот же детектор дважды, а не независимое подтверждение."),
-        ("D11", "Как у №0: на снимках из Уганды находит лишь часть серповидных клеток.")],
-    1: [("D10", "Обучена на нормальных клетках BCCD и серповидных из другого набора, поэтому её собственные метрики могут "
-                "отражать источник снимка. Независимая проверка на снимках из Уганды, где норма и серповидные сняты в одной "
-                "лаборатории, — ниже. Кандидат на замену прошёл порог, но его Keras-двойник — нет, а выпускается только пара.")],
-    9: [("D10", "Обучена на нормальных клетках BCCD и серповидных из другого набора, поэтому её собственные метрики могут "
-                "отражать источник снимка. Независимая проверка на снимках из Уганды — ниже. Кандидат на замену путал с "
-                "серповидными каплевидные клетки и обломки другой лаборатории (31–36 %) и порог не прошёл.")],
+                "(mAP50 0,54 на Zenodo); детектор дообучен на BCCD и Zenodo с разбросом масштаба 0,1–1,9×."),
+        ("D11", "Версия 2.1.0 выпущена решением владельца продукта 10 октября 2026: дообучена на рамках серповидных клеток "
+                "из Уганды и находит их почти вдвое чаще (цифры ниже), но порог 60 % не прошла. Большинство серповидных "
+                "клеток детектор всё ещё пропускает, и до классификатора они не доходят. Версии 1.0.0 и 2.0.0 — в models/retired.")],
+    8: [("D09", "Экспорт №0 версии 2.1.0 в TensorFlow; на обоих отложенных тестах даёт тот же mAP50, что и PyTorch-исходник. "
+                "Согласие №0 и №8 — один и тот же детектор дважды, а не независимое подтверждение."),
+        ("D11", "Выпущен вместе с №0 версии 2.1.0 решением владельца продукта; ограничение по серповидным клеткам то же.")],
+    1: [("D10", "Исправлено в версии 2.0.0: версия 1.0.0 училась на нормальных клетках BCCD и серповидных из другого набора "
+                "(метрики отражали источник снимка). Новая обучена на снимках из Уганды, где норма и серповидные из одних "
+                "лабораторий, на вырезках как в продукте; прошла все пункты порога. Версия 1.0.0 — в models/retired."),
+        ("D12", "Выпущена в паре с №9 решением владельца продукта: Keras-двойник нашёл 71,9 % серповидных при правиле 80 %. "
+                "С моделями 2.0.0 порог жёлтого флага для серповидных — 1 % эритроцитов (у других форм — 5 %).")],
+    9: [("D10", "Исправлено в версии 2.0.0: версия 1.0.0 училась на нормальных клетках BCCD и серповидных из другого набора. "
+                "Новая обучена на снимках из Уганды на вырезках как в продукте, веса классов смягчены (корень). Выходы "
+                "переставлены в порядок normal, sickle без изменения вероятностей. Версия 1.0.0 — в models/retired."),
+        ("D12", "Выпущена решением владельца продукта ниже правила: нашла 71,9 % серповидных при пороге 80 % (вторая попытка "
+                "на тех же тестовых снимках, оценка оптимистична). В паре с №1 — 87,7 %, ложных флагов 0,1 %.")],
     2: [("D02", "Исправлено в версии 2.0.0: модель обучена на мазках Elsafty, где норма и овальные клетки из одних и тех же "
                 "мазков, и проверена на мазках, которых не было в обучении. Версия 1.0.0 (F1 = 1,0 по источнику снимка) "
                 "лежит в models/retired.")],
@@ -157,39 +161,44 @@ def _external(number: int) -> list[str]:
                        f"({_ru(m['person_auc_ci95'][0], 2)}–{_ru(m['person_auc_ci95'][1], 2)}), сбалансированная точность по квадратам "
                        f"{_ru(m['tile_balanced_accuracy'])}; связь с гемоглобином (Спирмен) {_ru(m['spearman_with_hgb'], 2)} "
                        f"({_ru(m['spearman_ci95'][0], 2)}…{_ru(m['spearman_ci95'][1], 2)}).")
-    if number in (1, 9) and (r := _load(REPORTS / "evaluation_rbc" / "rbc_shapes.json")):
-        s = r["results"]["sickle"]["#1 PyTorch" if number == 1 else "#9 Keras"]
-        out.append(f"Мазки Elsafty (серповидных клеток нет, любой флаг ложный): круглые {_pct(s['rounded'])}, "
-                   f"каплевидные {_pct(s['teardrop'])}, фрагменты {_pct(s['fragmented'])}, наложенные {_pct(s['three_overlapping'])}.")
-    if number in (1, 9) and (r := _load(REPORTS / "evaluation_rbc" / "sickle_candidates_v1.json")):
-        u = r["results"]["#1 PyTorch" if number == 1 else "#9 Keras"]
-        counts = r["uganda_manifest_counts"]
-        pictures = counts["pictures/test/positive"] + counts["pictures/test/negative"]
-        out.append(f"Снимки из Уганды (Kaggle, Tushabe и соавт., ODbL; норма и серповидные из одних лабораторий; тест — "
-                   f"{pictures} снимков): серповидных клеток, найденных детектором, распознано {_pct(u['sickle']['rate'])} "
-                   f"(n = {u['sickle']['n']}); ложных флагов на эритроцитах снимков без серповидных "
-                   f"{_pct(u['negative']['rate'])} (n = {u['negative']['n']}).")
-    if number in (0, 8) and (r := _load(REPORTS / "evaluation_detector" / "detector_candidate.json")):
-        c = r["results"]["кандидат 0_detector_multiscale"]
-        old = r["results"]["#0 PyTorch"]
-        out.append(f"Отложенные кадры (квадратный letterbox 640): официальный тест BCCD — mAP50 {_ru(c['bccd_test']['map50'])}; "
-                   f"кадры Zenodo 15676241 другой лаборатории — mAP50 {_ru(c['zenodo_test']['map50'])} (версия 1.0.0 — "
-                   f"{_ru(old['zenodo_test']['map50'])}), тромбоциты на Zenodo — "
+    if number in (1, 9):
+        label, key = (("sickle_candidates_v1", "кандидат 1_sickle_uganda") if number == 1
+                      else ("sickle_keras_candidate_v2", "кандидат 9_sickle_uganda_v2"))
+        if (r := _load(REPORTS / "evaluation_rbc" / f"{label}.json")):
+            u = r["results"][key]
+            counts = r["uganda_manifest_counts"]
+            pictures = counts["pictures/test/positive"] + counts["pictures/test/negative"]
+            shapes = u["elsafty"]["per_shape"]
+            out.append(f"Снимки из Уганды, которых не было в обучении (Kaggle, Tushabe и соавт., ODbL; {pictures} снимков): "
+                       f"серповидных клеток, найденных детектором, распознано {_pct(u['sickle']['rate'])} (n = {u['sickle']['n']}); "
+                       f"ложных флагов на эритроцитах снимков без серповидных {_pct(u['negative']['rate'])} "
+                       f"(n = {u['negative']['n']}). Мазки Elsafty другой лаборатории (серповидных нет): ложных флагов "
+                       f"{_pct(u['elsafty']['rate'])}, из них каплевидные {_pct(shapes['teardrop'])}, фрагменты "
+                       f"{_pct(shapes['fragmented'])}.")
+        if (r := _load(REPORTS / "evaluation_rbc" / "sickle_end_to_end.json")):
+            new = next(v for k, v in r["results"].items() if k.startswith("новое"))
+            old = next(v for k, v in r["results"].items() if k.startswith("сейчас"))
+            out.append(f"Путь продукта целиком (детектор 2.1.0 → вырезка → пара №1 + №9, клетка отмечена, если её отметила "
+                       f"любая модель): серповидных клеток авторов отмечено {_pct(new['sickle_found_end_to_end']['rate'])} "
+                       f"(до выпуска — {_pct(old['sickle_found_end_to_end']['rate'])}); снимки без серповидных с жёлтым флагом "
+                       f"{_pct(new['negative_pictures_yellow']['rate'])} (было {_pct(old['negative_pictures_yellow']['rate'])}).")
+    if number in (0, 8) and (r := _load(REPORTS / "evaluation_detector" / "detector_d11_candidate.json")):
+        c = r["results"]["кандидат D11"]
+        prev = r["results"]["#0 2.0.0"]
+        out.append(f"Отложенные кадры (квадратный letterbox 640): официальный тест BCCD — mAP50 {_ru(c['bccd_test']['map50'])} "
+                   f"(версия 2.0.0 — {_ru(prev['bccd_test']['map50'])}); кадры Zenodo 15676241 другой лаборатории — "
+                   f"{_ru(c['zenodo_test']['map50'])} (версия 1.0.0 — 0,539); тромбоциты на Zenodo — "
                    f"{_ru(c['zenodo_test']['per_class_map50']['Platelets'])}. Кадры Zenodo поделены по полям без номеров "
                    "мазков, оценка может быть оптимистичной.")
-    if number == 8 and (r := _load(REPORTS / "evaluation_detector" / "detector_candidate_export.json")):
-        pt, tf = r["results"]["кандидат 0 PyTorch"], r["results"]["кандидат 8 TensorFlow"]
+    if number == 8 and (r := _load(REPORTS / "evaluation_detector" / "detector_d11_candidate_export.json")):
+        pt, tf = r["results"]["кандидат D11 PyTorch"], r["results"]["кандидат D11 TensorFlow"]
         diff = max(abs(pt[t]["map50"] - tf[t]["map50"]) for t in pt)
         out.append(f"Экспорт сверён с PyTorch-исходником на тех же кадрах: наибольшая разница mAP50 {_ru(diff)}.")
-    if number in (0, 8) and (r := _load(REPORTS / "evaluation_detector" / "detector_sickle.json")):
-        new = r["results"].get("#0 (реестр)")
-        old = next((v for k, v in r["results"].items() if "1.0.0" in k), None)
-        if new:
-            text = (f"Серповидные клетки на снимках из Уганды ({new['boxed_sickle_cells']} рамок авторов): детектор находит "
-                    f"{_pct(new['found_rate'])}")
-            if old:
-                text += f" (версия 1.0.0 — {_pct(old['found_rate'])})"
-            out.append(text + ". Остальные до классификатора серповидных не доходят (D11).")
+    if number in (0, 8) and (r := _load(REPORTS / "evaluation_detector" / "detector_sickle_test_candidate.json")):
+        new, prev = r["results"]["кандидат D11"], r["results"]["#0 (реестр)"]
+        out.append(f"Серповидные клетки на тестовых снимках из Уганды ({new['boxed_sickle_cells']} рамок авторов): детектор "
+                   f"находит {_pct(new['found_rate'])} (версия 2.0.0 — {_pct(prev['found_rate'])}, версия 1.0.0 на всех "
+                   "снимках — 24,0 %). Остальные до классификатора серповидных не доходят (D11).")
     if number in (6, 14) and (r := _load(REPORTS / "evaluation_external" / "platelets_pbc.json")):
         m = r["pytorch_6" if number == 6 else "keras_14"]
         out.append(f"Здоровые доноры другой лаборатории (PBC): выбросом названо {_pct(m['outlier_rate'])} из "

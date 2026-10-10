@@ -1,0 +1,89 @@
+{
+ "retired_at_utc": "2026-10-10T05:33:55.328006+00:00",
+ "registry_entry": {
+  "model_id": "keras_9_sickle_mobilenetv3_large",
+  "model_number": 9,
+  "clinical_role": "Twin Brain sickle-like RBC morphology signal",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+  "checkpoint_hash": "sha256:90e3104d64d93ebac15e561732eb611c3f7e8270ec2fed15eb73bbc895514367",
+  "checkpoint_size_bytes": 21520686,
+  "training_dataset": "BCCD-derived normal RBC + sickle-cell dataset",
+  "training_dataset_path": "data/processed/rbc_shape_classification",
+  "dataset_version": "manifest-sha256:6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+  "dataset_manifest_path": "data/processed/rbc_shape_classification/dataset_manifest.json",
+  "dataset_manifest_sha256": "6e5346a9454ac89278ac4a78c9f05a8b6adc99cb956d1714c4161c2699023ad4",
+  "classes": [
+   "normal",
+   "sickle"
+  ],
+  "input_size": [
+   128,
+   128
+  ],
+  "thresholds": {
+   "sickle_probability": 0.5
+  },
+  "metrics": {
+   "evaluation_split": "test",
+   "accuracy": 0.9945694336695112,
+   "balanced_accuracy": 0.9901506603836199,
+   "macro_precision": 0.9803379556156828,
+   "macro_recall": 0.9901506603836199,
+   "macro_f1": 0.9851801361594494,
+   "confusion_matrix": [
+    [
+     1154,
+     5
+    ],
+    [
+     2,
+     128
+    ]
+   ],
+   "per_class": {
+    "normal": {
+     "precision": 0.9982698961937716,
+     "recall": 0.9956859361518551,
+     "f1": 0.9969762419006479,
+     "support": 1159
+    },
+    "sickle": {
+     "precision": 0.9624060150375939,
+     "recall": 0.9846153846153847,
+     "f1": 0.973384030418251,
+     "support": 130
+    }
+   },
+   "positive_class": "sickle",
+   "true_positive": 128,
+   "false_negative": 2,
+   "false_positive": 5,
+   "true_negative": 1154,
+   "sensitivity": 0.9846153846153847,
+   "specificity": 0.9956859361518551,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/9_sickle_mobilenetv3_large/evaluation.json",
+  "metrics_source_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
+  "metadata_path": "models/checkpoints_keras/9_sickle_mobilenetv3_large/metadata.json",
+  "metadata_sha256": "20b9d417172cf30af76186990595ccd8b1deb40f1a851d83d16d157ab4ee581b",
+  "training_date": "2026-07-14T13:13:37.659964+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain morphology member; agreement with PyTorch is technical evidence, not clinical confirmation."
+  ],
+  "positive_class": "sickle"
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/9_sickle_uganda_v2_ordered/best.keras",
+ "reason": "Owner decision 10 Oct 2026 (docs/hemoscan_2_0/RETRAINING_GATES.md, sickle, Uganda set): pair released below rule 5 - PyTorch 1_sickle_uganda passed items 1-4; Keras 9_sickle_uganda_v2 failed item 1 (71.9 % < 80 %). As a pair in the product: 87.7 % found vs 75.4 %, false flags on negative pictures 0.1 % vs 2.3 %, Elsafty 4.5 % vs 9.4 %; end to end with detector 2.1.0: 48.3 % vs 20.8 % of the authors' cells, negative pictures Yellow 0 % vs 20 %"
+}

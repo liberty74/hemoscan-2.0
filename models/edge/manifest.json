@@ -1,10 +1,10 @@
 {
- "created_at_utc": "2026-10-09T20:56:05.443473+00:00",
+ "created_at_utc": "2026-10-10T05:39:37.633308+00:00",
  "source": {
   "model_number": 0,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "checkpoint_path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
-  "sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c"
+  "sha256": "4c22e74bc32f3e70f1c44b4abdc2a2348dc5caec7f26faac8d700523d56ba207"
  },
  "imgsz": 640,
  "input": "float32 RGB 0-1, NCHW, square 640 letterbox (pad 114)",
@@ -14,32 +14,32 @@
   "int8_vs_fp32_map50": 0.02
  },
  "files": {
-  "detector_2.0.0_fp32.onnx": {
-   "sha256": "7e6db4525902ecacb3aa03981cb5fa14cef51380cfee0fa62d625036623596ae",
-   "bytes": 12266874
+  "detector_2.1.0_fp32.onnx": {
+   "sha256": "3f4bad8ac1f37cafabb35d3abb63634a067fe8d55ee7cd6774d59fceb7691874",
+   "bytes": 12266877
   },
-  "detector_2.0.0_int8.onnx": {
-   "sha256": "5f6ae043dcfb2725396df4c0bba6467981682beb04c94381fc03f8003a3629b0",
-   "bytes": 5646344
+  "detector_2.1.0_int8.onnx": {
+   "sha256": "6cdd1f3df1026b5da6232f0ff35d0199dfc1e21a03b1ba1a165656fe441d9b4c",
+   "bytes": 5646348
   }
  },
  "map50": {
   "pytorch": {
-   "bccd_test": 0.9124,
-   "zenodo_test": 0.9494
+   "bccd_test": 0.9036,
+   "zenodo_test": 0.9546
   },
   "fp32": {
-   "bccd_test": 0.9124,
-   "zenodo_test": 0.9494
+   "bccd_test": 0.9036,
+   "zenodo_test": 0.9546
   },
   "int8": {
-   "bccd_test": 0.9124,
-   "zenodo_test": 0.9487
+   "bccd_test": 0.8987,
+   "zenodo_test": 0.9556
   }
  },
  "cpu_ms_single_thread_median": {
-  "fp32": 79.7,
-  "int8": 71.6
+  "fp32": 83.7,
+  "int8": 73.7
  },
  "shipped": {
   "fp32": true,

@@ -66,7 +66,7 @@ MODELS = [
     ("wbc_formula", "13_formula_crops_v2", "Лейкоцитарная формула", "клетка WBC"),
     ("leukemia", "12_blast_crops_v2", "ALL-like сигнал", "клетка WBC"),
     ("anemia", "11_anemia_tiles_v2", "Анемический паттерн", "патч мазка"),
-    ("sickle", "9_sickle_mobilenetv3_large", "Серповидные эритроциты", "клетка RBC"),
+    ("sickle", "9_sickle_uganda_v2", "Серповидные эритроциты", "клетка RBC"),
     ("oval", "10_oval_elsafty_v2", "Овальные эритроциты", "клетка RBC"),
 ]
 
@@ -75,7 +75,7 @@ MODELS_PT = [
     ("wbc_formula", "5_wbc_formula_mobilenetv3_small", "Лейкоцитарная формула", "клетка WBC"),
     ("leukemia", "4_leukemia_mobilenetv3_small", "ALL-like сигнал", "клетка WBC"),
     ("anemia", "3_anemia_mobilenetv3_small", "Анемический паттерн", "патч мазка"),
-    ("sickle", "1_sickle_mobilenetv3_small", "Серповидные эритроциты", "клетка RBC"),
+    ("sickle", "1_sickle_uganda", "Серповидные эритроциты", "клетка RBC"),
     ("oval", "2_oval_mobilenetv3_small", "Овальные эритроциты", "клетка RBC"),
 ]
 

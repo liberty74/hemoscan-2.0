@@ -1,16 +1,42 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\rbc_shape_classification",
   "architecture": "mobilenet_v3_small",
+  "class_names": [
+    "sickle",
+    "normal"
+  ],
+  "class_to_idx": {
+    "sickle": 0,
+    "normal": 1
+  },
   "image_size": 128,
-  "epochs": 15,
-  "batch_size": 32,
-  "learning_rate": 0.0003,
-  "weight_decay": 0.0001,
-  "patience": 5,
-  "workers": 0,
-  "device": "0",
-  "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\rbc_shape_mobilenetv3_small",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\rbc_shape_mobilenetv3_small",
-  "overwrite": false
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "training_data": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\sickle_uganda",
+  "epoch": 10,
+  "selection": "last",
+  "val_macro_f1_present_classes": 0.7406288063337394,
+  "initialised_from": "imagenet",
+  "class_folders": {
+    "sickle": [
+      "sickle"
+    ],
+    "normal": [
+      "unboxed",
+      "negative"
+    ]
+  },
+  "augment": "shape",
+  "epochs": 10,
+  "extra_training_data": [],
+  "training_command": "python scripts/train_cell_classifier.py --data data/processed/sickle_uganda --out models/checkpoints/candidates/1_sickle_uganda --group sickle=sickle --group normal=unboxed,negative --augment shape --epochs 10 --epoch-samples 8000 --device cpu --threads 6"
 }

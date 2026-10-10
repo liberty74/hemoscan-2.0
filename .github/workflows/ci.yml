@@ -49,6 +49,7 @@ jobs:
           tests/test_consensus_rules.py
           tests/test_twin_brain.py
           tests/test_frame_scale_probe.py
+          tests/test_sickle_yellow_line.py
           tests/edge
 
   frontend:

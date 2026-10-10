@@ -6,7 +6,7 @@
   "native_keras_archive": false,
   "load_contract": "Use tf.saved_model.load or a Keras TFSMLayer. Keras 3 load_model does not load a SavedModel directory as a native .keras archive.",
   "source_checkpoint": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
-  "source_checkpoint_sha256": "7f8088769925e9784a9708f7fd91424a82b94ee29ff0935559a44aa534dd048c",
+  "source_checkpoint_sha256": "4c22e74bc32f3e70f1c44b4abdc2a2348dc5caec7f26faac8d700523d56ba207",
   "ultralytics_version": "8.4.127",
   "class_names": {
     "0": "RBC",
@@ -71,28 +71,28 @@
   "files": [
     {
       "path": "best_float16.tflite",
-      "bytes": 6133538,
-      "sha256": "37e1cc6bd33274d645180d3ce9950fb80c9160d3d9b77d2ecccbf5331400c62d"
+      "bytes": 6133539,
+      "sha256": "e7f33f2cdeb618df8407a0e44784512b7d80cebc87141020f6c16575ab87c72d"
     },
     {
       "path": "best_float32.tflite",
-      "bytes": 12181402,
-      "sha256": "18b4758e6443180ffcd9807b31e73a51dc2dc6f55e59bf380207b2ef0247ac9e"
+      "bytes": 12181403,
+      "sha256": "caccdc0632c0471953e422a8eb36ac49760f8a7f2e041d4f37ba0d1c88dfbb95"
     },
     {
       "path": "fingerprint.pb",
-      "bytes": 79,
-      "sha256": "da87458ca58310d4bf7ae7880314dd3b943ce77de731d609e4b75eafe21b87b5"
+      "bytes": 80,
+      "sha256": "23a60b0a051126c269eb25c1eb0906d24e433a8683a9c9dcfd213f4a15489972"
     },
     {
       "path": "metadata.yaml",
-      "bytes": 566,
-      "sha256": "bb2e22ccde986fb99bcb7a05fca4781c7745f7e66ba442da41e909675af294d0"
+      "bytes": 569,
+      "sha256": "38fc501d11c9d1f6d4205a3adcba07d6c40f4ac6f0c5043d01d30b9bf28ec28c"
     },
     {
       "path": "saved_model.pb",
       "bytes": 12357988,
-      "sha256": "3409ef38abf99f28bf812a0cdbcbfb55e502dc3f0ea8c5a30d6f0459ebb4275b"
+      "sha256": "ec075e3db4cb46a4d3eb4cd1f4fe80600e572514f0409c5a4099ce6c65736d9a"
     },
     {
       "path": "variables/variables.data-00000-of-00001",
@@ -106,7 +106,7 @@
     }
   ],
   "equivalence_check": {
-    "source": "reports/evaluation_detector/detector_candidate_export.json",
+    "source": "reports/evaluation_detector/detector_d11_candidate_export.json",
     "protocol": "square 640 letterbox, batch 1",
     "map50_abs_difference": {
       "bccd_test": 0.0,
@@ -116,11 +116,11 @@
     "passed": true
   },
   "independent_test": {
-    "bccd_test": 0.9124,
-    "zenodo_test": 0.9494
+    "bccd_test": 0.9036,
+    "zenodo_test": 0.9546
   },
   "checkpoint": {
     "path": "models/checkpoints_keras/8_yolo_detector/saved_model",
-    "sha256": "cac43284411666468073e201b2d2ef669dee8584de4425d7938371c86f495305"
+    "sha256": "796f864c93fdb4c116bad9462288239d11817c4191477115b18940ce3b544915"
   }
 }
