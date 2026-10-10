@@ -1,0 +1,40 @@
+{
+ "created_at_utc": "2026-10-10T06:04:02.006042+00:00",
+ "source": "data/processed/platelet_crops_v3",
+ "seed": 2026,
+ "copies": {
+  "train": 4,
+  "val": 2,
+  "test": 0
+ },
+ "balanced_by_laboratory": true,
+ "distortions": {
+  "zoom": [
+   0.7,
+   2.0
+  ],
+  "hue_degrees": [
+   -12,
+   12
+  ],
+  "saturation": [
+   0.7,
+   1.6
+  ],
+  "value": [
+   0.75,
+   1.15
+  ],
+  "sharpness": "blur sigma 0.5-1.2 | unsharp 0.5-1.5 | none",
+  "geometry": "rot90 + horizontal flip"
+ },
+ "counts": {
+  "test/original": 553,
+  "train/distorted": 18607,
+  "train/dropped_blank": 89,
+  "train/original": 2834,
+  "val/distorted": 2379,
+  "val/dropped_blank": 19,
+  "val/original": 615
+ }
+}

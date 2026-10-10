@@ -33,14 +33,34 @@ import pipeline_supervisor as ps  # noqa: E402
 
 DATA = ROOT / "data" / "processed" / "platelet_crops"
 OUT = ROOT / "reports" / "evaluation_platelets"
-SETS = {
-    "bccd_test": lambda: sorted((DATA / "test" / "reference").glob("bccd_*.png")),
-    "zenodo_test": lambda: sorted((DATA / "test" / "reference").glob("zen_*.png")),
-    "pbc_third_lab": lambda: sorted((DATA / "external" / "pbc").glob("*.png")),
-    "schistocytes": lambda: sorted((DATA / "probe" / "schistocyte").glob("*.png")),
-}
+
+
+def sets_for(data: Path) -> dict:
+    """The evaluation sets of a prepared folder (platelet_crops or platelet_crops_v3)."""
+    if (data / "external" / "raabin").exists():          # third candidate: PBC is in the reference
+        return {
+            "bccd_test": sorted((data / "test" / "reference").glob("bccd_*.png")),
+            "zenodo_test": sorted((data / "test" / "reference").glob("zen_*.png")),
+            "pbc_test": sorted((data / "test" / "reference").glob("pbc_*.png")),
+            "raabin_unseen": sorted((data / "external" / "raabin").glob("*.png")),
+            "schistocytes": sorted((data / "probe" / "schistocyte").glob("*.png")),
+            "ku_giant": sorted((data / "probe" / "ku_giant").glob("*.png")),
+            "ku_cluster": sorted((data / "probe" / "ku_cluster").glob("*.png")),
+            "pbc_centre": sorted((data / "probe" / "pbc_centre").glob("*.png")),
+        }
+    return {
+        "bccd_test": sorted((data / "test" / "reference").glob("bccd_*.png")),
+        "zenodo_test": sorted((data / "test" / "reference").glob("zen_*.png")),
+        "pbc_third_lab": sorted((data / "external" / "pbc").glob("*.png")),
+        "schistocytes": sorted((data / "probe" / "schistocyte").glob("*.png")),
+    }
+
+
 NAMES_RU = {"bccd_test": "BCCD, отложенные (норма)", "zenodo_test": "Zenodo, отложенные (норма)",
-            "pbc_third_lab": "PBC, третья лаборатория (норма)", "schistocytes": "Шизоциты (не тромбоцит)"}
+            "pbc_third_lab": "PBC, третья лаборатория (норма)", "schistocytes": "Шизоциты (не тромбоцит)",
+            "pbc_test": "PBC, отложенные (норма, рамки TXL-PBC)", "raabin_unseen": "Raabin, четвёртая лаборатория (норма)",
+            "ku_giant": "KU, гигантские тромбоциты (аномалия)", "ku_cluster": "KU, скопления тромбоцитов (аномалия)",
+            "pbc_centre": "PBC, центральные квадраты (как у второго кандидата)"}
 
 
 def pt_scorer(path: Path):
@@ -63,14 +83,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pt-candidate", type=Path, action="append", default=[])
     ap.add_argument("--keras-candidate", type=Path, action="append", default=[], help="folder with best.keras and threshold.json")
     ap.add_argument("--label", default="platelets")
+    ap.add_argument("--data", type=Path, default=DATA, help="prepared crops (platelet_crops or platelet_crops_v3)")
     args = ap.parse_args(argv)
+    sets = {k: v for k, v in sets_for(args.data.resolve()).items() if v}
     models = {"#6 PyTorch": ("pt", ROOT / "models/checkpoints/6 platelets_nn/best.pt"),
               "#14 Keras": ("keras", ROOT / "models/checkpoints_keras/14_platelet_autoencoder")}
     for p in args.pt_candidate:
         models[f"кандидат {p.parent.name}"] = ("pt", p.resolve())
     for p in args.keras_candidate:
         models[f"кандидат {p.name}"] = ("keras", p.resolve())
-    crops = {name: [cv2.imread(str(f)) for f in fn()] for name, fn in SETS.items()}
+    crops = {name: [cv2.imread(str(f)) for f in files] for name, files in sets.items()}
     results = {}
     for label, (kind, path) in models.items():
         score, threshold = pt_scorer(path) if kind == "pt" else keras_scorer(path)
@@ -90,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
              "Вырезки как в продукте (рамка + 25 %, 64 px). На нормальных тромбоцитах любой выброс — ложная тревога; "
              "на шизоцитах высокая доля значит, что модель замечает чужое.", "",
              "| Набор | n | " + " | ".join(labels) + " |", "|---|---|" + "---|" * len(labels)]
-    for name in SETS:
+    for name in sets:
         n = results[labels[0]][name]["n"]
         lines.append(f"| {NAMES_RU[name]} | {n} | " + " | ".join(f"{results[m][name]['outlier_rate']:.1%}" for m in labels) + " |")
     (OUT / f"{args.label}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

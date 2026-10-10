@@ -1,6 +1,6 @@
 """Second platelet candidate: reference crops with scale, colour and sharpness variation.
 
-    python scripts/augment_platelet_crops.py
+    python scripts/augment_platelet_crops.py [--source data/processed/platelet_crops_v3 --out data/processed/platelet_crops_v3_aug]
 
 Reads data/processed/platelet_crops (scripts/prepare_platelet_crops.py) and
 writes data/processed/platelet_crops_aug:
@@ -17,6 +17,7 @@ random 90-degree rotation and flip. A copy blown out to a blank square
 
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import shutil
@@ -75,19 +76,33 @@ def distort(image: np.ndarray, rng: random.Random) -> np.ndarray:
     return np.ascontiguousarray(out[:, ::-1] if rng.random() < 0.5 else out)
 
 
-def main() -> int:
-    if OUT.exists():
-        shutil.rmtree(OUT)
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--source", type=Path, default=SOURCE)
+    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--balance", action="store_true",
+                    help="give laboratories with fewer crops (file prefix bccd_/zen_/pbc_) more copies, up to 5x the base")
+    args = ap.parse_args(argv)
+    source, out = args.source.resolve(), args.out.resolve()
+    if out.exists():
+        shutil.rmtree(out)
     rng = random.Random(SEED)
     counts: Counter = Counter()
     for split, copies in COPIES.items():
-        target = OUT / split / "reference"
+        target = out / split / "reference"
         target.mkdir(parents=True)
-        for path in sorted((SOURCE / split / "reference").glob("*.png")):
+        files = sorted((source / split / "reference").glob("*.png"))
+        per_lab = Counter(f.name.split("_")[0] for f in files)
+        largest = max(per_lab.values()) if per_lab else 0
+        for path in files:
             image = cv2.imread(str(path))
             cv2.imwrite(str(target / path.name), image)
             counts[f"{split}/original"] += 1
-            for k in range(copies):
+            lab_copies = copies
+            if args.balance and copies:
+                # each laboratory contributes about as much as the largest one, within 5x the base copies
+                lab_copies = min(5 * copies, max(copies, round(copies * largest / per_lab[path.name.split("_")[0]])))
+            for k in range(lab_copies):
                 copy = distort(image, rng)
                 if copy.std() < 3:      # blown out to a blank square: no platelet left
                     counts[f"{split}/dropped_blank"] += 1
@@ -96,15 +111,16 @@ def main() -> int:
                 counts[f"{split}/distorted"] += 1
     manifest = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source": "data/processed/platelet_crops",
+        "source": source.relative_to(ROOT).as_posix(),
         "seed": SEED,
         "copies": COPIES,
+        "balanced_by_laboratory": bool(args.balance),
         "distortions": {"zoom": [0.7, 2.0], "hue_degrees": [-12, 12], "saturation": [0.7, 1.6],
                         "value": [0.75, 1.15], "sharpness": "blur sigma 0.5-1.2 | unsharp 0.5-1.5 | none",
                         "geometry": "rot90 + horizontal flip"},
         "counts": dict(sorted(counts.items())),
     }
-    (OUT / "dataset_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    (out / "dataset_manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(json.dumps(manifest["counts"]))
     return 0
 

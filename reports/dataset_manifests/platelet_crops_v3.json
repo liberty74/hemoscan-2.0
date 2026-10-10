@@ -1,0 +1,33 @@
+{
+ "created_at_utc": "2026-10-10T06:02:03.602879+00:00",
+ "crop": {
+  "padding": 0.25,
+  "size": 64,
+  "same_as": "pipeline_supervisor.crop_detection (platelet crop)"
+ },
+ "reference": "BCCD + Zenodo 15676241 (platelet_crops) + PBC platelets by TXL-PBC boxes (TXL split)",
+ "external": "Raabin-WBC platelets by TXL-PBC boxes (all splits, never trained on)",
+ "probes": "Zenodo schistocytes; KU-Optofil giant platelets and platelet clusters (detector box at the centre); PBC centre squares",
+ "sources": {
+  "txl_pbc": "github.com/lugan113/TXL-PBC_Dataset (MIT)",
+  "ku_optofil": "zenodo.org/records/17333317 (CC BY 4.0)"
+ },
+ "counts": {
+  "external/raabin": 31,
+  "probe/ku_cluster": 188,
+  "probe/ku_cluster_centre_fallback": 63,
+  "probe/ku_giant": 2835,
+  "probe/ku_giant_centre_fallback": 20,
+  "probe/pbc_centre": 600,
+  "probe/schistocyte": 2086,
+  "test/bccd": 69,
+  "test/pbc": 28,
+  "test/zen": 456,
+  "train/bccd": 209,
+  "train/pbc": 251,
+  "train/zen": 2374,
+  "val/bccd": 83,
+  "val/pbc": 63,
+  "val/zen": 469
+ }
+}
