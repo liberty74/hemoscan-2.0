@@ -13,7 +13,8 @@
     "test": "npm run test:precision && npm run test:quality && npm run test:live && npm run test:trust && npm run test:i18n",
     "test:live": "node scripts/check-live.ts",
     "test:trust": "node scripts/check-trust.ts",
-    "test:i18n": "node scripts/extract-ru.mjs --check --strict"
+    "test:i18n": "node scripts/extract-ru.mjs --check --strict",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.0",
@@ -26,6 +27,7 @@
     "recharts": "^2.15.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",

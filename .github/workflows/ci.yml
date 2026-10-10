@@ -55,7 +55,7 @@ jobs:
   frontend:
     name: Frontend engines, types and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: frontend
@@ -71,3 +71,7 @@ jobs:
         run: npm test
       - name: Typecheck and production build
         run: npm run build
+      - name: End-to-end tests in Chromium (demo build)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e

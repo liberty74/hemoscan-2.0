@@ -79,3 +79,7 @@ edge/**/spool/
 
 # Local helper libraries (pyarrow for dataset conversion), not part of the project
 .tools/
+
+# Playwright end-to-end runs
+frontend/test-results/
+frontend/playwright-report/
