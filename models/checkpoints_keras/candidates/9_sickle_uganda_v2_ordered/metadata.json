@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "research_only": true,
+  "model_number": 9,
+  "run_name": "9_sickle_uganda_v2",
+  "architecture": {
+    "architecture": "mobilenet_v3_large",
+    "initial_weights": "backbone of models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras",
+    "trainable_policy": "last 60 backbone layers eligible; BatchNormalization frozen",
+    "preprocessing": {
+      "input_dtype": "float32",
+      "input_range": [
+        0.0,
+        255.0
+      ],
+      "implementation": "mobilenet_v3_large include_preprocessing=True"
+    }
+  },
+  "class_names": [
+    "normal",
+    "sickle"
+  ],
+  "class_to_index": {
+    "normal": 0,
+    "sickle": 1
+  },
+  "class_folders": {
+    "sickle": [
+      "sickle"
+    ],
+    "normal": [
+      "unboxed",
+      "negative"
+    ]
+  },
+  "output_contract": {
+    "units": 2,
+    "activation": "softmax",
+    "loss": "sparse_categorical_crossentropy",
+    "label_encoding": "integer"
+  },
+  "image_size": 128,
+  "data_root": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\sickle_uganda",
+  "train_counts": {
+    "sickle": 239,
+    "normal": 33163
+  },
+  "epochs": 8,
+  "max_per_folder": 0,
+  "effective_resolution": 128,
+  "extra_training_data": [],
+  "selection": "last epoch of a fixed cosine schedule",
+  "created_at_utc": "2026-10-09T18:19:12.411856+00:00",
+  "class_order_permutation": {
+    "from": [
+      "sickle",
+      "normal"
+    ],
+    "to": [
+      "normal",
+      "sickle"
+    ],
+    "checked_on": 57,
+    "source": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras"
+  }
+}

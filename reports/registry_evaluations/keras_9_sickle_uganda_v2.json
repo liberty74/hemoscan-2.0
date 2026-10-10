@@ -1,6 +1,6 @@
 {
- "created_at_utc": "2026-10-10T04:59:32.436074+00:00",
- "checkpoint": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras",
+ "created_at_utc": "2026-10-10T05:22:13.140135+00:00",
+ "checkpoint": "models/checkpoints_keras/candidates/9_sickle_uganda_v2_ordered/best.keras",
  "classes": [
   "normal",
   "sickle"
@@ -54,7 +54,11 @@
   {
    "path": "reports/evaluation_rbc/sickle_pair_options.json",
    "sha256": "1aec999191774592298553eb1203425446cabe98cdfd3d296fb4e040d93bb901"
+  },
+  {
+   "path": "reports/evaluation_rbc/sickle_end_to_end.json",
+   "sha256": "6d68f74e9cd2e346fdd64a0a088587ebd532273860c0af5368513d22912818a8"
   }
  ],
- "clinical_note": "Uganda test pictures (blocks of 10 consecutive picture numbers, no patient ids), product-path crops from detector #0 1.0.0. Normal = unboxed red cells of positive pictures + red cells of negative pictures."
+ "clinical_note": "Uganda test pictures (blocks of 10 consecutive picture numbers, no patient ids), product-path crops from detector #0 1.0.0. Normal = unboxed red cells of positive pictures + red cells of negative pictures. Outputs reordered to normal, sickle (scripts/permute_keras_classes.py)."
 }

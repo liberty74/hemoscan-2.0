@@ -1,0 +1,442 @@
+{
+ "created_at_utc": "2026-10-10T05:11:57.333864+00:00",
+ "split": "val",
+ "imgsz": 1600,
+ "yellow_line": 0.05,
+ "configs": {
+  "новое (детектор D11, 1_sickle_uganda, 9_sickle_uganda_v2)": {
+   "detector": "models/checkpoints/candidates/0_detector_sickle/weights/best.pt",
+   "pt": "models/checkpoints/candidates/1_sickle_uganda/best.pt",
+   "keras": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras"
+  }
+ },
+ "results": {
+  "новое (детектор D11, 1_sickle_uganda, 9_sickle_uganda_v2)": {
+   "sickle_found_end_to_end": {
+    "k": 100,
+    "n": 178,
+    "rate": 0.5618,
+    "ci95": [
+     0.4884,
+     0.6326
+    ]
+   },
+   "positive_pictures_yellow": {
+    "k": 26,
+    "n": 59,
+    "rate": 0.4407
+   },
+   "negative_cells_flagged": {
+    "k": 7,
+    "n": 4908,
+    "rate": 0.0014,
+    "ci95": [
+     0.0007,
+     0.0029
+    ]
+   },
+   "negative_pictures_yellow": {
+    "k": 0,
+    "n": 20,
+    "rate": 0.0
+   },
+   "pictures": [
+    {
+     "kind": "pos",
+     "red_cells": 130,
+     "flagged": 8
+    },
+    {
+     "kind": "pos",
+     "red_cells": 142,
+     "flagged": 11
+    },
+    {
+     "kind": "pos",
+     "red_cells": 7,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 43,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 6,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 32,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 48,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 56,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 101,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 201,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 53,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 102,
+     "flagged": 15
+    },
+    {
+     "kind": "pos",
+     "red_cells": 73,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 115,
+     "flagged": 11
+    },
+    {
+     "kind": "pos",
+     "red_cells": 50,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 35,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 14,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 163,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 77,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 198,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 10,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 154,
+     "flagged": 23
+    },
+    {
+     "kind": "pos",
+     "red_cells": 53,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 101,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 61,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 215,
+     "flagged": 21
+    },
+    {
+     "kind": "pos",
+     "red_cells": 114,
+     "flagged": 17
+    },
+    {
+     "kind": "pos",
+     "red_cells": 136,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 169,
+     "flagged": 23
+    },
+    {
+     "kind": "pos",
+     "red_cells": 164,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 15,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 42,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 6,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 23,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 124,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 130,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 78,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 162,
+     "flagged": 11
+    },
+    {
+     "kind": "pos",
+     "red_cells": 195,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 35,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 19,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 71,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 61,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 269,
+     "flagged": 13
+    },
+    {
+     "kind": "pos",
+     "red_cells": 90,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 111,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 5,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 123,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 8,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 191,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 132,
+     "flagged": 16
+    },
+    {
+     "kind": "pos",
+     "red_cells": 123,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 145,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 152,
+     "flagged": 18
+    },
+    {
+     "kind": "pos",
+     "red_cells": 227,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 93,
+     "flagged": 15
+    },
+    {
+     "kind": "pos",
+     "red_cells": 84,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 139,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 98,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 234,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 239,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 93,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 297,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 299,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 254,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 97,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 273,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 300,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 277,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 232,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 245,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 270,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 237,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 297,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 299,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 286,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 231,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 215,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 233,
+     "flagged": 0
+    }
+   ]
+  }
+ }
+}

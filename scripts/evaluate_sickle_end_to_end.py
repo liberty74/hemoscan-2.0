@@ -16,6 +16,7 @@ Writes reports/evaluation_rbc/sickle_end_to_end.json and .md.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import tempfile
@@ -50,12 +51,12 @@ CONFIGS = {
 }
 
 
-def pictures() -> list[tuple[str, int]]:
+def pictures(split: str = "test") -> list[tuple[str, int]]:
     raw = prep.RAW
     pos = sorted(int(p.stem) for p in (raw / "Positive" / "Labelled").glob("*.jpg"))
     neg = sorted(int(p.stem) for p in (raw / "Negative" / "Clear").glob("*.jpg"))
-    return ([("pos", i) for i, s in prep.split_blocks(pos).items() if s == "test"]
-            + [("neg", i) for i, s in prep.split_blocks(neg).items() if s == "test"])
+    return ([("pos", i) for i, s in prep.split_blocks(pos).items() if s == split]
+            + [("neg", i) for i, s in prep.split_blocks(neg).items() if s == split])
 
 
 def load(kind: str, i: int):
@@ -97,12 +98,14 @@ def run(config: dict, items: list) -> dict:
     flags = pt | kr
     cursor = 0
     found = boxed = neg_flagged = neg_cells = 0
+    per = []
     pos_yellow = neg_yellow = pos_pictures = neg_pictures = 0
     for picture in per_picture:
         count = len(picture["boxes"])
         mine = flags[cursor:cursor + count]
         cursor += count
         share = float(mine.mean()) if count else 0.0
+        per.append({"kind": picture["kind"], "red_cells": count, "flagged": int(mine.sum())})
         if picture["kind"] == "neg":
             neg_pictures += 1
             neg_cells += count
@@ -122,19 +125,26 @@ def run(config: dict, items: list) -> dict:
         "negative_cells_flagged": {"k": neg_flagged, "n": neg_cells, "rate": round(neg_flagged / neg_cells, 4),
                                    "ci95": wilson(neg_flagged, neg_cells)},
         "negative_pictures_yellow": {"k": neg_yellow, "n": neg_pictures, "rate": round(neg_yellow / neg_pictures, 4)},
+        "pictures": per,
     }
 
 
-def main() -> int:
-    items = pictures()
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--split", choices=("train", "val", "test"), default="test")
+    ap.add_argument("--only-new", action="store_true", help="only the owner-approved configuration")
+    args = ap.parse_args(argv)
+    items = pictures(args.split)
+    configs = dict(list(CONFIGS.items())[1:]) if args.only_new else CONFIGS
+    suffix = "" if args.split == "test" else f"_{args.split}"
     results = {}
-    for label, config in CONFIGS.items():
+    for label, config in configs.items():
         results[label] = run(config, items)
-        print(label, json.dumps(results[label], ensure_ascii=False), flush=True)
+        print(label, json.dumps({k: v for k, v in results[label].items() if k != "pictures"}, ensure_ascii=False), flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "sickle_end_to_end.json").write_text(json.dumps({
-        "created_at_utc": datetime.now(timezone.utc).isoformat(), "imgsz": prep.IMGSZ, "yellow_line": YELLOW,
-        "configs": {k: {m: p.relative_to(ROOT).as_posix() for m, p in v.items()} for k, v in CONFIGS.items()},
+    (OUT / f"sickle_end_to_end{suffix}.json").write_text(json.dumps({
+        "created_at_utc": datetime.now(timezone.utc).isoformat(), "split": args.split, "imgsz": prep.IMGSZ, "yellow_line": YELLOW,
+        "configs": {k: {m: p.relative_to(ROOT).as_posix() for m, p in v.items()} for k, v in configs.items()},
         "results": results}, ensure_ascii=False, indent=1), encoding="utf-8")
     pct = lambda r: f"{r['rate']:.1%} ({r['k']} из {r['n']})"  # noqa: E731
     lines = ["# Серповидные: путь продукта целиком (детектор → вырезка → обе модели)", "",
@@ -146,7 +156,7 @@ def main() -> int:
             ("Снимки без серповидных с жёлтым флагом", "negative_pictures_yellow")]
     for title, key in rows:
         lines.append(f"| {title} | " + " | ".join(pct(results[c][key]) for c in results) + " |")
-    (OUT / "sickle_end_to_end.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / f"sickle_end_to_end{suffix}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0
 

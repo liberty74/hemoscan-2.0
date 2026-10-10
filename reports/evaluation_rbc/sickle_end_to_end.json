@@ -1,5 +1,6 @@
 {
- "created_at_utc": "2026-10-10T05:07:16.859923+00:00",
+ "created_at_utc": "2026-10-10T05:19:02.441351+00:00",
+ "split": "test",
  "imgsz": 1600,
  "yellow_line": 0.05,
  "configs": {
@@ -43,7 +44,409 @@
     "k": 4,
     "n": 20,
     "rate": 0.2
-   }
+   },
+   "pictures": [
+    {
+     "kind": "pos",
+     "red_cells": 48,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 108,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 100,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 118,
+     "flagged": 11
+    },
+    {
+     "kind": "pos",
+     "red_cells": 109,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 118,
+     "flagged": 18
+    },
+    {
+     "kind": "pos",
+     "red_cells": 81,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 97,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 260,
+     "flagged": 29
+    },
+    {
+     "kind": "pos",
+     "red_cells": 153,
+     "flagged": 18
+    },
+    {
+     "kind": "pos",
+     "red_cells": 92,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 143,
+     "flagged": 9
+    },
+    {
+     "kind": "pos",
+     "red_cells": 75,
+     "flagged": 8
+    },
+    {
+     "kind": "pos",
+     "red_cells": 151,
+     "flagged": 13
+    },
+    {
+     "kind": "pos",
+     "red_cells": 150,
+     "flagged": 19
+    },
+    {
+     "kind": "pos",
+     "red_cells": 147,
+     "flagged": 24
+    },
+    {
+     "kind": "pos",
+     "red_cells": 194,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 118,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 1,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 108,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 266,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 142,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 210,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 132,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 82,
+     "flagged": 11
+    },
+    {
+     "kind": "pos",
+     "red_cells": 90,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 217,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 130,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 35,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 101,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 147,
+     "flagged": 102
+    },
+    {
+     "kind": "pos",
+     "red_cells": 50,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 33,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 18,
+     "flagged": 9
+    },
+    {
+     "kind": "pos",
+     "red_cells": 192,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 74,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 92,
+     "flagged": 54
+    },
+    {
+     "kind": "pos",
+     "red_cells": 188,
+     "flagged": 34
+    },
+    {
+     "kind": "pos",
+     "red_cells": 42,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 22,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 21,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 12,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 144,
+     "flagged": 23
+    },
+    {
+     "kind": "pos",
+     "red_cells": 126,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 18,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 128,
+     "flagged": 16
+    },
+    {
+     "kind": "pos",
+     "red_cells": 8,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 80,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 89,
+     "flagged": 24
+    },
+    {
+     "kind": "pos",
+     "red_cells": 128,
+     "flagged": 46
+    },
+    {
+     "kind": "pos",
+     "red_cells": 87,
+     "flagged": 31
+    },
+    {
+     "kind": "pos",
+     "red_cells": 83,
+     "flagged": 17
+    },
+    {
+     "kind": "pos",
+     "red_cells": 25,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 47,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 67,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 64,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 28,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 6,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 11,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 54,
+     "flagged": 11
+    },
+    {
+     "kind": "neg",
+     "red_cells": 297,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 87,
+     "flagged": 12
+    },
+    {
+     "kind": "neg",
+     "red_cells": 214,
+     "flagged": 12
+    },
+    {
+     "kind": "neg",
+     "red_cells": 216,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 85,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 16,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 6,
+     "flagged": 3
+    },
+    {
+     "kind": "neg",
+     "red_cells": 45,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 116,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 7,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 247,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 300,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 225,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 154,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 216,
+     "flagged": 6
+    },
+    {
+     "kind": "neg",
+     "red_cells": 289,
+     "flagged": 4
+    },
+    {
+     "kind": "neg",
+     "red_cells": 43,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 296,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 119,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 270,
+     "flagged": 0
+    }
+   ]
   },
   "новое (детектор D11, 1_sickle_uganda, 9_sickle_uganda_v2)": {
    "sickle_found_end_to_end": {
@@ -73,7 +476,409 @@
     "k": 0,
     "n": 20,
     "rate": 0.0
-   }
+   },
+   "pictures": [
+    {
+     "kind": "pos",
+     "red_cells": 66,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 134,
+     "flagged": 24
+    },
+    {
+     "kind": "pos",
+     "red_cells": 115,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 129,
+     "flagged": 13
+    },
+    {
+     "kind": "pos",
+     "red_cells": 125,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 136,
+     "flagged": 21
+    },
+    {
+     "kind": "pos",
+     "red_cells": 88,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 105,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 282,
+     "flagged": 20
+    },
+    {
+     "kind": "pos",
+     "red_cells": 162,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 124,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 153,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 90,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 161,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 170,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 152,
+     "flagged": 16
+    },
+    {
+     "kind": "pos",
+     "red_cells": 211,
+     "flagged": 8
+    },
+    {
+     "kind": "pos",
+     "red_cells": 130,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 17,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 140,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 271,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 150,
+     "flagged": 17
+    },
+    {
+     "kind": "pos",
+     "red_cells": 211,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 141,
+     "flagged": 9
+    },
+    {
+     "kind": "pos",
+     "red_cells": 82,
+     "flagged": 8
+    },
+    {
+     "kind": "pos",
+     "red_cells": 102,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 236,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 146,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 42,
+     "flagged": 6
+    },
+    {
+     "kind": "pos",
+     "red_cells": 117,
+     "flagged": 7
+    },
+    {
+     "kind": "pos",
+     "red_cells": 167,
+     "flagged": 9
+    },
+    {
+     "kind": "pos",
+     "red_cells": 81,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 57,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 35,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 202,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 87,
+     "flagged": 14
+    },
+    {
+     "kind": "pos",
+     "red_cells": 101,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 199,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 42,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 36,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 7,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 2,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 140,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 158,
+     "flagged": 5
+    },
+    {
+     "kind": "pos",
+     "red_cells": 17,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 136,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 12,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 101,
+     "flagged": 2
+    },
+    {
+     "kind": "pos",
+     "red_cells": 99,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 129,
+     "flagged": 10
+    },
+    {
+     "kind": "pos",
+     "red_cells": 99,
+     "flagged": 12
+    },
+    {
+     "kind": "pos",
+     "red_cells": 97,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 22,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 65,
+     "flagged": 4
+    },
+    {
+     "kind": "pos",
+     "red_cells": 56,
+     "flagged": 3
+    },
+    {
+     "kind": "pos",
+     "red_cells": 11,
+     "flagged": 1
+    },
+    {
+     "kind": "pos",
+     "red_cells": 10,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 2,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 3,
+     "flagged": 0
+    },
+    {
+     "kind": "pos",
+     "red_cells": 66,
+     "flagged": 9
+    },
+    {
+     "kind": "neg",
+     "red_cells": 299,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 92,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 237,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 234,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 98,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 25,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 2,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 41,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 180,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 2,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 284,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 300,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 242,
+     "flagged": 1
+    },
+    {
+     "kind": "neg",
+     "red_cells": 205,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 257,
+     "flagged": 2
+    },
+    {
+     "kind": "neg",
+     "red_cells": 297,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 114,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 298,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 167,
+     "flagged": 0
+    },
+    {
+     "kind": "neg",
+     "red_cells": 292,
+     "flagged": 0
+    }
+   ]
   }
  }
 }
