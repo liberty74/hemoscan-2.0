@@ -1,0 +1,142 @@
+{
+ "schema_version": "1.0.0",
+ "created_at_utc": "2026-10-10T06:54:18+00:00",
+ "digest": "sha256 over sorted lines '<path inside the dataset>\\t<sha256 of the file>\\n'",
+ "datasets": {
+  "data/raw/anerbc": {
+   "files": 1001,
+   "bytes": 452305,
+   "sha256": "6da265a75a2f7b9274d45126d8070baf7e6e721cfa9964cabe60252478d18712"
+  },
+  "data/raw/bccd": {
+   "files": 0,
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "data/raw/c_nmc_leukemia": {
+   "files": 10312,
+   "bytes": 175767649,
+   "sha256": "1934c6ce999c87a5095014abb64e9430ad58143c301528b3e633d7ae36d03d9c"
+  },
+  "data/raw/c_nmc_prelim_test": {
+   "files": 1869,
+   "bytes": 32896870,
+   "sha256": "6232ac38b775a2c1f82fd7cf7a8b42d4b67605da0be2869163d39b36a5a790ec"
+  },
+  "data/raw/pbc": {
+   "files": 17093,
+   "bytes": 281234302,
+   "sha256": "3e6162922e0143abadbbd02c6751ef6a7b12e771b8349714b5695294211e7179"
+  },
+  "data/raw/sickle_uganda": {
+   "files": 991,
+   "bytes": 268595993,
+   "sha256": "76a158a618d6606f7d61db5cc72fff65317f0bf45115d48bd0869d0597c77ca1"
+  },
+  "data/raw/txl_pbc": {
+   "files": 2527,
+   "bytes": 45839496,
+   "sha256": "5a6512e28d24b3d27af828d276f6411b8043583cd434d122ecef4e3f75fda070"
+  },
+  "data/processed/anemia_tiles": {
+   "files": 20002,
+   "bytes": 513905197,
+   "sha256": "6f7e64291cfef91953aaf0eb8bc37e857d3cf6529940288d873f82debb63a6de",
+   "registered_models": [
+    "#11 keras_11_anemia_mobilenetv3_small 2.0.0",
+    "#3 pt_3_anemia_mobilenetv3_small 2.0.0"
+   ]
+  },
+  "data/processed/detector_mix": {
+   "files": 1967,
+   "bytes": 92195625,
+   "sha256": "2f62f59c4c7fde223ca30e3f6e893f551f38cdb2964a354dab6692ce43d33558"
+  },
+  "data/processed/detector_sickle": {
+   "files": 4252,
+   "bytes": 154221099,
+   "sha256": "3b3eb24dcf04a8f2f17c34248a1faefa20b7cc34df5da5d211d236d3a9a8f4bc",
+   "registered_models": [
+    "#0 pt_0_yolo_bccd_detector 2.1.0",
+    "#8 keras_8_yolo_saved_model 2.1.0"
+   ]
+  },
+  "data/processed/platelet_crops": {
+   "files": 6347,
+   "bytes": 44100189,
+   "sha256": "f03a48dd24ede7bfa6554ea845bb717a18cf00c1d17afcf0b486f49f9bec6c2b"
+  },
+  "data/processed/platelet_crops_aug": {
+   "files": 15055,
+   "bytes": 86035611,
+   "sha256": "9b51d7c11c624938892ecbcb25eecea10ddcfe1506d098850037dc29d400315f"
+  },
+  "data/processed/platelet_crops_v3": {
+   "files": 9743,
+   "bytes": 67640897,
+   "sha256": "ecaf300bf62333fc7606eed3c6ea2c09ea26b8dd4a75ca3aa5c2a3828a236c87"
+  },
+  "data/processed/platelet_crops_v3_aug": {
+   "files": 24989,
+   "bytes": 139809119,
+   "sha256": "7231aac74b22e32e0648f5878d7d8530fea5593dd0a69ff5c0c1e065dca00c1b"
+  },
+  "data/processed/rbc_elsafty": {
+   "files": 45851,
+   "bytes": 211084665,
+   "sha256": "01ac61d9895f76f383ea60e1be6140c35c294f334ac898a015ac94383c32ea0f",
+   "registered_models": [
+    "#10 keras_10_oval_mobilenetv3_large 2.0.0",
+    "#2 pt_2_oval_mobilenetv3_small 2.0.0"
+   ]
+  },
+  "data/processed/sickle_uganda": {
+   "files": 46091,
+   "bytes": 722286293,
+   "sha256": "04ff39c4e0f8c2fa20611e8e80cbaea531c592a4937f89f9c510db5b506fb6ae",
+   "registered_models": [
+    "#1 pt_1_sickle_mobilenetv3_small 2.0.0",
+    "#9 keras_9_sickle_mobilenetv3_large 2.0.0"
+   ]
+  },
+  "data/processed/wbc_crops": {
+   "files": 27506,
+   "bytes": 174974518,
+   "sha256": "4b2406104676c35cb8f2bbe5ddf116e5b9833f8e1023d0c44204a9b33b251760",
+   "registered_models": [
+    "#12 keras_12_leukemia_densenet121 2.0.0",
+    "#4 pt_4_leukemia_mobilenetv3_small 2.0.0"
+   ]
+  },
+  "data/processed/wbc_formula_v2": {
+   "files": 18803,
+   "bytes": 197807555,
+   "sha256": "89f235c1cae05b9955d092269541278dcafba6cb7e21c301d4e44f8c34d2aad2"
+  },
+  "data/interim/bccd.zip": {
+   "files": 1,
+   "bytes": 7927884,
+   "sha256": "e5f15597dc88df0f58ff872df80f533f56ce4e0d0e1cd4d2e3d8f9f2e2137bf0"
+  },
+  "data/interim/blood_smear_cell_zenodo.zip": {
+   "files": 1,
+   "bytes": 369871794,
+   "sha256": "034cbce0fb2db430dcae82a9a0de45be7122ea753d4124e3f59b94212d721df5"
+  },
+  "data/interim/ku_optofil.zip": {
+   "files": 1,
+   "bytes": 564712969,
+   "sha256": "fd954603e6eb51db0760a4dc38af7d4375ccbd2887c349e5890b75155154fcce"
+  },
+  "data/interim/sickle_uganda_kaggle.zip": {
+   "files": 1,
+   "bytes": 265324912,
+   "sha256": "233a87056eadd188d1c3bfece4ee887917ff80a4a788f2825c295126fe4394ac"
+  },
+  "data/interim/txl_pbc.zip": {
+   "files": 1,
+   "bytes": 45604837,
+   "sha256": "70d714605b3e14504e7573858848f39f679c24d5e18bedc310c4cb0addd443a6"
+  }
+ }
+}
