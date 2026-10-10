@@ -291,6 +291,9 @@ def main() -> int:
     )
     test_outlier_count = int(np.sum(test_errors > threshold))
     manifest_path = data_root / "dataset_manifest.json"
+    reference = "BCCD"
+    if manifest_path.is_file():
+        reference = json.loads(manifest_path.read_text(encoding="utf-8")).get("reference", reference)
     threshold_report = {
         "schema_version": "1.0.0",
         "score": "per-image mean squared reconstruction error over H,W,C",
@@ -300,9 +303,9 @@ def main() -> int:
         "calibration_count": int(validation_errors.size),
         "calibration_split": "validation reference only",
         "calibration_limitations": (
-            "The same small validation split selects the checkpoint and estimates "
-            "the threshold; with only 38 current crops, p99 is statistically unstable. "
-            "Use a separate group-wise calibration cohort before deployment."
+            "The same validation split selects the checkpoint and estimates the "
+            f"threshold ({validation_errors.size} crops); p99 of a single split is "
+            "unstable. Use a separate group-wise calibration cohort before deployment."
         ),
         "preprocessing": {
             "image_size": args.image_size,
@@ -310,8 +313,8 @@ def main() -> int:
             "input_range": [0.0, 1.0],
         },
         "interpretation": (
-            "Outlier relative to the BCCD platelet reference distribution; not a "
-            "probability of aggregation and not a clinical abnormality label."
+            f"Outlier relative to the platelet reference distribution ({reference}); "
+            "not a probability of aggregation and not a clinical abnormality label."
         ),
     }
     val_losses = [float(value) for value in history.history.get("val_loss", [])]

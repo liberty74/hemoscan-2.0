@@ -1,0 +1,183 @@
+{
+ "created_at_utc": "2026-10-10T06:49:14.394727+00:00",
+ "models": {
+  "#6 PyTorch": "models/checkpoints/6 platelets_nn/best.pt",
+  "#14 Keras": "models/checkpoints_keras/14_platelet_autoencoder",
+  "кандидат 6_platelets_v3": "models/checkpoints/candidates/6_platelets_v3/best.pt",
+  "кандидат 14_platelets_v3": "models/checkpoints_keras/candidates/14_platelets_v3"
+ },
+ "results": {
+  "#6 PyTorch": {
+   "threshold": 0.0039094636682421,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0145,
+    "median_mse": 0.0009409043123014271
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.9715,
+    "median_mse": 0.010605973191559315
+   },
+   "pbc_test": {
+    "n": 28,
+    "outlier_rate": 1.0,
+    "median_mse": 0.013049555476754904
+   },
+   "raabin_unseen": {
+    "n": 31,
+    "outlier_rate": 0.9677,
+    "median_mse": 0.010702777653932571
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.9976,
+    "median_mse": 0.019341249018907547
+   },
+   "ku_giant": {
+    "n": 2835,
+    "outlier_rate": 1.0,
+    "median_mse": 0.01894131489098072
+   },
+   "ku_cluster": {
+    "n": 188,
+    "outlier_rate": 1.0,
+    "median_mse": 0.01958873774856329
+   },
+   "pbc_centre": {
+    "n": 600,
+    "outlier_rate": 1.0,
+    "median_mse": 0.0158493435010314
+   }
+  },
+  "#14 Keras": {
+   "threshold": 0.0062902491306886105,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0145,
+    "median_mse": 0.0019256105879321694
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.9956,
+    "median_mse": 0.019889764487743378
+   },
+   "pbc_test": {
+    "n": 28,
+    "outlier_rate": 1.0,
+    "median_mse": 0.0223842803388834
+   },
+   "raabin_unseen": {
+    "n": 31,
+    "outlier_rate": 0.9677,
+    "median_mse": 0.01548359077423811
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 1.0,
+    "median_mse": 0.027391448616981506
+   },
+   "ku_giant": {
+    "n": 2835,
+    "outlier_rate": 1.0,
+    "median_mse": 0.0273307953029871
+   },
+   "ku_cluster": {
+    "n": 188,
+    "outlier_rate": 1.0,
+    "median_mse": 0.026710739359259605
+   },
+   "pbc_centre": {
+    "n": 600,
+    "outlier_rate": 1.0,
+    "median_mse": 0.026220064610242844
+   }
+  },
+  "кандидат 6_platelets_v3": {
+   "threshold": 0.00179878286086023,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0,
+    "median_mse": 0.00013838906306773424
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.0044,
+    "median_mse": 0.0003618265618570149
+   },
+   "pbc_test": {
+    "n": 28,
+    "outlier_rate": 0.0,
+    "median_mse": 0.0006164661608636379
+   },
+   "raabin_unseen": {
+    "n": 31,
+    "outlier_rate": 0.0,
+    "median_mse": 0.0003958858724217862
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.8926,
+    "median_mse": 0.0036002621054649353
+   },
+   "ku_giant": {
+    "n": 2835,
+    "outlier_rate": 0.1256,
+    "median_mse": 0.001295688096433878
+   },
+   "ku_cluster": {
+    "n": 188,
+    "outlier_rate": 0.6702,
+    "median_mse": 0.0036893192445859313
+   },
+   "pbc_centre": {
+    "n": 600,
+    "outlier_rate": 0.3767,
+    "median_mse": 0.001638591114897281
+   }
+  },
+  "кандидат 14_platelets_v3": {
+   "threshold": 0.0015260163170751231,
+   "bccd_test": {
+    "n": 69,
+    "outlier_rate": 0.0,
+    "median_mse": 7.863571954658255e-05
+   },
+   "zenodo_test": {
+    "n": 456,
+    "outlier_rate": 0.0066,
+    "median_mse": 0.00023373328440357
+   },
+   "pbc_test": {
+    "n": 28,
+    "outlier_rate": 0.0,
+    "median_mse": 0.0005445163405966014
+   },
+   "raabin_unseen": {
+    "n": 31,
+    "outlier_rate": 0.0,
+    "median_mse": 0.00013110511645209044
+   },
+   "schistocytes": {
+    "n": 2086,
+    "outlier_rate": 0.8993,
+    "median_mse": 0.0034938990138471127
+   },
+   "ku_giant": {
+    "n": 2835,
+    "outlier_rate": 0.1623,
+    "median_mse": 0.0011097773676738143
+   },
+   "ku_cluster": {
+    "n": 188,
+    "outlier_rate": 0.6596,
+    "median_mse": 0.0036197666777297854
+   },
+   "pbc_centre": {
+    "n": 600,
+    "outlier_rate": 0.4383,
+    "median_mse": 0.0014459773083217442
+   }
+  }
+ }
+}

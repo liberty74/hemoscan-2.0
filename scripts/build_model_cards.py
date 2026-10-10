@@ -94,6 +94,18 @@ AUDIT = {
          ("D08", "На здоровых тромбоцитах другой лаборатории (PBC) модель называет выбросом все клетки: ошибка реконструкции в 3–4 раза выше порога. Две попытки переобучения на тромбоцитах двух лабораторий (BCCD, Zenodo), вторая — с искажениями масштаба и цвета, снизили ложные тревоги на третьей лаборатории лишь до 83–99 % (порог — 10 %), и модель не заменена. Порог нужно калибровать на снимках своей камеры; до этого сигнал о выбросе тромбоцитов на чужих снимках не информативен.")],
 }
 
+# The same, for a slot whose registered version replaced the one the AUDIT text describes.
+AUDIT_BY_VERSION = {
+    (6, "2.0.0"): [("D08", "Исправлено в версии 2.0.0 (третья попытка, порог записан до обучения): версия 1.0.0 знала только "
+                           "38 тромбоцитов BCCD и называла выбросом почти любой тромбоцит другой лаборатории (97–100 %). Новая "
+                           "обучена на нормальных тромбоцитах трёх лабораторий (BCCD, Zenodo, PBC) и на четвёртой, которой не "
+                           "видела (Raabin), выбросов не нашла (0 из 31). Гигантские тромбоциты почти не отмечает (13 %) — это не "
+                           "детектор макротромбоцитов. Версия 1.0.0 лежит в models/retired.")],
+    (14, "2.0.0"): [("D08", "Исправлено в версии 2.0.0 вместе с №6: эталон — нормальные тромбоциты трёх лабораторий; на "
+                            "четвёртой (Raabin) 0 выбросов из 31, на обломках эритроцитов 89,9 %. Гигантские тромбоциты "
+                            "отмечает редко (16 %). Версия 1.0.0 лежит в models/retired.")],
+}
+
 ARCH = {
     "yolo": "YOLOv8n", "mobilenetv3_small": "MobileNetV3-Small", "mobilenetv3_large": "MobileNetV3-Large",
     "densenet121": "DenseNet-121", "autoencoder": "Автоэнкодер", "yolo_saved_model": "YOLOv8n (экспорт)",
@@ -117,7 +129,7 @@ def _pct(v: float) -> str:
     return f"{100 * v:.1f}".replace(".", ",") + " %"
 
 
-def _external(number: int) -> list[str]:
+def _external(number: int, version: str = "") -> list[str]:
     out: list[str] = []
     path = EXTERNAL.get(number)
     if path and path.exists():
@@ -199,7 +211,18 @@ def _external(number: int) -> list[str]:
         out.append(f"Серповидные клетки на тестовых снимках из Уганды ({new['boxed_sickle_cells']} рамок авторов): детектор "
                    f"находит {_pct(new['found_rate'])} (версия 2.0.0 — {_pct(prev['found_rate'])}, версия 1.0.0 на всех "
                    "снимках — 24,0 %). Остальные до классификатора серповидных не доходят (D11).")
-    if number in (6, 14) and (r := _load(REPORTS / "evaluation_external" / "platelets_pbc.json")):
+    if number in (6, 14) and version == "2.0.0" and (r := _load(REPORTS / "evaluation_platelets" / "platelets_candidates_v3.json")):
+        c = r["results"][f"кандидат {'6_platelets_v3' if number == 6 else '14_platelets_v3'}"]
+        out.append(f"Нормальные тромбоциты лаборатории, которой не было в обучении (Raabin-WBC, n = {c['raabin_unseen']['n']}): "
+                   f"выбросом названо {_pct(c['raabin_unseen']['outlier_rate'])}; отложенные тромбоциты лабораторий обучения — "
+                   f"BCCD {_pct(c['bccd_test']['outlier_rate'])}, Zenodo {_pct(c['zenodo_test']['outlier_rate'])}, "
+                   f"PBC {_pct(c['pbc_test']['outlier_rate'])} (версия 1.0.0: 1,5 %, 97–100 %, 100 %).")
+        out.append(f"Не нормальный тромбоцит: обломки эритроцитов (шизоциты, n = {c['schistocytes']['n']}) — "
+                   f"{_pct(c['schistocytes']['outlier_rate'])}; скопления тромбоцитов KU-Optofil — "
+                   f"{_pct(c['ku_cluster']['outlier_rate'])}; гигантские тромбоциты KU-Optofil — "
+                   f"{_pct(c['ku_giant']['outlier_rate'])}. KU — пятая лаборатория без нормальных тромбоцитов в разметке, "
+                   "поэтому «аномалию» здесь нельзя отделить от «чужой лаборатории».")
+    elif number in (6, 14) and (r := _load(REPORTS / "evaluation_external" / "platelets_pbc.json")):
         m = r["pytorch_6" if number == 6 else "keras_14"]
         out.append(f"Здоровые доноры другой лаборатории (PBC): выбросом названо {_pct(m['outlier_rate'])} из "
                    f"{r['platelet_found']} тромбоцитов (детектор нашёл тромбоцит на {r['platelet_found']} из {r['pictures']} снимков).")
@@ -240,8 +263,10 @@ def _metrics(m: dict) -> dict:
         thr = x.get("anomaly_threshold")
         if thr is None and isinstance(x.get("threshold"), dict):
             thr = x["threshold"].get("value")
-        return {"kind": "outlier", "split": split, "threshold": _round(thr, 6),
-                "calibration_count": 38}
+        count = (x.get("validation_reference_errors") or {}).get("count")
+        if count is None and isinstance(x.get("threshold"), dict):
+            count = x["threshold"].get("calibration_count")
+        return {"kind": "outlier", "split": split, "threshold": _round(thr, 6), "calibration_count": count}
     return {"kind": "smoke", "split": split}
 
 
@@ -267,8 +292,9 @@ def build() -> dict:
                 "checkpoint_mb": round(m.get("checkpoint_size_bytes", 0) / 1e6, 1) if m.get("checkpoint_size_bytes") else None,
                 "metrics": _metrics(m),
                 "limitations": m.get("limitations", []),
-                "audit": [{"id": i, "text": t} for i, t in AUDIT.get(number, [])],
-                "external": _external(number),
+                "audit": [{"id": i, "text": t}
+                          for i, t in AUDIT_BY_VERSION.get((number, m.get("version")), AUDIT.get(number, []))],
+                "external": _external(number, m["version"]),
                 "clinical_validation": "не установлена",
             }
             role = TRUST_ROLE.get(number)
