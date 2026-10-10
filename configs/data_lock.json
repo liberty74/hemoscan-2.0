@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "created_at_utc": "2026-10-10T06:54:18+00:00",
+ "created_at_utc": "2026-10-10T08:46:37+00:00",
  "digest": "sha256 over sorted lines '<path inside the dataset>\\t<sha256 of the file>\\n'",
  "datasets": {
   "data/raw/anerbc": {
@@ -79,7 +79,11 @@
   "data/processed/platelet_crops_v3_aug": {
    "files": 24989,
    "bytes": 139809119,
-   "sha256": "7231aac74b22e32e0648f5878d7d8530fea5593dd0a69ff5c0c1e065dca00c1b"
+   "sha256": "7231aac74b22e32e0648f5878d7d8530fea5593dd0a69ff5c0c1e065dca00c1b",
+   "registered_models": [
+    "#14 keras_14_platelet_autoencoder 2.0.0",
+    "#6 pt_6_platelet_autoencoder 2.0.0"
+   ]
   },
   "data/processed/rbc_elsafty": {
    "files": 45851,

@@ -68,7 +68,13 @@ SWAPS = [
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    registry = json.loads((ROOT / "configs" / "model_registry.json").read_text(encoding="utf-8"))
+    released = {m["model_number"] for m in registry["models"] if m["version"] == "2.0.0"}
     for args in SWAPS:
+        if int(args[1]) in released:  # re-run after a partial release: skip slots already swapped
+            print(f"#{args[1]} already 2.0.0")
+            continue
         result = subprocess.run([sys.executable, str(SWAP), *args], cwd=ROOT, capture_output=True, text=True,
                                 encoding="utf-8", errors="replace")
         print((result.stdout or result.stderr).strip().splitlines()[-1] if (result.stdout or result.stderr) else "")

@@ -1,11 +1,8 @@
-# RBC shape MobileNetV3 Small — normal vs oval baseline
+# Model #2 (pt_2_oval_mobilenetv3_small) — version 2.0.0
 
-Status: research-only baseline. It must not be used to diagnose hereditary elliptocytosis, spherocytosis, anaemia, or any other condition.
+The weights in this folder are the version registered in `configs/model_registry.json`.
+The passport of that version — test figures, limitations, open audit findings — is the
+«Модели» page of the Command Center, built from the registry by `scripts/build_model_cards.py`
+(`frontend/src/lib/modelCards.json`). Release rule and results: `docs/hemoscan_2_0/RETRAINING_GATES.md`.
 
-The checkpoint `best.pt` is a MobileNetV3 Small classifier with `normal` and `oval` classes, 128×128 input and ImageNet normalization. It was trained on the generated 70/15/15 source-image-disjoint dataset.
-
-Internal test result: macro-F1 1.0000 and accuracy 1.0000 (332 crops; confusion matrix `[[166, 0], [0, 166]]`). This is an internal benchmark only.
-
-Critical limitation: every normal crop originates from BCCD colour microscopy images, while every oval crop originates from the separate Roboflow Elliptocytes export. Visual inspection shows a strong source-domain difference. The score can therefore include shortcut learning of background, colour, rendering or resolution instead of cell shape.
-
-Before any morphology claim, collect normal and elliptocyte cells from the same microscope/preprocessing pipeline, split by patient/slide (not crop), and evaluate an unseen external laboratory dataset with sensitivity, specificity, confidence intervals and pathologist review.
+The card of version 1.0.0 is kept with its weights: `models/retired/pt_2_oval_mobilenetv3_small-1.0.0/MODEL_CARD.md`.

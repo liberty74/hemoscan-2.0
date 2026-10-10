@@ -1,0 +1,80 @@
+{
+ "retired_at_utc": "2026-10-10T08:38:45.798016+00:00",
+ "registry_entry": {
+  "model_id": "pt_6_platelet_autoencoder",
+  "model_number": 6,
+  "clinical_role": "Platelet reference-distribution reconstruction outlier",
+  "framework": "pytorch_custom_autoencoder",
+  "stack": "pytorch",
+  "brain_id": "pytorch_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints/6 platelets_nn/best.pt",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+  "checkpoint_hash": "sha256:87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+  "checkpoint_size_bytes": 893565,
+  "training_dataset": "BCCD platelet reference crops",
+  "training_dataset_path": "data/processed/platelets_anomaly",
+  "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+  "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+  "dataset_manifest_sha256": "8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+  "classes": [
+   "reference_outlier_score"
+  ],
+  "input_size": [
+   64,
+   64
+  ],
+  "thresholds": {
+   "reconstruction_mse": 0.0039094636682421
+  },
+  "metrics": {
+   "evaluation_split": "reference-only validation/test",
+   "best_val_reconstruction_mse": 0.0013095374758306303,
+   "anomaly_threshold": 0.0039094636682421,
+   "threshold_percentile": 99.0,
+   "validation_reference_errors": {
+    "count": 38,
+    "mean": 0.00130953753097473,
+    "std": 0.0007255756009485376,
+    "min": 0.00048390228766947985,
+    "median": 0.0011334905284456909,
+    "p95": 0.0025673125172033895,
+    "p99": 0.0039094636682421,
+    "max": 0.004368320573121309,
+    "above_threshold_count": 1,
+    "above_threshold_fraction": 0.02631578947368421
+   },
+   "test_reference_errors": {
+    "count": 35,
+    "mean": 0.0015803771675564349,
+    "std": 0.0015691577950786488,
+    "min": 0.0005519320839084685,
+    "median": 0.0009892515372484922,
+    "p95": 0.005923962872475385,
+    "p99": 0.006600809004157778,
+    "max": 0.006895711179822683,
+    "above_threshold_count": 3,
+    "above_threshold_fraction": 0.08571428571428572
+   },
+   "abnormal_ground_truth_available": false,
+   "sensitivity_specificity_available": false,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation/platelets_nn/metrics.json",
+  "metrics_source_sha256": "11a333d36e99aacb684de0d2db7e075d16957706780e8f8b6152954cce8d7c12",
+  "metadata_path": "models/checkpoints/6 platelets_nn/training_config.json",
+  "metadata_sha256": "a9fe316c3f6ee7d5910c6c7b925c8424c4a7e182ee2d3d5dddaf38be47117d8a",
+  "training_date": "2026-07-13T17:00:36.241108+00:00",
+  "training_date_source": "evaluation.created_at_utc",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+  ]
+ },
+ "replaced_by": "models/checkpoints/candidates/6_platelets_v3/best.pt",
+ "reason": "Pre-registered gate passed (docs/hemoscan_2_0/RETRAINING_GATES.md, platelets, third candidate; reports/evaluation_platelets/platelets_candidates_v3.md): 1) Raabin-WBC, unseen fourth laboratory, 0/31 outliers for both (gate <= 10 %); 2) held-out BCCD 0/0 %, Zenodo 0.4/0.7 %, PBC 0/0 % (gate <= 5 %); 3) schistocytes 89.3/89.9 % (gate >= 50 %); 4) pair"
+}

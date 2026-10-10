@@ -4,17 +4,17 @@
   "model_number": 14,
   "run_name": "14_platelet_autoencoder",
   "architecture": "convolutional_autoencoder_64x64_v1",
-  "data_root": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\platelets_anomaly",
+  "data_root": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\data\\processed\\platelet_crops_v3_aug",
   "label_semantics": "BCCD supplies only Platelets object labels. 'reference' does not prove that every crop is clinically normal and contains no aggregate labels.",
-  "dataset_manifest_sha256": "8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+  "dataset_manifest_sha256": "ad1fa7f9af2b23c02fdedc13260c323bba48f46d14883c53181b2d61235f690f",
   "split_counts": {
-    "train": 288,
-    "val": 38,
-    "test": 35
+    "train": 21441,
+    "val": 2994,
+    "test": 553
   },
   "runtime": {
-    "tensorflow_version": "2.19.1",
-    "keras_version": "3.15.0",
+    "tensorflow_version": "2.19.0",
+    "keras_version": "3.15.1",
     "physical_gpus": [],
     "selected_gpu": null,
     "mixed_precision_policy": "float32",
@@ -22,33 +22,32 @@
   },
   "training": {
     "epochs_requested": 50,
-    "epochs_completed": 36,
-    "best_epoch_by_val_loss": 31,
+    "epochs_completed": 50,
+    "best_epoch_by_val_loss": 50,
     "batch_size": 32,
     "learning_rate": 0.001,
     "patience": 5,
     "seed": 42,
     "cache_mode": "disk",
     "cache_references": {
-      "train": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\14_platelet_autoencoder\\train_09c03b618bb5e526.cache",
-      "val": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\14_platelet_autoencoder\\val_2b08831aaa5bcb0d.cache",
-      "test": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\.cache\\keras\\14_platelet_autoencoder\\test_eb338dbccf98f738.cache"
+      "train": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\train_60e58be0ddff064c.cache",
+      "val": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\val_91355d8c580ae5fc.cache",
+      "test": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\.cache\\keras\\14_platelet_autoencoder\\test_a0c58e0d2fc89f0f.cache"
     }
   },
   "checkpoint": {
-    "path": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints_keras\\14_platelet_autoencoder\\best.keras",
-    "sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
-    "selection_metric": "val_loss"
+    "path": "models/checkpoints_keras/14_platelet_autoencoder/best.keras",
+    "sha256": "0c339c9a256ce81026d5119e1a1c9a5de0b5685ee58c71f3d2016bd5b017a5f2"
   },
   "threshold": {
     "schema_version": "1.0.0",
     "score": "per-image mean squared reconstruction error over H,W,C",
     "higher_is_more_outlying": true,
-    "value": 0.0062902491306886105,
+    "value": 0.0015260163170751231,
     "percentile": 99.0,
-    "calibration_count": 38,
+    "calibration_count": 2994,
     "calibration_split": "validation reference only",
-    "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+    "calibration_limitations": "The same validation split selects the checkpoint and estimates the threshold (2994 crops); p99 of a single split is unstable. Use a separate group-wise calibration cohort before deployment.",
     "preprocessing": {
       "image_size": 64,
       "channels": 3,
@@ -57,30 +56,30 @@
         1.0
       ]
     },
-    "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+    "interpretation": "Outlier relative to the platelet reference distribution (BCCD + Zenodo 15676241 (platelet_crops) + PBC platelets by TXL-PBC boxes (TXL split)); not a probability of aggregation and not a clinical abnormality label."
   },
   "validation_reference_errors": {
-    "count": 38,
-    "mean": 0.0025841817903136345,
-    "std": 0.0012573693878071045,
-    "min": 0.0008097491227090359,
-    "p50": 0.002333151176571846,
-    "p95": 0.0053587151691317555,
-    "p99": 0.0062902491306886105,
-    "max": 0.006731582805514336
+    "count": 2994,
+    "mean": 0.0002769206132884966,
+    "std": 0.0003274354038469529,
+    "min": 1.4824293430137914e-05,
+    "p50": 0.00015336590877268463,
+    "p95": 0.0009130787104368207,
+    "p99": 0.0015260163170751231,
+    "max": 0.003931377083063126
   },
   "test_reference_errors": {
-    "count": 35,
-    "mean": 0.0028861666331067683,
-    "std": 0.002629912355740767,
-    "min": 0.0008212833781726658,
-    "p50": 0.0018643448129296303,
-    "p95": 0.009605081100016831,
-    "p99": 0.011184820253401988,
-    "max": 0.011850767768919468
+    "count": 553,
+    "mean": 0.00029873285311491905,
+    "std": 0.0002685502990306867,
+    "min": 3.746870061149821e-05,
+    "p50": 0.0002122820442309603,
+    "p95": 0.0008216875139623877,
+    "p99": 0.0013439067266881467,
+    "max": 0.001810643239878118
   },
   "test_reference_above_threshold": {
     "count": 3,
-    "percent": 8.571428571428571
+    "percent": 0.5424954792043399
   }
 }

@@ -1,20 +1,8 @@
-# Platelet one-class anomaly CNN
+# Model #6 (pt_6_platelet_autoencoder) — version 2.0.0
 
-Status: research-only appearance model. It is not a supervised normal-versus-aggregate classifier and cannot diagnose thrombocytopenia, thrombosis, or bleeding risk.
+The weights in this folder are the version registered in `configs/model_registry.json`.
+The passport of that version — test figures, limitations, open audit findings — is the
+«Модели» page of the Command Center, built from the registry by `scripts/build_model_cards.py`
+(`frontend/src/lib/modelCards.json`). Release rule and results: `docs/hemoscan_2_0/RETRAINING_GATES.md`.
 
-## Why this is a one-class model
-
-BCCD contains 361 bounding boxes labelled only `Platelets`. It has no ground-truth labels for normal morphology, aggregation, activation, platelet count per microlitre, or a clinical outcome. The checkpoint is therefore a compact convolutional autoencoder trained to reconstruct BCCD reference crops. A reconstruction error above the stored threshold means only that a crop differs from that reference distribution.
-
-## Data and training
-
-- Crop size: 64×64 RGB with 25% box padding.
-- Source-image-disjoint split: train 288, validation 38, test 35.
-- GPU: NVIDIA GeForce GTX 1650; batch size 32; workers 0.
-- Best epoch: 29; validation reconstruction MSE: 0.00130954.
-- Threshold: validation reconstruction-error percentile 99 = 0.00390946.
-- On the held-out BCCD reference test split, 3 of 35 crops exceeded the threshold (8.57%). With no abnormal labels, sensitivity, specificity, precision, recall, F1, and aggregate-detection accuracy cannot be calculated.
-
-The companion inference script uses YOLO to count detections and reports `count / image area` as detections per megapixel. If microscope scale is supplied, it can also report detections per mm². Neither value is interchangeable with a calibrated CBC platelet count (`PLT/µL`).
-
-Before clinical use, obtain pathologist-labelled normal/aggregate platelet crops, slide/patient-disjoint external data, microscope calibration, and paired laboratory platelet counts.
+The card of version 1.0.0 is kept with its weights: `models/retired/pt_6_platelet_autoencoder-1.0.0/MODEL_CARD.md`.

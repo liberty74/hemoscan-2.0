@@ -1,7 +1,7 @@
 {
  "schema": "hemoscan.model_cards.v1",
  "registry_version": "2.0.0-research",
- "registry_sha256": "59fdd9c3919b3bd67eec305b61bda84384f5bea08b2687b0c83f72339a70c75a",
+ "registry_sha256": "c3bdf9dc10b3ad33283e79c9018f4be259f71de0287a7cebd4a73d4b8adc7830",
  "models_total": 14,
  "roles": [
   {
@@ -739,34 +739,35 @@
      "stack": "PyTorch",
      "architecture": "Автоэнкодер",
      "framework": "pytorch_custom_autoencoder",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "reference_outlier_score"
      ],
-     "dataset": "BCCD platelet reference crops",
-     "checkpoint_sha256": "87f3b8a06df66a5c517eacff0e1a24e855bb761a43b4e101b93db5be4855a392",
+     "dataset": "Normal platelets of three laboratories, product crops (box + 25 %, 64 px): BCCD (official split), Zenodo 15676241 (split by field), PBC by TXL-PBC boxes (TXL-PBC split); distorted copies balanced by laboratory",
+     "checkpoint_sha256": "5782e05da465a51d63a45dc1f55dde46606638a4e38c8ce27dabfed2bfb1d9f4",
      "checkpoint_mb": 0.9,
      "metrics": {
       "kind": "outlier",
       "split": "reference-only validation/test",
-      "threshold": 0.003909,
-      "calibration_count": 38
+      "threshold": 0.001799,
+      "calibration_count": 2994
      },
      "limitations": [
-      "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
+      "One-class outlier detector with no abnormal ground truth in training; not a bleeding, aggregation or thrombocytopenia test. An outlier means 'unlike the reference platelets', not a diagnosis.",
+      "Unseen laboratory checked on 31 platelets only (Raabin-WBC, 0 outliers): the 95 % upper bound of the false-alarm rate there is about 11 %. A new camera still needs its own check before trusting the flag.",
+      "PBC is now part of the reference, so it is no longer an external test; held-out PBC has 28 platelets.",
+      "Abnormal platelets of a fifth laboratory (KU-Optofil): clusters 66-67 % flagged, giant platelets only 13-16 %. Giant platelets are mostly not flagged.",
+      "Threshold is the 99th percentile of the validation reference (2 994 crops), estimated on the split that also chose the checkpoint."
      ],
      "audit": [
       {
-       "id": "—",
-       "text": "Порог выброса откалиброван на 38 эталонных кропах BCCD; примеров аномальных тромбоцитов в данных нет."
-      },
-      {
        "id": "D08",
-       "text": "На здоровых тромбоцитах другой лаборатории (PBC) модель называет выбросом все клетки: ошибка реконструкции в 3–4 раза выше порога. Две попытки переобучения на тромбоцитах двух лабораторий (BCCD, Zenodo), вторая — с искажениями масштаба и цвета, снизили ложные тревоги на третьей лаборатории лишь до 83–99 % (порог — 10 %), и модель не заменена. Порог нужно калибровать на снимках своей камеры; до этого сигнал о выбросе тромбоцитов на чужих снимках не информативен."
+       "text": "Исправлено в версии 2.0.0 (третья попытка, порог записан до обучения): версия 1.0.0 знала только 38 тромбоцитов BCCD и называла выбросом почти любой тромбоцит другой лаборатории (97–100 %). Новая обучена на нормальных тромбоцитах трёх лабораторий (BCCD, Zenodo, PBC) и на четвёртой, которой не видела (Raabin), выбросов не нашла (0 из 31). Гигантские тромбоциты почти не отмечает (13 %) — это не детектор макротромбоцитов. Версия 1.0.0 лежит в models/retired."
       }
      ],
      "external": [
-      "Здоровые доноры другой лаборатории (PBC): выбросом названо 100,0 % из 49 тромбоцитов (детектор нашёл тромбоцит на 49 из 500 снимков)."
+      "Нормальные тромбоциты лаборатории, которой не было в обучении (Raabin-WBC, n = 31): выбросом названо 0,0 %; отложенные тромбоциты лабораторий обучения — BCCD 0,0 %, Zenodo 0,4 %, PBC 0,0 % (версия 1.0.0: 1,5 %, 97–100 %, 100 %).",
+      "Не нормальный тромбоцит: обломки эритроцитов (шизоциты, n = 2086) — 89,3 %; скопления тромбоцитов KU-Optofil — 67,0 %; гигантские тромбоциты KU-Optofil — 12,6 %. KU — пятая лаборатория без нормальных тромбоцитов в разметке, поэтому «аномалию» здесь нельзя отделить от «чужой лаборатории»."
      ],
      "clinical_validation": "не установлена"
     },
@@ -776,34 +777,35 @@
      "stack": "Keras",
      "architecture": "Автоэнкодер",
      "framework": "tensorflow_keras",
-     "version": "1.0.0",
+     "version": "2.0.0",
      "classes": [
       "reference_outlier_score"
      ],
-     "dataset": "BCCD platelet reference crops",
-     "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+     "dataset": "Normal platelets of three laboratories, product crops (box + 25 %, 64 px): BCCD (official split), Zenodo 15676241 (split by field), PBC by TXL-PBC boxes (TXL-PBC split); distorted copies balanced by laboratory",
+     "checkpoint_sha256": "0c339c9a256ce81026d5119e1a1c9a5de0b5685ee58c71f3d2016bd5b017a5f2",
      "checkpoint_mb": 2.0,
      "metrics": {
       "kind": "outlier",
       "split": "reference-only validation/test",
-      "threshold": 0.00629,
-      "calibration_count": 38
+      "threshold": 0.001526,
+      "calibration_count": 2994
      },
      "limitations": [
-      "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+      "One-class outlier detector with no abnormal ground truth in training; not a bleeding, aggregation or thrombocytopenia test. An outlier means 'unlike the reference platelets', not a diagnosis.",
+      "Unseen laboratory checked on 31 platelets only (Raabin-WBC, 0 outliers): the 95 % upper bound of the false-alarm rate there is about 11 %. A new camera still needs its own check before trusting the flag.",
+      "PBC is now part of the reference, so it is no longer an external test; held-out PBC has 28 platelets.",
+      "Abnormal platelets of a fifth laboratory (KU-Optofil): clusters 66-67 % flagged, giant platelets only 13-16 %. Giant platelets are mostly not flagged.",
+      "Threshold is the 99th percentile of the validation reference (2 994 crops), estimated on the split that also chose the checkpoint."
      ],
      "audit": [
       {
-       "id": "—",
-       "text": "Порог выброса откалиброван на 38 эталонных кропах BCCD; примеров аномальных тромбоцитов в данных нет."
-      },
-      {
        "id": "D08",
-       "text": "На здоровых тромбоцитах другой лаборатории (PBC) модель называет выбросом все клетки: ошибка реконструкции в 3–4 раза выше порога. Две попытки переобучения на тромбоцитах двух лабораторий (BCCD, Zenodo), вторая — с искажениями масштаба и цвета, снизили ложные тревоги на третьей лаборатории лишь до 83–99 % (порог — 10 %), и модель не заменена. Порог нужно калибровать на снимках своей камеры; до этого сигнал о выбросе тромбоцитов на чужих снимках не информативен."
+       "text": "Исправлено в версии 2.0.0 вместе с №6: эталон — нормальные тромбоциты трёх лабораторий; на четвёртой (Raabin) 0 выбросов из 31, на обломках эритроцитов 89,9 %. Гигантские тромбоциты отмечает редко (16 %). Версия 1.0.0 лежит в models/retired."
       }
      ],
      "external": [
-      "Здоровые доноры другой лаборатории (PBC): выбросом названо 100,0 % из 49 тромбоцитов (детектор нашёл тромбоцит на 49 из 500 снимков)."
+      "Нормальные тромбоциты лаборатории, которой не было в обучении (Raabin-WBC, n = 31): выбросом названо 0,0 %; отложенные тромбоциты лабораторий обучения — BCCD 0,0 %, Zenodo 0,7 %, PBC 0,0 % (версия 1.0.0: 1,5 %, 97–100 %, 100 %).",
+      "Не нормальный тромбоцит: обломки эритроцитов (шизоциты, n = 2086) — 89,9 %; скопления тромбоцитов KU-Optofil — 66,0 %; гигантские тромбоциты KU-Optofil — 16,2 %. KU — пятая лаборатория без нормальных тромбоцитов в разметке, поэтому «аномалию» здесь нельзя отделить от «чужой лаборатории»."
      ],
      "clinical_validation": "не установлена"
     }

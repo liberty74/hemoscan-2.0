@@ -259,15 +259,15 @@
       "framework": "pytorch_custom_autoencoder",
       "stack": "pytorch",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints/6 platelets_nn/best.pt",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints/6 platelets_nn/training_config.json",
-      "evaluation_path": "reports/evaluation/platelets_nn/metrics.json",
+      "evaluation_path": "reports/evaluation/candidates_6_platelets_v3/metrics.json",
       "metrics_selector": "pytorch_autoencoder",
-      "training_dataset": "BCCD platelet reference crops",
-      "training_dataset_path": "data/processed/platelets_anomaly",
-      "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+      "training_dataset": "Normal platelets of three laboratories, product crops (box + 25 %, 64 px): BCCD (official split), Zenodo 15676241 (split by field), PBC by TXL-PBC boxes (TXL-PBC split); distorted copies balanced by laboratory",
+      "training_dataset_path": "data/processed/platelet_crops_v3_aug",
+      "dataset_manifest_path": "reports/dataset_manifests/platelet_crops_v3_aug.json",
       "classes": [
         "reference_outlier_score"
       ],
@@ -276,12 +276,21 @@
         64
       ],
       "thresholds": {
-        "reconstruction_mse": 0.0039094636682421
+        "reconstruction_mse": 0.00179878286086023
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "One-class outlier detector with no abnormal ground truth; not a bleeding, aggregation or thrombocytopenia test."
-      ]
+        "One-class outlier detector with no abnormal ground truth in training; not a bleeding, aggregation or thrombocytopenia test. An outlier means 'unlike the reference platelets', not a diagnosis.",
+        "Unseen laboratory checked on 31 platelets only (Raabin-WBC, 0 outliers): the 95 % upper bound of the false-alarm rate there is about 11 %. A new camera still needs its own check before trusting the flag.",
+        "PBC is now part of the reference, so it is no longer an external test; held-out PBC has 28 platelets.",
+        "Abnormal platelets of a fifth laboratory (KU-Optofil): clusters 66-67 % flagged, giant platelets only 13-16 %. Giant platelets are mostly not flagged.",
+        "Threshold is the 99th percentile of the validation reference (2 994 crops), estimated on the split that also chose the checkpoint."
+      ],
+      "release_gate": "Pre-registered gate passed (docs/hemoscan_2_0/RETRAINING_GATES.md, platelets, third candidate; reports/evaluation_platelets/platelets_candidates_v3.md): 1) Raabin-WBC, unseen fourth laboratory, 0/31 outliers for both (gate <= 10 %); 2) held-out BCCD 0/0 %, Zenodo 0.4/0.7 %, PBC 0/0 % (gate <= 5 %); 3) schistocytes 89.3/89.9 % (gate >= 50 %); 4) pair",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/pt_6_platelet_autoencoder-1.0.0"
+      }
     },
     {
       "model_id": "keras_8_yolo_saved_model",
@@ -536,15 +545,15 @@
       "framework": "tensorflow_keras",
       "stack": "keras",
       "execution_role": "production",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "artifact_path": "models/checkpoints_keras/14_platelet_autoencoder/best.keras",
       "artifact_type": "file",
       "metadata_path": "models/checkpoints_keras/14_platelet_autoencoder/metadata.json",
-      "evaluation_path": "reports/evaluation_keras/14_platelet_autoencoder/evaluation.json",
+      "evaluation_path": "reports/evaluation_keras/candidates_14_platelets_v3/evaluation.json",
       "metrics_selector": "keras_autoencoder",
-      "training_dataset": "BCCD platelet reference crops",
-      "training_dataset_path": "data/processed/platelets_anomaly",
-      "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+      "training_dataset": "Normal platelets of three laboratories, product crops (box + 25 %, 64 px): BCCD (official split), Zenodo 15676241 (split by field), PBC by TXL-PBC boxes (TXL-PBC split); distorted copies balanced by laboratory",
+      "training_dataset_path": "data/processed/platelet_crops_v3_aug",
+      "dataset_manifest_path": "reports/dataset_manifests/platelet_crops_v3_aug.json",
       "classes": [
         "reference_outlier_score"
       ],
@@ -553,12 +562,21 @@
         64
       ],
       "thresholds": {
-        "reconstruction_mse": 0.0062902491306886105
+        "reconstruction_mse": 0.0015260163170751231
       },
       "deployment_status": "research_twin_brain",
       "limitations": [
-        "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
-      ]
+        "One-class outlier detector with no abnormal ground truth in training; not a bleeding, aggregation or thrombocytopenia test. An outlier means 'unlike the reference platelets', not a diagnosis.",
+        "Unseen laboratory checked on 31 platelets only (Raabin-WBC, 0 outliers): the 95 % upper bound of the false-alarm rate there is about 11 %. A new camera still needs its own check before trusting the flag.",
+        "PBC is now part of the reference, so it is no longer an external test; held-out PBC has 28 platelets.",
+        "Abnormal platelets of a fifth laboratory (KU-Optofil): clusters 66-67 % flagged, giant platelets only 13-16 %. Giant platelets are mostly not flagged.",
+        "Threshold is the 99th percentile of the validation reference (2 994 crops), estimated on the split that also chose the checkpoint."
+      ],
+      "release_gate": "Pre-registered gate passed (docs/hemoscan_2_0/RETRAINING_GATES.md, platelets, third candidate; reports/evaluation_platelets/platelets_candidates_v3.md): 1) Raabin-WBC, unseen fourth laboratory, 0/31 outliers for both (gate <= 10 %); 2) held-out BCCD 0/0 %, Zenodo 0.4/0.7 %, PBC 0/0 % (gate <= 5 %); 3) schistocytes 89.3/89.9 % (gate >= 50 %); 4) pair",
+      "replaces": {
+        "version": "1.0.0",
+        "retired_copy": "models/retired/keras_14_platelet_autoencoder-1.0.0"
+      }
     }
   ]
 }

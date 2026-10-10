@@ -1,5 +1,5 @@
 {
-  "data": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\data\\processed\\platelets_anomaly",
+  "data": "data\\processed\\platelet_crops_v3_aug",
   "image_size": 64,
   "base_channels": 16,
   "epochs": 30,
@@ -9,9 +9,9 @@
   "patience": 5,
   "threshold_percentile": 99.0,
   "workers": 0,
-  "device": "cuda:0",
+  "device": "cpu",
   "seed": 42,
-  "checkpoint_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\models\\checkpoints\\platelets_nn",
-  "evaluation_dir": "C:\\Users\\admin\\Desktop\\HemoScan_AI\\reports\\evaluation\\platelets_nn",
+  "checkpoint_dir": "models\\checkpoints\\candidates\\6_platelets_v3",
+  "evaluation_dir": "reports\\evaluation\\candidates_6_platelets_v3",
   "overwrite": true
 }

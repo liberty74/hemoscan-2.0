@@ -1,0 +1,96 @@
+{
+ "retired_at_utc": "2026-10-10T08:38:59.195102+00:00",
+ "registry_entry": {
+  "model_id": "keras_14_platelet_autoencoder",
+  "model_number": 14,
+  "clinical_role": "Twin Brain platelet reference-distribution reconstruction outlier",
+  "framework": "tensorflow_keras",
+  "stack": "keras",
+  "brain_id": "keras_brain",
+  "execution_role": "production",
+  "version": "1.0.0",
+  "checkpoint_path": "models/checkpoints_keras/14_platelet_autoencoder/best.keras",
+  "checkpoint_type": "file",
+  "checkpoint_sha256": "3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+  "checkpoint_hash": "sha256:3e03bee9eb419f8e988148fc5c99650e2bef47ecbe5d7bbbb180a1985607e2be",
+  "checkpoint_size_bytes": 1950311,
+  "training_dataset": "BCCD platelet reference crops",
+  "training_dataset_path": "data/processed/platelets_anomaly",
+  "dataset_version": "manifest-sha256:8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+  "dataset_manifest_path": "data/processed/platelets_anomaly/dataset_manifest.json",
+  "dataset_manifest_sha256": "8aa629c9a3a37efc2e0b0cf5d937f344567212c19e67720f2aa2f05be3639ab4",
+  "classes": [
+   "reference_outlier_score"
+  ],
+  "input_size": [
+   64,
+   64
+  ],
+  "thresholds": {
+   "reconstruction_mse": 0.0062902491306886105
+  },
+  "metrics": {
+   "evaluation_split": "reference-only validation/test",
+   "threshold": {
+    "schema_version": "1.0.0",
+    "score": "per-image mean squared reconstruction error over H,W,C",
+    "higher_is_more_outlying": true,
+    "value": 0.0062902491306886105,
+    "percentile": 99.0,
+    "calibration_count": 38,
+    "calibration_split": "validation reference only",
+    "calibration_limitations": "The same small validation split selects the checkpoint and estimates the threshold; with only 38 current crops, p99 is statistically unstable. Use a separate group-wise calibration cohort before deployment.",
+    "preprocessing": {
+     "image_size": 64,
+     "channels": 3,
+     "input_range": [
+      0.0,
+      1.0
+     ]
+    },
+    "interpretation": "Outlier relative to the BCCD platelet reference distribution; not a probability of aggregation and not a clinical abnormality label."
+   },
+   "validation_reference_errors": {
+    "count": 38,
+    "mean": 0.0025841817903136345,
+    "std": 0.0012573693878071045,
+    "min": 0.0008097491227090359,
+    "p50": 0.002333151176571846,
+    "p95": 0.0053587151691317555,
+    "p99": 0.0062902491306886105,
+    "max": 0.006731582805514336
+   },
+   "test_reference_errors": {
+    "count": 35,
+    "mean": 0.0028861666331067683,
+    "std": 0.002629912355740767,
+    "min": 0.0008212833781726658,
+    "p50": 0.0018643448129296303,
+    "p95": 0.009605081100016831,
+    "p99": 0.011184820253401988,
+    "max": 0.011850767768919468
+   },
+   "test_reference_above_threshold": {
+    "count": 3,
+    "percent": 8.571428571428571
+   },
+   "abnormal_ground_truth_available": false,
+   "sensitivity_specificity_available": false,
+   "clinical_validation": "not_established"
+  },
+  "metrics_source_path": "reports/evaluation_keras/14_platelet_autoencoder/evaluation.json",
+  "metrics_source_sha256": "440e6b5129314173ac2cf5ed0e78f628ec0a156d37d8bfcf6538e42df3b4af31",
+  "metadata_path": "models/checkpoints_keras/14_platelet_autoencoder/metadata.json",
+  "metadata_sha256": "440e6b5129314173ac2cf5ed0e78f628ec0a156d37d8bfcf6538e42df3b4af31",
+  "training_date": "2026-07-14T14:12:23.213494+00:00",
+  "training_date_source": "artifact_mtime_utc; exact training timestamp unavailable",
+  "author": "HemoScan AI project team",
+  "deployment_status": "research_twin_brain",
+  "research_only": true,
+  "limitations": [
+   "Twin Brain one-class outlier member; threshold is unstable and has no abnormal ground truth."
+  ]
+ },
+ "replaced_by": "models/checkpoints_keras/candidates/14_platelets_v3/best.keras",
+ "reason": "Pre-registered gate passed (docs/hemoscan_2_0/RETRAINING_GATES.md, platelets, third candidate; reports/evaluation_platelets/platelets_candidates_v3.md): 1) Raabin-WBC, unseen fourth laboratory, 0/31 outliers for both (gate <= 10 %); 2) held-out BCCD 0/0 %, Zenodo 0.4/0.7 %, PBC 0/0 % (gate <= 5 %); 3) schistocytes 89.3/89.9 % (gate >= 50 %); 4) pair"
+}
