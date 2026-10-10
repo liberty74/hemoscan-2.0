@@ -270,6 +270,83 @@ def _metrics(m: dict) -> dict:
     return {"kind": "smoke", "split": split}
 
 
+ATLAS_CONFIG = ROOT / "configs" / "hemoatlas.json"
+PART_RU = {
+    "unknown_object_flag": "пометка «не похожа на известные клетки»",
+    "case_rule": "жёлтый статус кейса, если непохожих лейкоцитов много",
+    "second_opinion": "второе мнение о типе лейкоцита",
+    "similar_cells": "пять похожих эталонных клеток в карточке клетки",
+}
+
+
+def _auxiliary() -> list[dict]:
+    """HemoAtlas: not one of the 14 voting models, a reference comparison next to them (plan 15.1)."""
+    if not ATLAS_CONFIG.is_file():
+        return []
+    cfg = json.loads(ATLAS_CONFIG.read_text(encoding="utf-8"))
+    gate_path = ROOT / cfg["gate"]["report"]
+    gate = json.loads(gate_path.read_text(encoding="utf-8")) if gate_path.is_file() else {}
+    flagged, so, sim = gate.get("flagged", {}), gate.get("second_opinion", {}), gate.get("similar_cells", {})
+
+    def pct(row: dict | None) -> str:
+        return "—" if not row or row.get("rate") is None else f"{100 * row['rate']:.1f} %".replace(".", ",")
+
+    rows = []
+    if flagged:
+        rows += [
+            {"item": "A1", "what": "Нормальные лейкоциты KU-Optofil test, помечено", "rule": "≤ 10 %", "result": pct(flagged.get("ku_test"))},
+            {"item": "A2", "what": "Эритроциты, помечено", "rule": "≥ 80 %", "result": pct(flagged.get("probe_rbc"))},
+            {"item": "A2", "what": "Тромбоциты, помечено", "rule": "≥ 80 %", "result": pct(flagged.get("probe_platelet"))},
+            {"item": "A2", "what": "Пустой фон, помечено", "rule": "≥ 80 %", "result": pct(flagged.get("probe_background"))},
+            {"item": "A2", "what": "Гигантские тромбоциты и скопления, помечено", "rule": "≥ 80 %", "result": pct(flagged.get("probe_ku_platelet"))},
+            {"item": "B1", "what": "Нормальные лейкоциты PBC, помечено", "rule": "≤ 5 %", "result": pct(flagged.get("pbc_external"))},
+            {"item": "B1", "what": "Нормальные лейкоциты Zenodo, помечено", "rule": "≤ 5 %", "result": pct(flagged.get("zenodo_external"))},
+        ]
+    if so:
+        rows += [
+            {"item": "C1", "what": "PBC: атлас не согласен с ошибками пары №5 + №13", "rule": "≥ 50 %",
+             "result": pct(so["pbc_external"]["atlas_disagrees_on_pair_errors"])},
+            {"item": "C1", "what": "PBC: атлас не согласен с верными ответами пары", "rule": "≤ 10 %",
+             "result": pct(so["pbc_external"]["atlas_disagrees_on_pair_right"])},
+            {"item": "C2", "what": "KU test: атлас не согласен с верными ответами пары", "rule": "≤ 5 %",
+             "result": pct(so["ku_test"]["atlas_disagrees_on_pair_right"])},
+        ]
+    if sim:
+        rows += [
+            {"item": "D", "what": "5 похожих: класс большинства верный, PBC", "rule": "≥ 80 %",
+             "result": pct(sim["pbc_external"]["majority_correct"])},
+            {"item": "D", "what": "5 похожих: класс большинства верный, KU test", "rule": "≥ 90 %",
+             "result": pct(sim["ku_test"]["majority_correct"])},
+        ]
+    rows.append({"item": "E", "what": "Скорость на этом ноутбуке, на клетку", "rule": "≤ 50 мс", "result": "около 190 мс"})
+    weights = ROOT / cfg["weights_path"]
+    return [{
+        "key": "reference_comparison",
+        "label": "HemoAtlas — атлас эталонных клеток",
+        "question": "На какие подтверждённые клетки атласа похож лейкоцит и похож ли вообще на что-то известное.",
+        "not_this": "Не голосует в консенсусе и не меняет статус клетки или кейса: только подсказки врачу.",
+        "model_id": cfg["model_id"],
+        "version": cfg["version"],
+        "architecture": "портрет клетки из 384 чисел; основа — DinoBloom-S (ViT-S/14)",
+        "source": f"основа: {cfg['backbone']['name']} ({cfg['backbone']['authors']}), веса без изменений",
+        "license": f"основа — {cfg['backbone']['license']}",
+        "weights_sha256": cfg["weights_sha256"],
+        "weights_mb": round(weights.stat().st_size / 1e6, 1) if weights.is_file() else None,
+        "bank": "11 237 подтверждённых лейкоцитов 9 классов (KU-Optofil, Zenodo 17333317, CC BY 4.0)",
+        "enabled": bool(cfg.get("enabled")),
+        "parts": [{"name": PART_RU[k], "on": bool(v) and bool(cfg.get("enabled"))} for k, v in cfg["parts"].items()],
+        "owner_decision": cfg.get("owner_decision"),
+        "gate": rows,
+        "limitations": [
+            "Основа не дообучалась: атлас сравнивает портреты клеток с эталонами одной лаборатории (KU-Optofil).",
+            "Основа DinoBloom при обучении видела Raabin-WBC и BCCD, поэтому проверка — только на KU-Optofil, PBC и Zenodo.",
+            "Около 190 мс на лейкоцит на ноутбуке без видеокарты: на 100 лейкоцитов это примерно 20 секунд к анализу.",
+            "Нормальные лейкоциты других лабораторий атлас пока считает незнакомыми (PBC 74 %, Zenodo 100 %): для своей камеры в атлас нужно добавить её клетки.",
+        ],
+        "clinical_validation": "не установлена",
+    }]
+
+
 def build() -> dict:
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     trust = json.loads(TRUST.read_text(encoding="utf-8"))
@@ -315,6 +392,7 @@ def build() -> dict:
         "registry_sha256": registry.get("registry_sha256"),
         "models_total": len(registry["models"]),
         "roles": roles,
+        "auxiliary": _auxiliary(),
         "note": "Метрики — внутренние тесты на публичных наборах данных. Клиническая валидация ни для одной модели не установлена.",
     }
 

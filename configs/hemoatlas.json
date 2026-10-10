@@ -1,0 +1,58 @@
+{
+ "schema_version": "1.0.0",
+ "enabled": true,
+ "model_id": "hemoatlas",
+ "name": "HemoAtlas — атлас эталонных клеток HemoScan",
+ "version": "1.0.0",
+ "backbone": {
+  "name": "DinoBloom-S",
+  "authors": "Koch et al., MICCAI 2024",
+  "source": "huggingface.co/MarrLab/DinoBloom, revision e025b68",
+  "license": "Apache-2.0",
+  "notice": "models/hemoatlas/backbone/NOTICE.md",
+  "weights_changed": false
+ },
+ "weights_path": "models/hemoatlas/backbone/pytorch_model_s.bin",
+ "weights_sha256": "76d40c40ef74867e507783f3d5d341b5d0d65a7efc40b03d526795f07882367d",
+ "bank_path": "models/hemoatlas/bank_ku_train.npz",
+ "bank_sha256": "c8c42f13e3bd8cb99ded0f3546c72fe1d7bbd9fd0692c08e637f50fad3a4e343",
+ "thumbnails": {
+  "path": "models/hemoatlas/reference_cells.zip",
+  "sha256": "74d7a5ad4c79d26f4502cc22cf10fe5147e6497e017cda15aa10f15eabf04dd8",
+  "source": "KU-Optofil PBC, Zenodo 17333317, CC BY 4.0",
+  "license": "CC BY 4.0"
+ },
+ "threshold": 0.3504,
+ "percentile": 95.0,
+ "k": {
+  "novelty": 10,
+  "vote": 20,
+  "similar": 5
+ },
+ "crop": {
+  "padding": 0.08,
+  "size": 128,
+  "same_as": "pipeline_supervisor.crop_detection (white cell)"
+ },
+ "parts": {
+  "unknown_object_flag": true,
+  "case_rule": false,
+  "second_opinion": true,
+  "similar_cells": true
+ },
+ "gate": {
+  "rule": "docs/hemoscan_2_0/RETRAINING_GATES.md, HemoAtlas (DinoBloom section)",
+  "report": "reports/evaluation_hemoatlas/hemoatlas_gate.json",
+  "report_sha256": "6ff4e4eafb279264ae8685a90635a7c36f40cd79d0427fef4378ab44ca5d9bd4",
+  "passed": {
+   "A_unknown_object_flag": true,
+   "B_case_rule": false,
+   "C_second_opinion": true,
+   "D_similar_cells": true,
+   "E_speed": false
+  }
+ },
+ "owner_decision": "Владелец продукта 10 октября 2026 попросил показать HemoAtlas в работе на новом кейсе. Включены части, прошедшие проверку: A, C, D. Пункт E (скорость, около 0,2 с на лейкоцит) принят. Часть B не включена.",
+ "changes_status": false,
+ "created_at_utc": "2026-10-10T14:35:55+00:00"
+}

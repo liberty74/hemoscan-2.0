@@ -1043,6 +1043,17 @@
           },
           "title": "Technical Warnings",
           "type": "array"
+        },
+        "reference_similarity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceSimilarity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -2400,6 +2411,119 @@
         "unit"
       ],
       "title": "ReferenceRange",
+      "type": "object"
+    },
+    "ReferenceSimilarity": {
+      "additionalProperties": false,
+      "description": "HemoAtlas: a white cell compared with the atlas of confirmed cells (plan 15.1).\n\nHints for the reviewer only: none of these fields changes a cell or case status.",
+      "properties": {
+        "model_id": {
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "novelty": {
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "title": "Novelty",
+          "type": "number"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "unknown_object": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Object"
+        },
+        "atlas_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Atlas Class"
+        },
+        "second_opinion_differs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Opinion Differs"
+        },
+        "similar": {
+          "items": {
+            "$ref": "#/$defs/SimilarReferenceCell"
+          },
+          "title": "Similar",
+          "type": "array"
+        }
+      },
+      "required": [
+        "model_id",
+        "version",
+        "novelty"
+      ],
+      "title": "ReferenceSimilarity",
+      "type": "object"
+    },
+    "SimilarReferenceCell": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_id": {
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$",
+          "title": "Reference Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "similarity": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Similarity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "reference_id",
+        "label",
+        "similarity"
+      ],
+      "title": "SimilarReferenceCell",
       "type": "object"
     },
     "StatusReason": {

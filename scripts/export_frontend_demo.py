@@ -139,7 +139,22 @@ def convert(report: dict[str, Any], image_path: Path) -> dict[str, Any]:
     detector = report.get("detector_reconciliation") or {}
 
     cells: list[dict[str, Any]] = []
+    reference_summary = modules.get("reference_similarity") or {}
     for index, cell in enumerate(report.get("cells_analysis", []), start=1):
+        reference = (cell.get("experts") or {}).get("reference_similarity")
+        if isinstance(reference, dict):
+            reference = {
+                "model_id": reference_summary.get("model_id", "hemoatlas"),
+                "version": reference_summary.get("version", "unknown"),
+                "novelty": reference["novelty"],
+                "threshold": reference_summary.get("threshold"),
+                "unknown_object": reference.get("unknown_object"),
+                "atlas_class": reference.get("atlas_class"),
+                "second_opinion_differs": reference.get("second_opinion_differs"),
+                "similar": reference.get("similar", []),
+            }
+        else:
+            reference = None
         cells.append(
             {
                 "cell_id": cell["cell_id"],
@@ -148,10 +163,14 @@ def convert(report: dict[str, Any], image_path: Path) -> dict[str, Any]:
                 "canonical_bbox_xyxy": [int(v) for v in cell["canonical_bbox_xyxy"]],
                 "crop_artifact_id": f"ART-CROP-{index:04d}",
                 "fused_cell_status": cell.get("fused_cell_status", "Green"),
-                "review_required": cell.get("fused_cell_status", "Green") != "Green",
+                "review_required": (
+                    cell.get("fused_cell_status", "Green") != "Green"
+                    or bool(reference and (reference.get("unknown_object") or reference.get("second_opinion_differs")))
+                ),
                 "reason_codes": cell.get("disagreement_codes", []),
                 "detector_support": cell.get("detector_support"),
                 "expert_assessments": _expert_assessments(cell, index),
+                "reference_similarity": reference,
             }
         )
 
@@ -257,6 +276,28 @@ def convert(report: dict[str, Any], image_path: Path) -> dict[str, Any]:
     }
 
 
+def _copy_reference_pictures(payload: dict[str, Any]) -> None:
+    """The demo has no API: the reference cells its white cells point at go to public/demo/reference."""
+    import zipfile
+
+    config_path = PROJECT_ROOT / "configs" / "hemoatlas.json"
+    if not config_path.is_file():
+        return
+    thumbs = json.loads(config_path.read_text(encoding="utf-8")).get("thumbnails") or {}
+    wanted = {item["reference_id"] for cell in payload["cells_analysis"]
+              for item in ((cell.get("reference_similarity") or {}).get("similar") or [])}
+    if not wanted or not thumbs:
+        return
+    target = PROJECT_ROOT / "frontend" / "public" / "demo" / "reference"
+    target.mkdir(parents=True, exist_ok=True)
+    for old in target.glob("*.jpg"):
+        old.unlink()
+    with zipfile.ZipFile(PROJECT_ROOT / thumbs["path"]) as zf:
+        for reference_id in sorted(wanted):
+            (target / f"{reference_id}.jpg").write_bytes(zf.read(f"{reference_id}.jpg"))
+    print(f"[OK] {len(wanted)} reference pictures -> {target.relative_to(PROJECT_ROOT)}")
+
+
 def latest_run() -> Path | None:
     # By modification time, not by name: run directories are prefixed with the
     # image stem, so alphabetical order would pick BloodImage_00065 over a
@@ -318,6 +359,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     payload = convert(report, image_path)
+    _copy_reference_pictures(payload)
 
     FRONTEND_DEMO.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(image_path, FRONTEND_DEMO / "smear.jpg")

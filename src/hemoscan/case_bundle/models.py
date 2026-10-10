@@ -517,6 +517,28 @@ class ModelEvidence(StrictModel):
         return self
 
 
+class SimilarReferenceCell(StrictModel):
+    reference_id: str = Field(pattern=r"^[A-Za-z0-9_.-]{1,64}$")
+    label: str = Field(min_length=1, max_length=64)
+    similarity: float = Field(ge=-1.0, le=1.0)
+
+
+class ReferenceSimilarity(StrictModel):
+    """HemoAtlas: a white cell compared with the atlas of confirmed cells (plan 15.1).
+
+    Hints for the reviewer only: none of these fields changes a cell or case status.
+    """
+
+    model_id: str = Field(min_length=1)
+    version: str = Field(min_length=1)
+    novelty: float = Field(ge=0.0, le=2.0)
+    threshold: float | None = None
+    unknown_object: bool | None = None
+    atlas_class: str | None = None
+    second_opinion_differs: bool | None = None
+    similar: list[SimilarReferenceCell] = Field(default_factory=list)
+
+
 class CellAnalysis(StrictModel):
     cell_id: str = Field(pattern=ID_PATTERN)
     display_id: str = Field(pattern=r"^#[0-9]{3,6}$")
@@ -535,6 +557,7 @@ class CellAnalysis(StrictModel):
     review_required: bool
     reason_codes: list[str] = Field(default_factory=list)
     technical_warnings: list[str] = Field(default_factory=list)
+    reference_similarity: ReferenceSimilarity | None = None
 
     @field_validator("canonical_bbox_xyxy")
     @classmethod

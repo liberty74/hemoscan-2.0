@@ -7,6 +7,13 @@
    "recorded_utc": "2026-10-09T16:16:39+00:00",
    "scenarios_passed": 72,
    "change": "First versioned rules: safety union, no veto, strict WBC formula consensus (HemoScan 2.0)"
+  },
+  {
+   "version": "2.1.0",
+   "source_sha256": "7201a82d4846b723e9d3315ace26194e45794f7fe90732518404521a61fc22b9",
+   "recorded_utc": "2026-10-10T15:55:01+00:00",
+   "scenarios_passed": 72,
+   "change": "2.1.0: HemoAtlas reference comparison attached to white cells (unknown object, atlas class, similar cells) as read-only hints; no status changes"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "created_at_utc": "2026-10-10T08:46:37+00:00",
+ "created_at_utc": "2026-10-10T16:02:13+00:00",
  "digest": "sha256 over sorted lines '<path inside the dataset>\\t<sha256 of the file>\\n'",
  "datasets": {
   "data/raw/anerbc": {
@@ -60,6 +60,16 @@
     "#0 pt_0_yolo_bccd_detector 2.1.0",
     "#8 keras_8_yolo_saved_model 2.1.0"
    ]
+  },
+  "data/processed/hemoatlas_features": {
+   "files": 10,
+   "bytes": 42262022,
+   "sha256": "3f1b6a8c6bfa21db2abf789ab88f7efb38f44e70e02c63835880e86da3888b8d"
+  },
+  "data/processed/hemoatlas_probes": {
+   "files": 2067,
+   "bytes": 8133813,
+   "sha256": "601396e1572719527e084ca477de4067307ce47409e288e133b5f4ed3ea85862"
   },
   "data/processed/platelet_crops": {
    "files": 6347,

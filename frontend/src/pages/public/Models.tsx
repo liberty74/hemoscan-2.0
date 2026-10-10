@@ -51,7 +51,33 @@ interface Role {
   members: ModelCard[];
 }
 
-const CARDS = cardsJson as unknown as { roles: Role[]; models_total: number; registry_version: string; note: string };
+interface AuxiliaryCard {
+  key: string;
+  label: string;
+  question: string;
+  not_this: string;
+  model_id: string;
+  version: string;
+  architecture: string;
+  source: string;
+  license: string;
+  weights_sha256: string;
+  weights_mb: number | null;
+  bank: string;
+  enabled: boolean;
+  parts: { name: string; on: boolean }[];
+  owner_decision: string | null;
+  gate: { item: string; what: string; rule: string; result: string }[];
+  limitations: string[];
+}
+
+const CARDS = cardsJson as unknown as {
+  roles: Role[];
+  auxiliary?: AuxiliaryCard[];
+  models_total: number;
+  registry_version: string;
+  note: string;
+};
 
 const pct = (v?: number | null) => (v == null ? "—" : `${(v * 100).toFixed(1).replace(".", ",")} %`);
 const num = (v?: number | null, d = 3) => (v == null ? "—" : v.toFixed(d).replace(".", ","));
@@ -188,6 +214,63 @@ function ModelPassport({ card }: { card: ModelCard }) {
   );
 }
 
+/** HemoAtlas: a reference comparison beside the 14 voting models, never a vote itself. */
+function AuxiliaryPassport({ card }: { card: AuxiliaryCard }) {
+  return (
+    <article className={`${TILE} flex flex-col p-5 sm:p-6`}>
+      <header className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="text-[16px] text-bone">{card.label}</span>
+        <span className="rounded-full border border-white/[0.1] px-2.5 py-0.5 text-[11.5px] text-fog">{card.architecture}</span>
+      </header>
+      <p className="mt-1.5 text-[12px] text-smoke">
+        {card.source} · лицензия {card.license} · банк: {card.bank}
+      </p>
+      <ul className="mt-4 space-y-1.5 text-[12.5px] text-fog">
+        {card.parts.map((part) => (
+          <li key={part.name}>
+            <span className={part.on ? "text-bone" : "text-smoke"}>{part.on ? "включено" : "выключено"}</span> — {part.name}
+          </li>
+        ))}
+      </ul>
+      {card.owner_decision && (
+        <p className="mt-3 rounded-lg border border-consensus-yellow/30 bg-consensus-yellow/[0.06] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-fog">
+          <span className="mr-1.5 font-mono text-[11px] text-consensus-yellow">решение владельца</span>
+          {card.owner_decision}
+        </p>
+      )}
+      <table className="mt-4 w-full text-left text-[12px]">
+        <thead>
+          <tr className="text-smoke">
+            <th className="py-1 pr-2 font-normal">Пункт</th>
+            <th className="py-1 pr-2 font-normal">Что проверялось</th>
+            <th className="py-1 pr-2 font-normal">Порог</th>
+            <th className="py-1 font-normal">Результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          {card.gate.map((row) => (
+            <tr key={`${row.item}-${row.what}`} className="border-t border-white/[0.06] text-fog">
+              <td className="py-1 pr-2 font-mono text-smoke">{row.item}</td>
+              <td className="py-1 pr-2">{row.what}</td>
+              <td className="py-1 pr-2 font-mono">{row.rule}</td>
+              <td className="py-1 font-mono text-bone">{row.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul className="mt-3 space-y-1 text-[12px] leading-relaxed text-smoke">
+        {card.limitations.map((l) => (
+          <li key={l}>— {l}</li>
+        ))}
+      </ul>
+      <footer className="mt-auto pt-4 font-mono text-[10.5px] text-smoke">
+        {card.model_id} · v{card.version} · sha256 {card.weights_sha256.slice(0, 12)}…
+        {card.weights_mb != null && ` · ${card.weights_mb.toString().replace(".", ",")} МБ`}
+      </footer>
+    </article>
+  );
+}
+
 export function Models() {
   return (
     <PublicPage
@@ -215,6 +298,12 @@ export function Models() {
               <ModelPassport key={m.number} card={m} />
             ))}
           </div>
+        </Section>
+      ))}
+
+      {(CARDS.auxiliary ?? []).map((card) => (
+        <Section key={card.key} id={card.key} title={card.label} hint={`${card.question} ${card.not_this}`}>
+          <AuxiliaryPassport card={card} />
         </Section>
       ))}
     </PublicPage>

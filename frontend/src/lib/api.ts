@@ -946,6 +946,12 @@ export const api = {
     return URL.createObjectURL(await requestBlob(`/api/academy/items/${encodeURIComponent(itemId)}/image`));
   },
 
+  /** A HemoAtlas reference cell; fetched to a blob like the Academy pictures. */
+  async referenceCellImage(referenceId: string): Promise<string> {
+    if (USE_MOCKS) return `/demo/reference/${encodeURIComponent(referenceId)}.jpg`;
+    return URL.createObjectURL(await requestBlob(`/api/reference-cells/${encodeURIComponent(referenceId)}/image`));
+  },
+
   async academyAnswer(body: { item_id: string; level: number; answer: string }): Promise<AcademyAnswer> {
     if (USE_MOCKS) return academyMock.answer(body);
     return request("/api/academy/answer", { method: "POST", body: JSON.stringify(body) });

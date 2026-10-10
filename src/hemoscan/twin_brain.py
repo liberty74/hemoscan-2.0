@@ -32,7 +32,7 @@ WBC_CLASSES = (
 # changes: run the scenario suite (configs/consensus_scenarios.json), raise the
 # version and record it with `python scripts/consensus_rules.py --record "<what changed>"`;
 # tests/test_consensus_rules.py fails until that is done.
-CONSENSUS_RULES_VERSION = "2.0.0"
+CONSENSUS_RULES_VERSION = "2.1.0"
 
 
 def consensus_rules_sha256() -> str:
@@ -405,7 +405,11 @@ class TwinBrainConsensusEngine:
         keras_report: Mapping[str, Any] | None,
         pytorch_state: str = "completed",
         keras_state: str = "completed",
+        reference_similarity: Mapping[str, Any] | None = None,
     ) -> dict[str, Any]:
+        """``reference_similarity``: HemoAtlas's comparison of the white cells
+        with its atlas of confirmed cells (hemoscan.atlas.service), or None. It is read
+        only: it adds hints for the reviewer and never changes a status."""
         if pytorch_state == "completed" and pytorch_report is None:
             raise InferenceContractError("PyTorch state is completed but report is missing")
         if keras_state == "completed" and keras_report is None:
@@ -535,6 +539,14 @@ class TwinBrainConsensusEngine:
             formula_counts = {name: 0 for name in WBC_CLASSES}
             formula_disagreements = 0
             all_like_union_count = 0
+            reference_cells = (
+                reference_similarity.get("cells", {})
+                if isinstance(reference_similarity, Mapping)
+                else {}
+            )
+            reference_assessed_count = 0
+            reference_unknown_count = 0
+            reference_differs_count = 0
             rbc_count = 0
             sickle_union_count = 0
             oval_union_count = 0
@@ -709,6 +721,19 @@ class TwinBrainConsensusEngine:
                             "consensus_class": consensus_class,
                         },
                     }
+                    reference = reference_cells.get(cell_id)
+                    if isinstance(reference, Mapping):
+                        reference = dict(reference)
+                        if "atlas_class" in reference:
+                            # A hint, not a vote: the formula and the status stay as the brains made them.
+                            reference["second_opinion_differs"] = (
+                                consensus_class is not None
+                                and reference["atlas_class"] != consensus_class
+                            )
+                            reference_differs_count += int(reference["second_opinion_differs"])
+                        reference_unknown_count += int(bool(reference.get("unknown_object")))
+                        reference_assessed_count += 1
+                        expert_consensus["reference_similarity"] = reference
 
                 else:
                     platelet_count += 1
@@ -1014,6 +1039,19 @@ class TwinBrainConsensusEngine:
                 )
                 for name, count in formula_counts.items()
             }
+            if isinstance(reference_similarity, Mapping):
+                module_consensus["reference_similarity"] = {
+                    "model_id": reference_similarity.get("model_id"),
+                    "version": reference_similarity.get("version"),
+                    "weights_sha256": reference_similarity.get("weights_sha256"),
+                    "bank_sha256": reference_similarity.get("bank_sha256"),
+                    "parts": reference_similarity.get("parts", {}),
+                    "threshold": reference_similarity.get("threshold"),
+                    "white_cells_assessed": reference_assessed_count,
+                    "unknown_object_count": reference_unknown_count,
+                    "second_opinion_differs_count": reference_differs_count,
+                    "changes_status": False,
+                }
             module_consensus["wbc_formula"] = {
                 "classes": list(WBC_CLASSES),
                 "strict_consensus_denominator": formula_denominator,

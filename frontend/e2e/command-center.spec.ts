@@ -105,3 +105,10 @@ test("model cards list the released versions", async ({ page }) => {
   await page.goto("/models");
   await expect(page.getByText("2.1.0").first()).toBeVisible();
 });
+
+test("the HemoAtlas passport shows its gate and what it does not do", async ({ page }) => {
+  await page.goto("/models");
+  await expect(page.getByRole("heading", { name: "HemoAtlas — атлас эталонных клеток" })).toBeVisible();
+  await expect(page.getByText("PBC: атлас не согласен с ошибками пары №5 + №13")).toBeVisible();
+  await expect(page.getByText("основа: DinoBloom-S (Koch et al., MICCAI 2024), веса без изменений", { exact: false })).toBeVisible();
+});

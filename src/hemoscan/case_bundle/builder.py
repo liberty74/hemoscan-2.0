@@ -1596,6 +1596,7 @@ class CaseBundleBuilder:
                     for warning in item.get("technical_warnings", [])
                 }
             )
+            reference = _reference_similarity(twin_cell, sources["twin"])
             fused_status = str(twin_cell.get("fused_cell_status", "Yellow"))
             if fused_status not in {"Green", "Yellow", "Red"}:
                 raise CaseBundleBuildError(
@@ -1625,9 +1626,12 @@ class CaseBundleBuilder:
                     "review_required": (
                         fused_status != "Green"
                         or support != "dual_native_match"
+                        or bool(reference and reference.get("unknown_object"))
+                        or bool(reference and reference.get("second_opinion_differs"))
                     ),
                     "reason_codes": reason_codes,
                     "technical_warnings": technical_warnings,
+                    "reference_similarity": reference,
                 }
             )
             twin_to_global[source_id] = cell_id
@@ -2948,3 +2952,22 @@ class CaseBundleBuilder:
                 shutil.rmtree(staging_dir)
             self._staging_dir = None
             raise
+
+
+def _reference_similarity(twin_cell: Mapping[str, Any], twin: Mapping[str, Any]) -> dict[str, Any] | None:
+    """HemoAtlas's per-cell comparison from the twin report, with its model identity."""
+    experts = twin_cell.get("experts")
+    reference = experts.get("reference_similarity") if isinstance(experts, Mapping) else None
+    if not isinstance(reference, Mapping):
+        return None
+    summary = twin.get("module_consensus", {}).get("reference_similarity", {})
+    return {
+        "model_id": str(summary.get("model_id") or "hemoatlas"),
+        "version": str(summary.get("version") or "unknown"),
+        "novelty": float(reference["novelty"]),
+        "threshold": summary.get("threshold", reference.get("threshold")),
+        "unknown_object": reference.get("unknown_object"),
+        "atlas_class": reference.get("atlas_class"),
+        "second_opinion_differs": reference.get("second_opinion_differs"),
+        "similar": [dict(item) for item in reference.get("similar", [])],
+    }

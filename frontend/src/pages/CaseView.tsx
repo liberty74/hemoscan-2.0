@@ -21,6 +21,7 @@ import {
 } from "../components/ui";
 import { QualityGatePanel } from "../components/quality/QualityGatePanel";
 import { CaseTrustCard, CellTrust } from "../components/trust/TrustViews";
+import { CellReference } from "../components/trust/ReferenceCells";
 
 // The interval maths and the sampling demonstration load with their tab.
 const PrecisionPanel = lazy(() =>
@@ -1175,6 +1176,7 @@ function CellDetail({
         </div>
       </div>
       <CellTrust cell={cell} />
+      <CellReference cell={cell} />
     </Card>
   );
 }

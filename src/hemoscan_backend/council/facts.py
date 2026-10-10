@@ -13,6 +13,7 @@ writes plausible clinical prose. This file is the boundary.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
@@ -261,6 +262,20 @@ def wbc_facts(bundle: dict) -> FactSheet:
     sheet.add("wbc.all_like.pytorch", "ALL-подобный сигнал: PyTorch", pt, "cells_analysis[].expert_assessments[leukemia/pytorch_brain]")
     sheet.add("wbc.all_like.keras", "ALL-подобный сигнал: Keras", kr, "cells_analysis[].expert_assessments[leukemia/keras_brain]")
     sheet.add("wbc.all_like.both", "ALL-подобный сигнал: оба стека", both, "cells_analysis[].expert_assessments[leukemia]")
+
+    # HemoAtlas (plan 15.1): a comparison with confirmed reference cells — hints, never a status.
+    atlas = [c["reference_similarity"] for c in wbc if isinstance(c.get("reference_similarity"), dict)]
+    if atlas:
+        source = "cells_analysis[].reference_similarity"
+        sheet.add("wbc.atlas.assessed", "HemoAtlas: лейкоцитов сравнено с атласом", len(atlas), source)
+        sheet.add("wbc.atlas.unknown", "HemoAtlas: не похожи на клетки атласа", sum(bool(a.get("unknown_object")) for a in atlas), f"{source}.unknown_object")
+        sheet.add("wbc.atlas.differs", "HemoAtlas: тип по атласу расходится с формулой", sum(bool(a.get("second_opinion_differs")) for a in atlas), f"{source}.second_opinion_differs")
+        classes = Counter(a.get("atlas_class") for a in atlas if a.get("atlas_class"))
+        for name, count in sorted(classes.items()):
+            sheet.add(f"wbc.atlas.class.{name}", f"HemoAtlas: ближе всего к классу {name}, клеток", count, f"{source}.atlas_class")
+        similar = Counter(item["label"] for a in atlas for item in a.get("similar", []))
+        for name, count in sorted(similar.items()):
+            sheet.add(f"wbc.atlas.similar.{name}", f"HemoAtlas: среди 5 похожих эталонов — {name}", count, f"{source}.similar[].label")
     return sheet
 
 

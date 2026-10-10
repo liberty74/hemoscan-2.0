@@ -43,6 +43,7 @@ from keras_supervisor_pipeline import (  # noqa: E402
 )
 from pipeline_supervisor import (  # noqa: E402
     PipelineConfig,
+    imread_unicode,
     run_pipeline as run_pytorch_pipeline,
 )
 
@@ -219,6 +220,36 @@ def _summary_text(report: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _reference_similarity(
+    image_path: Path,
+    pytorch_report: Mapping[str, Any] | None,
+    errors: dict[str, str],
+) -> dict[str, Any] | None:
+    """HemoAtlas: the white cells compared with the atlas of confirmed cells (plan 15.1).
+
+    Runs only when configs/hemoatlas.json enables a part that passed its
+    gate. A failure here is recorded and the analysis goes on without it: the
+    comparison only adds hints for the reviewer.
+    """
+    if pytorch_report is None:
+        return None
+    try:
+        from hemoscan.atlas.service import get_service, white_cells
+
+        service = get_service()
+        if service is None:
+            return None
+        print("HemoAtlas: сравнение лейкоцитов с атласом эталонных клеток...")
+        image = imread_unicode(image_path)
+        if image is None:
+            raise ValueError(f"cannot read {image_path}")
+        return service.assess(image, white_cells(pytorch_report))
+    except Exception as error:  # noqa: BLE001 - a hint must never stop an analysis
+        errors["reference_similarity"] = f"{type(error).__name__}: {error}"
+        print(f"[HemoAtlas skipped] {error}", file=sys.stderr)
+        return None
+
+
 def run_twin_brain(
     *,
     image_path: Path,
@@ -298,6 +329,8 @@ def run_twin_brain(
         errors["keras"] = f"{type(error).__name__}: {error}"
         print(f"[Keras brain failed] {error}", file=sys.stderr)
 
+    reference = _reference_similarity(image_path, pytorch_report, errors)
+
     print("Шаг 3/4: deterministic Twin Brain reconciliation...")
     consensus_config = TwinBrainConfig(detector_match_iou=match_iou)
     engine = TwinBrainConsensusEngine(consensus_config)
@@ -307,6 +340,7 @@ def run_twin_brain(
         keras_report=keras_report,
         pytorch_state=pytorch_state,
         keras_state=keras_state,
+        reference_similarity=reference,
     )
 
     input_hash = sha256_file(image_path)

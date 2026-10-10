@@ -31,6 +31,7 @@ from .routers import (
     live,
     ops,
     quality,
+    reference_cells,
     retention,
     reviews,
     scans,
@@ -104,6 +105,8 @@ app.include_router(insights.router)
 app.include_router(quality.router)
 app.include_router(live.router)
 app.include_router(academy.router)
+# HemoAtlas reference cells next to a doubtful white cell (plan 15.1).
+app.include_router(reference_cells.router)
 
 
 @app.get("/", include_in_schema=False)

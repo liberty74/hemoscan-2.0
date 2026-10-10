@@ -1,0 +1,552 @@
+{
+ "created_at_utc": "2026-10-10T14:35:03+00:00",
+ "weights_sha256": "76d40c40ef74867e507783f3d5d341b5d0d65a7efc40b03d526795f07882367d",
+ "bank": {
+  "set": "ku_train",
+  "cells": 11237,
+  "classes": {
+   "Basophil": 479,
+   "Blast": 728,
+   "Eosinophil": 1663,
+   "Erythroblast": 204,
+   "ImmatureGranulocyte": 320,
+   "Lymphocyte": 3000,
+   "Monocyte": 962,
+   "Neutrophil": 3000,
+   "ReactiveLymphocyte": 881
+  }
+ },
+ "k": {
+  "novelty": 10,
+  "vote": 20,
+  "similar": 5
+ },
+ "percentile": 95.0,
+ "threshold_cosine_distance": 0.3504,
+ "flagged": {
+  "ku_test": {
+   "k": 411,
+   "n": 5109,
+   "rate": 0.0804,
+   "ci95": [
+    0.0733,
+    0.0882
+   ]
+  },
+  "ku_val": {
+   "k": 121,
+   "n": 2433,
+   "rate": 0.0497,
+   "ci95": [
+    0.0418,
+    0.0591
+   ]
+  },
+  "pbc_dev": {
+   "k": 3136,
+   "n": 4193,
+   "rate": 0.7479,
+   "ci95": [
+    0.7345,
+    0.7608
+   ]
+  },
+  "pbc_external": {
+   "k": 3110,
+   "n": 4191,
+   "rate": 0.7421,
+   "ci95": [
+    0.7286,
+    0.7551
+   ]
+  },
+  "probe_background": {
+   "k": 365,
+   "n": 365,
+   "rate": 1.0,
+   "ci95": [
+    0.9896,
+    1.0
+   ]
+  },
+  "probe_ku_platelet": {
+   "k": 599,
+   "n": 600,
+   "rate": 0.9983,
+   "ci95": [
+    0.9906,
+    0.9997
+   ]
+  },
+  "probe_platelet": {
+   "k": 501,
+   "n": 501,
+   "rate": 1.0,
+   "ci95": [
+    0.9924,
+    1.0
+   ]
+  },
+  "probe_rbc": {
+   "k": 600,
+   "n": 600,
+   "rate": 1.0,
+   "ci95": [
+    0.9936,
+    1.0
+   ]
+  },
+  "zenodo_external": {
+   "k": 342,
+   "n": 342,
+   "rate": 1.0,
+   "ci95": [
+    0.9889,
+    1.0
+   ]
+  }
+ },
+ "flagged_per_class": {
+  "ku_test": {
+   "Basophil": {
+    "k": 1,
+    "n": 46,
+    "rate": 0.0217,
+    "ci95": [
+     0.0038,
+     0.1134
+    ]
+   },
+   "Blast": {
+    "k": 8,
+    "n": 86,
+    "rate": 0.093,
+    "ci95": [
+     0.0479,
+     0.173
+    ]
+   },
+   "Eosinophil": {
+    "k": 3,
+    "n": 140,
+    "rate": 0.0214,
+    "ci95": [
+     0.0073,
+     0.0611
+    ]
+   },
+   "Erythroblast": {
+    "k": 13,
+    "n": 16,
+    "rate": 0.8125,
+    "ci95": [
+     0.5699,
+     0.9341
+    ]
+   },
+   "ImmatureGranulocyte": {
+    "k": 2,
+    "n": 35,
+    "rate": 0.0571,
+    "ci95": [
+     0.0158,
+     0.1861
+    ]
+   },
+   "Lymphocyte": {
+    "k": 24,
+    "n": 1155,
+    "rate": 0.0208,
+    "ci95": [
+     0.014,
+     0.0307
+    ]
+   },
+   "Monocyte": {
+    "k": 14,
+    "n": 286,
+    "rate": 0.049,
+    "ci95": [
+     0.0294,
+     0.0805
+    ]
+   },
+   "Neutrophil": {
+    "k": 344,
+    "n": 3271,
+    "rate": 0.1052,
+    "ci95": [
+     0.0951,
+     0.1161
+    ]
+   },
+   "ReactiveLymphocyte": {
+    "k": 2,
+    "n": 74,
+    "rate": 0.027,
+    "ci95": [
+     0.0074,
+     0.0933
+    ]
+   }
+  },
+  "pbc_external": {
+   "Basophil": {
+    "k": 418,
+    "n": 598,
+    "rate": 0.699,
+    "ci95": [
+     0.6611,
+     0.7344
+    ]
+   },
+   "Eosinophil": {
+    "k": 263,
+    "n": 599,
+    "rate": 0.4391,
+    "ci95": [
+     0.3998,
+     0.4791
+    ]
+   },
+   "Erythroblast": {
+    "k": 579,
+    "n": 597,
+    "rate": 0.9698,
+    "ci95": [
+     0.9528,
+     0.9808
+    ]
+   },
+   "ImmatureGranulocyte": {
+    "k": 544,
+    "n": 599,
+    "rate": 0.9082,
+    "ci95": [
+     0.8824,
+     0.9288
+    ]
+   },
+   "Lymphocyte": {
+    "k": 343,
+    "n": 600,
+    "rate": 0.5717,
+    "ci95": [
+     0.5317,
+     0.6107
+    ]
+   },
+   "Monocyte": {
+    "k": 433,
+    "n": 599,
+    "rate": 0.7229,
+    "ci95": [
+     0.6857,
+     0.7572
+    ]
+   },
+   "Neutrophil": {
+    "k": 530,
+    "n": 599,
+    "rate": 0.8848,
+    "ci95": [
+     0.8568,
+     0.908
+    ]
+   }
+  },
+  "zenodo_external": {
+   "Granulocyte": {
+    "k": 209,
+    "n": 209,
+    "rate": 1.0,
+    "ci95": [
+     0.982,
+     1.0
+    ]
+   },
+   "Lymphocyte": {
+    "k": 50,
+    "n": 50,
+    "rate": 1.0,
+    "ci95": [
+     0.9286,
+     1.0
+    ]
+   },
+   "Monocyte": {
+    "k": 83,
+    "n": 83,
+    "rate": 1.0,
+    "ci95": [
+     0.9558,
+     1.0
+    ]
+   }
+  }
+ },
+ "ku_platelet_by_kind": {
+  "cluster": {
+   "k": 188,
+   "n": 188,
+   "rate": 1.0,
+   "ci95": [
+    0.98,
+    1.0
+   ]
+  },
+  "giant": {
+   "k": 411,
+   "n": 412,
+   "rate": 0.9976,
+   "ci95": [
+    0.9864,
+    0.9996
+   ]
+  }
+ },
+ "novelty_median": {
+  "ku_test": 0.2652,
+  "ku_val": 0.2595,
+  "pbc_dev": 0.3909,
+  "pbc_external": 0.3918,
+  "probe_background": 0.7441,
+  "probe_ku_platelet": 0.5188,
+  "probe_platelet": 0.6412,
+  "probe_rbc": 0.64,
+  "zenodo_external": 0.6481
+ },
+ "implementation_check_balanced_accuracy": 0.9711,
+ "second_opinion": {
+  "pbc_external": {
+   "cells_five_classes": 2995,
+   "pair_agrees": {
+    "k": 2629,
+    "n": 2995,
+    "rate": 0.8778,
+    "ci95": [
+     0.8656,
+     0.889
+    ]
+   },
+   "pair_wrong_when_agreeing": 64,
+   "atlas_disagrees_on_pair_errors": {
+    "k": 57,
+    "n": 64,
+    "rate": 0.8906,
+    "ci95": [
+     0.791,
+     0.946
+    ]
+   },
+   "atlas_disagrees_on_pair_right": {
+    "k": 83,
+    "n": 2565,
+    "rate": 0.0324,
+    "ci95": [
+     0.0262,
+     0.0399
+    ]
+   },
+   "atlas_vote_when_catching": {
+    "Lymphocyte": 46,
+    "Neutrophil": 5,
+    "Basophil": 2,
+    "Eosinophil": 2,
+    "ReactiveLymphocyte": 1,
+    "Blast": 1
+   },
+   "pair_error_classes": {
+    "Lymphocyte->Monocyte": 33,
+    "Lymphocyte->Basophil": 13,
+    "Neutrophil->Monocyte": 11,
+    "Basophil->Eosinophil": 2,
+    "Eosinophil->Basophil": 2,
+    "Basophil->Monocyte": 1,
+    "Monocyte->Basophil": 1,
+    "Neutrophil->Basophil": 1
+   }
+  },
+  "ku_test": {
+   "cells_five_classes": 4898,
+   "pair_agrees": {
+    "k": 4870,
+    "n": 4898,
+    "rate": 0.9943,
+    "ci95": [
+     0.9918,
+     0.996
+    ]
+   },
+   "pair_wrong_when_agreeing": 16,
+   "atlas_disagrees_on_pair_errors": {
+    "k": 7,
+    "n": 16,
+    "rate": 0.4375,
+    "ci95": [
+     0.231,
+     0.6682
+    ]
+   },
+   "atlas_disagrees_on_pair_right": {
+    "k": 111,
+    "n": 4854,
+    "rate": 0.0229,
+    "ci95": [
+     0.019,
+     0.0275
+    ]
+   },
+   "atlas_vote_when_catching": {
+    "Lymphocyte": 2,
+    "ReactiveLymphocyte": 2,
+    "Blast": 1,
+    "Eosinophil": 1,
+    "Neutrophil": 1
+   },
+   "pair_error_classes": {
+    "Monocyte->Lymphocyte": 5,
+    "Lymphocyte->Monocyte": 4,
+    "Monocyte->Neutrophil": 3,
+    "Lymphocyte->Basophil": 2,
+    "Neutrophil->Monocyte": 1,
+    "Neutrophil->Lymphocyte": 1
+   }
+  }
+ },
+ "similar_cells": {
+  "pbc_external": {
+   "majority_correct": {
+    "k": 2850,
+    "n": 2995,
+    "rate": 0.9516,
+    "ci95": [
+     0.9433,
+     0.9587
+    ]
+   },
+   "per_class": {
+    "Basophil": {
+     "k": 586,
+     "n": 598,
+     "rate": 0.9799,
+     "ci95": [
+      0.9653,
+      0.9885
+     ]
+    },
+    "Eosinophil": {
+     "k": 588,
+     "n": 599,
+     "rate": 0.9816,
+     "ci95": [
+      0.9674,
+      0.9897
+     ]
+    },
+    "Lymphocyte": {
+     "k": 574,
+     "n": 600,
+     "rate": 0.9567,
+     "ci95": [
+      0.9373,
+      0.9703
+     ]
+    },
+    "Monocyte": {
+     "k": 536,
+     "n": 599,
+     "rate": 0.8948,
+     "ci95": [
+      0.8677,
+      0.9169
+     ]
+    },
+    "Neutrophil": {
+     "k": 566,
+     "n": 599,
+     "rate": 0.9449,
+     "ci95": [
+      0.9236,
+      0.9605
+     ]
+    }
+   }
+  },
+  "ku_test": {
+   "majority_correct": {
+    "k": 4750,
+    "n": 4898,
+    "rate": 0.9698,
+    "ci95": [
+     0.9646,
+     0.9742
+    ]
+   },
+   "per_class": {
+    "Basophil": {
+     "k": 45,
+     "n": 46,
+     "rate": 0.9783,
+     "ci95": [
+      0.8866,
+      0.9962
+     ]
+    },
+    "Eosinophil": {
+     "k": 138,
+     "n": 140,
+     "rate": 0.9857,
+     "ci95": [
+      0.9494,
+      0.9961
+     ]
+    },
+    "Lymphocyte": {
+     "k": 1069,
+     "n": 1155,
+     "rate": 0.9255,
+     "ci95": [
+      0.909,
+      0.9393
+     ]
+    },
+    "Monocyte": {
+     "k": 256,
+     "n": 286,
+     "rate": 0.8951,
+     "ci95": [
+      0.8542,
+      0.9255
+     ]
+    },
+    "Neutrophil": {
+     "k": 3242,
+     "n": 3271,
+     "rate": 0.9911,
+     "ci95": [
+      0.9873,
+      0.9938
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "implementation": true,
+  "A1": true,
+  "A2": true,
+  "B1": false,
+  "C1": true,
+  "C2": true,
+  "D": true,
+  "E": false
+ },
+ "passed": {
+  "A_unknown_object_flag": true,
+  "B_case_rule": false,
+  "C_second_opinion": true,
+  "D_similar_cells": true,
+  "E_speed": false
+ }
+}

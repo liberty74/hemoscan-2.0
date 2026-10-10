@@ -316,6 +316,24 @@ export interface ExpertAssessment {
   candidate?: boolean | null;
 }
 
+export interface SimilarReferenceCell {
+  reference_id: string;
+  label: string;
+  similarity: number;
+}
+
+/** HemoAtlas: the cell compared with the atlas of confirmed cells (plan 15.1): hints, never a status. */
+export interface ReferenceSimilarity {
+  model_id: string;
+  version: string;
+  novelty: number;
+  threshold: number | null;
+  unknown_object: boolean | null;
+  atlas_class: string | null;
+  second_opinion_differs: boolean | null;
+  similar: SimilarReferenceCell[];
+}
+
 export interface CellAnalysis {
   cell_id: string;
   display_id: string;
@@ -326,6 +344,7 @@ export interface CellAnalysis {
   fused_cell_status: string;
   review_required: boolean;
   reason_codes: string[];
+  reference_similarity?: ReferenceSimilarity | null;
 }
 
 export interface ConsensusReason {
