@@ -1,0 +1,79 @@
+{
+ "created_at_utc": "2026-10-10T05:07:16.859923+00:00",
+ "imgsz": 1600,
+ "yellow_line": 0.05,
+ "configs": {
+  "сейчас (детектор 2.0.0, №1 и №9 1.0.0)": {
+   "detector": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+   "pt": "models/checkpoints/1 (Детектор серповидных клеток)/best.pt",
+   "keras": "models/checkpoints_keras/9_sickle_mobilenetv3_large/best.keras"
+  },
+  "новое (детектор D11, 1_sickle_uganda, 9_sickle_uganda_v2)": {
+   "detector": "models/checkpoints/candidates/0_detector_sickle/weights/best.pt",
+   "pt": "models/checkpoints/candidates/1_sickle_uganda/best.pt",
+   "keras": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras"
+  }
+ },
+ "results": {
+  "сейчас (детектор 2.0.0, №1 и №9 1.0.0)": {
+   "sickle_found_end_to_end": {
+    "k": 49,
+    "n": 236,
+    "rate": 0.2076,
+    "ci95": [
+     0.1608,
+     0.2639
+    ]
+   },
+   "positive_pictures_yellow": {
+    "k": 40,
+    "n": 60,
+    "rate": 0.6667
+   },
+   "negative_cells_flagged": {
+    "k": 47,
+    "n": 3248,
+    "rate": 0.0145,
+    "ci95": [
+     0.0109,
+     0.0192
+    ]
+   },
+   "negative_pictures_yellow": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2
+   }
+  },
+  "новое (детектор D11, 1_sickle_uganda, 9_sickle_uganda_v2)": {
+   "sickle_found_end_to_end": {
+    "k": 114,
+    "n": 236,
+    "rate": 0.4831,
+    "ci95": [
+     0.4201,
+     0.5466
+    ]
+   },
+   "positive_pictures_yellow": {
+    "k": 27,
+    "n": 60,
+    "rate": 0.45
+   },
+   "negative_cells_flagged": {
+    "k": 3,
+    "n": 3666,
+    "rate": 0.0008,
+    "ci95": [
+     0.0003,
+     0.0024
+    ]
+   },
+   "negative_pictures_yellow": {
+    "k": 0,
+    "n": 20,
+    "rate": 0.0
+   }
+  }
+ }
+}

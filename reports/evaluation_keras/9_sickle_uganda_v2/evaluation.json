@@ -1,0 +1,14 @@
+{
+ "model_number": 9,
+ "class_names": [
+  "normal",
+  "sickle"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints_keras/candidates/9_sickle_uganda_v2/best.keras",
+  "sha256": "4dfeee6f951828f869195c342b1efbd4e933fd007134837fb37ecef09e6896ff"
+ },
+ "created_at_utc": "2026-10-10T04:59:58.671075+00:00",
+ "test_pictures": 2476,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

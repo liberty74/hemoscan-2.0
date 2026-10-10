@@ -1,0 +1,38 @@
+{
+ "created_at_utc": "2026-10-09T15:28:01.312353+00:00",
+ "source": "Kaggle florencetushabe/sickle-cell-disease-dataset (Tushabe F. et al., Uganda; ODbL 1.0 / DbCL 1.0)",
+ "archive_sha256": "60741ca646c0c0f0945038ea1a199fcadaa7e43091905099b170066d758fe46c",
+ "detector": {
+  "path": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
+  "sha256": "a1497459ebc2a1b05dce5f590b7176cde286094d2d7744e60fadf4ac3b8bf1b5",
+  "imgsz": 1600,
+  "confidence": 0.25
+ },
+ "crop": {
+  "padding": 0.08,
+  "size": 128,
+  "same_as": "pipeline_supervisor.crop_detection (red-cell crop)"
+ },
+ "labels": "sickle = detector box matching a drawn box (centre inside, IoU >= 0.2); unboxed = clear of every drawn box (+20 %); negative = negative pictures",
+ "split": "blocks of 10 consecutive picture numbers, 70/15/15, seed 2026, positive and negative separately",
+ "counts": {
+  "drawn_boxes": 1440,
+  "drawn_boxes_without_detector_match": 1095,
+  "excluded_near_drawn_box": 2885,
+  "pictures/test/negative": 20,
+  "pictures/test/positive": 60,
+  "pictures/train/negative": 107,
+  "pictures/train/positive": 303,
+  "pictures/val/negative": 20,
+  "pictures/val/positive": 59,
+  "test/negative": 2419,
+  "test/sickle": 57,
+  "test/unboxed": 3563,
+  "train/negative": 13602,
+  "train/sickle": 239,
+  "train/unboxed": 19561,
+  "val/negative": 3786,
+  "val/sickle": 49,
+  "val/unboxed": 2813
+ }
+}

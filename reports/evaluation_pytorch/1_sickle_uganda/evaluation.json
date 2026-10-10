@@ -1,0 +1,14 @@
+{
+ "model_number": 1,
+ "class_names": [
+  "normal",
+  "sickle"
+ ],
+ "checkpoint": {
+  "path": "models/checkpoints/candidates/1_sickle_uganda/best.pt",
+  "sha256": "546475d777766b3eca83b92ee7d8b9f46661f46e2f7c57cdc19411cfb96814c0"
+ },
+ "created_at_utc": "2026-10-10T04:59:40.177322+00:00",
+ "test_pictures": 2476,
+ "note": "product-path crops; written by scripts/make_registry_evaluation.py"
+}

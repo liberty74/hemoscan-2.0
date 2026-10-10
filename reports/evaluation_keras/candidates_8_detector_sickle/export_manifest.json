@@ -5,7 +5,7 @@
   "format": "TensorFlow SavedModel",
   "native_keras_archive": false,
   "load_contract": "Use tf.saved_model.load or a Keras TFSMLayer. Keras 3 load_model does not load a SavedModel directory as a native .keras archive.",
-  "source_checkpoint": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\models\\checkpoints\\candidates\\0_detector_sickle\\weights\\best.pt",
+  "source_checkpoint": "models/checkpoints/bccd_yolov8n_baseline/weights/best.pt",
   "source_checkpoint_sha256": "4c22e74bc32f3e70f1c44b4abdc2a2348dc5caec7f26faac8d700523d56ba207",
   "ultralytics_version": "8.4.127",
   "class_names": {
@@ -33,7 +33,7 @@
     "resize": "Ultralytics letterbox to 640x640"
   },
   "output_contract": "Raw YOLO detector tensor; use Ultralytics TensorFlow postprocessing for decoding and NMS rather than assuming a tensor column convention.",
-  "saved_model_dir": "C:\\Users\\arman\\Desktop\\HEMOSCAN\\hemoscan-2.0\\models\\checkpoints_keras\\candidates\\8_detector_sickle\\saved_model",
+  "saved_model_dir": "models/checkpoints_keras/8_yolo_detector/saved_model",
   "tensorflow_validation": {
     "tensorflow_version": "2.19.0",
     "signatures": {
@@ -104,5 +104,19 @@
       "bytes": 145,
       "sha256": "17b9c42a7558c51fcf279f74d142d196d8b1ab40aa50ae6b42139deb26858bc2"
     }
-  ]
+  ],
+  "equivalence_check": {
+    "source": "reports/evaluation_detector/detector_d11_candidate_export.json",
+    "protocol": "square 640 letterbox, batch 1",
+    "map50_abs_difference": {
+      "bccd_test": 0.0,
+      "zenodo_test": 0.0
+    },
+    "tolerance": 0.01,
+    "passed": true
+  },
+  "independent_test": {
+    "bccd_test": 0.9036,
+    "zenodo_test": 0.9546
+  }
 }
