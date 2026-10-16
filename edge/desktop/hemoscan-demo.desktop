@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HemoScan Кибердек
+Comment=Демо: проверка столика и скан мазка (робот и камера в симуляторе)
+Exec=lxterminal --geometry=100x34 -t "HemoScan CyberDeck" -e /home/liberty74/hemoscan/demo.sh
+Icon=/home/liberty74/hemoscan/icon.png
+Terminal=false
+Categories=Education;

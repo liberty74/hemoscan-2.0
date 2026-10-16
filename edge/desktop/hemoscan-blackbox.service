@@ -1,0 +1,10 @@
+[Unit]
+Description=HemoScan CyberDeck black box (health log that survives a freeze)
+
+[Service]
+ExecStart=/home/liberty74/hemoscan/blackbox.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

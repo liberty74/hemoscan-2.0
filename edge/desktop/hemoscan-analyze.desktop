@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HemoScan Анализ мазка
+Comment=Нейросеть HemoScan на кибердеке: находит клетки крови на снимке мазка
+Exec=/home/liberty74/hemoscan/venv/bin/python /home/liberty74/hemoscan/analyze.py
+Icon=/home/liberty74/hemoscan/icon.png
+Terminal=false
+Categories=Education;
