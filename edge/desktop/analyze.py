@@ -46,7 +46,7 @@ if os.path.exists(CONFIG):
     cfg.update(json.load(open(CONFIG, encoding="utf-8")))
 
 _opts = ort.SessionOptions()
-_opts.intra_op_num_threads = 4
+_opts.intra_op_num_threads = 2          # leave cores free: the Pi froze with this window open over VNC (cause not confirmed)
 SESSION = ort.InferenceSession(MODEL, _opts, providers=["CPUExecutionProvider"])
 INPUT = SESSION.get_inputs()[0].name
 REF_MEAN, REF_STD = np.load(STATS)
