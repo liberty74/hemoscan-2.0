@@ -79,7 +79,7 @@ echo.
 echo === 5/5 Сайт, порт 5173 ===
 curl -s -m 3 http://localhost:5173/ >nul 2>&1
 if errorlevel 1 (
-  start "HemoScan: сайт" cmd /k "cd /d "%~dp0frontend" && npx vite --port 5173 --strictPort"
+  start "HemoScan: сайт" cmd /k "cd /d "%~dp0frontend" && npx vite --port 5173 --strictPort --host"
 ) else (
   echo Уже работает.
 )

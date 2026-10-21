@@ -42,6 +42,14 @@ journalctl --user -u hemoscan-deck -f      # журнал
 
 API стенда: `GET /api/bench` (всё состояние), `POST /api/bench/analyze {"source": "camera" | "sample" | "auto"}`, `GET /api/bench/analysis.jpg`, `POST /api/bench/command {"target": "sensors", "action": "beep"}` или `{"target": "face", "action": "surprise"}` — с `X-Deck-Key`; платы шлют `POST /api/bench/device` с `X-Device-Key`.
 
+## Рабочий стол кибердека
+
+Окно «HemoScan Пульт кибердека» (`edge/desktop/deck_panel.py`) открывается само при входе в рабочий стол Pi и видно по VNC на Oppo: устройства, датчики, камера, последний анализ с кадром, скан и лента «что происходит». Кнопки — те же, что на сайте. Окно одно: повторный запуск с ярлыка второго не откроет.
+
+## Отправка скана на анализ
+
+Сайт передаёт кибердеку свой адрес. «localhost» на странице означает компьютер, на котором открыт сайт, поэтому кибердек подставляет вместо него адрес этого компьютера в сети. Для этого сайт должен слушать сеть: `start_hemoscan.bat` запускает его с `--host` (Windows может спросить разрешение для Node.js — разрешить).
+
 ## Лицо (ESP32-2432S028)
 
 ```

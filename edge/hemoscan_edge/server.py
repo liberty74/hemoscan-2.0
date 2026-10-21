@@ -18,6 +18,7 @@ bench.py. Its devices authenticate with their own ``X-Device-Key``.
 from __future__ import annotations
 
 import hmac
+import ipaddress
 import json
 import re
 import threading
@@ -147,6 +148,28 @@ class DeckService:
         return {"case_id": uploader.upload_scan(*args)}
 
 
+def reachable_api_base(api_base: str, client_ip: str) -> str:
+    """The server address as the deck can reach it.
+
+    The page sends its own origin. "localhost" there is the operator's computer,
+    not the deck, so a loopback host is replaced by the address the request came from.
+    """
+    u = urlparse(api_base)
+    host = (u.hostname or "").lower()
+    loopback = host == "localhost" or host.endswith(".localhost")
+    if not loopback:
+        try:
+            loopback = ipaddress.ip_address(host).is_loopback
+        except ValueError:
+            pass
+    if not loopback or not client_ip:
+        return api_base
+    netloc = f"[{client_ip}]" if ":" in client_ip else client_ip
+    if u.port:
+        netloc += f":{u.port}"
+    return u._replace(netloc=netloc).geturl()
+
+
 def make_handler(service: DeckService, key: str, allowed_origins: list[str],
                  bench: Bench | None = None, device_key: str = ""):
     allowed = {o.rstrip("/") for o in allowed_origins}
@@ -270,6 +293,8 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str],
             if len(parts) == 5 and parts[:3] == ["api", "deck", "scans"] and parts[4] == "upload":
                 if service.spool.scan(parts[3]) is None:
                     return self._send(404, {"error": "no_such_scan"})
+                if "api_base" in body:
+                    body["api_base"] = reachable_api_base(str(body["api_base"]), self.client_address[0])
                 try:
                     return self._send(201, service.upload(parts[3], body))
                 except KeyError as e:

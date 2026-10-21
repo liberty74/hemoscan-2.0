@@ -153,3 +153,12 @@ def test_upload_through_the_deck(deck):
     code, body, _ = call(base, f"/api/deck/scans/{scan_id}/upload", "POST", {
         "api_base": "http://127.0.0.1:9", "token": "t", "sample_id": "bad id", "microscope_id": "MIC-01"})
     assert code == 422
+
+
+def test_a_loopback_server_address_means_the_browsers_computer():
+    from hemoscan_edge.server import reachable_api_base
+
+    assert reachable_api_base("http://localhost:5173", "172.20.10.5") == "http://172.20.10.5:5173"
+    assert reachable_api_base("http://127.0.0.1:8000/", "172.20.10.5") == "http://172.20.10.5:8000/"
+    assert reachable_api_base("https://hemoscan.example.org", "172.20.10.5") == "https://hemoscan.example.org"
+    assert reachable_api_base("http://192.168.1.20:8000", "172.20.10.5") == "http://192.168.1.20:8000"
