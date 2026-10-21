@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { BenchPanel } from "../components/bench/BenchPanel";
 import { Page } from "../components/layout/AppShell";
 import {
   Button, Card, Empty, Field, Label, Loading, MockTag, Notice, SectionTitle, Table, Td, Th, inputClass,
@@ -182,6 +183,7 @@ export function Scanner() {
                   <dt className="text-fog">Робот</dt>
                   <dd className="text-bone">
                     {st.busy ? "занят съёмкой" : robot ? ROBOT_STATE[robot.state] : "нет ответа"}
+                    {st.simulated && <span className="block text-[12px] text-fog">симулятор: робот-столик не подключён</span>}
                     {robot?.state === "fault" && robot.fault && (
                       <span className="block text-[12px] text-fog">{FAULT_TEXT[robot.fault] ?? robot.fault}</span>
                     )}
@@ -263,6 +265,7 @@ export function Scanner() {
         </div>
 
         <div className="space-y-5">
+          <BenchPanel deck={deck} deckKey={cfg.url} />
           <Card>
             <SectionTitle
               hint={shownScanId ?? "Сканов пока нет"}

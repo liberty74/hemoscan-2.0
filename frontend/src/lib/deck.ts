@@ -43,6 +43,8 @@ export interface ScanSummary {
 
 export interface DeckStatus {
   device_id: string;
+  /** The deck runs its robot simulator (no stage robot attached). Older decks omit it. */
+  simulated?: boolean;
   busy: boolean;
   phase: "idle" | "starting" | "scanning" | "done";
   robot: RobotState | { error: string } | null;
@@ -121,6 +123,59 @@ export interface UploadResult {
   scan_id?: string;
 }
 
+/* ------------------------------------------------------------------ the bench */
+
+/** Devices around the deck: the face (ESP32 with a screen) and the sensor node (ESP8266). */
+export interface BenchDevice {
+  device_id: string;
+  kind: "face" | "sensors";
+  ip: string;
+  fw: string;
+  rssi: number;
+  uptime_s: number;
+  online: boolean;
+  seen_s_ago: number;
+}
+
+export interface BenchSensors {
+  has_mpu: boolean;
+  has_pulse: boolean;
+  g: number;
+  finger: boolean;
+  bpm: number;
+  online: boolean;
+  shake_s_ago: number | null;
+}
+
+export interface BenchAnalysis {
+  state: "idle" | "running" | "done" | "error";
+  requested?: string;
+  source?: "camera" | "sample";
+  file?: string;
+  rbc?: number;
+  wbc?: number;
+  plt?: number;
+  seconds?: number;
+  tiles?: number;
+  error?: string;
+  finished_at?: number;
+  has_image: boolean;
+}
+
+export type FaceMood = "idle" | "thinking" | "happy" | "surprised" | "pulse" | "sad";
+
+export interface BenchState {
+  devices: BenchDevice[];
+  sensors: BenchSensors;
+  analysis: BenchAnalysis;
+  face: { mood: FaceMood; line1: string; line2: string; bpm: number };
+  camera: { present: boolean; kind: "usb" | "esp32" | null; where: string };
+  analyzer: boolean;
+}
+
+export type AnalysisSource = "camera" | "sample" | "auto";
+export type BenchCommand = { target: "sensors"; action: "beep" } | { target: "face"; action: "surprise" };
+
 export class DeckError extends Error {
   constructor(public status: number, public code: string) {
     super(code);
@@ -136,7 +191,12 @@ export function loadDeckConfig(): DeckConfig {
   } catch {
     /* fall through to defaults */
   }
-  return { url: IS_MOCK_MODE ? "demo://cyberdeck" : "http://hemoscan-deck.local:8765", key: "" };
+  if (IS_MOCK_MODE) return { url: "demo://cyberdeck", key: "" };
+  // A local .env may point at the bench deck (VITE_DECK_URL, VITE_DECK_KEY); never set them for a public build.
+  return {
+    url: import.meta.env.VITE_DECK_URL || "http://hemoscan-deck.local:8765",
+    key: import.meta.env.VITE_DECK_KEY || "",
+  };
 }
 
 export function saveDeckConfig(cfg: DeckConfig): void {
@@ -152,6 +212,11 @@ export interface DeckClient {
   /** Object URL (or a static URL in demo) for a frame image; the deck needs its key header. */
   frameSrc(scanId: string, file: string): Promise<string>;
   upload(scanId: string, req: UploadRequest): Promise<UploadResult>;
+  bench(): Promise<BenchState>;
+  benchAnalyze(source: AnalysisSource): Promise<void>;
+  benchCommand(cmd: BenchCommand): Promise<void>;
+  /** Object URL (or a static URL in demo) of the last annotated analysis frame. */
+  benchImageSrc(): Promise<string>;
 }
 
 export function deckClient(cfg: DeckConfig): DeckClient {
@@ -202,6 +267,18 @@ export function deckClient(cfg: DeckConfig): DeckClient {
         method: "POST",
         body: JSON.stringify(req),
       });
+    },
+    bench: () => call<BenchState>("/api/bench"),
+    benchAnalyze: async (source) => {
+      await call("/api/bench/analyze", { method: "POST", body: JSON.stringify({ source }) });
+    },
+    benchCommand: async (cmd) => {
+      await call("/api/bench/command", { method: "POST", body: JSON.stringify(cmd) });
+    },
+    benchImageSrc: async () => {
+      const res = await fetch(`${base}/api/bench/analysis.jpg`, { headers: { "X-Deck-Key": cfg.key } });
+      if (!res.ok) throw new DeckError(res.status, "image");
+      return URL.createObjectURL(await res.blob());
     },
   };
 }
@@ -258,6 +335,37 @@ function demoAdvance(): DemoScan | undefined {
   }
   s.summary.seconds = Math.round((Date.now() - s.startedMs) / 100) / 10;
   return s;
+}
+
+// The demo bench: both boards online, a pulse on the sensor, an analysis that takes ~4 s.
+const demoBench = { startedMs: 0, done: false, pokeMs: 0, analyses: 0 };
+
+function demoBenchState(): BenchState {
+  const now = Date.now();
+  const running = demoBench.startedMs > 0 && !demoBench.done && now - demoBench.startedMs < 4000;
+  if (demoBench.startedMs > 0 && !running) demoBench.done = true;
+  const recentDone = demoBench.done && now - demoBench.startedMs < 14000;
+  const surprised = now - demoBench.pokeMs < 2000;
+  const bpm = 68 + Math.round(4 * Math.sin(now / 5000));
+  const analysis: BenchAnalysis = running
+    ? { state: "running", requested: "auto", has_image: demoBench.analyses > 1 }
+    : demoBench.done
+      ? { state: "done", requested: "auto", source: "sample", file: "venus_smear_01.jpg", rbc: 253, wbc: 3, plt: 12,
+          seconds: 4.5, tiles: 24, finished_at: demoBench.startedMs / 1000 + 4, has_image: true }
+      : { state: "idle", has_image: false };
+  const mood: FaceMood = running ? "thinking" : surprised ? "surprised" : recentDone ? "happy" : "pulse";
+  return {
+    devices: [
+      { device_id: "face-esp32", kind: "face", ip: "172.20.10.7", fw: "face-1.0", rssi: -54, uptime_s: 600, online: true, seen_s_ago: 0.3 },
+      { device_id: "sensors-esp8266", kind: "sensors", ip: "172.20.10.8", fw: "sensors-1.0", rssi: -61, uptime_s: 590, online: true, seen_s_ago: 0.1 },
+    ],
+    sensors: { has_mpu: true, has_pulse: true, g: 1.01, finger: true, bpm, online: true,
+               shake_s_ago: demoBench.pokeMs ? Math.round((now - demoBench.pokeMs) / 100) / 10 : null },
+    analysis,
+    face: { mood, line1: analysis.state === "done" ? "RBC 253  WBC 3  PLT 12" : "HemoScan", line2: `PULSE ${bpm}`, bpm },
+    camera: { present: false, kind: null, where: "" },
+    analyzer: true,
+  };
 }
 
 const demoDeck: DeckClient = {
@@ -321,6 +429,21 @@ const demoDeck: DeckClient = {
     s.detail.remote_case_id = req.all_fields ? scanId : "CASE-2026-000001";
     s.detail.status = "uploaded";
     return req.all_fields ? { scan_id: scanId } : { case_id: s.detail.remote_case_id };
+  },
+  async bench() {
+    return demoBenchState();
+  },
+  async benchAnalyze() {
+    if (demoBenchState().analysis.state === "running") throw new DeckError(409, "busy");
+    demoBench.startedMs = Date.now();
+    demoBench.done = false;
+    demoBench.analyses += 1;
+  },
+  async benchCommand(cmd) {
+    if (cmd.target === "face") demoBench.pokeMs = Date.now();
+  },
+  async benchImageSrc() {
+    return "/demo/smear.jpg";
   },
 };
 

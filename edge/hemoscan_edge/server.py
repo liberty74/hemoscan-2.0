@@ -10,6 +10,9 @@ for the configured app origins only.
 Only one thread ever talks to the robot. While a scan runs, status comes from
 the scanner's own summary, and «Стоп» means "stop after the current field";
 an emergency is what the physical E-stop button is for.
+
+The bench (face, sensor node, analysis on the deck) lives under /api/bench; see
+bench.py. Its devices authenticate with their own ``X-Device-Key``.
 """
 
 from __future__ import annotations
@@ -22,6 +25,7 @@ from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
+from .bench import ACTIONS, Bench
 from .camera import Camera
 from .robot import RobotClient, RobotError
 from .scan import ScanConfig, Scanner, ScanSummary, StageCalibration
@@ -35,8 +39,9 @@ SCAN_ID = re.compile(r"^SCAN-[0-9]{8}-[0-9]{6}-[0-9A-F]{6}$")
 
 class DeckService:
     def __init__(self, robot: RobotClient, camera: Camera, spool: Spool, calib: StageCalibration,
-                 device_id: str = "DECK-01") -> None:
+                 device_id: str = "DECK-01", simulated: bool = False) -> None:
         self.robot, self.spool, self.calib, self.device_id = robot, spool, calib, device_id
+        self.simulated = simulated
         self.scanner = Scanner(robot, camera, spool, calib, device_id)
         self._lock = threading.Lock()
         self._thread: threading.Thread | None = None
@@ -58,6 +63,7 @@ class DeckService:
                 self._lock.release()
         return {
             "device_id": self.device_id,
+            "simulated": self.simulated,
             "busy": self.busy,
             "phase": self.phase if self.busy else ("done" if self.current else "idle"),
             "robot": robot,
@@ -141,7 +147,8 @@ class DeckService:
         return {"case_id": uploader.upload_scan(*args)}
 
 
-def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
+def make_handler(service: DeckService, key: str, allowed_origins: list[str],
+                 bench: Bench | None = None, device_key: str = ""):
     allowed = {o.rstrip("/") for o in allowed_origins}
 
     class Handler(BaseHTTPRequestHandler):
@@ -178,6 +185,13 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
             self._send(401, {"error": "deck_key_required"})
             return False
 
+        def _device_authorized(self) -> bool:
+            given = self.headers.get("X-Device-Key") or ""
+            if device_key and hmac.compare_digest(given.encode(), device_key.encode()):
+                return True
+            self._send(401, {"error": "device_key_required"})
+            return False
+
         def _json_body(self) -> dict:
             n = int(self.headers.get("Content-Length") or 0)
             if n > 65536:
@@ -203,6 +217,11 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
             if len(parts) == 4 and parts[:3] == ["api", "deck", "scans"]:
                 detail = service.scan_detail(parts[3])
                 return self._send(200, detail) if detail else self._send(404, {"error": "no_such_scan"})
+            if bench is not None and parts == ["api", "bench"]:
+                return self._send(200, bench.snapshot())
+            if bench is not None and parts == ["api", "bench", "analysis.jpg"]:
+                img = bench.image()
+                return self._send(200, img, "image/jpeg") if img else self._send(404, {"error": "no_image"})
             if len(parts) == 5 and parts[:3] == ["api", "deck", "frames"]:
                 try:
                     data = service.frame_bytes(parts[3], parts[4])
@@ -212,13 +231,31 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
             self._send(404, {"error": "not_found"})
 
         def do_POST(self):  # noqa: N802
+            parts = [p for p in urlparse(self.path).path.split("/") if p]
+            if bench is not None and parts == ["api", "bench", "device"]:
+                return self._device_post()
             if not self._authorized():
                 return
-            parts = [p for p in urlparse(self.path).path.split("/") if p]
             try:
                 body = self._json_body()
             except (ValueError, json.JSONDecodeError):
                 return self._send(400, {"error": "bad_json"})
+            if bench is not None and parts == ["api", "bench", "analyze"]:
+                try:
+                    bench.start_analysis(str(body.get("source") or "auto"))
+                except RuntimeError:
+                    return self._send(409, {"error": "busy"})
+                except LookupError:
+                    return self._send(503, {"error": "no_analyzer"})
+                except ValueError:
+                    return self._send(400, {"error": "bad_source"})
+                return self._send(202, {"started": True})
+            if bench is not None and parts == ["api", "bench", "command"]:
+                try:
+                    bench.command(str(body.get("target") or ""), str(body.get("action") or ""))
+                except ValueError:
+                    return self._send(400, {"error": "bad_command", "allowed": ACTIONS})
+                return self._send(202, {"queued": True})
             if parts == ["api", "deck", "scan"]:
                 try:
                     service.start_scan(body)
@@ -241,10 +278,25 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str]):
                     return self._send(422, {"error": str(e)})
             self._send(404, {"error": "not_found"})
 
+        def _device_post(self) -> None:
+            if not self._device_authorized():
+                return
+            try:
+                body = self._json_body()
+                reply = bench.device_post(body, self.client_address[0])
+            except (ValueError, json.JSONDecodeError):
+                return self._send(400, {"error": "bad_device"})
+            self._send(200, reply)
+
     return Handler
 
 
-def serve(service: DeckService, host: str, port: int, key: str, allowed_origins: list[str]) -> ThreadingHTTPServer:
+def serve(service: DeckService, host: str, port: int, key: str, allowed_origins: list[str],
+          bench: Bench | None = None, device_key: str = "") -> ThreadingHTTPServer:
     if not key or len(key) < 12:
         raise ValueError("deck key must be at least 12 characters")
-    return ThreadingHTTPServer((host, port), make_handler(service, key, allowed_origins))
+    if device_key and len(device_key) < 12:
+        raise ValueError("device key must be at least 12 characters")
+    if device_key and hmac.compare_digest(device_key.encode(), key.encode()):
+        raise ValueError("device key must differ from the deck key")
+    return ThreadingHTTPServer((host, port), make_handler(service, key, allowed_origins, bench, device_key))

@@ -83,3 +83,6 @@ edge/**/spool/
 # Playwright end-to-end runs
 frontend/test-results/
 frontend/playwright-report/
+
+# Bench firmware keys (copy secrets.example.h to secrets.h)
+hardware/bench/**/secrets.h

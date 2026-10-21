@@ -13,6 +13,7 @@
 | Список железа (бюджетная версия) | [../../hardware/SHOPPING_LIST.md](../../hardware/SHOPPING_LIST.md) |
 | Сборка и подключение робота-столика | [../../hardware/robot/README.md](../../hardware/robot/README.md) |
 | Программа кибердека | [../../edge/README.md](../../edge/README.md) |
+| Стенд: кибердек + лицо (ESP32 с экраном) + датчики (ESP8266) + сайт | [../../hardware/bench/README.md](../../hardware/bench/README.md) |
 | Что стоит на Raspberry Pi (анализ мазка, демо, «чёрный ящик») | [../../edge/desktop/README.md](../../edge/desktop/README.md) |
 | Запуск всего на ноутбуке | `start_hemoscan.bat` и `stop_hemoscan.bat` в корне репозитория |
 

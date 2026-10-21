@@ -72,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
     sv.add_argument("--key", default=os.environ.get("HEMOSCAN_DECK_KEY", ""), help="ключ доступа (≥ 12 символов)")
     sv.add_argument("--allow-origin", nargs="+", default=["http://localhost:5173", "http://localhost:5174"])
     sv.add_argument("--device-id", default="DECK-01")
+    sv.add_argument("--device-key", default=os.environ.get("HEMOSCAN_DEVICE_KEY", ""),
+                    help="ключ плат стенда (лицо ESP32, датчики ESP8266), ≥ 12 символов; пусто — стенд выключен")
+    sv.add_argument("--analyzer", default=os.path.expanduser("~/hemoscan/analyze.py"),
+                    help="analyze.py для анализа кадра на кибердеке")
+    sv.add_argument("--no-beacon", action="store_true", help="не рассылать адрес кибердека платам")
     up = sub.add_parser("upload")
     up.add_argument("--scan", required=True)
     up.add_argument("--api", required=True)
@@ -102,14 +107,21 @@ def main(argv: list[str] | None = None) -> int:
 
     robot, camera, calib = _hardware(args)
     if args.cmd == "serve":
+        from .bench import Bench, SmearAnalyzer, start_beacon
         from .server import DeckService, serve
 
-        service = DeckService(robot, camera, Spool(args.spool), calib, args.device_id)
+        service = DeckService(robot, camera, Spool(args.spool), calib, args.device_id, simulated=args.sim)
+        analyzer = SmearAnalyzer(args.analyzer) if os.path.exists(args.analyzer) else None
+        bench = Bench(analyzer)
         try:
-            httpd = serve(service, args.host, args.listen, args.key, args.allow_origin)
+            httpd = serve(service, args.host, args.listen, args.key, args.allow_origin, bench, args.device_key)
         except ValueError as e:
             sys.exit(f"Не запущено: {e}")
-        print(f"Кибердек слушает http://{args.host}:{args.listen} (разрешены: {', '.join(args.allow_origin)})")
+        if args.device_key and not args.no_beacon:
+            start_beacon(args.listen)
+        print(f"Кибердек слушает http://{args.host}:{args.listen} (разрешены: {', '.join(args.allow_origin)}); "
+              f"стенд: {'включён' if args.device_key else 'выключен'}, анализ: {'есть' if analyzer else 'нет'}",
+              flush=True)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
