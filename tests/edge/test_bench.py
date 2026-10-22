@@ -103,7 +103,8 @@ def test_sensor_node_shows_up_on_the_page_and_on_the_face(bench_deck):
     assert reply["face"]["mood"] == "idle" and reply["face"]["line2"] == "SENSORS ONLINE"
 
     device(base, {**SENSORS, "sensors": {**SENSORS["sensors"], "shake": True}})
-    assert device(base, FACE)[1]["face"]["mood"] == "surprised"
+    face = device(base, FACE)[1]["face"]
+    assert face["mood"] == "surprised" and face["reason"] == "shake" and face["sensors_online"]
 
 
 def test_pulse_on_the_face_only_with_a_finger(bench_deck):
@@ -141,6 +142,7 @@ def test_analysis_from_the_page_and_from_the_face(bench_deck):
     assert snap["analysis"]["state"] == "done" and snap["analysis"]["rbc"] == 253 and snap["analysis"]["has_image"]
     face = device(base, FACE)[1]["face"]
     assert face["mood"] == "happy" and face["line1"] == "RBC 253  WBC 3  PLT 12"
+    assert (face["rbc"], face["wbc"], face["plt"], face["source"]) == (253, 3, 12, "sample")
     code, img, headers = call(base, "/api/bench/analysis.jpg")
     assert code == 200 and img.startswith(b"\xff\xd8") and headers["Content-Type"] == "image/jpeg"
 
@@ -185,3 +187,9 @@ def test_devices_go_offline_when_silent():
 def test_status_says_when_the_robot_is_simulated(bench_deck):
     _, base = bench_deck
     assert call(base, "/api/deck/status")[1]["simulated"] is True
+
+
+def test_the_face_can_beep_the_sensor_node_without_being_surprised(bench_deck):
+    _, base = bench_deck
+    assert device(base, {**FACE, "events": ["beep"]})[1]["face"]["mood"] == "idle"
+    assert device(base, SENSORS)[1]["commands"] == {"beep": 1}

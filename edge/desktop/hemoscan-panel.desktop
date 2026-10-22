@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=HemoScan Пульт кибердека
-Comment=Что происходит на кибердеке: лицо, датчики, камера, анализ, скан
+Name=HemoScan Deck Panel
+Comment=What the CyberDeck is doing: face, sensors, camera, smear analysis, scan
 Exec=/usr/bin/python3 /home/liberty74/hemoscan/deck_panel.py
 Icon=/home/liberty74/hemoscan/icon.png
 Terminal=false

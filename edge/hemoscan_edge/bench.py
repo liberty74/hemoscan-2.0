@@ -126,6 +126,7 @@ class Bench:
         self.sensors = {"has_mpu": False, "has_pulse": False, "g": 0.0, "finger": False, "bpm": 0, "seen": None}
         self._shake = -math.inf
         self._poke = -math.inf
+        self._poke_reason = "poke"
         self._commands: dict[str, dict] = {}
         self.analysis: dict = {"state": "idle"}
         self._done_at = -math.inf
@@ -154,6 +155,9 @@ class Bench:
                     self._shake = now
             if "poke" in events:
                 self._poke = now
+                self._poke_reason = "poke"
+                self._queue("sensors", "beep")
+            if "beep" in events:
                 self._queue("sensors", "beep")
             commands = self._commands.pop(kind, {})
         if "analyze" in events:
@@ -176,6 +180,7 @@ class Bench:
         with self._lock:
             if target == "face":
                 self._poke = self.clock()
+                self._poke_reason = "command"
             else:
                 self._queue(target, action)
 
@@ -189,6 +194,7 @@ class Bench:
             a, s = dict(self.analysis), dict(self.sensors)
             sensors_on = self._online("sensors", now)
             surprised = now - max(self._shake, self._poke) < SURPRISE_S
+            reason = "shake" if self._shake >= self._poke else self._poke_reason
             done_recent = now - self._done_at < DONE_S
         finger = sensors_on and s["finger"]
         if a["state"] == "running":
@@ -215,7 +221,17 @@ class Bench:
             line2 = f"PULSE {s['bpm']}" if s["bpm"] else "PULSE ..."
         else:
             line2 = "SENSORS ONLINE" if sensors_on else "SENSORS OFFLINE"
-        return {"mood": mood, "line1": line1, "line2": line2, "bpm": s["bpm"] if finger else 0}
+        face = {"mood": mood, "line1": line1, "line2": line2, "bpm": s["bpm"] if finger else 0,
+                "sensors_online": sensors_on, "busy": a["state"] == "running", "analysis": a["state"],
+                "has_mpu": sensors_on and s["has_mpu"], "has_pulse": sensors_on and s["has_pulse"],
+                "finger": finger, "g": s["g"] if sensors_on else 0.0,
+                "reason": reason if mood == "surprised" else ""}
+        if a["state"] == "done":
+            face.update(rbc=a["rbc"], wbc=a["wbc"], plt=a["plt"], seconds=a.get("seconds", 0),
+                        source=a.get("source", ""))
+        elif a["state"] == "error":
+            face["error"] = a.get("error", "")
+        return face
 
     # ------------------------------------------------------------ analysis
     def start_analysis(self, source: str) -> None:
