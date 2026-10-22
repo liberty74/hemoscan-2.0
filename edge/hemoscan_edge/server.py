@@ -21,6 +21,7 @@ import hmac
 import ipaddress
 import json
 import re
+import socket
 import threading
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -170,6 +171,19 @@ def reachable_api_base(api_base: str, client_ip: str) -> str:
     return u._replace(netloc=netloc).geturl()
 
 
+class _DualStackServer(ThreadingHTTPServer):
+    """IPv6 and IPv4 on one socket: a .local name often resolves to the IPv6 address first."""
+
+    address_family = socket.AF_INET6
+
+    def server_bind(self):
+        try:
+            self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        except (AttributeError, OSError):
+            pass
+        super().server_bind()
+
+
 def make_handler(service: DeckService, key: str, allowed_origins: list[str],
                  bench: Bench | None = None, device_key: str = ""):
     allowed = {o.rstrip("/") for o in allowed_origins}
@@ -207,6 +221,10 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str],
                 return True
             self._send(401, {"error": "deck_key_required"})
             return False
+
+        def _client_ip(self) -> str:
+            ip = self.client_address[0]
+            return ip[7:] if ip.startswith("::ffff:") else ip
 
         def _device_authorized(self) -> bool:
             given = self.headers.get("X-Device-Key") or ""
@@ -294,7 +312,7 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str],
                 if service.spool.scan(parts[3]) is None:
                     return self._send(404, {"error": "no_such_scan"})
                 if "api_base" in body:
-                    body["api_base"] = reachable_api_base(str(body["api_base"]), self.client_address[0])
+                    body["api_base"] = reachable_api_base(str(body["api_base"]), self._client_ip())
                 try:
                     return self._send(201, service.upload(parts[3], body))
                 except KeyError as e:
@@ -308,7 +326,7 @@ def make_handler(service: DeckService, key: str, allowed_origins: list[str],
                 return
             try:
                 body = self._json_body()
-                reply = bench.device_post(body, self.client_address[0])
+                reply = bench.device_post(body, self._client_ip())
             except (ValueError, json.JSONDecodeError):
                 return self._send(400, {"error": "bad_device"})
             self._send(200, reply)
@@ -324,4 +342,10 @@ def serve(service: DeckService, host: str, port: int, key: str, allowed_origins:
         raise ValueError("device key must be at least 12 characters")
     if device_key and hmac.compare_digest(device_key.encode(), key.encode()):
         raise ValueError("device key must differ from the deck key")
-    return ThreadingHTTPServer((host, port), make_handler(service, key, allowed_origins, bench, device_key))
+    handler = make_handler(service, key, allowed_origins, bench, device_key)
+    if host in ("", "0.0.0.0", "::"):
+        try:
+            return _DualStackServer(("::", port), handler)
+        except OSError:
+            pass  # no IPv6 here: IPv4 only
+    return ThreadingHTTPServer((host, port), handler)

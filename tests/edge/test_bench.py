@@ -193,3 +193,17 @@ def test_the_face_can_beep_the_sensor_node_without_being_surprised(bench_deck):
     _, base = bench_deck
     assert device(base, {**FACE, "events": ["beep"]})[1]["face"]["mood"] == "idle"
     assert device(base, SENSORS)[1]["commands"] == {"beep": 1}
+
+
+def test_listening_on_all_interfaces_serves_ipv4_with_plain_addresses(tmp_path):
+    sim = SimRobot()
+    service = DeckService(RobotClient(sim), SimCamera(sim), Spool(tmp_path), StageCalibration())
+    bench = Bench(FakeAnalyzer())
+    httpd = serve(service, "0.0.0.0", 0, KEY, [APP], bench, DEVICE_KEY)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        assert device(base, SENSORS)[0] == 200
+        assert call(base, "/api/bench")[1]["devices"][0]["ip"] == "127.0.0.1"
+    finally:
+        httpd.shutdown()
