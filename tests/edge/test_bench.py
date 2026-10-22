@@ -207,3 +207,15 @@ def test_listening_on_all_interfaces_serves_ipv4_with_plain_addresses(tmp_path):
         assert call(base, "/api/bench")[1]["devices"][0]["ip"] == "127.0.0.1"
     finally:
         httpd.shutdown()
+
+
+def test_the_beacon_goes_out_from_every_address():
+    from hemoscan_edge.bench import ipv4_addresses
+
+    out = "\n".join([
+        "1: lo    inet 127.0.0.1/8 scope host lo",
+        "3: wlan0    inet 172.20.10.12/28 brd 172.20.10.15 scope global wlan0",
+        "3: wlan0    inet 172.20.10.28/28 brd 172.20.10.31 scope global wlan0",
+        "3: wlan0    inet 172.20.10.20/28 brd 172.20.10.31 scope global dynamic wlan0",
+    ])
+    assert ipv4_addresses(out) == ["172.20.10.12", "172.20.10.28", "172.20.10.20"]

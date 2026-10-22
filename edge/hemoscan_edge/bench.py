@@ -24,6 +24,7 @@ import json
 import math
 import os
 import socket
+import subprocess
 import threading
 import time
 
@@ -287,18 +288,44 @@ class Bench:
                 "analyzer": self.analyzer is not None}
 
 
-def start_beacon(api_port: int, interval: float = 2.0) -> None:
-    """Broadcast where the deck is, so the boards find it on any Wi-Fi without a fixed address."""
-    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-    msg = json.dumps({"hemoscan_hub": 1, "port": api_port}).encode()
+def ipv4_addresses(ip_output: str) -> list[str]:
+    """IPv4 addresses from `ip -4 -o addr show`, loopback left out."""
+    out = []
+    for line in ip_output.splitlines():
+        parts = line.split()
+        if "inet" in parts:
+            addr = parts[parts.index("inet") + 1].split("/")[0]
+            if not addr.startswith("127."):
+                out.append(addr)
+    return out
 
+
+def _local_ipv4() -> list[str]:
+    try:
+        return ipv4_addresses(subprocess.run(["ip", "-4", "-o", "addr", "show"], capture_output=True,
+                                             text=True, timeout=3).stdout)
+    except (OSError, subprocess.SubprocessError):
+        return []
+
+
+def start_beacon(api_port: int, interval: float = 2.0) -> None:
+    """Broadcast where the deck is, so the boards find it on any Wi-Fi without a fixed address.
+
+    The deck may hold several addresses (a fixed one for the phone screen plus the
+    hotspot's own). One packet goes out from each, with that address inside; a
+    board keeps the one that is in its own subnet.
+    """
     def loop() -> None:
         while True:
-            try:
-                sock.sendto(msg, ("255.255.255.255", DISCOVERY_PORT))
-            except OSError:
-                pass  # no network yet: keep trying
+            for addr in _local_ipv4() or ["0.0.0.0"]:
+                msg = json.dumps({"hemoscan_hub": 1, "port": api_port, "ip": addr}).encode()
+                try:
+                    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+                        sock.bind((addr, 0))
+                        sock.sendto(msg, ("255.255.255.255", DISCOVERY_PORT))
+                except OSError:
+                    pass  # no network yet: keep trying
             time.sleep(interval)
 
     threading.Thread(target=loop, daemon=True, name="hub-beacon").start()

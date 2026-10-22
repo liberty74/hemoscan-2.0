@@ -140,6 +140,14 @@ void readDeck(Deck &d) {
   xSemaphoreGive(deckLock);
 }
 
+// The deck may answer from several addresses; only one in our own subnet is reachable.
+bool sameSubnet(IPAddress a) {
+  IPAddress me = WiFi.localIP(), mask = WiFi.subnetMask();
+  for (int i = 0; i < 4; i++)
+    if ((a[i] & mask[i]) != (me[i] & mask[i])) return false;
+  return true;
+}
+
 void listenForHub(WiFiUDP &udp) {
   int n = udp.parsePacket();
   if (n <= 0) return;
@@ -149,6 +157,7 @@ void listenForHub(WiFiUDP &udp) {
   buf[len] = 0;
   JsonDocument d;
   if (deserializeJson(d, buf) || !(d["hemoscan_hub"] | 0)) return;
+  if (!sameSubnet(udp.remoteIP())) return;
   hubIp = udp.remoteIP();
   hubPort = d["port"] | HUB_PORT;
 }
