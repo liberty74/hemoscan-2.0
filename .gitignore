@@ -86,3 +86,6 @@ frontend/playwright-report/
 
 # Bench firmware keys (copy secrets.example.h to secrets.h)
 hardware/bench/**/secrets.h
+
+# Local language-model weights (E8): downloaded from Hugging Face, ~1 GB, never via git.
+models/llm/

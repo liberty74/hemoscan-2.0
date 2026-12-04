@@ -1,0 +1,707 @@
+{
+ "generated_at": "2026-12-04T13:32:36.436962+00:00",
+ "atlas_threshold": 0.3504,
+ "conformal_alpha": 0.05,
+ "bootstrap_rounds": 1000,
+ "sets": {
+  "pbc_external": {
+   "cells": 4191,
+   "groups": 4191,
+   "outside_formula": 1196,
+   "atlas_unknown_flag": {
+    "k": 3110,
+    "n": 4191
+   },
+   "matched_coverage": 0.6526,
+   "modes": {
+    "M1": {
+     "name": "одна модель (#13)",
+     "aurc": 0.0875,
+     "aurc_ci95": [
+      0.0805,
+      0.0951
+     ],
+     "error_all_cells": 0.3109,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 4191,
+      "accepted_errors": 1303,
+      "risk": 0.3109,
+      "risk_ci95": [
+       0.2971,
+       0.3251
+      ]
+     },
+     "risk_at_matched_coverage": 0.1027,
+     "confident_errors_p90": 618,
+     "risk_at_80": 0.1873,
+     "risk_at_80_ci95": [
+      0.1712,
+      0.2028
+     ],
+     "risk_at_90": 0.2476,
+     "risk_at_90_ci95": [
+      0.2328,
+      0.2619
+     ]
+    },
+    "M2": {
+     "name": "усреднение #5 и #13",
+     "aurc": 0.1296,
+     "aurc_ci95": [
+      0.1192,
+      0.1399
+     ],
+     "error_all_cells": 0.3183,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 4191,
+      "accepted_errors": 1334,
+      "risk": 0.3183,
+      "risk_ci95": [
+       0.3044,
+       0.3326
+      ]
+     },
+     "risk_at_matched_coverage": 0.1627,
+     "confident_errors_p90": 419,
+     "risk_at_80": 0.2419,
+     "risk_at_80_ci95": [
+      0.2258,
+      0.2565
+     ],
+     "risk_at_90": 0.2792,
+     "risk_at_90_ci95": [
+      0.2643,
+      0.2929
+     ]
+    },
+    "M3": {
+     "name": "два стека раздельно",
+     "aurc": 0.1472,
+     "aurc_ci95": [
+      0.1351,
+      0.1587
+     ],
+     "error_all_cells": 0.3109,
+     "rule": {
+      "coverage": 0.8366,
+      "accepted": 3506,
+      "accepted_errors": 941,
+      "risk": 0.2684,
+      "risk_ci95": [
+       0.254,
+       0.2833
+      ]
+     },
+     "risk_at_matched_coverage": 0.1773,
+     "confident_errors_p90": 309,
+     "risk_at_80": 0.2499,
+     "risk_at_80_ci95": [
+      0.2338,
+      0.266
+     ],
+     "risk_at_90": 0.2818,
+     "risk_at_90_ci95": [
+      0.267,
+      0.2953
+     ]
+    },
+    "M4": {
+     "name": "HemoScan полностью",
+     "aurc": 0.0994,
+     "aurc_ci95": [
+      0.0911,
+      0.1077
+     ],
+     "error_all_cells": 0.3109,
+     "rule": {
+      "coverage": 0.6526,
+      "accepted": 2735,
+      "accepted_errors": 253,
+      "risk": 0.0925,
+      "risk_ci95": [
+       0.0822,
+       0.1039
+      ]
+     },
+     "risk_at_matched_coverage": 0.0925,
+     "confident_errors_p90": 96,
+     "risk_at_80": 0.2132,
+     "risk_at_80_ci95": [
+      0.1977,
+      0.2282
+     ],
+     "risk_at_90": 0.2688,
+     "risk_at_90_ci95": [
+      0.2537,
+      0.2834
+     ]
+    },
+    "M4b": {
+     "name": "HemoScan, порядок по #13 (поиск)",
+     "aurc": 0.0809,
+     "aurc_ci95": [
+      0.0743,
+      0.0881
+     ],
+     "error_all_cells": 0.3109,
+     "rule": {
+      "coverage": 0.6526,
+      "accepted": 2735,
+      "accepted_errors": 253,
+      "risk": 0.0925,
+      "risk_ci95": [
+       0.0822,
+       0.1039
+      ]
+     },
+     "risk_at_matched_coverage": 0.0925,
+     "confident_errors_p90": 180,
+     "risk_at_80": 0.1804,
+     "risk_at_80_ci95": [
+      0.1649,
+      0.1956
+     ],
+     "risk_at_90": 0.2452,
+     "risk_at_90_ci95": [
+      0.2309,
+      0.2598
+     ]
+    }
+   },
+   "paired": {
+    "M1-M4 risk at M4 coverage": {
+     "diff": 0.0102,
+     "ci95": [
+      0.0018,
+      0.0193
+     ]
+    },
+    "M2-M4 risk at M4 coverage": {
+     "diff": 0.0702,
+     "ci95": [
+      0.0614,
+      0.0812
+     ]
+    },
+    "M3-M4 risk at M4 coverage": {
+     "diff": 0.0848,
+     "ci95": [
+      0.075,
+      0.0956
+     ]
+    },
+    "M4-M1 AURC": {
+     "diff": 0.0119,
+     "ci95": [
+      0.0072,
+      0.0163
+     ]
+    },
+    "M4b-M1 AURC": {
+     "diff": -0.0066,
+     "ci95": [
+      -0.0087,
+      -0.0048
+     ]
+    },
+    "M4-M1 risk at 80": {
+     "diff": 0.0259,
+     "ci95": [
+      0.0185,
+      0.0328
+     ]
+    },
+    "M4b-M1 risk at 80": {
+     "diff": -0.0069,
+     "ci95": [
+      -0.011,
+      -0.0024
+     ]
+    },
+    "M4-M1 risk at 90": {
+     "diff": 0.0212,
+     "ci95": [
+      0.0159,
+      0.0262
+     ]
+    },
+    "M4b-M1 risk at 90": {
+     "diff": -0.0024,
+     "ci95": [
+      -0.0042,
+      0.0
+     ]
+    }
+   },
+   "plot": "reports/e1_risk_coverage/e1_risk_coverage_pbc_external.png"
+  },
+  "ku_test": {
+   "cells": 5109,
+   "groups": 56,
+   "outside_formula": 211,
+   "atlas_unknown_flag": {
+    "k": 411,
+    "n": 5109
+   },
+   "matched_coverage": 0.9389,
+   "modes": {
+    "M1": {
+     "name": "одна модель (#13)",
+     "aurc": 0.0055,
+     "aurc_ci95": [
+      0.0027,
+      0.0092
+     ],
+     "error_all_cells": 0.0485,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 5109,
+      "accepted_errors": 248,
+      "risk": 0.0485,
+      "risk_ci95": [
+       0.043,
+       0.0548
+      ]
+     },
+     "risk_at_matched_coverage": 0.0219,
+     "confident_errors_p90": 179,
+     "risk_at_80": 0.0081,
+     "risk_at_80_ci95": [
+      0.0032,
+      0.0142
+     ],
+     "risk_at_90": 0.015,
+     "risk_at_90_ci95": [
+      0.0068,
+      0.0266
+     ]
+    },
+    "M2": {
+     "name": "усреднение #5 и #13",
+     "aurc": 0.021,
+     "aurc_ci95": [
+      0.0093,
+      0.0346
+     ],
+     "error_all_cells": 0.0474,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 5109,
+      "accepted_errors": 242,
+      "risk": 0.0474,
+      "risk_ci95": [
+       0.0419,
+       0.0535
+      ]
+     },
+     "risk_at_matched_coverage": 0.0198,
+     "confident_errors_p90": 127,
+     "risk_at_80": 0.0171,
+     "risk_at_80_ci95": [
+      0.0082,
+      0.0267
+     ],
+     "risk_at_90": 0.0176,
+     "risk_at_90_ci95": [
+      0.0093,
+      0.0283
+     ]
+    },
+    "M3": {
+     "name": "два стека раздельно",
+     "aurc": 0.0244,
+     "aurc_ci95": [
+      0.0109,
+      0.0392
+     ],
+     "error_all_cells": 0.0485,
+     "rule": {
+      "coverage": 0.9871,
+      "accepted": 5043,
+      "accepted_errors": 189,
+      "risk": 0.0375,
+      "risk_ci95": [
+       0.0326,
+       0.0431
+      ]
+     },
+     "risk_at_matched_coverage": 0.0206,
+     "confident_errors_p90": 112,
+     "risk_at_80": 0.0186,
+     "risk_at_80_ci95": [
+      0.0089,
+      0.0285
+     ],
+     "risk_at_90": 0.0187,
+     "risk_at_90_ci95": [
+      0.0098,
+      0.0295
+     ]
+    },
+    "M4": {
+     "name": "HemoScan полностью",
+     "aurc": 0.0114,
+     "aurc_ci95": [
+      0.0039,
+      0.0216
+     ],
+     "error_all_cells": 0.0485,
+     "rule": {
+      "coverage": 0.9389,
+      "accepted": 4797,
+      "accepted_errors": 55,
+      "risk": 0.0115,
+      "risk_ci95": [
+       0.0088,
+       0.0149
+      ]
+     },
+     "risk_at_matched_coverage": 0.0115,
+     "confident_errors_p90": 44,
+     "risk_at_80": 0.0095,
+     "risk_at_80_ci95": [
+      0.0041,
+      0.0165
+     ],
+     "risk_at_90": 0.0089,
+     "risk_at_90_ci95": [
+      0.0038,
+      0.0153
+     ]
+    },
+    "M4b": {
+     "name": "HemoScan, порядок по #13 (поиск)",
+     "aurc": 0.0037,
+     "aurc_ci95": [
+      0.0017,
+      0.0064
+     ],
+     "error_all_cells": 0.0485,
+     "rule": {
+      "coverage": 0.9389,
+      "accepted": 4797,
+      "accepted_errors": 55,
+      "risk": 0.0115,
+      "risk_ci95": [
+       0.0088,
+       0.0149
+      ]
+     },
+     "risk_at_matched_coverage": 0.0115,
+     "confident_errors_p90": 52,
+     "risk_at_80": 0.0054,
+     "risk_at_80_ci95": [
+      0.002,
+      0.0098
+     ],
+     "risk_at_90": 0.0091,
+     "risk_at_90_ci95": [
+      0.004,
+      0.0148
+     ]
+    }
+   },
+   "paired": {
+    "M1-M4 risk at M4 coverage": {
+     "diff": 0.0104,
+     "ci95": [
+      0.0049,
+      0.0178
+     ]
+    },
+    "M2-M4 risk at M4 coverage": {
+     "diff": 0.0083,
+     "ci95": [
+      0.0037,
+      0.0141
+     ]
+    },
+    "M3-M4 risk at M4 coverage": {
+     "diff": 0.0092,
+     "ci95": [
+      0.0043,
+      0.0156
+     ]
+    },
+    "M4-M1 AURC": {
+     "diff": 0.0059,
+     "ci95": [
+      -0.0003,
+      0.0146
+     ]
+    },
+    "M4b-M1 AURC": {
+     "diff": -0.0019,
+     "ci95": [
+      -0.0034,
+      -0.0007
+     ]
+    },
+    "M4-M1 risk at 80": {
+     "diff": 0.0015,
+     "ci95": [
+      -0.0019,
+      0.0046
+     ]
+    },
+    "M4b-M1 risk at 80": {
+     "diff": -0.0027,
+     "ci95": [
+      -0.0054,
+      -0.0005
+     ]
+    },
+    "M4-M1 risk at 90": {
+     "diff": -0.0061,
+     "ci95": [
+      -0.0151,
+      -0.0012
+     ]
+    },
+    "M4b-M1 risk at 90": {
+     "diff": -0.0059,
+     "ci95": [
+      -0.0147,
+      -0.0019
+     ]
+    }
+   },
+   "plot": "reports/e1_risk_coverage/e1_risk_coverage_ku_test.png"
+  },
+  "pbc_dev": {
+   "cells": 4193,
+   "groups": 4193,
+   "outside_formula": 1198,
+   "atlas_unknown_flag": {
+    "k": 3136,
+    "n": 4193
+   },
+   "matched_coverage": 0.6468,
+   "modes": {
+    "M1": {
+     "name": "одна модель (#13)",
+     "aurc": 0.0913,
+     "aurc_ci95": [
+      0.0839,
+      0.0985
+     ],
+     "error_all_cells": 0.315,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 4193,
+      "accepted_errors": 1321,
+      "risk": 0.315,
+      "risk_ci95": [
+       0.3012,
+       0.3293
+      ]
+     },
+     "risk_at_matched_coverage": 0.1077,
+     "confident_errors_p90": 645,
+     "risk_at_80": 0.198,
+     "risk_at_80_ci95": [
+      0.184,
+      0.2126
+     ],
+     "risk_at_90": 0.2578,
+     "risk_at_90_ci95": [
+      0.2432,
+      0.2721
+     ]
+    },
+    "M2": {
+     "name": "усреднение #5 и #13",
+     "aurc": 0.1363,
+     "aurc_ci95": [
+      0.1255,
+      0.1467
+     ],
+     "error_all_cells": 0.3272,
+     "rule": {
+      "coverage": 1.0,
+      "accepted": 4193,
+      "accepted_errors": 1372,
+      "risk": 0.3272,
+      "risk_ci95": [
+       0.3132,
+       0.3416
+      ]
+     },
+     "risk_at_matched_coverage": 0.1615,
+     "confident_errors_p90": 420,
+     "risk_at_80": 0.2507,
+     "risk_at_80_ci95": [
+      0.234,
+      0.2663
+     ],
+     "risk_at_90": 0.2901,
+     "risk_at_90_ci95": [
+      0.2745,
+      0.3045
+     ]
+    },
+    "M3": {
+     "name": "два стека раздельно",
+     "aurc": 0.1529,
+     "aurc_ci95": [
+      0.1413,
+      0.1652
+     ],
+     "error_all_cells": 0.315,
+     "rule": {
+      "coverage": 0.8314,
+      "accepted": 3486,
+      "accepted_errors": 950,
+      "risk": 0.2725,
+      "risk_ci95": [
+       0.258,
+       0.2875
+      ]
+     },
+     "risk_at_matched_coverage": 0.1704,
+     "confident_errors_p90": 309,
+     "risk_at_80": 0.2573,
+     "risk_at_80_ci95": [
+      0.2409,
+      0.2728
+     ],
+     "risk_at_90": 0.2864,
+     "risk_at_90_ci95": [
+      0.2726,
+      0.3007
+     ]
+    },
+    "M4": {
+     "name": "HemoScan полностью",
+     "aurc": 0.1055,
+     "aurc_ci95": [
+      0.0963,
+      0.1146
+     ],
+     "error_all_cells": 0.315,
+     "rule": {
+      "coverage": 0.6468,
+      "accepted": 2712,
+      "accepted_errors": 246,
+      "risk": 0.0907,
+      "risk_ci95": [
+       0.0805,
+       0.1021
+      ]
+     },
+     "risk_at_matched_coverage": 0.0907,
+     "confident_errors_p90": 102,
+     "risk_at_80": 0.2174,
+     "risk_at_80_ci95": [
+      0.2007,
+      0.2329
+     ],
+     "risk_at_90": 0.2748,
+     "risk_at_90_ci95": [
+      0.2594,
+      0.2888
+     ]
+    },
+    "M4b": {
+     "name": "HemoScan, порядок по #13 (поиск)",
+     "aurc": 0.084,
+     "aurc_ci95": [
+      0.0772,
+      0.0908
+     ],
+     "error_all_cells": 0.315,
+     "rule": {
+      "coverage": 0.6468,
+      "accepted": 2712,
+      "accepted_errors": 246,
+      "risk": 0.0907,
+      "risk_ci95": [
+       0.0805,
+       0.1021
+      ]
+     },
+     "risk_at_matched_coverage": 0.0907,
+     "confident_errors_p90": 186,
+     "risk_at_80": 0.1923,
+     "risk_at_80_ci95": [
+      0.1774,
+      0.2081
+     ],
+     "risk_at_90": 0.2546,
+     "risk_at_90_ci95": [
+      0.2395,
+      0.2689
+     ]
+    }
+   },
+   "paired": {
+    "M1-M4 risk at M4 coverage": {
+     "diff": 0.017,
+     "ci95": [
+      0.0082,
+      0.0265
+     ]
+    },
+    "M2-M4 risk at M4 coverage": {
+     "diff": 0.0708,
+     "ci95": [
+      0.0613,
+      0.0796
+     ]
+    },
+    "M3-M4 risk at M4 coverage": {
+     "diff": 0.0796,
+     "ci95": [
+      0.07,
+      0.0898
+     ]
+    },
+    "M4-M1 AURC": {
+     "diff": 0.0142,
+     "ci95": [
+      0.0092,
+      0.0197
+     ]
+    },
+    "M4b-M1 AURC": {
+     "diff": -0.0073,
+     "ci95": [
+      -0.0093,
+      -0.0054
+     ]
+    },
+    "M4-M1 risk at 80": {
+     "diff": 0.0194,
+     "ci95": [
+      0.0119,
+      0.0268
+     ]
+    },
+    "M4b-M1 risk at 80": {
+     "diff": -0.0057,
+     "ci95": [
+      -0.0104,
+      -0.0006
+     ]
+    },
+    "M4-M1 risk at 90": {
+     "diff": 0.017,
+     "ci95": [
+      0.0122,
+      0.022
+     ]
+    },
+    "M4b-M1 risk at 90": {
+     "diff": -0.0032,
+     "ci95": [
+      -0.0061,
+      -0.0008
+     ]
+    }
+   },
+   "plot": "reports/e1_risk_coverage/e1_risk_coverage_pbc_dev.png"
+  }
+ }
+}
