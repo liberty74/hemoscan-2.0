@@ -89,3 +89,13 @@ hardware/bench/**/secrets.h
 
 # Local language-model weights (E8): downloaded from Hugging Face, ~1 GB, never via git.
 models/llm/
+
+# E2: answers of participants stay private; simulated runs are only a pipeline check.
+experiments/e2_human_study/results/
+experiments/e2_human_study/results_simulated/
+experiments/e2_human_study/results_form/
+experiments/e2_human_study/results_form_simulated/
+# E2: the keys with the right answers are published after recruitment ends; the zip only repeats the pictures.
+experiments/e2_human_study/answer_key.json
+experiments/e2_human_study/google_form/answer_key.json
+experiments/e2_human_study/google_form/hemoscan_e2_form.zip
